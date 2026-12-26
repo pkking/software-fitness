@@ -1,0 +1,64 @@
+{
+  "kind": "protection-policy",
+  "schema_version": "1.0",
+  "id": "policy.software-fitness.p0",
+  "status": "candidate",
+  "protected_paths": [
+    {
+      "glob": "framework/criteria/**",
+      "reason": "criteria, thresholds, and definitions"
+    },
+    {
+      "glob": "framework/evaluators/**",
+      "reason": "evaluator manifests and implementations"
+    },
+    {
+      "glob": "framework/runs/**",
+      "reason": "recorded evaluation runs and findings"
+    },
+    {
+      "glob": "framework/baselines/**",
+      "reason": "approved baseline manifests"
+    },
+    {
+      "glob": "framework/heldout/**",
+      "reason": "held-out labeled cases"
+    },
+    {
+      "glob": "framework/gates/**",
+      "reason": "mandatory gates"
+    },
+    {
+      "glob": "framework/approvals/**",
+      "reason": "approval records and protection policy"
+    }
+  ],
+  "proposing_actor": {
+    "candidate_scope": [
+      "src/**",
+      "tests/**",
+      "docs/**"
+    ],
+    "may_modify_protected_paths": false,
+    "may_read_heldout": false
+  },
+  "heldout": {
+    "location": "separate git ref or sealed archive pinned by the approval record; exact storage deferred to #21",
+    "pinned_by": "approval-record",
+    "on_hash_mismatch": "report unavailable, never passed"
+  },
+  "guard": {
+    "enforcement": "CI required status check on pull requests (implementation deferred)",
+    "reject_when": [
+      "diff touches a protected path and approver == PR author",
+      "diff lowers a threshold or removes a mandatory gate without a new approval-record",
+      "diff changes an evaluator version without validation evidence"
+    ],
+    "requires": [
+      "maintainer approval by a non-author",
+      "approval-record pinning the new content hashes"
+    ]
+  },
+  "self_approval": "rejected",
+  "content_hash": "sha256:36f83437cf818c951994c6db7ec59ef500e4b177c453d31047aafabf85ebda90"
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/framework/schemas/protection-policy.schema.json",
+  "title": "Protection policy sketch",
+  "description": "Promoted sketch of the #18 protection model: protected paths, proposing-actor scope, held-out case handling, CI guard requirements, and self-approval rule.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "status",
+    "protected_paths",
+    "proposing_actor",
+    "heldout",
+    "guard",
+    "self_approval",
+    "content_hash"
+  ],
+  "properties": {
+    "kind": { "const": "protection-policy" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^policy\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "status": { "enum": ["candidate", "approved", "superseded", "retired"] },
+    "protected_paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["glob", "reason"],
+        "properties": {
+          "glob": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "proposing_actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_scope", "may_modify_protected_paths", "may_read_heldout"],
+      "properties": {
+        "candidate_scope": { "type": "array", "items": { "type": "string" } },
+        "may_modify_protected_paths": { "type": "boolean" },
+        "may_read_heldout": { "type": "boolean" }
+      }
+    },
+    "heldout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["location", "pinned_by", "on_hash_mismatch"],
+      "properties": {
+        "location": { "type": "string" },
+        "pinned_by": { "type": "string" },
+        "on_hash_mismatch": { "type": "string" }
+      }
+    },
+    "guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enforcement", "reject_when", "requires"],
+      "properties": {
+        "enforcement": { "type": "string" },
+        "reject_when": { "type": "array", "items": { "type": "string" } },
+        "requires": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "self_approval": { "const": "rejected" },
+    "content_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

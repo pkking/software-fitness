@@ -1,0 +1,143 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.code-quality.intent.explain-in-code",
+  "version": "0.1.0",
+  "status": "candidate",
+  "title": "Make intent evident in the code itself",
+  "direction": "intent",
+  "source_ref": "Clean Code (1st ed.), Ch. 4 \"Comments\" / \"Explain Yourself in Code\", p. 55",
+  "source_claim": "Code should be written so that its intent is evident from its structure and names rather than depending on explanatory comments.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.code-quality.intent.explain-in-code",
+    "statement": "Code should be written so that its intent is evident from its structure and names rather than depending on explanatory comments.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Clean Code: A Handbook of Agile Software Craftsmanship (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Robert C. Martin"
+        ],
+        "isbn": "978-0-13-235088-4",
+        "authority_ref": "#17 (maintainer-confirmed authorized P0 source)"
+      },
+      "edition": "1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009)",
+      "section": "Ch. 4 \"Comments\" / \"Explain Yourself in Code\"",
+      "page": 55,
+      "page_verification": "verified",
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "When a reader must consult a comment to learn what a block does, the code is hiding intent; clearer structure, naming, and explicit control flow let the code explain itself, leaving comments for information code cannot express.",
+    "applicability": {
+      "in_scope": [
+        "hand-written application and library source code at the pinned revision"
+      ],
+      "out_of_scope": [
+        "generated or vendored code",
+        "test fixtures and snapshots",
+        "configuration and documentation files"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.external-constraint-comment",
+        "condition": "A comment records an external constraint, workaround, or rationale that cannot be expressed in code structure alone.",
+        "requires_record": false
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "In-scope code makes its intent evident through structure, naming, and explicit control flow; understanding what the code does does not require an explanatory comment.",
+    "heuristic": {
+      "description": "Project-chosen limit: zero blocks whose behavior can only be understood by reading an explanatory comment that describes what the code does. This is a semantic judgment, not a numeric source-stated limit.",
+      "thresholds": [
+        {
+          "id": "threshold.max-blocks-relying-on-what-comment",
+          "parameter": "max_blocks_requiring_comment_to_explain_what",
+          "value": 0,
+          "unit": "blocks",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "functions and declarations defined in in-scope source files at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "generated or vendored code",
+        "documentation-only changes",
+        "repositories with no in-scope source files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.code-and-comment-pairs",
+        "kind": "source-structure",
+        "description": "Code blocks and adjacent comments with file paths and line ranges.",
+        "collection_hint": "Deterministic extraction of comments and the code spans they annotate."
+      },
+      {
+        "id": "evidence.intent-assessment",
+        "kind": "human-judgment",
+        "description": "Semantic assessment of whether the code's behavior is evident without reading any explanatory comment."
+      }
+    ],
+    "definitions": {
+      "compliance": "The behavior and intent of in-scope code are evident from its names, structure, and control flow without relying on a comment that explains what the code does.",
+      "violation": "At least one in-scope block depends on an explanatory comment to convey what it does, and the code could express that intent directly through naming or structure without an external constraint.",
+      "insufficient_evidence": "The comment's purpose or the code's intended behavior is ambiguous, or a claimed external constraint is unverified; the evaluator reports not-evaluated or unavailable.",
+      "non_applicability": "The pinned revision contains no in-scope executable code (for example documentation-only changes).",
+      "ambiguous_cases": [
+        {
+          "case": "A comment explaining why a retry delay is 30 seconds next to otherwise clear code.",
+          "outcome": "compliance",
+          "rationale": "The comment explains rationale rather than compensating for unclear code; the code's intent is already evident."
+        },
+        {
+          "case": "A function named `f` whose only explanation of its calculation is the comment above it.",
+          "outcome": "violation",
+          "rationale": "The reader must rely on the comment to learn what the code does; clearer naming and structure could express the intent."
+        },
+        {
+          "case": "A block with the comment `// handle special case` above dense inline logic.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Without author context it is unclear whether the special case is an external constraint or unclear code that should be refactored."
+        }
+      ]
+    },
+    "limitations": [
+      "Distinguishing comments that explain what from comments that explain why requires judgment and is closely related to the context-sensitive comments criterion.",
+      "A semantic evaluator can miss intent that is clear to domain experts or flag code that is intentionally explicit."
+    ]
+  },
+  "operationalization": {
+    "hint": "semantic",
+    "reliably_operationalizable": true,
+    "rationale": "Comment/code extraction is deterministic; judging whether the code conveys intent without the comment requires a semantic rubric and reviewer-visible evidence."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#19 (initial code-quality criteria set)",
+      "#17 (authorized source and citation convention)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
+    "change_summary": "First candidate; awaiting maintainer confirmation."
+  },
+  "content_hash": "sha256:4adbacf84e30784b7d3b9321402c652f3df1c232b0aff9950ace3bdc33487a2d"
+}

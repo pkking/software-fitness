@@ -1,0 +1,576 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/framework/schemas/criterion.schema.json",
+  "title": "Criterion (embedded principle + observable criterion)",
+  "description": "Versioned criterion artifact. Carries source provenance, original source paraphrase, derived project rule, project-chosen heuristics/thresholds, applicability, exceptions, observable evidence, explicit outcome definitions with ambiguous cases, operationalization hint, change control, and content hash. Original paraphrase only; never reproduce copyrighted text. No quote field exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "version",
+    "status",
+    "title",
+    "direction",
+    "source_ref",
+    "source_claim",
+    "authority",
+    "principle",
+    "criterion",
+    "operationalization",
+    "change_control",
+    "content_hash"
+  ],
+  "properties": {
+    "kind": {
+      "const": "criterion"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^criterion\\.[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "draft",
+        "proposed",
+        "approved",
+        "superseded",
+        "retired"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "direction": {
+      "enum": [
+        "readability-naming",
+        "cohesion-responsibility",
+        "duplication-abstraction",
+        "intent",
+        "manageable-complexity",
+        "context-sensitive"
+      ],
+      "description": "Mapping to the initial directions in ticket #2."
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Citation per #17 convention: Clean Code (1st ed.), Ch. <n> \"<chapter>\" / \"<section>\", p. <verified page>. Chapter/section titles are bibliographic identifiers only."
+    },
+    "source_claim": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Our ORIGINAL one-line paraphrase of the source's claim. Never verbatim source text; there is no quote field."
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attribution",
+        "level",
+        "basis"
+      ],
+      "properties": {
+        "attribution": {
+          "enum": [
+            "source",
+            "project"
+          ],
+          "description": "#17: source-grounded claims are attributed to the source; derived rules/thresholds/exceptions are attributed to this project."
+        },
+        "level": {
+          "enum": [
+            "advisory",
+            "binding",
+            "mandatory-constraint"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "principle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "distinction",
+        "provenance",
+        "interpretation",
+        "applicability",
+        "exceptions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^principle\\.[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+        },
+        "statement": {
+          "type": "string",
+          "description": "Our own paraphrase of the source principle. Never verbatim copyrighted text."
+        },
+        "distinction": {
+          "enum": [
+            "source-grounded",
+            "derived-rule",
+            "proposed-heuristic"
+          ],
+          "description": "#2/#17: keep source-grounded principles distinct from derived project rules and heuristics."
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_type",
+            "source",
+            "edition",
+            "section",
+            "page",
+            "page_verification",
+            "licensing"
+          ],
+          "properties": {
+            "source_type": {
+              "enum": [
+                "established-work",
+                "standard",
+                "project-policy",
+                "maintainer-feedback"
+              ]
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "work",
+                "authors",
+                "isbn",
+                "authority_ref"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "description": "Work title (bibliographic reference only, no content reproduced)."
+                },
+                "authors": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "isbn": {
+                  "type": "string"
+                },
+                "authority_ref": {
+                  "type": "string",
+                  "description": "Ticket that authorized use of this source, e.g. #17."
+                }
+              }
+            },
+            "edition": {
+              "type": "string",
+              "description": "Edition/version of the source; edition is part of citation identity."
+            },
+            "section": {
+              "type": "string",
+              "description": "Chapter/section heading location, not a quote."
+            },
+            "page": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "description": "Verified page number or null when unverified."
+            },
+            "page_verification": {
+              "enum": [
+                "verified",
+                "unverified"
+              ]
+            },
+            "related_sections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "section",
+                  "page"
+                ],
+                "properties": {
+                  "section": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  }
+                }
+              }
+            },
+            "licensing": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "redistribution",
+                "notes"
+              ],
+              "properties": {
+                "redistribution": {
+                  "enum": [
+                    "paraphrase-only",
+                    "public-domain",
+                    "permitted-with-attribution",
+                    "not-redistributable"
+                  ]
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "interpretation": {
+          "type": "string",
+          "description": "Our reading of the principle in our own words."
+        },
+        "applicability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "in_scope",
+            "out_of_scope"
+          ],
+          "properties": {
+            "in_scope": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "out_of_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "condition",
+              "requires_record"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "condition": {
+                "type": "string"
+              },
+              "requires_record": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "derived_rule",
+        "heuristic",
+        "applicability",
+        "observable_evidence",
+        "definitions",
+        "limitations"
+      ],
+      "properties": {
+        "derived_rule": {
+          "type": "string",
+          "description": "Observable, checkable project rule derived from the principle."
+        },
+        "heuristic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "description",
+            "thresholds"
+          ],
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "Project-chosen limits/heuristics, explicitly not source-stated numbers."
+            },
+            "thresholds": {
+              "type": "array",
+              "description": "Tunable parameters. Changing these is a governance act, not a code edit.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "parameter",
+                  "value",
+                  "owner",
+                  "change_control"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "parameter": {
+                    "type": "string"
+                  },
+                  "value": {},
+                  "unit": {
+                    "type": "string"
+                  },
+                  "owner": {
+                    "type": "string"
+                  },
+                  "change_control": {
+                    "enum": [
+                      "approval-required",
+                      "advisory"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "applicability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applies_to",
+            "does_not_apply_to"
+          ],
+          "properties": {
+            "applies_to": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "does_not_apply_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "observable_evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "source-structure",
+                  "test-result",
+                  "metric",
+                  "human-judgment",
+                  "context-record"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "collection_hint": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "definitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "compliance",
+            "violation",
+            "insufficient_evidence",
+            "non_applicability",
+            "ambiguous_cases"
+          ],
+          "properties": {
+            "compliance": {
+              "type": "string"
+            },
+            "violation": {
+              "type": "string"
+            },
+            "insufficient_evidence": {
+              "type": "string",
+              "description": "When the evaluator must report not-evaluated/unavailable rather than inventing confidence."
+            },
+            "non_applicability": {
+              "type": "string",
+              "description": "When the criterion does not apply (not-applicable)."
+            },
+            "ambiguous_cases": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "case",
+                  "outcome",
+                  "rationale"
+                ],
+                "properties": {
+                  "case": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "enum": [
+                      "compliance",
+                      "violation",
+                      "insufficient-evidence",
+                      "non-applicability"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "operationalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hint",
+        "reliably_operationalizable",
+        "rationale"
+      ],
+      "properties": {
+        "hint": {
+          "enum": [
+            "deterministic",
+            "semantic",
+            "context-required"
+          ]
+        },
+        "reliably_operationalizable": {
+          "type": "boolean"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "required_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "why_not_operationalizable": {
+          "type": "string"
+        }
+      }
+    },
+    "change_control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "thresholds"
+      ],
+      "properties": {
+        "thresholds": {
+          "const": "approval-required"
+        },
+        "definitions": {
+          "enum": [
+            "approval-required",
+            "advisory"
+          ]
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supersedes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision_reason": {
+          "type": "string"
+        },
+        "change_summary": {
+          "type": "string"
+        }
+      }
+    },
+    "content_hash": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

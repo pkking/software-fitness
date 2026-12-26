@@ -1,0 +1,54 @@
+# Code-quality criteria index (P0 candidate v1)
+
+All criteria below are `status: candidate`, version `0.1.0`, awaiting
+maintainer confirmation on ticket #19. Source: *Clean Code: A Handbook of Agile
+Software Craftsmanship*, Robert C. Martin, 1st edition, Prentice Hall (Pearson),
+2008 (copyright 2009), ISBN-13 978-0-13-235088-4, authorized in #17. Citation
+convention per #17; chapter/section titles are bibliographic identifiers only
+and every `source_claim` is an original one-line paraphrase (no verbatim source
+text, no `quote` field).
+
+## Criteria
+
+| ID | Version | Status | #2 direction | Title | Operationalization | Source location |
+|---|---|---|---|---|---|---|
+| `criterion.code-quality.naming.intention-revealing` | 0.1.0 | candidate | readability & naming | Use names that reveal intent | semantic | Ch. 2 "Meaningful Names" / "Use Intention-Revealing Names", p. 18 |
+| `criterion.code-quality.functions.do-one-thing` | 0.1.0 | candidate | cohesion & responsibility | Keep each function focused on one responsibility | semantic | Ch. 3 "Functions" / "Do One Thing", p. 35 |
+| `criterion.code-quality.duplication.avoid-repetition` | 0.1.0 | candidate | duplication & abstraction | Avoid duplicated logic through appropriate abstraction | semantic | Ch. 3 "Functions" / "Don't Repeat Yourself", p. 48 |
+| `criterion.code-quality.intent.explain-in-code` | 0.1.0 | candidate | intent | Make intent evident in the code itself | semantic | Ch. 4 "Comments" / "Explain Yourself in Code", p. 55 |
+| `criterion.code-quality.complexity.small-functions` | 0.1.0 | candidate | manageable complexity | Keep functions small enough to comprehend in one pass | deterministic | Ch. 3 "Functions" / "Small!", p. 34 |
+| `criterion.code-quality.comments.context-sensitive` | 0.1.0 | candidate | context-sensitive principle | Do not rely on comments to excuse unclear code (context-required) | context-required | Ch. 4 "Comments" / "Comments Do Not Make Up for Bad Code", p. 55 (related: "Good Comments", p. 55) |
+
+## Mapping to #2 directions
+
+- **Readability & naming:** `criterion.code-quality.naming.intention-revealing`
+- **Cohesion & responsibility:** `criterion.code-quality.functions.do-one-thing`
+- **Duplication & abstraction:** `criterion.code-quality.duplication.avoid-repetition`
+- **Intent:** `criterion.code-quality.intent.explain-in-code`
+- **Manageable complexity:** `criterion.code-quality.complexity.small-functions`
+- **Context-sensitive principle:** `criterion.code-quality.comments.context-sensitive`
+
+## What is not reliably operationalizable
+
+`criterion.code-quality.comments.context-sensitive` is declared
+`operationalization.hint: "context-required"` and
+`reliably_operationalizable: false`.
+
+Whether a comment is warranted instead of a refactor cannot be decided from
+code alone. It depends on author intent, external constraints or linked issues,
+whether a clearer refactor is feasible, and project documentation-comment
+conventions. The criterion therefore defines **no** automatic pass/fail rule
+and sets no source-derived threshold: automated evaluators may locate comments
+and gather context, but without the required context the outcome must be
+`insufficient-evidence` / `not-evaluated`. `required_context` and
+`why_not_operationalizable` are recorded in the artifact.
+
+## Notes
+
+- Every criterion keeps `source_ref`, `source_claim`, `principle.provenance`,
+  `criterion.derived_rule`, `criterion.heuristic`, and `authority` structurally
+  distinct. Thresholds and definitions are project-chosen and carry
+  `change_control: thresholds: approval-required`.
+- Each criterion defines compliance, violation, insufficient evidence,
+  non-applicability, and representative ambiguous cases.
+- Verify with `python3 framework/tools/validate.py` from the repo root.

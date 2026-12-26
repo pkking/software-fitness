@@ -1,0 +1,143 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.code-quality.functions.do-one-thing",
+  "version": "0.1.0",
+  "status": "candidate",
+  "title": "Keep each function focused on one responsibility",
+  "direction": "cohesion-responsibility",
+  "source_ref": "Clean Code (1st ed.), Ch. 3 \"Functions\" / \"Do One Thing\", p. 35",
+  "source_claim": "A function should perform one cohesive task so that its purpose can be described without joining several unrelated responsibilities.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.code-quality.functions.do-one-thing",
+    "statement": "A function should perform one cohesive task so that its purpose can be described without joining several unrelated responsibilities.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Clean Code: A Handbook of Agile Software Craftsmanship (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Robert C. Martin"
+        ],
+        "isbn": "978-0-13-235088-4",
+        "authority_ref": "#17 (maintainer-confirmed authorized P0 source)"
+      },
+      "edition": "1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009)",
+      "section": "Ch. 3 \"Functions\" / \"Do One Thing\"",
+      "page": 35,
+      "page_verification": "verified",
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "A function that mixes concerns at different levels of abstraction is harder to name, test, and change; cohesion means each function owns a single reason to change.",
+    "applicability": {
+      "in_scope": [
+        "hand-written application and library source code at the pinned revision"
+      ],
+      "out_of_scope": [
+        "generated or vendored code",
+        "test fixtures and snapshots",
+        "configuration and documentation files"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.orchestration-entrypoint",
+        "condition": "A top-level orchestration or lifecycle entrypoint composes several steps by delegating each step to a separate cohesive function and contains little or no business logic itself.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "Each in-scope function implements one coherent responsibility; when a function performs multiple independently describable tasks, those tasks are extracted into separate functions.",
+    "heuristic": {
+      "description": "Project-chosen limit: one primary responsibility per function; mixed responsibilities are flagged when the function both computes/decides and performs a distinct side effect such as I/O, persistence, or rendering. No numeric threshold is attributed to the source.",
+      "thresholds": [
+        {
+          "id": "threshold.max-responsibilities",
+          "parameter": "max_primary_responsibilities_per_function",
+          "value": 1,
+          "unit": "responsibilities",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "functions and declarations defined in in-scope source files at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "generated or vendored code",
+        "documentation-only changes",
+        "repositories with no in-scope source files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.function-body-structure",
+        "kind": "source-structure",
+        "description": "Function boundaries, calls, branches, and side-effecting operations with file path and line range.",
+        "collection_hint": "Deterministic extraction of function structure and side-effect calls."
+      },
+      {
+        "id": "evidence.responsibility-summary",
+        "kind": "human-judgment",
+        "description": "A semantic summary of the function's responsibilities and whether they form one cohesive task."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every in-scope function has one coherent primary responsibility, or an approved exception covers it.",
+      "violation": "At least one in-scope function clearly performs multiple independently describable responsibilities without an approved exception, with evidence locating each responsibility in the function body.",
+      "insufficient_evidence": "The function body cannot be analyzed, or its intended responsibility cannot be determined from code and available context; the evaluator reports not-evaluated or unavailable.",
+      "non_applicability": "The pinned revision contains no in-scope functions (for example documentation-only or configuration-only changes).",
+      "ambiguous_cases": [
+        {
+          "case": "A function validates input and writes the record to storage in the same body.",
+          "outcome": "violation",
+          "rationale": "Validation and persistence are independently describable responsibilities with different reasons to change."
+        },
+        {
+          "case": "A short handler that calls three helpers in sequence with no business logic of its own.",
+          "outcome": "compliance",
+          "rationale": "The handler has a single orchestration responsibility and delegates each step."
+        },
+        {
+          "case": "A function named `process` with several branches whose intended single responsibility is undocumented and disputed.",
+          "outcome": "insufficient-evidence",
+          "rationale": "The code alone does not settle whether the branches are one cohesive workflow or multiple responsibilities; needs author or reviewer context."
+        }
+      ]
+    },
+    "limitations": [
+      "Cohesion is a design judgment; automated checks can only surface mixed-concern candidates.",
+      "A function may satisfy this criterion and still be too long or poorly named, which other criteria address."
+    ]
+  },
+  "operationalization": {
+    "hint": "semantic",
+    "reliably_operationalizable": true,
+    "rationale": "Structure and side-effect extraction can be deterministic, but classifying whether behavior constitutes one responsibility requires a semantic rubric and reviewer-visible evidence."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#19 (initial code-quality criteria set)",
+      "#17 (authorized source and citation convention)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
+    "change_summary": "First candidate; awaiting maintainer confirmation."
+  },
+  "content_hash": "sha256:b428d169fabd09d40810670374e9cd49979c23b5c19377a544eab6625548c7c2"
+}

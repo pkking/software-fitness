@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/framework/schemas/evaluation-run.schema.json",
+  "title": "evaluation run / findings",
+  "description": "Promoted contract from #18. One evaluation run on a pinned revision, carrying findings that reference the criterion and evaluator versions used, with concrete evidence, scope, impact, and uncertainty.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "version",
+    "status",
+    "subject",
+    "evaluation_conditions",
+    "findings",
+    "content_hash"
+  ],
+  "properties": {
+    "kind": {
+      "const": "evaluation-run"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^run\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "partial",
+        "failed"
+      ]
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "revision_type"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string",
+          "description": "Pinned revision (commit sha for git)."
+        },
+        "revision_type": {
+          "enum": [
+            "git-commit",
+            "tree-hash",
+            "archive-hash"
+          ]
+        },
+        "dirty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evaluation_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "budget"
+      ],
+      "properties": {
+        "environment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wall_clock_seconds": {
+              "type": "number"
+            },
+            "max_cost": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_tokens": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "baseline_ref": {
+          "$ref": "#/$defs/artifact_ref"
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "criterion",
+          "evaluator",
+          "status",
+          "scope",
+          "evidence",
+          "impact",
+          "uncertainty"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "criterion": {
+            "$ref": "#/$defs/artifact_ref"
+          },
+          "evaluator": {
+            "$ref": "#/$defs/artifact_ref"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "not-applicable",
+              "not-evaluated",
+              "unavailable"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "description"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "excluded": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "observed"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "source-location",
+                    "command-output",
+                    "metric",
+                    "test-result",
+                    "judgment"
+                  ]
+                },
+                "location": {
+                  "type": "string",
+                  "description": "path:line, artifact ref, or command."
+                },
+                "observed": {
+                  "type": "string",
+                  "description": "What was observed, concrete and reproducible."
+                },
+                "reproduce": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "impact": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dimension",
+              "severity",
+              "rationale"
+            ],
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "performance-efficiency",
+                  "code-quality",
+                  "architecture-fitness",
+                  "evolvability",
+                  "usability",
+                  "quality-assurance"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "rationale": {
+                "type": "string"
+              }
+            }
+          },
+          "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level",
+              "sources"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "mitigations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "exception_applied": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "justification"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "justification": {
+                "type": "string"
+              },
+              "approval_ref": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "content_hash": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "version",
+        "content_hash"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    }
+  }
+}

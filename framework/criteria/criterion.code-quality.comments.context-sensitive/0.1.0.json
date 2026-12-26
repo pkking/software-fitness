@@ -1,0 +1,162 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.code-quality.comments.context-sensitive",
+  "version": "0.1.0",
+  "status": "candidate",
+  "title": "Do not rely on comments to excuse unclear code (context-required)",
+  "direction": "context-sensitive",
+  "source_ref": "Clean Code (1st ed.), Ch. 4 \"Comments\" / \"Comments Do Not Make Up for Bad Code\", p. 55",
+  "source_claim": "Comments should not be used to excuse unclear code, while some comments may still carry useful information that code cannot express.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.code-quality.comments.context-sensitive",
+    "statement": "Comments should not be used to excuse unclear code, while some comments may still carry useful information that code cannot express.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Clean Code: A Handbook of Agile Software Craftsmanship (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Robert C. Martin"
+        ],
+        "isbn": "978-0-13-235088-4",
+        "authority_ref": "#17 (maintainer-confirmed authorized P0 source)"
+      },
+      "edition": "1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009)",
+      "section": "Ch. 4 \"Comments\" / \"Comments Do Not Make Up for Bad Code\"",
+      "page": 55,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 4 \"Comments\" / \"Good Comments\"",
+          "page": 55
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "The source direction is conditional: a comment that merely patches over unclear code is discouraged, whereas a comment carrying rationale, constraints, or warnings may be warranted. Whether a given comment is warranted instead of a refactor depends on author intent, external constraints, and reviewer context that cannot be recovered from the code alone.",
+    "applicability": {
+      "in_scope": [
+        "hand-written application and library source code at the pinned revision"
+      ],
+      "out_of_scope": [
+        "generated or vendored code",
+        "test fixtures and snapshots",
+        "configuration and documentation files"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.context-documented-rationale",
+        "condition": "Available context (issue, commit message, review note, or external specification) confirms the comment records a constraint or rationale that code cannot express.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "No automatic pass/fail rule is manufactured. Evaluation identifies comments as candidates for human review and defers compliance/violation judgment until the required context is supplied; without that context the outcome is insufficient-evidence (not-evaluated).",
+    "heuristic": {
+      "description": "Project-chosen limit: automated evaluators may only locate comments and gather context; they must not assign pass/fail from code alone. No numeric threshold is manufactured from the source.",
+      "thresholds": [
+        {
+          "id": "threshold.comment-disposition",
+          "parameter": "automated_comment_disposition_without_context",
+          "value": "not-evaluated",
+          "unit": "policy",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "functions and declarations defined in in-scope source files at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "generated or vendored code",
+        "documentation-only changes",
+        "repositories with no in-scope source files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.comments-and-code",
+        "kind": "source-structure",
+        "description": "Comment spans and adjacent code with file paths and line ranges.",
+        "collection_hint": "Deterministic extraction of comments and surrounding code."
+      },
+      {
+        "id": "evidence.author-intent-context",
+        "kind": "context-record",
+        "description": "Author or reviewer rationale, linked issue or external constraint, commit message, or PR discussion explaining why the comment exists.",
+        "collection_hint": "Collected from git metadata, issue references, or reviewer annotation; not derivable from source alone."
+      },
+      {
+        "id": "evidence.reviewer-judgment",
+        "kind": "human-judgment",
+        "description": "Reviewer assessment of whether a clear refactor could replace the comment and whether the comment instead records necessary rationale."
+      }
+    ],
+    "definitions": {
+      "compliance": "Available context confirms that the comment records necessary rationale, constraints, warnings, or intent that the code cannot express, or that no comment is compensating for unclear code.",
+      "violation": "Available context establishes that a comment explains what unclear code does, a clearer refactor is feasible, and no external constraint requires the comment.",
+      "insufficient_evidence": "The default outcome when evaluating from code alone: author intent, external constraints, and refactor feasibility are unknown. The evaluator must report not-evaluated or unavailable and must not infer a violation or compliance from the comment text alone.",
+      "non_applicability": "The pinned revision contains no in-scope comments (for example documentation-only changes or source files without comments).",
+      "ambiguous_cases": [
+        {
+          "case": "A comment explaining a workaround for a third-party bug, with a linked issue confirming the constraint.",
+          "outcome": "compliance",
+          "rationale": "Context confirms the comment records an external constraint rather than compensating for unclear code."
+        },
+        {
+          "case": "A comment that paraphrases the next line of code.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Without author/reviewer context it cannot be decided whether the comment was needed for a non-obvious constraint or is merely redundant; flag for review."
+        },
+        {
+          "case": "A comment explaining a dense bit-manipulation block, where reviewer context confirms a named helper would make the intent obvious and no external constraint exists.",
+          "outcome": "violation",
+          "rationale": "With the required reviewer context, the comment is compensating for code that should be refactored."
+        }
+      ]
+    },
+    "limitations": [
+      "This principle is not reliably operationalizable without additional context; any automatic verdict from code alone would manufacture confidence the evidence does not support.",
+      "Even with context, reviewer judgment about refactor feasibility is subjective and should be recorded with evidence."
+    ]
+  },
+  "operationalization": {
+    "hint": "context-required",
+    "reliably_operationalizable": false,
+    "rationale": "Whether a comment is warranted instead of a refactor depends on facts not present in the code: why the comment was written, whether an external constraint prevents refactoring, and whether a clearer expression is feasible.",
+    "required_context": [
+      "Author's stated intent or commit/PR discussion explaining why the comment exists",
+      "Issue or external-constraint reference when the comment documents a workaround or specification",
+      "Reviewer judgment on whether a clear refactor could remove the need for the comment",
+      "Project conventions for API or documentation comments"
+    ],
+    "why_not_operationalizable": "The code contains both the comment and the code it annotates, but not the author's rationale, external constraints, or refactor feasibility. A deterministic or semantic evaluator inspecting code alone cannot distinguish a necessary rationale comment from a comment compensating for unclear code, so the criterion is declared not reliably operationalizable without additional context and defaults to insufficient-evidence/not-evaluated."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#19 (initial code-quality criteria set)",
+      "#17 (authorized source and citation convention)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
+    "change_summary": "First candidate; awaiting maintainer confirmation."
+  },
+  "content_hash": "sha256:9abc8a24b350aae2b2bdf8b60291e118792459f457054e9c9d4c120457992e5e"
+}

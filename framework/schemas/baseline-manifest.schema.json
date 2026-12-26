@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/framework/schemas/baseline-manifest.schema.json",
+  "title": "baseline manifest",
+  "description": "Promoted contract from #18. A reproducible baseline: pinned revision, evaluator versions, evaluation conditions, budget, repeat runs, and observed variability. The comparison point for improvement verification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "version",
+    "status",
+    "subject",
+    "evaluator_set",
+    "evaluation_conditions",
+    "budget",
+    "repeat_runs",
+    "variability",
+    "content_hash"
+  ],
+  "properties": {
+    "kind": {
+      "const": "baseline-manifest"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^baseline\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "superseded",
+        "retired"
+      ]
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "revision_type"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "revision_type": {
+          "enum": [
+            "git-commit",
+            "tree-hash",
+            "archive-hash"
+          ]
+        }
+      }
+    },
+    "evaluator_set": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/artifact_ref"
+      }
+    },
+    "evaluation_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "environment"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "workload_or_cases": {
+          "type": "string"
+        },
+        "network": {
+          "enum": [
+            "disabled",
+            "enabled",
+            "not-applicable"
+          ]
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_clock_seconds"
+      ],
+      "properties": {
+        "wall_clock_seconds": {
+          "type": "number"
+        },
+        "max_cost": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "repeat_runs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "run_ids",
+        "aggregation"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "run_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aggregation": {
+          "enum": [
+            "single",
+            "median",
+            "mean",
+            "all-runs"
+          ]
+        }
+      }
+    },
+    "variability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "observed",
+        "stable"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "observed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "spread"
+          ],
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "spread": {
+              "type": "number"
+            }
+          }
+        },
+        "threshold_for_stability": {
+          "type": "string"
+        },
+        "stable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "mandatory_gates": {
+      "type": "array",
+      "description": "Constraints a candidate may never trade away. Sketched here; see protection-policy example.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description",
+          "change_control"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "change_control": {
+            "enum": [
+              "approval-required"
+            ]
+          }
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supersedes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision_reason": {
+          "type": "string"
+        },
+        "change_summary": {
+          "type": "string"
+        }
+      }
+    },
+    "content_hash": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "version",
+        "content_hash"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.code-quality.naming.intention-revealing",
+  "version": "0.1.0",
+  "status": "candidate",
+  "title": "Use names that reveal intent",
+  "direction": "readability-naming",
+  "source_ref": "Clean Code (1st ed.), Ch. 2 \"Meaningful Names\" / \"Use Intention-Revealing Names\", p. 18",
+  "source_claim": "A name should tell a reader what the named entity represents or does without requiring inspection of its implementation.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.code-quality.naming.intention-revealing",
+    "statement": "A name should tell a reader what the named entity represents or does without requiring inspection of its implementation.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Clean Code: A Handbook of Agile Software Craftsmanship (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Robert C. Martin"
+        ],
+        "isbn": "978-0-13-235088-4",
+        "authority_ref": "#17 (maintainer-confirmed authorized P0 source)"
+      },
+      "edition": "1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009)",
+      "section": "Ch. 2 \"Meaningful Names\" / \"Use Intention-Revealing Names\"",
+      "page": 18,
+      "page_verification": "verified",
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "Names are the first interface a reader encounters; a name that states the entity's role or value in domain terms lets a reader predict behavior, while opaque abbreviations and encodings force the reader to decode the implementation.",
+    "applicability": {
+      "in_scope": [
+        "hand-written application and library source code at the pinned revision"
+      ],
+      "out_of_scope": [
+        "generated or vendored code",
+        "test fixtures and snapshots",
+        "configuration and documentation files"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.loop-index-single-letter",
+        "condition": "A single-letter identifier is a conventional short-scope loop index or comprehension variable whose extent is visible in a few lines.",
+        "requires_record": false
+      },
+      {
+        "id": "exception.external-interface-name",
+        "condition": "The identifier is fixed by an external API, protocol, framework override, or serialized format and cannot be renamed locally.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "In-scope declared identifiers (functions, classes, parameters, fields, and named values) use descriptive domain terms rather than opaque abbreviations, type encodings, or single-letter names, except where an approved exception applies.",
+    "heuristic": {
+      "description": "Project-chosen limit: single-letter names are tolerated only in short-scope loop/comprehension positions; other opaque names are flagged as candidates for review. No numeric threshold is attributed to the source.",
+      "thresholds": [
+        {
+          "id": "threshold.single-letter-scope",
+          "parameter": "single_letter_name_scope",
+          "value": "loop-index-only",
+          "unit": "scope",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "functions and declarations defined in in-scope source files at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "generated or vendored code",
+        "documentation-only changes",
+        "repositories with no in-scope source files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.identifier-declarations",
+        "kind": "source-structure",
+        "description": "Declared identifiers with file path, line, scope, and references in the pinned revision.",
+        "collection_hint": "Deterministic extraction of declarations and references; no network."
+      },
+      {
+        "id": "evidence.name-behavior-mapping",
+        "kind": "human-judgment",
+        "description": "A short semantic assessment of whether each flagged name describes the entity's role or value in domain terms."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every in-scope declared identifier is a descriptive domain name, or is covered by a declared exception.",
+      "violation": "At least one in-scope declared identifier is an opaque abbreviation, encoded name, or single-letter name outside an exception, and evidence links the identifier to its declaration and uses.",
+      "insufficient_evidence": "The declaration or use set cannot be resolved (for example unparseable source or dynamically generated identifiers), or the domain meaning cannot be determined; the evaluator reports not-evaluated or unavailable and does not claim a violation.",
+      "non_applicability": "The pinned revision contains no in-scope hand-written declarations (for example documentation-only, configuration-only, or generated-code changes).",
+      "ambiguous_cases": [
+        {
+          "case": "Loop index named `i` in a three-line loop.",
+          "outcome": "compliance",
+          "rationale": "Covered by the declared short-scope loop-index exception."
+        },
+        {
+          "case": "Parameter named `d` in a geometry function where `d` is a documented domain convention.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Whether `d` is descriptive depends on domain conventions not derivable from the code alone; flag for human review rather than asserting a violation."
+        },
+        {
+          "case": "Local variable named `tmp` holding a parsed user record.",
+          "outcome": "violation",
+          "rationale": "The placeholder name hides the value's role and is not covered by an exception."
+        }
+      ]
+    },
+    "limitations": [
+      "Name quality is context-dependent; a semantic evaluator can flag candidates but cannot prove a name is optimal.",
+      "Passing this criterion does not establish that the overall design or comments are clear."
+    ]
+  },
+  "operationalization": {
+    "hint": "semantic",
+    "reliably_operationalizable": true,
+    "rationale": "Declaration extraction is deterministic, while judging whether a name reveals intent requires a semantic rubric over the name, its type, and nearby usage."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#19 (initial code-quality criteria set)",
+      "#17 (authorized source and citation convention)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
+    "change_summary": "First candidate; awaiting maintainer confirmation."
+  },
+  "content_hash": "sha256:aabc47fa0d8fea6e6a615a71f40bc2ea8c8eca7cf88af8476e9f7b9d446e76e7"
+}
