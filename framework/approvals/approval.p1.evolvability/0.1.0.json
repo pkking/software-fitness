@@ -1,0 +1,104 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.evolvability",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "criterion.evolvability.behavior-preserving-change",
+      "criterion.evolvability.change-propagation.coupling",
+      "criterion.evolvability.domain-boundary.isolation",
+      "evaluator.evolvability.behavior-preserving-change.records",
+      "evaluator.evolvability.change-propagation.coupling",
+      "evaluator.evolvability.domain-boundary.isolation",
+      "cases.public.evolvability.behavior-preserving-change",
+      "cases.public.evolvability.change-propagation",
+      "cases.public.evolvability.domain-boundary",
+      "validation.config.p1-evolvability",
+      "report.p1.evolvability"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "criterion.evolvability.behavior-preserving-change",
+      "version": "0.1.0",
+      "content_hash": "sha256:b4e6104be4aa23fdac9ab15d9bca67b6634b382e290ea72bee2545695e7e563c"
+    },
+    {
+      "ref": "criterion.evolvability.change-propagation.coupling",
+      "version": "0.1.0",
+      "content_hash": "sha256:1ad12c0494f342c3acc4aa76c14e38b16760278448d49ffb1b43bbac9c75f482"
+    },
+    {
+      "ref": "criterion.evolvability.domain-boundary.isolation",
+      "version": "0.1.0",
+      "content_hash": "sha256:f140e0a5e3360735b8fea431adca9e22317f13b646099a6dcaf92f72b33da9b1"
+    },
+    {
+      "ref": "evaluator.evolvability.behavior-preserving-change.records",
+      "version": "0.1.0",
+      "content_hash": "sha256:5f4af37e1341d993efb487b3843627ce621eeddb38146a88216d9c5f3eae13af"
+    },
+    {
+      "ref": "evaluator.evolvability.change-propagation.coupling",
+      "version": "0.1.0",
+      "content_hash": "sha256:6aeb0228e9fc0fd01eab68bfab2198c3a9eeb64371649424d2fc0f20e8f5b299"
+    },
+    {
+      "ref": "evaluator.evolvability.domain-boundary.isolation",
+      "version": "0.1.0",
+      "content_hash": "sha256:a806af85640c2160a2758f65f1bb6111f506ed58d65653f54a3b437ae0a79c36"
+    },
+    {
+      "ref": "cases.public.evolvability.behavior-preserving-change",
+      "version": "0.1.0",
+      "content_hash": "sha256:353ba0e200d6a0e6f2b028ef1b84b9ce1073449f0e9cce67cb241cb81afc56eb"
+    },
+    {
+      "ref": "cases.public.evolvability.change-propagation",
+      "version": "0.1.0",
+      "content_hash": "sha256:d63c3945776f86a371d8846e881c8ecc3f65fbb039402bf6fca23d8d255c1484"
+    },
+    {
+      "ref": "cases.public.evolvability.domain-boundary",
+      "version": "0.1.0",
+      "content_hash": "sha256:6171b045620d6ea067a14bf3276f6e6ffbc378882c57fe2c5bbe53f7ae87cdde"
+    },
+    {
+      "ref": "validation.config.p1-evolvability",
+      "version": "0.1.0",
+      "content_hash": "sha256:a7b70881ed474983ee84f59f62f4904b480506481c62f1d5babd96c742ffb58e"
+    },
+    {
+      "ref": "report.p1.evolvability",
+      "version": "0.1.0",
+      "content_hash": "sha256:44982cfbcf3065e0dd4b8522fea573d129d2d13b97c48a29fefc14dadf76b59e"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#31",
+    "commit": "39d19081ea797164335a12eb97e1932b28bf0ca0cf85ec1a2d83b5237b55ea05",
+    "reviewed_at": "2026-12-26T17:10:09Z",
+    "notes": "Validation evidence: framework/validation/reports/report.p1.evolvability/0.1.0.json (public 24 + held-out 12 = 36 cases, agreement 1.0, repeatability 1.0, all_required_passed true; held-out manifest sha256:1c129dac7068a8d0c1f26573b43220b57c998ebd3fb72da509ea7d47d7f427ff on branch heldout/p1-evolvability). Validation config: framework/validation/config.p1.evolvability.json. Reviewed non-JSON protected changes: framework/runtime/evaluators/__init__.py, framework/runtime/evaluators/evolvability.py, framework/tools/validate.py, framework/tools/validate_evaluators.py, framework/evaluators/fixtures/evaluator.evolvability.behavior-preserving-change.records/ambiguous/example.py, framework/evaluators/fixtures/evaluator.evolvability.behavior-preserving-change.records/compliant/example.py, framework/evaluators/fixtures/evaluator.evolvability.behavior-preserving-change.records/compliant/fixture-config.cfg, framework/evaluators/fixtures/evaluator.evolvability.behavior-preserving-change.records/violating/example.py, framework/evaluators/fixtures/evaluator.evolvability.behavior-preserving-change.records/violating/fixture-config.cfg, framework/evaluators/fixtures/evaluator.evolvability.change-propagation.coupling/ambiguous/example.py, framework/evaluators/fixtures/evaluator.evolvability.change-propagation.coupling/compliant/helper.py, framework/evaluators/fixtures/evaluator.evolvability.change-propagation.coupling/compliant/main.py, framework/evaluators/fixtures/evaluator.evolvability.change-propagation.coupling/violating/base.py, framework/evaluators/fixtures/evaluator.evolvability.change-propagation.coupling/violating/m1.py, framework/evaluators/fixtures/evaluator.evolvability.change-propagation.coupling/violating/m2.py, framework/evaluators/fixtures/evaluator.evolvability.change-propagation.coupling/violating/m3.py, framework/evaluators/fixtures/evaluator.evolvability.change-propagation.coupling/violating/m4.py, framework/evaluators/fixtures/evaluator.evolvability.change-propagation.coupling/violating/m5.py, framework/evaluators/fixtures/evaluator.evolvability.domain-boundary.isolation/ambiguous/fixture-config.cfg, framework/evaluators/fixtures/evaluator.evolvability.domain-boundary.isolation/ambiguous/src/domain/model.py, framework/evaluators/fixtures/evaluator.evolvability.domain-boundary.isolation/compliant/fixture-config.cfg, framework/evaluators/fixtures/evaluator.evolvability.domain-boundary.isolation/compliant/src/adapters/acl.py, framework/evaluators/fixtures/evaluator.evolvability.domain-boundary.isolation/compliant/src/domain/model.py, framework/evaluators/fixtures/evaluator.evolvability.domain-boundary.isolation/violating/fixture-config.cfg, framework/evaluators/fixtures/evaluator.evolvability.domain-boundary.isolation/violating/src/domain/model.py, framework/evaluators/fixtures/evaluator.evolvability.domain-boundary.isolation/violating/src/infra/repo.py."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the P1 evolvability criteria, evaluator manifests, public/held-out validation evidence, and documentation for #31. Each evaluator pins its approved criterion ref/version/hash; the record also pins the public case sets, dimension validation config, and passing validation report.",
+    "conditions": [
+      "Acceptance thresholds remain project-chosen and change_control=approval-required; any threshold change needs a new non-author approval record pinning the new config hash.",
+      "Held-out split remains on branch heldout/p1-evolvability with manifest hash pinned; missing/mismatched held-out data yields unavailable, never a pass.",
+      "Residual limitation: GitHub collaborators can read all branches, so branch separation is not access control.",
+      "Ubiquitous-language consistency remains declared unsupported and requires human/domain-expert evidence; the domain-boundary evaluator does not judge whether adding a domain boundary is justified.",
+      "The behavior-preserving evaluator validates declared change/behavior-check records only and never executes tests or treats small diffs as inherently better.",
+      "Any future evaluator revision requires a new version, preserved criterion lineage, independent validation evidence on unchanged held-out cases and thresholds, and a non-author approval record with previous_version lineage."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:4d17e643b0f7f345d0407b1a84fc3f36f81eae1911a78482253b00cd95643ae6"
+}
