@@ -193,7 +193,7 @@ Structured errors are returned with distinct exit codes: `SCOPE_ERROR` (3), `MIS
 - **Portability:** `docs/portability/README.md`, `framework/portability/portability-report.p0/0.1.0.json`
 - **Six-dimension assessment:** `docs/assessments/p1-six-dimension.md`
 
-Current state on `main`: 24 approved criteria/evaluators across six dimensions, 226 stdlib tests passing, schema validation + canonical hash chain consistent, protection guard green, and public/held-out validation harnesses at agreement 1.0 with zero false positives/negatives on the labeled case sets.
+Current state on `main`: 24 approved criteria/evaluators across six dimensions, 232 stdlib tests passing, schema validation + canonical hash chain consistent, protection guard green, and public/held-out validation harnesses at agreement 1.0 with zero false positives/negatives on the labeled case sets.
 
 ---
 
