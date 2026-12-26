@@ -1,0 +1,65 @@
+{
+  "kind": "heldout-manifest",
+  "schema_version": "1.0",
+  "id": "heldout.p1.reuse",
+  "version": "0.1.0",
+  "split": "heldout",
+  "source_branch": "heldout/p1-reuse",
+  "protection": {
+    "storage": "Held-out adapted and reused case sets live only on separate git branch heldout/p1-reuse, never merged to main; manifest content hash pinned in validation.config.p1-reuse.",
+    "on_hash_mismatch": "unavailable",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents mainline/optimization feedback but is not access control."
+  },
+  "case_sets": [
+    {
+      "path": "cases/criterion.code-quality.comments.context-sensitive/0.1.0.json",
+      "id": "cases.heldout.context",
+      "criterion_ref": "criterion.code-quality.comments.context-sensitive",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:ac089a61c46f3ecb2cb71c4deb0469ddfc412359aa272418050ba32405fe064e",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.code-quality.complexity.small-functions.workflows/0.1.0.json",
+      "id": "cases.heldout.small-functions.workflows",
+      "criterion_ref": "criterion.code-quality.complexity.small-functions",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:938e26e841a3bba5cd9229a87a96f8805f750e41bba905666f166416f67d452c",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.code-quality.duplication.avoid-repetition/0.1.0.json",
+      "id": "cases.heldout.duplication",
+      "criterion_ref": "criterion.code-quality.duplication.avoid-repetition",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:18be2bb5a55cee185bfcf073942ad4b5be67448e7c0b4fbb920f1143ebb74b84",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.code-quality.functions.do-one-thing/0.1.0.json",
+      "id": "cases.heldout.do-one-thing",
+      "criterion_ref": "criterion.code-quality.functions.do-one-thing",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:b2f460c5c3d4fbd9eb9e5475227aad5a49d4f71fa95129f71a09363ccfa11c52",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.code-quality.intent.explain-in-code/0.1.0.json",
+      "id": "cases.heldout.intent",
+      "criterion_ref": "criterion.code-quality.intent.explain-in-code",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:2f557b4f7fa9bd17b4518703cb5cc95dcf6f8db32c3f0afa4097547ede3ed368",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.code-quality.naming.intention-revealing/0.1.0.json",
+      "id": "cases.heldout.naming",
+      "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:53b868553f672b3fd669be21530e5b298482b4bedebd3cdb756340c396c69a0f",
+      "case_count": 4
+    }
+  ],
+  "case_count": 24,
+  "content_hash": "sha256:72b743bb78b47c5a5e785554e99420c375c1c8a0edaeb1309d84f9c24cf12b8f"
+}

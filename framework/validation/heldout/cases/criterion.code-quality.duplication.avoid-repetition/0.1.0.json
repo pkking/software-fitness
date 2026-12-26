@@ -1,0 +1,72 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.duplication",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.code-quality.duplication.avoid-repetition",
+    "version": "0.1.0",
+    "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #21",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #21 and are not copies of the #20 evaluator-generation fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and #20 fixtures while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "heldout.duplication.compliant.distinct",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance",
+      "rationale": "Two short distinct functions do not meet either duplication threshold.",
+      "files": {
+        "src/text.py": "def normalize_title(title):\n    return title.strip().title()\n\n\ndef normalize_code(code):\n    return code.strip().upper()\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.duplication.violating.shipment-block",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.min-duplicate-statements = 6",
+      "rationale": "Two functions contain an identical normalized 6+ statement block for shipment fee calculation with no exception.",
+      "files": {
+        "src/shipping.py": "def total_shipments(parcels):\n    weight = 0\n    for parcel in parcels:\n        if parcel.kg > 10:\n            weight += parcel.kg * 2\n        else:\n            weight += parcel.kg\n    fee = weight * 3.5\n    final_fee = fee + 4\n    return final_fee\n\n\ndef total_pallets(pallets):\n    weight = 0\n    for pallet in pallets:\n        if pallet.kg > 10:\n            weight += pallet.kg * 2\n        else:\n            weight += pallet.kg\n    fee = weight * 3.5\n    final_fee = fee + 4\n    return final_fee\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.duplication.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (candidate blocks cannot be parsed or compared)",
+      "rationale": "One in-scope file cannot be parsed, so duplicate comparison is incomplete.",
+      "files": {
+        "src/ok.py": "def tiny(value):\n    return value + 1\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.duplication.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (no in-scope source files)",
+      "rationale": "Documentation-only target has no in-scope source files.",
+      "files": {
+        "docs/shipping.md": "# Shipping\n\nNotes only.\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    }
+  ],
+  "content_hash": "sha256:18be2bb5a55cee185bfcf073942ad4b5be67448e7c0b4fbb920f1143ebb74b84"
+}

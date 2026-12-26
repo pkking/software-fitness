@@ -1,0 +1,94 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.small-functions.workflows",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.code-quality.complexity.small-functions",
+    "version": "0.1.0",
+    "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #34",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved criterion artifact criterion.code-quality.complexity.small-functions@0.1.0 and the P1 adaptation record; stored only on branch heldout/p1-reuse and never merged to main.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: branch separation is not access control and the AFK labeler had repository access; criterion clauses and rationale are recorded per case for independent review."
+  },
+  "cases": [
+    {
+      "id": "heldout.small-functions-workflows.compliant.qualified-method-exception",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.legacy-approved; adaptation exception record scoped to path::Class.method",
+      "rationale": "LegacyJob.run exceeds the statement limit but is covered by an approved exception scoped to the qualified method; FastJob.run is within limits.",
+      "files": {
+        "src/jobs.py": "class LegacyJob:\n    def run(self, source):\n        legacy_01 = source\n        legacy_02 = legacy_01\n        legacy_03 = legacy_02\n        legacy_04 = legacy_03\n        legacy_05 = legacy_04\n        legacy_06 = legacy_05\n        legacy_07 = legacy_06\n        legacy_08 = legacy_07\n        legacy_09 = legacy_08\n        legacy_10 = legacy_09\n        legacy_11 = legacy_10\n        legacy_12 = legacy_11\n        legacy_13 = legacy_12\n        legacy_14 = legacy_13\n        legacy_15 = legacy_14\n        legacy_16 = legacy_15\n        legacy_17 = legacy_16\n        legacy_18 = legacy_17\n        legacy_19 = legacy_18\n        legacy_20 = legacy_19\n        legacy_21 = legacy_20\n        legacy_22 = legacy_21\n        legacy_23 = legacy_22\n        legacy_24 = legacy_23\n        legacy_25 = legacy_24\n        legacy_26 = legacy_25\n        legacy_27 = legacy_26\n        return legacy_27\n\n\nclass FastJob:\n    def run(self, source):\n        return source\n"
+      },
+      "origin": "authored fresh for #34 held-out split on heldout/p1-reuse",
+      "evaluator_config": {
+        "exceptions": [
+          {
+            "id": "exception.legacy-approved",
+            "function": "src/jobs.py::LegacyJob.run",
+            "owner": "workflows-maintainer",
+            "review_date": "2026-12-26",
+            "justification": "Legacy job runner approved as a recorded project exception during P1 reuse adaptation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "heldout.small-functions-workflows.violating.unqualified-sibling",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-statements = 25; exception.legacy-approved applies only to the recorded qualified function",
+      "rationale": "Both same-named methods exceed the statement limit; only LegacyJob.run is covered by the qualified exception, so FastJob.run remains a violation.",
+      "files": {
+        "src/jobs.py": "class LegacyJob:\n    def run(self, source):\n        legacy_01 = source\n        legacy_02 = legacy_01\n        legacy_03 = legacy_02\n        legacy_04 = legacy_03\n        legacy_05 = legacy_04\n        legacy_06 = legacy_05\n        legacy_07 = legacy_06\n        legacy_08 = legacy_07\n        legacy_09 = legacy_08\n        legacy_10 = legacy_09\n        legacy_11 = legacy_10\n        legacy_12 = legacy_11\n        legacy_13 = legacy_12\n        legacy_14 = legacy_13\n        legacy_15 = legacy_14\n        legacy_16 = legacy_15\n        legacy_17 = legacy_16\n        legacy_18 = legacy_17\n        legacy_19 = legacy_18\n        legacy_20 = legacy_19\n        legacy_21 = legacy_20\n        legacy_22 = legacy_21\n        legacy_23 = legacy_22\n        legacy_24 = legacy_23\n        legacy_25 = legacy_24\n        legacy_26 = legacy_25\n        legacy_27 = legacy_26\n        return legacy_27\n\n\nclass FastJob:\n    def run(self, source):\n        fast_01 = source\n        fast_02 = fast_01\n        fast_03 = fast_02\n        fast_04 = fast_03\n        fast_05 = fast_04\n        fast_06 = fast_05\n        fast_07 = fast_06\n        fast_08 = fast_07\n        fast_09 = fast_08\n        fast_10 = fast_09\n        fast_11 = fast_10\n        fast_12 = fast_11\n        fast_13 = fast_12\n        fast_14 = fast_13\n        fast_15 = fast_14\n        fast_16 = fast_15\n        fast_17 = fast_16\n        fast_18 = fast_17\n        fast_19 = fast_18\n        fast_20 = fast_19\n        fast_21 = fast_20\n        fast_22 = fast_21\n        fast_23 = fast_22\n        fast_24 = fast_23\n        fast_25 = fast_24\n        fast_26 = fast_25\n        fast_27 = fast_26\n        return fast_27\n"
+      },
+      "origin": "authored fresh for #34 held-out split on heldout/p1-reuse",
+      "evaluator_config": {
+        "exceptions": [
+          {
+            "id": "exception.legacy-approved",
+            "function": "src/jobs.py::LegacyJob.run",
+            "owner": "workflows-maintainer",
+            "review_date": "2026-12-26",
+            "justification": "Legacy job runner approved as a recorded project exception during P1 reuse adaptation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "heldout.small-functions-workflows.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (in-scope function set cannot be fully determined)",
+      "rationale": "One in-scope file parses and one cannot be parsed, so the in-scope function set is incomplete.",
+      "files": {
+        "src/ok.py": "def tiny(values):\n    return len(values)\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #34 held-out split on heldout/p1-reuse"
+    },
+    {
+      "id": "heldout.small-functions-workflows.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (documentation-only target)",
+      "rationale": "Documentation-only target has no in-scope functions.",
+      "files": {
+        "docs/notes.md": "# Notes\n\nDocumentation only.\n"
+      },
+      "origin": "authored fresh for #34 held-out split on heldout/p1-reuse"
+    }
+  ],
+  "content_hash": "sha256:938e26e841a3bba5cd9229a87a96f8805f750e41bba905666f166416f67d452c"
+}

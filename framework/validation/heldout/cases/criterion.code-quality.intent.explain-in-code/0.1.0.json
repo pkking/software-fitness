@@ -1,0 +1,71 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.intent",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.code-quality.intent.explain-in-code",
+    "version": "0.1.0",
+    "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #21",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #21 and are not copies of the #20 evaluator-generation fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and #20 fixtures while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "heldout.intent.compliant.rationale",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.external-constraint-comment",
+      "rationale": "Comment records rationale/why rather than explaining what unclear code does.",
+      "files": {
+        "src/timeout.py": "def request_timeout_seconds():\n    # Keep 15 seconds because the payment provider times out above that; see #503.\n    return 15\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.intent.violating.opaque-q",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (reader must rely on comment to learn what code does)",
+      "rationale": "Opaque function name q plus a what-comment is the only explanation of the calculation.",
+      "files": {
+        "src/opaque.py": "def q(values):\n    # compute adjusted values from raw inputs\n    adjusted = [value * 1.5 + 2 for value in values]\n    return adjusted\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.intent.ambiguous.dense",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; criterion.definitions.ambiguous_cases[2]",
+      "rationale": "What-comment above dense inline logic; author context is needed to decide whether it is a constraint or unclear code.",
+      "files": {
+        "src/measurement.py": "def score_measurement(sample, lower, upper, offset, scale):\n    # handle special case\n    if (sample * scale + offset > upper and sample - offset < upper) or (sample / scale < lower and sample + offset > lower):\n        return sample * scale - offset\n    return 0\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.intent.out-of-scope.generated",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.out_of_scope (generated code); criterion.definitions.non_applicability",
+      "rationale": "Generated-only target is out of scope and has no in-scope executable code.",
+      "files": {
+        "generated/code.py": "def generated():\n    return 1\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    }
+  ],
+  "content_hash": "sha256:2f557b4f7fa9bd17b4518703cb5cc95dcf6f8db32c3f0afa4097547ede3ed368"
+}

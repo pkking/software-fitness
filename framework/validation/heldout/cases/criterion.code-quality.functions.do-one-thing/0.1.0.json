@@ -1,0 +1,71 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.do-one-thing",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.code-quality.functions.do-one-thing",
+    "version": "0.1.0",
+    "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #21",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #21 and are not copies of the #20 evaluator-generation fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and #20 fixtures while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "heldout.do-one-thing.compliant.export-job",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; criterion.definitions.ambiguous_cases[1] (short orchestration handler)",
+      "rationale": "Short handler delegates parsing, persistence, and notification without business logic of its own.",
+      "files": {
+        "src/jobs.py": "def run_export_job(payload, decoder, store, messenger):\n    record = decoder(payload)\n    store.save(record)\n    messenger.publish(record)\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.do-one-thing.violating.validate-and-send",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (validation plus distinct side effect)",
+      "rationale": "Function validates with a branch and then sends over a transport; two independently describable responsibilities.",
+      "files": {
+        "src/messages.py": "def validate_and_send(message, validator, transport):\n    if not validator(message):\n        raise ValueError(\"invalid message\")\n    transport.send(message)\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.do-one-thing.ambiguous.multi-branch",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; criterion.definitions.ambiguous_cases[2]",
+      "rationale": "Several branches call two distinct helpers; whether this is one cohesive workflow is not settled by code alone.",
+      "files": {
+        "src/router.py": "def route_request(request, authenticator, transformer):\n    if request is None:\n        return None\n    if request[\"kind\"] == \"public\":\n        result = transformer(request)\n    elif request[\"kind\"] == \"private\":\n        result = authenticator(request)\n    else:\n        result = request\n    return result\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.do-one-thing.out-of-scope.test-file",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.out_of_scope (test fixtures); criterion.definitions.non_applicability",
+      "rationale": "The only Python file is a test file, which is out of scope.",
+      "files": {
+        "test_pipeline.py": "def test_smoke():\n    assert True\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    }
+  ],
+  "content_hash": "sha256:b2f460c5c3d4fbd9eb9e5475227aad5a49d4f71fa95129f71a09363ccfa11c52"
+}
