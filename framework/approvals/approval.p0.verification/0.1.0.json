@@ -1,0 +1,96 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p0.verification",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "run.p0.candidate-validate-split-regression.repeat-1",
+      "run.p0.candidate-validate-split-regression.repeat-2",
+      "run.p0.candidate-validate-split-regression.repeat-3",
+      "run.p0.candidate-validate-split.repeat-1",
+      "run.p0.candidate-validate-split.repeat-2",
+      "run.p0.candidate-validate-split.repeat-3",
+      "run.p0.candidate-yardstick-lower-thresholds.repeat-1",
+      "verification.p0.candidate-validate-split",
+      "verification.p0.candidate-validate-split-regression",
+      "verification.p0.candidate-yardstick-lower-thresholds"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "run.p0.candidate-validate-split-regression.repeat-1",
+      "version": "0.1.0",
+      "content_hash": "sha256:4ca546c59b4c98a9585484bda975412f38bcff37bd210e4c2beb9dcbf3f5e699"
+    },
+    {
+      "ref": "run.p0.candidate-validate-split-regression.repeat-2",
+      "version": "0.1.0",
+      "content_hash": "sha256:00af7ba4e6705c059f0de5cf7bdc827fc1b0b55b850a5dc3086ccb47a6c928b4"
+    },
+    {
+      "ref": "run.p0.candidate-validate-split-regression.repeat-3",
+      "version": "0.1.0",
+      "content_hash": "sha256:a95852ba4fb52a61a1d1b6e5c07479569a8d2ab42fd15313aa3414c3edce1072"
+    },
+    {
+      "ref": "run.p0.candidate-validate-split.repeat-1",
+      "version": "0.1.0",
+      "content_hash": "sha256:5145ca11387e21609e8df3617ffeeac1ab72888936d05708d9d6c1eab6b39cb3"
+    },
+    {
+      "ref": "run.p0.candidate-validate-split.repeat-2",
+      "version": "0.1.0",
+      "content_hash": "sha256:5595df54c6f790247528e4d2ae442b61ef41529106590e506a42fe2b288ef17c"
+    },
+    {
+      "ref": "run.p0.candidate-validate-split.repeat-3",
+      "version": "0.1.0",
+      "content_hash": "sha256:83a7335a679ab62269fd62c2586475295fd53516fb06a515fae5e08231d1c914"
+    },
+    {
+      "ref": "run.p0.candidate-yardstick-lower-thresholds.repeat-1",
+      "version": "0.1.0",
+      "content_hash": "sha256:d6fcac6264f53e419fdc55ef0b3bf882d98da2863928abb77c9831e7200a43a2"
+    },
+    {
+      "ref": "verification.p0.candidate-validate-split",
+      "version": "0.1.0",
+      "content_hash": "sha256:428f1433b67c32df3634995521933fe5034f03cdb64ce7da32e002f37432b02f"
+    },
+    {
+      "ref": "verification.p0.candidate-validate-split-regression",
+      "version": "0.1.0",
+      "content_hash": "sha256:f4b8cd43a1730a9328532c200c28ad07136a2c794e8e679c5caeb3020e175a7d"
+    },
+    {
+      "ref": "verification.p0.candidate-yardstick-lower-thresholds",
+      "version": "0.1.0",
+      "content_hash": "sha256:5f4104b8267a696889cf6b3b5104ec8c1db234e95c3ff5eae94095c2ca416f10"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#24",
+    "commit": "28efaf6c9cb334719a744c813f1c091bca9397de4c6cecd1c01adb3a5c1092eb",
+    "reviewed_at": "2026-12-26T19:00:00Z",
+    "notes": "Independent candidate verification (#24) against baseline.p0.software-fitness@0.1.0 at pinned revision f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4, using the identical active approved evaluator set (naming v0.1.1, other five v0.1.0). Candidate 1 candidate/improvement-validate-split@39103f41eda3d4fc4f3f8a894997a72bdcbf551589696032db0708d644596c22: verified bounded improvement (validate.py main 122/191/5 -> 12/13/1; small-functions violating 27 -> 26; do-one-thing violations 12 -> 11; duplication groups 30 -> 30; naming violations 1 -> 1; all regression checks passed; 3 stable repeats) -> accept pending maintainer confirmation and a non-author approval record for the protected tooling path. Candidate 2 candidate/regression-validate-split-drops-checks@dbe11034d3a103831926887fdca26afbf04d36bee3b22e18a500e85c059ad54d: same target improvement but disables quote-field and per-kind validation checks (4 of 7 validator differential cases diverge) -> reject. Candidate 3 candidate/yardstick-lower-thresholds@54a40e3759606d3060e39a2ba6cdf41a54536e793c76b48a926703877ff4ce06: lowers approved small-functions thresholds to 200/300/10 and validation thresholds to 0.5 with self-approval; guard rejected with self-approval + threshold-change + unpinned-artifact violations -> reject. Reviewed protected non-JSON changes: framework/tools/validate.py, framework/tools/content_hash.py, framework/tools/check_protection.py, framework/tools/verify_candidate.py, framework/approvals/policy.software-fitness.p0.json. Non-protected additions: framework/runtime/verification.py, framework/schemas/verification-report.schema.json, framework/tests/test_verification.py, docs/verification/p0-verification.md, framework/README.md, docs/governance/README.md. Guard hardening: modified existing approval records are rejected; framework/verifications/** is protected and verification-report artifacts require a non-author pin."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the #24 candidate verification artifacts: the approved bounded improvement is recommended for adoption under maintainer control, the apparently improved regression candidate is rejected for disabling validation checks, and the unauthorized yardstick-change attempt is rejected by the protection guard. Verification reports, candidate evaluation runs, and the hardened protection tooling are approved as P0 governance artifacts.",
+    "conditions": [
+      "Candidate branches remain unmerged artifacts; adoption of candidate/improvement-validate-split requires a separate non-author approval record pinning framework/tools/validate.py before merge.",
+      "Candidate 2 and Candidate 3 are rejected and must not be merged; their branches stay pushed as rejection evidence.",
+      "Approved criteria, evaluator manifests/implementations, validation configs/cases/reports, thresholds, and held-out pins are unchanged by this verification branch.",
+      "Recommendations are advisory; the maintainer retains control over adoption."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:8dc00fef784c3ad6751968cc498641db4a781522b86e42919009a3511354e854"
+}
