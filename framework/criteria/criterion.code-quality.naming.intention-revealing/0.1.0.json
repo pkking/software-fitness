@@ -3,7 +3,7 @@
   "schema_version": "1.0",
   "id": "criterion.code-quality.naming.intention-revealing",
   "version": "0.1.0",
-  "status": "candidate",
+  "status": "approved",
   "title": "Use names that reveal intent",
   "direction": "readability-naming",
   "source_ref": "Clean Code (1st ed.), Ch. 2 \"Meaningful Names\" / \"Use Intention-Revealing Names\", p. 18",
@@ -144,5 +144,5 @@
     "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
     "change_summary": "First candidate; awaiting maintainer confirmation."
   },
-  "content_hash": "sha256:aabc47fa0d8fea6e6a615a71f40bc2ea8c8eca7cf88af8476e9f7b9d446e76e7"
+  "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
 }

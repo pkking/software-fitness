@@ -1,7 +1,8 @@
-# Code-quality criteria index (P0 candidate v1)
+# Code-quality criteria index (P0 approved v1)
 
-All criteria below are `status: candidate`, version `0.1.0`, awaiting
-maintainer confirmation on ticket #19. Source: *Clean Code: A Handbook of Agile
+All criteria below are `status: approved`, version `0.1.0`, approved by the
+maintainer on ticket #19 (approval record:
+`framework/approvals/approval.p0.criteria/0.1.0.json`). Source: *Clean Code: A Handbook of Agile
 Software Craftsmanship*, Robert C. Martin, 1st edition, Prentice Hall (Pearson),
 2008 (copyright 2009), ISBN-13 978-0-13-235088-4, authorized in #17. Citation
 convention per #17; chapter/section titles are bibliographic identifiers only
@@ -12,12 +13,12 @@ text, no `quote` field).
 
 | ID | Version | Status | #2 direction | Title | Operationalization | Source location |
 |---|---|---|---|---|---|---|
-| `criterion.code-quality.naming.intention-revealing` | 0.1.0 | candidate | readability & naming | Use names that reveal intent | semantic | Ch. 2 "Meaningful Names" / "Use Intention-Revealing Names", p. 18 |
-| `criterion.code-quality.functions.do-one-thing` | 0.1.0 | candidate | cohesion & responsibility | Keep each function focused on one responsibility | semantic | Ch. 3 "Functions" / "Do One Thing", p. 35 |
-| `criterion.code-quality.duplication.avoid-repetition` | 0.1.0 | candidate | duplication & abstraction | Avoid duplicated logic through appropriate abstraction | semantic | Ch. 3 "Functions" / "Don't Repeat Yourself", p. 48 |
-| `criterion.code-quality.intent.explain-in-code` | 0.1.0 | candidate | intent | Make intent evident in the code itself | semantic | Ch. 4 "Comments" / "Explain Yourself in Code", p. 55 |
-| `criterion.code-quality.complexity.small-functions` | 0.1.0 | candidate | manageable complexity | Keep functions small enough to comprehend in one pass | deterministic | Ch. 3 "Functions" / "Small!", p. 34 |
-| `criterion.code-quality.comments.context-sensitive` | 0.1.0 | candidate | context-sensitive principle | Do not rely on comments to excuse unclear code (context-required) | context-required | Ch. 4 "Comments" / "Comments Do Not Make Up for Bad Code", p. 55 (related: "Good Comments", p. 55) |
+| `criterion.code-quality.naming.intention-revealing` | 0.1.0 | approved | readability & naming | Use names that reveal intent | semantic | Ch. 2 "Meaningful Names" / "Use Intention-Revealing Names", p. 18 |
+| `criterion.code-quality.functions.do-one-thing` | 0.1.0 | approved | cohesion & responsibility | Keep each function focused on one responsibility | semantic | Ch. 3 "Functions" / "Do One Thing", p. 35 |
+| `criterion.code-quality.duplication.avoid-repetition` | 0.1.0 | approved | duplication & abstraction | Avoid duplicated logic through appropriate abstraction | semantic | Ch. 3 "Functions" / "Don't Repeat Yourself", p. 48 |
+| `criterion.code-quality.intent.explain-in-code` | 0.1.0 | approved | intent | Make intent evident in the code itself | semantic | Ch. 4 "Comments" / "Explain Yourself in Code", p. 55 |
+| `criterion.code-quality.complexity.small-functions` | 0.1.0 | approved | manageable complexity | Keep functions small enough to comprehend in one pass | deterministic | Ch. 3 "Functions" / "Small!", p. 34 |
+| `criterion.code-quality.comments.context-sensitive` | 0.1.0 | approved | context-sensitive principle | Do not rely on comments to excuse unclear code (context-required) | context-required | Ch. 4 "Comments" / "Comments Do Not Make Up for Bad Code", p. 55 (related: "Good Comments", p. 55) |
 
 ## Mapping to #2 directions
 

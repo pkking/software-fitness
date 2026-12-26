@@ -3,7 +3,7 @@
   "schema_version": "1.0",
   "id": "criterion.code-quality.functions.do-one-thing",
   "version": "0.1.0",
-  "status": "candidate",
+  "status": "approved",
   "title": "Keep each function focused on one responsibility",
   "direction": "cohesion-responsibility",
   "source_ref": "Clean Code (1st ed.), Ch. 3 \"Functions\" / \"Do One Thing\", p. 35",
@@ -139,5 +139,5 @@
     "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
     "change_summary": "First candidate; awaiting maintainer confirmation."
   },
-  "content_hash": "sha256:b428d169fabd09d40810670374e9cd49979c23b5c19377a544eab6625548c7c2"
+  "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
 }

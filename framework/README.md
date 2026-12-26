@@ -68,5 +68,6 @@ check.
   only, chapter/section titles as bibliographic identifiers, and no quote
   field. Do not paste book body text, listings, figures, tables, or excerpts
   into this repository.
-- **Status:** all criteria in `criteria/` are `candidate` pending maintainer
-  confirmation on ticket #19; no approval record is created until confirmed.
+- **Status:** the six P0 criteria in `criteria/` are `approved` (v0.1.0) under
+  `approvals/approval.p0.criteria/0.1.0.json`, which pins their content hashes.
+  Thresholds remain approval-required pending #21 calibration.

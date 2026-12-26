@@ -3,7 +3,7 @@
   "schema_version": "1.0",
   "id": "criterion.code-quality.comments.context-sensitive",
   "version": "0.1.0",
-  "status": "candidate",
+  "status": "approved",
   "title": "Do not rely on comments to excuse unclear code (context-required)",
   "direction": "context-sensitive",
   "source_ref": "Clean Code (1st ed.), Ch. 4 \"Comments\" / \"Comments Do Not Make Up for Bad Code\", p. 55",
@@ -158,5 +158,5 @@
     "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
     "change_summary": "First candidate; awaiting maintainer confirmation."
   },
-  "content_hash": "sha256:9abc8a24b350aae2b2bdf8b60291e118792459f457054e9c9d4c120457992e5e"
+  "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
 }

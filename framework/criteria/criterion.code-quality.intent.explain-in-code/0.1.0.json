@@ -3,7 +3,7 @@
   "schema_version": "1.0",
   "id": "criterion.code-quality.intent.explain-in-code",
   "version": "0.1.0",
-  "status": "candidate",
+  "status": "approved",
   "title": "Make intent evident in the code itself",
   "direction": "intent",
   "source_ref": "Clean Code (1st ed.), Ch. 4 \"Comments\" / \"Explain Yourself in Code\", p. 55",
@@ -139,5 +139,5 @@
     "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
     "change_summary": "First candidate; awaiting maintainer confirmation."
   },
-  "content_hash": "sha256:4adbacf84e30784b7d3b9321402c652f3df1c232b0aff9950ace3bdc33487a2d"
+  "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
 }

@@ -3,7 +3,7 @@
   "schema_version": "1.0",
   "id": "criterion.code-quality.complexity.small-functions",
   "version": "0.1.0",
-  "status": "candidate",
+  "status": "approved",
   "title": "Keep functions small enough to comprehend in one pass",
   "direction": "manageable-complexity",
   "source_ref": "Clean Code (1st ed.), Ch. 3 \"Functions\" / \"Small!\", p. 34",
@@ -160,5 +160,5 @@
     "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
     "change_summary": "First candidate; awaiting maintainer confirmation."
   },
-  "content_hash": "sha256:d2808831246abc98b12e5ff91177a4158833d5ba8b90bd6f6ce070656109dc8f"
+  "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
 }

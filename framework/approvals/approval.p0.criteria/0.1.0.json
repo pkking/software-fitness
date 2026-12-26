@@ -1,0 +1,71 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p0.criteria",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "criterion.code-quality.comments.context-sensitive",
+      "criterion.code-quality.complexity.small-functions",
+      "criterion.code-quality.duplication.avoid-repetition",
+      "criterion.code-quality.functions.do-one-thing",
+      "criterion.code-quality.intent.explain-in-code",
+      "criterion.code-quality.naming.intention-revealing"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "criterion.code-quality.comments.context-sensitive",
+      "version": "0.1.0",
+      "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+    },
+    {
+      "ref": "criterion.code-quality.complexity.small-functions",
+      "version": "0.1.0",
+      "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+    },
+    {
+      "ref": "criterion.code-quality.duplication.avoid-repetition",
+      "version": "0.1.0",
+      "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+    },
+    {
+      "ref": "criterion.code-quality.functions.do-one-thing",
+      "version": "0.1.0",
+      "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+    },
+    {
+      "ref": "criterion.code-quality.intent.explain-in-code",
+      "version": "0.1.0",
+      "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+    },
+    {
+      "ref": "criterion.code-quality.naming.intention-revealing",
+      "version": "0.1.0",
+      "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#19",
+    "commit": "cf9864cf3b0d1b2607931be0c1079f7af7ede6b3774851318bb1637fb74865c5",
+    "reviewed_at": "2026-12-26T15:59:12Z",
+    "notes": "Criteria candidate v1 confirmed via maintainer resolution on issue #19 (all open questions answered with the recommended answers). Thresholds remain candidate defaults pending #21 calibration."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer confirmed the six P0 code-quality criteria derived from Clean Code 1st ed. per the #17 citation and licensing convention and the #18 artifact contracts.",
+    "conditions": [
+      "Project-chosen thresholds remain approval-required and may be recalibrated through governance after #21 validation.",
+      "criterion.code-quality.comments.context-sensitive remains context-required and must not be auto-judged.",
+      "No verbatim source text may be added to any criterion record."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:e0d1e9ebd1fe43f7827c30ae36187b82e00e288ad757854c1dadeda4e8396794"
+}
