@@ -1,0 +1,41 @@
+{
+  "kind": "heldout-manifest",
+  "schema_version": "1.0",
+  "id": "heldout.p1.architecture-fitness",
+  "version": "0.1.0",
+  "split": "heldout",
+  "source_branch": "heldout/p1-architecture-fitness",
+  "protection": {
+    "storage": "Separate git branch heldout/p1-architecture-fitness; never merged into main. Manifest content_hash is pinned in framework/validation/config.p1.architecture-fitness.json on p1/architecture-fitness.",
+    "on_hash_mismatch": "report unavailable, never passed",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents accidental mainline/optimization feedback but is not access control."
+  },
+  "case_sets": [
+    {
+      "path": "cases/criterion.architecture-fitness.quality.scenario-evidence/0.1.0.json",
+      "id": "cases.heldout.architecture-scenarios",
+      "criterion_ref": "criterion.architecture-fitness.quality.scenario-evidence",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:aebf2b6c7608c507c4d3e3aa2bfaff676f86a3b0b702457da0b5b7c93a15640d",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.architecture-fitness.dependencies.boundary-direction/0.1.0.json",
+      "id": "cases.heldout.architecture-boundaries",
+      "criterion_ref": "criterion.architecture-fitness.dependencies.boundary-direction",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:220466d33c0d8f39df6119137b91a9ad3c7d5ddd7fd2920e973c4bd97adbff4d",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.architecture-fitness.tradeoffs.decision-evidence/0.1.0.json",
+      "id": "cases.heldout.architecture-tradeoffs",
+      "criterion_ref": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:66d8e1b9af3bfc5da9a610590156d51e4e1afa6eb3f587980546e7f974d37a28",
+      "case_count": 4
+    }
+  ],
+  "case_count": 12,
+  "content_hash": "sha256:06b1d24516bf79bd42f54c253f348735aa1826032c23e313489b4ea7674d5f4a"
+}

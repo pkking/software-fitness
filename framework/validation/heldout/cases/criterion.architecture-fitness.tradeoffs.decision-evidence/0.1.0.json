@@ -1,0 +1,71 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.architecture-tradeoffs",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+    "version": "0.1.0",
+    "content_hash": "sha256:709c24d235e66ed5dfdd26bd4e15b5b85c20f0afdc81692e14b6b07ee561f16a"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #30",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved criterion artifact definitions and frozen before running the evaluators; case records authored fresh for heldout/p1-architecture-fitness and not taken from public cases or evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations; strict blind labeling was not possible. Held-out split is protected by branch separation plus manifest hash pinning, not access control."
+  },
+  "cases": [
+    {
+      "id": "tradeoffs.heldout.compliant.three-way-tradeoff",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; criterion.derived_rule",
+      "rationale": "Accepted decision records three alternatives and three quality attributes with explicit trade-offs.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.101-async-queue\",\n      \"title\": \"Use an asynchronous queue between services\",\n      \"status\": \"accepted\",\n      \"context\": \"Order service must absorb traffic spikes without blocking checkout.\",\n      \"decision\": \"Publish order events to a durable queue consumed by fulfillment.\",\n      \"alternatives\": [\n        {\n          \"option\": \"synchronous HTTP call\",\n          \"notes\": \"simpler but couples availability\"\n        },\n        {\n          \"option\": \"durable queue\",\n          \"notes\": \"decouples availability and adds operational complexity\"\n        },\n        {\n          \"option\": \"batch file exchange\",\n          \"notes\": \"cheap but high latency\"\n        }\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"availability\",\n          \"trade_off\": \"fulfillment outage does not block checkout\"\n        },\n        {\n          \"attribute\": \"latency\",\n          \"trade_off\": \"eventual fulfillment increases end-to-end delay\"\n        },\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"queue monitoring and replay procedures required\"\n        }\n      ],\n      \"rationale\": \"Availability during downstream outages is worth added operational work and eventual consistency.\",\n      \"consequences\": \"Operators must monitor queue depth and replay failed events.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30 held-out split; not taken from public cases or evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.heldout.violating.missing-consequences-single-alternative",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.min-alternatives-considered = 2",
+      "rationale": "Accepted decision omits consequences and lists only one alternative with no approved exception.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.102-incomplete\",\n      \"title\": \"Use an asynchronous queue between services\",\n      \"status\": \"accepted\",\n      \"context\": \"Order service must absorb traffic spikes without blocking checkout.\",\n      \"decision\": \"Publish order events to a durable queue consumed by fulfillment.\",\n      \"alternatives\": [\n        {\n          \"option\": \"synchronous HTTP call\",\n          \"notes\": \"simpler\"\n        }\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"availability\",\n          \"trade_off\": \"fulfillment outage does not block checkout\"\n        },\n        {\n          \"attribute\": \"latency\",\n          \"trade_off\": \"eventual fulfillment increases end-to-end delay\"\n        },\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"queue monitoring and replay procedures required\"\n        }\n      ],\n      \"rationale\": \"Availability during downstream outages is worth added operational work and eventual consistency.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30 held-out split; not taken from public cases or evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.heldout.ambiguous.draft-only",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (only proposed/draft decisions)",
+      "rationale": "Only a draft decision is present; it is not binding and no verdict is forced.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.103-draft\",\n      \"title\": \"Use an asynchronous queue between services\",\n      \"status\": \"draft\",\n      \"context\": \"Order service must absorb traffic spikes without blocking checkout.\",\n      \"decision\": \"Publish order events to a durable queue consumed by fulfillment.\",\n      \"rationale\": \"Availability during downstream outages is worth added operational work and eventual consistency.\",\n      \"consequences\": \"Operators must monitor queue depth and replay failed events.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30 held-out split; not taken from public cases or evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.heldout.out-of-scope.rejected-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; criterion.applicability.does_not_apply_to",
+      "rationale": "Decision record contains only a rejected decision, which is inactive and out of scope.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.104-rejected\",\n      \"title\": \"Use an asynchronous queue between services\",\n      \"status\": \"rejected\",\n      \"context\": \"Order service must absorb traffic spikes without blocking checkout.\",\n      \"decision\": \"Publish order events to a durable queue consumed by fulfillment.\",\n      \"alternatives\": [\n        {\n          \"option\": \"synchronous HTTP call\",\n          \"notes\": \"simpler but couples availability\"\n        },\n        {\n          \"option\": \"durable queue\",\n          \"notes\": \"decouples availability and adds operational complexity\"\n        },\n        {\n          \"option\": \"batch file exchange\",\n          \"notes\": \"cheap but high latency\"\n        }\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"availability\",\n          \"trade_off\": \"fulfillment outage does not block checkout\"\n        },\n        {\n          \"attribute\": \"latency\",\n          \"trade_off\": \"eventual fulfillment increases end-to-end delay\"\n        },\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"queue monitoring and replay procedures required\"\n        }\n      ],\n      \"rationale\": \"Availability during downstream outages is worth added operational work and eventual consistency.\",\n      \"consequences\": \"Operators must monitor queue depth and replay failed events.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30 held-out split; not taken from public cases or evaluator fixtures"
+    }
+  ],
+  "content_hash": "sha256:66d8e1b9af3bfc5da9a610590156d51e4e1afa6eb3f587980546e7f974d37a28"
+}

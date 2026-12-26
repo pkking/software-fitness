@@ -1,0 +1,72 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.architecture-scenarios",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.architecture-fitness.quality.scenario-evidence",
+    "version": "0.1.0",
+    "content_hash": "sha256:b50184ab74da8bea41681060b7323e2383f8931ab1e412481d538cd979895a94"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #30",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved criterion artifact definitions and frozen before running the evaluators; case records authored fresh for heldout/p1-architecture-fitness and not taken from public cases or evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations; strict blind labeling was not possible. Held-out split is protected by branch separation plus manifest hash pinning, not access control."
+  },
+  "cases": [
+    {
+      "id": "scenarios.heldout.compliant.multi-attribute",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold.min-scenarios-per-quality-attribute = 1",
+      "rationale": "Two declared quality attributes have complete scenarios with quantified response measures.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"declared_quality_attributes\": [\n    \"performance\",\n    \"security\"\n  ],\n  \"scenarios\": [\n    {\n      \"id\": \"scenario.performance.burst\",\n      \"quality_attribute\": \"performance\",\n      \"source\": \"client traffic\",\n      \"stimulus\": \"traffic doubles for 5 minutes\",\n      \"artifact\": \"api gateway\",\n      \"environment\": \"peak production load\",\n      \"response\": \"requests continue to be served\",\n      \"response_measure\": \"p99 latency stays below 300 ms\"\n    },\n    {\n      \"id\": \"scenario.security.invalid-token\",\n      \"quality_attribute\": \"security\",\n      \"source\": \"unauthenticated caller\",\n      \"stimulus\": \"request with invalid token\",\n      \"artifact\": \"api gateway\",\n      \"environment\": \"normal production operation\",\n      \"response\": \"request is rejected before reaching backend\",\n      \"response_measure\": \"rejection returned within 50 ms\"\n    }\n  ]\n}\n",
+        "src/app.py": "def main():\n    return 1\n"
+      },
+      "origin": "authored fresh for #30 held-out split; not taken from public cases or evaluator fixtures"
+    },
+    {
+      "id": "scenarios.heldout.violating.missing-response",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; criterion.derived_rule (all six scenario parts required)",
+      "rationale": "Scenario omits the required response field and has no approved exception.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"scenarios\": [\n    {\n      \"id\": \"scenario.availability.no-response\",\n      \"quality_attribute\": \"availability\",\n      \"source\": \"node\",\n      \"stimulus\": \"node loss\",\n      \"artifact\": \"service\",\n      \"environment\": \"normal operation\",\n      \"response_measure\": \"recovery within 10 seconds\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30 held-out split; not taken from public cases or evaluator fixtures"
+    },
+    {
+      "id": "scenarios.heldout.ambiguous.malformed-json",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (malformed scenario record)",
+      "rationale": "Scenario record is invalid JSON; evaluator reports not-evaluated rather than forcing a verdict.",
+      "files": {
+        "architecture/scenarios.json": "{\"scenarios\": [{\"id\": \"broken\"\n"
+      },
+      "origin": "authored fresh for #30 held-out split; not taken from public cases or evaluator fixtures"
+    },
+    {
+      "id": "scenarios.heldout.out-of-scope.config-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; criterion.applicability.does_not_apply_to",
+      "rationale": "Configuration-only target has no architecture scenario record.",
+      "files": {
+        "config/settings.yaml": "service: example\n"
+      },
+      "origin": "authored fresh for #30 held-out split; not taken from public cases or evaluator fixtures"
+    }
+  ],
+  "content_hash": "sha256:aebf2b6c7608c507c4d3e3aa2bfaff676f86a3b0b702457da0b5b7c93a15640d"
+}
