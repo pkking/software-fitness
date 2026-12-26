@@ -453,6 +453,52 @@ class ProtectionGuardTests(unittest.TestCase):
             any("referenced as active" in v for v in violations), violations
         )
 
+    def test_unauthorized_approver_role_is_rejected(self):
+        manifest = self._manifest()
+        record = self._approval(artifacts=[artifact_ref(manifest)])
+        record["approver"]["role"] = "contributor"
+        report = self._validation_report(manifest)
+        violations = cp.evaluate_change(
+            ["framework/evaluators/evaluator.test/0.1.0.json"],
+            {},
+            {"framework/evaluators/evaluator.test/0.1.0.json": manifest},
+            [record],
+            self.policy,
+            {"author1"},
+            validation_reports=[report],
+            validation_configs=[],
+        )
+        self.assertTrue(
+            any(
+                "approver role 'contributor' is not authorized" in v
+                for v in violations
+            ),
+            violations,
+        )
+
+    def test_approval_status_outcome_inconsistency_is_rejected(self):
+        manifest = self._manifest()
+        record = self._approval(artifacts=[artifact_ref(manifest)])
+        record["decision"]["outcome"] = "rejected"
+        report = self._validation_report(manifest)
+        violations = cp.evaluate_change(
+            ["framework/evaluators/evaluator.test/0.1.0.json"],
+            {},
+            {"framework/evaluators/evaluator.test/0.1.0.json": manifest},
+            [record],
+            self.policy,
+            {"author1"},
+            validation_reports=[report],
+            validation_configs=[],
+        )
+        self.assertTrue(
+            any(
+                "status approved but decision outcome 'rejected'" in v
+                for v in violations
+            ),
+            violations,
+        )
+
     def test_protected_non_artifact_change_requires_approval_mention(self):
         changed = ["framework/runtime/evaluators/example.py"]
         violations = cp.evaluate_change(

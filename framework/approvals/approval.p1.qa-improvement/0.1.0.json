@@ -1,0 +1,48 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.qa-improvement",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "verification.p1.qa-improvement",
+      "approval.p1.qa-improvement",
+      "qa.improvement-evidence",
+      "docs.dimensions.quality-assurance-improvement",
+      "framework.tests.test_quality_assurance_improvement",
+      "candidate/p1-qa-improvement"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "verification.p1.qa-improvement",
+      "version": "0.1.0",
+      "content_hash": "sha256:a071714351e4383ae510446ddb0031600ccecdb7d9557542dafef488ca2a1d75"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#39",
+    "commit": "452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19",
+    "reviewed_at": "2026-12-26T17:48:30Z",
+    "notes": "P1 quality-assurance improvement verification (#39): reviewed external-proposer candidate branch candidate/p1-qa-improvement at commit 452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19 (base main 744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be), which adds targeted ProtectionGuardTests in framework/tests/test_governance.py detecting two previously undetected seeded defects in framework/tools/check_protection.py::evaluate_change (unauthorized approver role; approved status with rejected decision outcome). Reviewed verification report framework/verifications/verification.p1.qa-improvement/0.1.0.json (detection 2/4 -> 4/4, new gap defects 0/2 -> 2/2, suite median 9.2801 -> 9.3936 s, 0 mismatched runs, all guarantees preserved), QA evidence qa/improvement-evidence.json, measurement script docs/dimensions/measure_quality_assurance_improvement.py, docs/dimensions/quality-assurance-improvement.md, and framework/tests/test_quality_assurance_improvement.py. Non-protected changes on p1/improve-quality-assurance: docs/dimensions/quality-assurance-improvement.md, docs/dimensions/measure_quality_assurance_improvement.py, qa/improvement-evidence.json, framework/tests/test_quality_assurance_improvement.py. Protected change: new verification report pinned here. Candidate branch changes only framework/tests/test_governance.py (non-protected). No approved criteria, evaluators, thresholds, held-out pins, baselines, validation, portability, or assessment artifacts changed."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer approved the bounded P1 quality-assurance improvement verification evidence for #39: the candidate detects two previously undetected seeded defects tied to critical risk risk.yardstick-protection (new-defect detection 0/2 -> 2/2; overall 2/4 -> 4/4) with repeatable 3/3 outcomes, existing detection retained, all tests and gates passing, no weakened gates, and only a small ~0.11 s median suite-duration cost. Candidate branch remains unmerged under maintainer control.",
+    "conditions": [
+      "Approved criteria, evaluators, thresholds, held-out pins, baselines, verification, portability, validation, and assessment artifacts are unchanged except for this new verification report and approval record.",
+      "Candidate branch candidate/p1-qa-improvement remains unmerged; adoption is a separate maintainer decision.",
+      "Thresholds remain project-chosen initial proposals with change_control=approval-required.",
+      "Held-out P1 quality-assurance cases remain only on branch heldout/p1-quality-assurance and are never merged; main pins only the manifest hash.",
+      "Verification measurements cover four seeded defects (a small targeted sample) and do not claim a general mutation score."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:8e98f6b8767b65cc37177f55e035fbc27e52585967beb9755621fecf0b0b4ac4"
+}
