@@ -1,0 +1,65 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p0.evaluator-revision-naming",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "evaluator.code-quality.naming.intention-revealing.rubric"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+      "version": "0.1.1",
+      "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+    },
+    {
+      "ref": "criterion.code-quality.naming.intention-revealing",
+      "version": "0.1.0",
+      "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+    },
+    {
+      "ref": "validation.config.p0",
+      "version": "0.2.0",
+      "content_hash": "sha256:b83a17dedfe92abeef7ff22b52eba2823a5ac33b4177806043ad3162a2851d25"
+    },
+    {
+      "ref": "report.p0.revision",
+      "version": "0.1.0",
+      "content_hash": "sha256:1d4c11588f1b6012b4ffdee1a290587f0c109ef01363169e7a6a847dd9e32c2b"
+    },
+    {
+      "ref": "cases.public.naming",
+      "version": "0.2.0",
+      "content_hash": "sha256:951e46cd5f3b4c0c35df9376a4fa4e889ba0f1ce8d26ca11ff38c8cfbd595e77"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#22",
+    "commit": "4d60b000f790abc11c091b49f9803bcf892429a891a724e48ac0778f18d9196d",
+    "reviewed_at": "2026-12-26T16:21:03Z",
+    "notes": "Confirmed finding: docs/governance/finding.naming-exception-config.md (v0.1.0 returned failed for an identifier covered by approved exception.external-interface-name; false positive against criterion.definitions.compliance). Revision v0.1.1 preserves criterion ref/version/hash and fixes approved exception-config matching. Validation evidence: framework/validation/reports/report.p0.revision/0.1.0.json (public 53 incl. regression case + held-out 24 unchanged, agreement 1.0, thresholds unchanged, all_required_passed true). Prior version retained: framework/evaluators/evaluator.code-quality.naming.intention-revealing.rubric/0.1.0.json. Reviewed non-JSON protected changes: framework/runtime/evaluators/naming.py, framework/runtime/evaluators/__init__.py, framework/evaluators/README.md, framework/validation/README.md."
+  },
+  "previous_version": {
+    "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+    "version": "0.1.0",
+    "content_hash": "sha256:87e212cbd22f17ed09cd77d82ddccacbb6090abd56948e8e6a53ec8cc37821f8"
+  },
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Authorized revision prompted by the confirmed incorrect finding. v0.1.1 honors approved exception records scoped by path/function plus identifier, keeps criterion lineage identical, adds one public regression case, and passes independent validation on the unchanged held-out split and thresholds; v0.1.0 remains in the repository for lineage.",
+    "conditions": [
+      "v0.1.0 is retained and remains approved for lineage; v0.1.1 is the active approved version selected by default.",
+      "Held-out cases and acceptance thresholds are unchanged; the only public case-set change is the added regression case in naming case set v0.2.0.",
+      "Future revisions require a new version file, preserved criterion lineage, independent validation evidence, and a new non-author approval record."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:aea41ccb07f7aabcd45ab945e49abec59b947c42be0798a28871e7b7de20ac5a"
+}

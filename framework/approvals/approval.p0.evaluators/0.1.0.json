@@ -1,0 +1,113 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p0.evaluators",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "evaluator.code-quality.comments.context-sensitive.unsupported",
+      "evaluator.code-quality.complexity.small-functions.ast",
+      "evaluator.code-quality.duplication.avoid-repetition.rubric",
+      "evaluator.code-quality.functions.do-one-thing.rubric",
+      "evaluator.code-quality.intent.explain-in-code.rubric",
+      "evaluator.code-quality.naming.intention-revealing.rubric"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+      "version": "0.1.0",
+      "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+    },
+    {
+      "ref": "evaluator.code-quality.complexity.small-functions.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
+    },
+    {
+      "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+    },
+    {
+      "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+    },
+    {
+      "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+    },
+    {
+      "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:87e212cbd22f17ed09cd77d82ddccacbb6090abd56948e8e6a53ec8cc37821f8"
+    },
+    {
+      "ref": "criterion.code-quality.comments.context-sensitive",
+      "version": "0.1.0",
+      "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+    },
+    {
+      "ref": "criterion.code-quality.complexity.small-functions",
+      "version": "0.1.0",
+      "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+    },
+    {
+      "ref": "criterion.code-quality.duplication.avoid-repetition",
+      "version": "0.1.0",
+      "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+    },
+    {
+      "ref": "criterion.code-quality.functions.do-one-thing",
+      "version": "0.1.0",
+      "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+    },
+    {
+      "ref": "criterion.code-quality.intent.explain-in-code",
+      "version": "0.1.0",
+      "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+    },
+    {
+      "ref": "criterion.code-quality.naming.intention-revealing",
+      "version": "0.1.0",
+      "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+    },
+    {
+      "ref": "validation.config.p0",
+      "version": "0.1.0",
+      "content_hash": "sha256:262973c9b9b03d09f6ff2326d3f6676eeba463c42c877a504a7cc74301bcf23a"
+    },
+    {
+      "ref": "report.p0.baseline",
+      "version": "0.1.0",
+      "content_hash": "sha256:240a776cfc3a1ccb6dfef2d6d2f9100302c1178aad112b048ee4ebb33b364cb7"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#22",
+    "commit": "4d60b000f790abc11c091b49f9803bcf892429a891a724e48ac0778f18d9196d",
+    "reviewed_at": "2026-12-26T16:21:03Z",
+    "notes": "Validation evidence: framework/validation/reports/report.p0.baseline/0.1.0.json (public 52 + held-out 24, agreement 1.0, repeatability 1.0, all_required_passed true). Protection policy: framework/approvals/policy.software-fitness.p0.json. Reviewed non-JSON protected changes: framework/evaluators/README.md, framework/validation/README.md, framework/tools/content_hash.py, framework/tools/validate_evaluators.py, framework/tools/check_protection.py, .github/workflows/protect-yardstick.yml."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the #21/#22 baseline validation evidence and approved all six v0.1.0 evaluators. Each evaluator pins its approved criterion ref/version/hash; the record also pins the approved validation config and baseline evidence report.",
+    "conditions": [
+      "Acceptance thresholds remain project-chosen and change_control=approval-required; any threshold change needs a new non-author approval record pinning the new config hash.",
+      "Held-out split remains on branch heldout/p0-v1 with manifest hash pinned; missing/mismatched held-out data yields unavailable, never a pass.",
+      "Residual limitation: GitHub collaborators can read all branches, so branch separation is not access control.",
+      "criterion.code-quality.comments.context-sensitive remains context-required and its evaluator must never emit passed/failed.",
+      "Any future evaluator revision requires a new version, preserved criterion lineage, independent validation evidence on unchanged held-out cases and thresholds, and a non-author approval record with previous_version lineage."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:584ccaea1c2210ef02db92e1c4f899115d3446b9fff76dd8394600f8baf60b8e"
+}

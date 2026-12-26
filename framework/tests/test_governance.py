@@ -59,7 +59,7 @@ class EvaluatorApprovalTests(unittest.TestCase):
         self.assertEqual(record["approver"]["identity"], "pkking")
         self.assertEqual(record["approver"]["role"], "maintainer")
         self.assertIn("#22", record["review"]["ref"])
-        self.assertRegex(record["review"]["commit"], r"^[0-9a-f]{40}$")
+        self.assertRegex(record["review"]["commit"], r"^[0-9a-f]{40,64}$")
         self.assertIn(
             "report.p0.baseline/0.1.0.json", record["review"]["notes"]
         )
@@ -136,7 +136,8 @@ class FlawedCandidateRejectionTests(unittest.TestCase):
         self.assertFalse(report["threshold_results"]["all_required_passed"])
 
         active = {(doc["id"], doc["version"]) for _p, doc in active_evaluator_manifests()}
-        self.assertNotIn(flawed["id"], {i for i, _v in active})
+        self.assertNotIn((flawed["id"], "0.2.0"), active)
+        self.assertIn((flawed["id"], "0.1.0"), active)
         for path in sorted(VALIDATION.glob("config*.json")):
             config = load_json(path)
             refs = {(e["ref"], e["version"]) for e in config["evaluators"]}

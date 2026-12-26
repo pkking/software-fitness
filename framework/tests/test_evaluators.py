@@ -365,12 +365,20 @@ class CliTests(unittest.TestCase):
     def test_cli_verify_and_list(self):
         verify = self._run_cli("verify")
         self.assertEqual(verify.returncode, 0, verify.stderr)
-        self.assertIn("All 6 evaluator manifest(s) verified", verify.stdout)
+        self.assertIn("All 8 evaluator manifest(s) verified", verify.stdout)
         listing = self._run_cli("list", "--format", "json")
         self.assertEqual(listing.returncode, 0, listing.stderr)
         docs = json.loads(listing.stdout)
-        self.assertEqual(len(docs), 6)
-        self.assertTrue(all(d["status"] == "candidate" for d in docs))
+        self.assertEqual(len(docs), 8)
+        statuses = [d["status"] for d in docs]
+        self.assertEqual(statuses.count("approved"), 7)
+        self.assertEqual(statuses.count("candidate"), 1)
+        candidate = next(d for d in docs if d["status"] == "candidate")
+        self.assertEqual(candidate["version"], "0.2.0")
+        self.assertEqual(
+            candidate["id"],
+            "evaluator.code-quality.complexity.small-functions.ast",
+        )
 
     def test_cli_run_and_demo(self):
         evaluator_id = "evaluator.code-quality.complexity.small-functions.ast"

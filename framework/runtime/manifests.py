@@ -101,9 +101,10 @@ def load_evaluator_manifest(evaluator_id, version=None):
         ]
         pool = approved or docs
         if len(pool) > 1:
-            versions = ", ".join(doc.get("version", path.stem) for path, doc in pool)
-            raise ManifestError(
-                f"multiple versions for {evaluator_id} ({versions}); specify --version"
+            pool = sorted(
+                pool,
+                key=lambda item: _version_key(item[1].get("version")),
+                reverse=True,
             )
         path = pool[0][0]
     else:

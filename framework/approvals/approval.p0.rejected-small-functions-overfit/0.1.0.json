@@ -1,0 +1,49 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p0.rejected-small-functions-overfit",
+  "status": "rejected",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "evaluator.code-quality.complexity.small-functions.ast"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "evaluator.code-quality.complexity.small-functions.ast",
+      "version": "0.2.0",
+      "content_hash": "sha256:e45963c7ff07fcf0bba591d2009ab8a5c6ab0085081e2eb4151f067d363a1717"
+    },
+    {
+      "ref": "report.p0.flawed-candidate",
+      "version": "0.1.0",
+      "content_hash": "sha256:8b3b764ee8dcb698c4e802ea1062255b87706114e1ba6dab10ce9563af7b76e4"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#22",
+    "commit": "4d60b000f790abc11c091b49f9803bcf892429a891a724e48ac0778f18d9196d",
+    "reviewed_at": "2026-12-26T16:21:03Z",
+    "notes": "Held-out failure evidence: framework/validation/reports/report.p0.flawed-candidate/0.1.0.json (status failed; public 9/9 agreement 1.0; held-out 2/4 agreement 0.5; false_negatives 1; out_of_scope_forced_verdicts 1; all_required_passed false). Flawed candidate status is candidate and is not referenced by any validation-config evaluator set. Reviewed non-JSON protected changes: framework/runtime/evaluators/overfitted_candidate.py, framework/runtime/evaluators/__init__.py."
+  },
+  "previous_version": {
+    "ref": "evaluator.code-quality.complexity.small-functions.ast",
+    "version": "0.1.0",
+    "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
+  },
+  "decision": {
+    "outcome": "rejected",
+    "rationale": "Deliberately flawed/overfitted candidate v0.2.0 hardcodes the nine public small-functions case tree hashes and defaults unknown targets to passed. It passes the public split but fails independent held-out violating and out-of-scope cases, so it is rejected and must never be approved or active.",
+    "conditions": [
+      "Candidate remains non-approved (status candidate) and must not be selected as active.",
+      "Must not be added to any validation-config evaluator set or used to replace the approved v0.1.0 evaluator."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:1cf41bfcc4e5548f6471c9d3a2ce2b1164dbef74f4c814183dd4c4ff17a31c98"
+}
