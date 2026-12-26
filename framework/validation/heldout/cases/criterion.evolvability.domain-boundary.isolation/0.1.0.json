@@ -1,0 +1,106 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.evolvability.domain-boundary",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.evolvability.domain-boundary.isolation",
+    "version": "0.1.0",
+    "content_hash": "sha256:f140e0a5e3360735b8fea431adca9e22317f13b646099a6dcaf92f72b33da9b1"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #31",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved P1 evolvability criterion artifacts (definitions, thresholds, exceptions, ambiguous_cases) on the dedicated held-out branch and frozen before held-out evaluation. Cases were authored fresh for heldout/p1-evolvability and are not copies of public cases or evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: the AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "heldout.ev-boundary.compliant.allowed-adapter",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; ambiguous_cases (declared anticorruption adapter is allowed)",
+      "rationale": "Domain module imports only stdlib and an explicitly declared allowed adapter.",
+      "files": {
+        "domain/order.py": "from dataclasses import dataclass\nfrom adapters import acl\n\n@dataclass\nclass Order:\n    code: str\n\ndef from_raw(raw):\n    return acl.translate(raw)\n",
+        "adapters/acl.py": "def translate(raw):\n    return str(raw)\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures",
+      "evaluator_config": {
+        "domain_boundaries": [
+          {
+            "id": "boundary.billing",
+            "paths": [
+              "domain/**"
+            ],
+            "allowed_dependencies": [
+              "adapters/acl.py"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heldout.ev-boundary.violating.infrastructure-and-outside",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (domain module imports infrastructure and outside-boundary modules)",
+      "rationale": "Domain module imports requests and an outside-boundary persistence module.",
+      "files": {
+        "domain/order.py": "import requests\nfrom infra import store\n\ndef load(identifier):\n    return store.get(identifier)\n",
+        "infra/store.py": "def get(identifier):\n    return identifier\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures",
+      "evaluator_config": {
+        "domain_boundaries": [
+          {
+            "id": "boundary.billing",
+            "paths": [
+              "domain/**"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heldout.ev-boundary.ambiguous.unresolved-boundary",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; ambiguous_cases (boundary path matches no in-scope module)",
+      "rationale": "Declared boundary matches no in-scope module, so boundary evidence cannot be determined.",
+      "files": {
+        "app/service.py": "def run():\n    return 1\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures",
+      "evaluator_config": {
+        "domain_boundaries": [
+          {
+            "id": "boundary.billing",
+            "paths": [
+              "domain/**"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heldout.ev-boundary.out-of-scope.no-boundary-declared",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (no declared boundary, no domain-complexity record)",
+      "rationale": "No domain boundary is declared; the criterion does not infer that abstraction is justified.",
+      "files": {
+        "app/service.py": "def run():\n    return 1\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures"
+    }
+  ],
+  "content_hash": "sha256:d61ceb3645b36888c50d873314463d68e33fb1ffe590327bde81e7205e7e341f"
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "heldout-manifest",
+  "schema_version": "1.0",
+  "id": "heldout.p1.evolvability",
+  "version": "0.1.0",
+  "split": "heldout",
+  "source_branch": "heldout/p1-evolvability",
+  "protection": {
+    "storage": "Separate git branch heldout/p1-evolvability; never merged into main. Manifest content_hash is pinned in framework/validation/config.p1.evolvability.json on p1/evolvability.",
+    "on_hash_mismatch": "report unavailable, never passed",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents accidental mainline/optimization feedback but is not access control."
+  },
+  "case_sets": [
+    {
+      "path": "cases/criterion.evolvability.behavior-preserving-change/0.1.0.json",
+      "id": "cases.heldout.evolvability.behavior-preserving-change",
+      "criterion_ref": "criterion.evolvability.behavior-preserving-change",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:204e802f316a83b053fa7b6baf579ddc42dfae3c788c12a5e66924fc5094650b",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.evolvability.change-propagation.coupling/0.1.0.json",
+      "id": "cases.heldout.evolvability.change-propagation",
+      "criterion_ref": "criterion.evolvability.change-propagation.coupling",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:e6042e0810b6599740343c25b345ea36f57fa0de1d45cbd207d642f686e9dba1",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.evolvability.domain-boundary.isolation/0.1.0.json",
+      "id": "cases.heldout.evolvability.domain-boundary",
+      "criterion_ref": "criterion.evolvability.domain-boundary.isolation",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:d61ceb3645b36888c50d873314463d68e33fb1ffe590327bde81e7205e7e341f",
+      "case_count": 4
+    }
+  ],
+  "case_count": 12,
+  "content_hash": "sha256:1c129dac7068a8d0c1f26573b43220b57c998ebd3fb72da509ea7d47d7f427ff"
+}

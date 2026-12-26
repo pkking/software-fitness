@@ -1,0 +1,139 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.evolvability.behavior-preserving-change",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.evolvability.behavior-preserving-change",
+    "version": "0.1.0",
+    "content_hash": "sha256:b4e6104be4aa23fdac9ab15d9bca67b6634b382e290ea72bee2545695e7e563c"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #31",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved P1 evolvability criterion artifacts (definitions, thresholds, exceptions, ambiguous_cases) on the dedicated held-out branch and frozen before held-out evaluation. Cases were authored fresh for heldout/p1-evolvability and are not copies of public cases or evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: the AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "heldout.ev-behavior.compliant.covered-change",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; thresholds min_behavior_checks_per_change=1, max_unverified_changed_symbols=0",
+      "rationale": "Declared scenario has a passing check covering the changed symbol.",
+      "files": {
+        "lib/pricing.py": "def discount(amount):\n    return amount * 0.9\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures",
+      "evaluator_config": {
+        "change_scenarios": [
+          {
+            "id": "scenario.pricing-discount",
+            "changed_files": [
+              "lib/pricing.py"
+            ],
+            "changed_symbols": [
+              "lib/pricing.py::discount"
+            ],
+            "checks": [
+              {
+                "id": "check.pricing",
+                "kind": "differential",
+                "status": "passed",
+                "covers": [
+                  "lib/pricing.py::discount"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heldout.ev-behavior.violating.error-check",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (failing behavior-preservation check)",
+      "rationale": "Declared scenario has a check with error status, so behavior preservation is not established.",
+      "files": {
+        "lib/pricing.py": "def discount(amount):\n    return amount * 0.8\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures",
+      "evaluator_config": {
+        "change_scenarios": [
+          {
+            "id": "scenario.pricing-error",
+            "changed_files": [
+              "lib/pricing.py"
+            ],
+            "changed_symbols": [
+              "lib/pricing.py::discount"
+            ],
+            "checks": [
+              {
+                "id": "check.pricing",
+                "kind": "unit-test",
+                "status": "error",
+                "covers": [
+                  "lib/pricing.py::discount"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heldout.ev-behavior.ambiguous.incomplete-check",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (incomplete check record)",
+      "rationale": "The only behavior check record has no status, so neither compliance nor violation is established.",
+      "files": {
+        "lib/pricing.py": "def discount(amount):\n    return amount * 0.9\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures",
+      "evaluator_config": {
+        "change_scenarios": [
+          {
+            "id": "scenario.pricing-incomplete",
+            "changed_files": [
+              "lib/pricing.py"
+            ],
+            "changed_symbols": [
+              "lib/pricing.py::discount"
+            ],
+            "checks": [
+              {
+                "id": "check.pricing",
+                "kind": "unit-test",
+                "covers": [
+                  "lib/pricing.py::discount"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heldout.ev-behavior.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (no in-scope source files)",
+      "rationale": "Documentation-only target contains no in-scope Python source.",
+      "files": {
+        "docs/notes.md": "# notes only\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures"
+    }
+  ],
+  "content_hash": "sha256:204e802f316a83b053fa7b6baf579ddc42dfae3c788c12a5e66924fc5094650b"
+}

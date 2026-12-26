@@ -1,0 +1,78 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.evolvability.change-propagation",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.evolvability.change-propagation.coupling",
+    "version": "0.1.0",
+    "content_hash": "sha256:1ad12c0494f342c3acc4aa76c14e38b16760278448d49ffb1b43bbac9c75f482"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #31",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved P1 evolvability criterion artifacts (definitions, thresholds, exceptions, ambiguous_cases) on the dedicated held-out branch and frozen before held-out evaluation. Cases were authored fresh for heldout/p1-evolvability and are not copies of public cases or evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: the AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "heldout.ev-propagation.compliant.small-graph",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold max_direct_dependents_per_module=4",
+      "rationale": "Small import graph with every module within the direct-dependent limit.",
+      "files": {
+        "pkg/core.py": "def rule(value):\n    return value\n",
+        "pkg/api.py": "from pkg import core\n\ndef run(value):\n    return core.rule(value)\n",
+        "pkg/cli.py": "from pkg import api\n\ndef main(value):\n    return api.run(value)\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures"
+    },
+    {
+      "id": "heldout.ev-propagation.violating.hub-five",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (module exceeds direct dependents limit without exception)",
+      "rationale": "Five modules import shared.py, exceeding the approved limit of 4 with no exception.",
+      "files": {
+        "shared.py": "def value():\n    return 1\n",
+        "u1.py": "import shared\n\ndef run():\n    return shared.value()\n",
+        "u2.py": "import shared\n\ndef run():\n    return shared.value()\n",
+        "u3.py": "import shared\n\ndef run():\n    return shared.value()\n",
+        "u4.py": "import shared\n\ndef run():\n    return shared.value()\n",
+        "u5.py": "import shared\n\ndef run():\n    return shared.value()\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures"
+    },
+    {
+      "id": "heldout.ev-propagation.ambiguous.dynamic-import",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (dynamic import leaves dependency graph incomplete)",
+      "rationale": "A module loads dependencies dynamically through import_module.",
+      "files": {
+        "loader.py": "import importlib\n\ndef load(module_name):\n    return importlib.import_module(module_name)\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures"
+    },
+    {
+      "id": "heldout.ev-propagation.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.non_applicability; reference evaluator Python-only limitation",
+      "rationale": "Non-Python source target is reported unavailable/unsupported rather than judged.",
+      "files": {
+        "cmd/main.go": "package main\n\nfunc main() {}\n"
+      },
+      "origin": "authored fresh for heldout/p1-evolvability; not taken from public cases or fixtures"
+    }
+  ],
+  "content_hash": "sha256:e6042e0810b6599740343c25b345ea36f57fa0de1d45cbd207d642f686e9dba1"
+}
