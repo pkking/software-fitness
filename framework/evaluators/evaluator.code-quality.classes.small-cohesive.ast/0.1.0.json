@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.code-quality.classes.small-cohesive.ast",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.code-quality.classes.small-cohesive",
+    "version": "0.1.0",
+    "content_hash": "sha256:6a503dc4b69e64bed6b839ad18e8640a1fd8cd308807fdf9300aa57e3489f929"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the P1 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records keyed by path::ClassName; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One metric evidence item per in-scope class with path:line range, methods, lines, approved limits, and exception status, plus parse-error evidence when applicable."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Class size is a proxy for cohesion; a class within the limits can still mix unrelated responsibilities, and a large class can be a legitimate cohesive facade.",
+        "Python AST only in the P1 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "Method count counts direct function definitions in the class body; line count spans class start through end_lineno. These normalizations are project conventions.",
+        "Exception records must be supplied via --config; an exception not supplied is treated as absent."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed.",
+        "The approved criterion does not define both thresholds (max_methods_per_class, max_lines_per_class).",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.code-quality.classes.small-cohesive.ast --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree, the approved criterion thresholds, and optional exception config; evidence is emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.code-quality.classes.small-cohesive/0.1.0.json + heldout/p1-code-quality (12 cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.code-quality/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#29 (P1 code-quality criteria and evaluators)",
+      "#11 (code-quality dimension requirement)",
+      "#17 (authorized source and citation convention)",
+      "#18 (evaluator-manifest contract)",
+      "#20 (P0 reference evaluator runtime reused)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 evaluator for criterion.code-quality.classes.small-cohesive@0.1.0, approved after independent public + held-out validation (report.p1.code-quality@0.1.0).",
+    "change_summary": "v0.1.0 approved; criterion lineage pinned to approved criterion v0.1.0."
+  },
+  "content_hash": "sha256:d6177a403d584443b37ed38d31870960c3084bb9d15bd9345f123afdf33b9774"
+}

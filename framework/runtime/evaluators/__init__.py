@@ -1,5 +1,7 @@
 """Reference evaluator registry (P0 code-quality + P1 quality-assurance implementations)."""
 
+from .boy_scout import BoyScoutImprovementEvaluator
+from .classes_cohesion import ClassesSmallCohesiveEvaluator
 from .context_sensitive import CommentsContextSensitiveEvaluator
 from .do_one_thing import DoOneThingEvaluator
 from .duplication import DuplicationAvoidRepetitionEvaluator
@@ -8,6 +10,7 @@ from .evolvability import (
     ChangePropagationCouplingEvaluator,
     DomainBoundaryIsolationEvaluator,
 )
+from .error_handling import ErrorHandlingExplicitEvaluator
 from .explain_in_code import IntentExplainInCodeEvaluator
 from .feedback_effectiveness import FeedbackEffectivenessEvaluator
 from .naming import NamingIntentionRevealingEvaluator
@@ -28,6 +31,9 @@ _EVALUATORS = [
     DuplicationAvoidRepetitionEvaluator(),
     IntentExplainInCodeEvaluator(),
     CommentsContextSensitiveEvaluator(),
+    ErrorHandlingExplicitEvaluator(),
+    ClassesSmallCohesiveEvaluator(),
+    BoyScoutImprovementEvaluator(),
     BehaviorPreservingChangeEvaluator(),
     ChangePropagationCouplingEvaluator(),
     DomainBoundaryIsolationEvaluator(),

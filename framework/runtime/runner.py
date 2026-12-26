@@ -57,7 +57,7 @@ def run_all(target, revision=None, config=None, manifests=None):
 
 
 def fixture_expectation(evaluator_id, fixture_name):
-    if "comments.context-sensitive" in evaluator_id:
+    if evaluator_id.endswith(".unsupported"):
         if fixture_name == "no-comments":
             return "not-applicable"
         return "not-evaluated"
