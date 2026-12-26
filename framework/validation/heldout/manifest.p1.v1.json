@@ -1,0 +1,41 @@
+{
+  "kind": "heldout-manifest",
+  "schema_version": "1.0",
+  "id": "heldout.p1.v1",
+  "version": "0.1.0",
+  "split": "heldout",
+  "source_branch": "heldout/p1-quality-assurance",
+  "protection": {
+    "storage": "Separate git branch heldout/p1-quality-assurance; never merged into main. Manifest content_hash is pinned in framework/validation/config.p1.quality-assurance.json on branch p1/quality-assurance.",
+    "on_hash_mismatch": "report unavailable, never passed",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents accidental mainline/optimization feedback but is not access control."
+  },
+  "case_sets": [
+    {
+      "path": "cases/criterion.quality-assurance.risk-based-testing/0.1.0.json",
+      "id": "cases.heldout.qa-risk",
+      "criterion_ref": "criterion.quality-assurance.risk-based-testing",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:c6c1efe73a899ba2d79df684580965d12f74697601e1c1ab88c9ebf419515a74",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.quality-assurance.regression-prevention/0.1.0.json",
+      "id": "cases.heldout.qa-regression",
+      "criterion_ref": "criterion.quality-assurance.regression-prevention",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:0441e9a86f1688948fdc64fdd98856d65086d515641bcba95829e73c1b2a450e",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.quality-assurance.feedback-effectiveness/0.1.0.json",
+      "id": "cases.heldout.qa-feedback",
+      "criterion_ref": "criterion.quality-assurance.feedback-effectiveness",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:c3522d550a5c7ccc311df28ccdd63fdcf00b6219c3de3b079c2743436a841a21",
+      "case_count": 4
+    }
+  ],
+  "case_count": 12,
+  "content_hash": "sha256:70e67e76a0d083a39ded28a6789140530dd571d24850e400f5ae29f173e56bed"
+}

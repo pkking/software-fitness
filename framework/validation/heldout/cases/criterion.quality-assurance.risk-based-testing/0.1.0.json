@@ -1,0 +1,76 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.qa-risk",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.quality-assurance.risk-based-testing",
+    "version": "0.1.0",
+    "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #33",
+      "role": "held-out-labeler"
+    },
+    "process": "Held-out labels authored from the approved criterion definitions and frozen before running the P1 quality-assurance evaluators. Snippets were authored fresh for the held-out split and are not copies of public cases or fixtures.",
+    "independence": "Labels were not derived from evaluator outputs, but the AFK labeler had repository access including evaluator implementations; strict blind labeling was not possible. Criterion clauses are recorded per case."
+  },
+  "cases": [
+    {
+      "id": "qa-risk.heldout.compliant.two-risks-mapped",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; required severities critical/high mapped to existing asserting tests",
+      "rationale": "Critical and high risks each link an existing asserting test; a medium risk may remain unmapped.",
+      "files": {
+        "src/orders.py": "def cancel(order):\n    return order.get(\"state\") != \"shipped\"\n",
+        "tests/test_orders.py": "from src.orders import cancel\n\nclass TestOrders:\n    def test_cancel_open_order(self):\n        assert cancel({\"state\": \"open\"}) is True\n\ndef test_cancel_shipped_order():\n    assert cancel({\"state\": \"shipped\"}) is False\n",
+        "qa/risk-map.json": "{\n  \"schema_version\": \"1.0\",\n  \"risks\": [\n    {\n      \"id\": \"risk.cancel-shipped\",\n      \"severity\": \"critical\",\n      \"behavior\": \"Shipped orders cannot be cancelled.\",\n      \"tests\": [\n        \"tests/test_orders.py::TestOrders::test_cancel_open_order\"\n      ]\n    },\n    {\n      \"id\": \"risk.cancel-fails-open\",\n      \"severity\": \"high\",\n      \"behavior\": \"Open orders can be cancelled.\",\n      \"tests\": [\n        \"tests/test_orders.py::test_cancel_shipped_order\"\n      ]\n    },\n    {\n      \"id\": \"risk.audit-log\",\n      \"severity\": \"medium\",\n      \"behavior\": \"Cancellation audit log format.\",\n      \"tests\": []\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33 held-out split; not taken from public cases or fixtures"
+    },
+    {
+      "id": "qa-risk.heldout.violating.missing-linked-test",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; linked test id does not exist",
+      "rationale": "A critical risk links a test id that does not exist in the target test suite.",
+      "files": {
+        "src/orders.py": "def cancel(order):\n    return order.get(\"state\") != \"shipped\"\n",
+        "tests/test_orders.py": "def test_unrelated():\n    assert True\n",
+        "qa/risk-map.json": "{\n  \"schema_version\": \"1.0\",\n  \"risks\": [\n    {\n      \"id\": \"risk.cancel-shipped\",\n      \"severity\": \"critical\",\n      \"behavior\": \"Shipped orders cannot be cancelled.\",\n      \"tests\": [\n        \"tests/test_orders.py::test_missing\"\n      ]\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33 held-out split; not taken from public cases or fixtures"
+    },
+    {
+      "id": "qa-risk.heldout.ambiguous.missing-risk-map",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (risk map missing)",
+      "rationale": "The target has executable Python and tests but no risk map; risk coverage cannot be established.",
+      "files": {
+        "src/orders.py": "def cancel(order):\n    return order.get(\"state\") != \"shipped\"\n",
+        "tests/test_orders.py": "def test_cancel():\n    assert True\n"
+      },
+      "origin": "authored fresh for #33 held-out split; not taken from public cases or fixtures"
+    },
+    {
+      "id": "qa-risk.heldout.out-of-scope.generated-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.does_not_apply_to; criterion.definitions.non_applicability (generated-only target)",
+      "rationale": "Generated-only target is outside scope.",
+      "files": {
+        "generated/orders_pb2.py": "# generated\ndef cancel(order):\n    return True\n"
+      },
+      "origin": "authored fresh for #33 held-out split; not taken from public cases or fixtures"
+    }
+  ],
+  "content_hash": "sha256:c6c1efe73a899ba2d79df684580965d12f74697601e1c1ab88c9ebf419515a74"
+}
