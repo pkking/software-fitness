@@ -42,6 +42,9 @@ ARTIFACT_KINDS = {
 
 
 def is_protected(path, policy):
+    # Ignore interpreter bytecode caches; they are generated artifacts, not yardstick content.
+    if "__pycache__" in path or path.endswith(".pyc"):
+        return False
     for item in policy.get("protected_paths", []):
         glob = item.get("glob", "")
         if glob and fnmatch.fnmatchcase(path, glob):
