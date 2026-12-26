@@ -57,6 +57,12 @@ def _run(command, *, cwd=None):
     return proc, elapsed
 
 
+def _extract_archive(archive_path, dest):
+    dest.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive_path, "r:") as tar:
+        tar.extractall(dest)
+
+
 def _extract_revision(repo, revision, dest):
     proc = subprocess.run(
         ["git", "-C", str(repo), "archive", revision],
@@ -65,10 +71,39 @@ def _extract_revision(repo, revision, dest):
     )
     archive = dest.parent / "revision.tar"
     archive.write_bytes(proc.stdout)
-    dest.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(archive, "r:") as tar:
-        tar.extractall(dest)
+    _extract_archive(archive, dest)
     return dest
+
+
+def _ensure_dir(path):
+    path = Path(path)
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _parse_json(stdout):
+    """Return (payload, error_message) for one CLI JSON stdout payload."""
+    try:
+        return json.loads(stdout), None
+    except json.JSONDecodeError as exc:
+        return None, f"invalid JSON output: {exc}"
+
+
+def _run_json(command):
+    proc, elapsed = _run(command)
+    payload, error = _parse_json(proc.stdout)
+    return proc, elapsed, payload, error
+
+
+def _task_record(task, success, elapsed, *, steps=1, detail=""):
+    return {
+        "task": task,
+        "success": success,
+        "time_s": round(elapsed, 6),
+        "steps": steps,
+        "errors": 0 if success else 1,
+        "detail": detail,
+    }
 
 
 def _baseline_evaluators():
@@ -76,116 +111,105 @@ def _baseline_evaluators():
     return manifest["evaluator_set"]
 
 
-def run_baseline(repo, revision, target_dir, workdir):
-    workdir = Path(workdir)
-    workdir.mkdir(parents=True, exist_ok=True)
-    tasks = []
-    commands_chars = 0
-
-    discover_cmd = [PYTHON, FITNESS, "list", "--format", "json"]
-    commands_chars += sum(len(part) for part in discover_cmd)
-    proc, elapsed = _run(discover_cmd)
-    success = False
-    detail = "non-zero exit or invalid JSON"
-    try:
-        listing = json.loads(proc.stdout)
-        success = proc.returncode == 0 and isinstance(listing, list) and len(listing) > 0
-        detail = f"evaluators_listed={len(listing)}"
-    except json.JSONDecodeError:
+def _baseline_discover_task():
+    command = [PYTHON, FITNESS, "list", "--format", "json"]
+    proc, elapsed, payload, error = _run_json(command)
+    if error:
+        success = False
         detail = "plain-text or empty output"
-    tasks.append(
-        {
-            "task": "discover",
-            "success": success,
-            "time_s": round(elapsed, 6),
-            "steps": 1,
-            "errors": 0 if success else 1,
-            "detail": detail,
-        }
-    )
+    else:
+        success = (
+            proc.returncode == 0
+            and isinstance(payload, list)
+            and len(payload) > 0
+        )
+        detail = f"evaluators_listed={len(payload)}"
+    return _task_record("discover", success, elapsed, detail=detail), command
 
+
+def _baseline_evaluate_one(index, ref, target_dir, revision, workdir):
+    command = [
+        PYTHON,
+        FITNESS,
+        "run",
+        "--evaluator",
+        ref["ref"],
+        "--version",
+        ref["version"],
+        "--target",
+        str(target_dir),
+        "--revision",
+        revision,
+        "--format",
+        "json",
+    ]
+    proc, elapsed = _run(command)
+    result_path = workdir / f"baseline-result-{index}.json"
+    result_path.write_text(proc.stdout, encoding="utf-8")
+    result, error = _parse_json(proc.stdout)
+    ok = (
+        error is None
+        and proc.returncode == 0
+        and isinstance(result, dict)
+        and result.get("outcome") in ALLOWED_OUTCOMES
+    )
+    if not ok:
+        return None, elapsed, command, f"{ref['ref']}:error"
+    return result_path, elapsed, command, f"{ref['ref']}:{result['outcome']}"
+
+
+def _baseline_evaluate_task(target_dir, revision, workdir):
     eval_results = []
-    eval_steps = 0
     eval_time = 0.0
     eval_success = True
     eval_detail = []
-    for index, ref in enumerate(_baseline_evaluators(), start=1):
-        cmd = [
-            PYTHON,
-            FITNESS,
-            "run",
-            "--evaluator",
-            ref["ref"],
-            "--version",
-            ref["version"],
-            "--target",
-            str(target_dir),
-            "--revision",
-            revision,
-            "--format",
-            "json",
-        ]
-        commands_chars += sum(len(part) for part in cmd)
-        proc, elapsed = _run(cmd)
+    commands = []
+    evaluators = _baseline_evaluators()
+    for index, ref in enumerate(evaluators, start=1):
+        result_path, elapsed, command, detail = _baseline_evaluate_one(
+            index, ref, target_dir, revision, workdir
+        )
+        commands.append(command)
         eval_time += elapsed
-        eval_steps += 1
-        result_path = workdir / f"baseline-result-{index}.json"
-        result_path.write_text(proc.stdout, encoding="utf-8")
-        try:
-            result = json.loads(proc.stdout)
-            ok = proc.returncode == 0 and result.get("outcome") in ALLOWED_OUTCOMES
-        except json.JSONDecodeError:
-            result = None
-            ok = False
-        if not ok:
+        eval_detail.append(detail)
+        if result_path is None:
             eval_success = False
-            eval_detail.append(f"{ref['ref']}:error")
         else:
             eval_results.append(result_path)
-            eval_detail.append(f"{ref['ref']}:{result['outcome']}")
-    tasks.append(
-        {
-            "task": "evaluate",
-            "success": eval_success,
-            "time_s": round(eval_time, 6),
-            "steps": eval_steps,
-            "errors": 0 if eval_success else 1,
-            "detail": "; ".join(eval_detail),
-        }
+    task = _task_record(
+        "evaluate",
+        eval_success,
+        eval_time,
+        steps=len(evaluators),
+        detail="; ".join(eval_detail),
     )
+    return task, eval_results, eval_success, commands
 
+
+def _baseline_retrieve_task(eval_results, eval_success):
     retrieve_code = (
         "import json,sys;"
         "paths=sys.argv[1:];"
         "rows=[json.load(open(p)) for p in paths];"
         "print(json.dumps({'results':len(rows),'outcomes':[r['outcome'] for r in rows]}))"
     )
-    retrieve_cmd = [PYTHON, "-c", retrieve_code] + [str(p) for p in eval_results]
-    commands_chars += sum(len(part) for part in retrieve_cmd)
-    proc, elapsed = _run(retrieve_cmd)
-    try:
-        payload = json.loads(proc.stdout)
-        retrieve_success = (
+    command = [PYTHON, "-c", retrieve_code] + [str(p) for p in eval_results]
+    proc, elapsed, payload, error = _run_json(command)
+    if error or not isinstance(payload, dict):
+        success = False
+        detail = "manual extraction failed"
+    else:
+        success = (
             proc.returncode == 0
             and eval_success
             and payload.get("results") == len(eval_results)
         )
         detail = f"manually extracted results={payload.get('results')}"
-    except json.JSONDecodeError:
-        retrieve_success = False
-        detail = "manual extraction failed"
-    tasks.append(
-        {
-            "task": "retrieve",
-            "success": retrieve_success,
-            "time_s": round(elapsed, 6),
-            "steps": 1,
-            "errors": 0 if retrieve_success else 1,
-            "detail": detail,
-        }
-    )
+    return _task_record("retrieve", success, elapsed, detail=detail), command
 
-    error_cmd = [
+
+def _baseline_error_task(target_dir):
+    command = [
         PYTHON,
         FITNESS,
         "run",
@@ -194,52 +218,50 @@ def run_baseline(repo, revision, target_dir, workdir):
         "--target",
         str(target_dir),
     ]
-    commands_chars += sum(len(part) for part in error_cmd)
-    proc, elapsed = _run(error_cmd)
-    structured = False
-    try:
-        payload = json.loads(proc.stdout)
-        structured = (
-            proc.returncode != 0
-            and isinstance(payload, dict)
-            and payload.get("ok") is False
-            and isinstance(payload.get("error"), dict)
-            and bool(payload["error"].get("code"))
-        )
-    except json.JSONDecodeError:
-        structured = False
+    proc, elapsed, payload, error = _run_json(command)
+    structured = (
+        error is None
+        and proc.returncode != 0
+        and isinstance(payload, dict)
+        and payload.get("ok") is False
+        and isinstance(payload.get("error"), dict)
+        and bool(payload["error"].get("code"))
+    )
     detail = (
         f"structured_json_error=true exit={proc.returncode}"
         if structured
         else f"plain stderr only; exit={proc.returncode}; stdout_json=false"
     )
-    tasks.append(
-        {
-            "task": "structured_error",
-            "success": structured,
-            "time_s": round(elapsed, 6),
-            "steps": 1,
-            "errors": 0 if structured else 1,
-            "detail": detail,
-        }
+    return _task_record("structured_error", structured, elapsed, detail=detail), command
+
+
+def _total_command_chars(commands):
+    return sum(len(part) for command in commands for part in command)
+
+
+def run_baseline(repo, revision, target_dir, workdir):
+    workdir = _ensure_dir(workdir)
+    discover_task, discover_cmd = _baseline_discover_task()
+    evaluate_task, eval_results, eval_success, evaluate_cmds = (
+        _baseline_evaluate_task(target_dir, revision, workdir)
     )
-    return _summarize_run(tasks, commands_chars)
+    retrieve_task, retrieve_cmd = _baseline_retrieve_task(
+        eval_results, eval_success
+    )
+    error_task, error_cmd = _baseline_error_task(target_dir)
+    tasks = [discover_task, evaluate_task, retrieve_task, error_task]
+    commands = [discover_cmd, *evaluate_cmds, retrieve_cmd, error_cmd]
+    return _summarize_run(tasks, _total_command_chars(commands))
 
 
-def run_candidate(repo, revision, workdir):
-    workdir = Path(workdir)
-    workdir.mkdir(parents=True, exist_ok=True)
-    tasks = []
-    commands_chars = 0
+def _candidate_discover_task(workdir):
     discover_out = workdir / "discover.json"
-    evaluate_out = workdir / "evaluate.json"
-    retrieve_out = workdir / "retrieve.json"
-
-    cmd = [PYTHON, PORTABLE, "discover", "--output", str(discover_out)]
-    commands_chars += sum(len(part) for part in cmd)
-    proc, elapsed = _run(cmd)
-    try:
-        payload = json.loads(proc.stdout)
+    command = [PYTHON, PORTABLE, "discover", "--output", str(discover_out)]
+    proc, elapsed, payload, error = _run_json(command)
+    if error or not isinstance(payload, dict):
+        success = False
+        detail = "invalid JSON"
+    else:
         success = (
             proc.returncode == 0
             and payload.get("ok") is True
@@ -250,21 +272,12 @@ def run_candidate(repo, revision, workdir):
             f"criteria={len(payload.get('criteria', []))} "
             f"evaluators={len(payload.get('evaluators', []))}"
         )
-    except json.JSONDecodeError:
-        success = False
-        detail = "invalid JSON"
-    tasks.append(
-        {
-            "task": "discover",
-            "success": success,
-            "time_s": round(elapsed, 6),
-            "steps": 1,
-            "errors": 0 if success else 1,
-            "detail": detail,
-        }
-    )
+    return _task_record("discover", success, elapsed, detail=detail), command
 
-    cmd = [
+
+def _candidate_evaluate_task(repo, revision, workdir):
+    evaluate_out = workdir / "evaluate.json"
+    command = [
         PYTHON,
         PORTABLE,
         "evaluate",
@@ -275,39 +288,34 @@ def run_candidate(repo, revision, workdir):
         "--output",
         str(evaluate_out),
     ]
-    commands_chars += sum(len(part) for part in cmd)
-    proc, elapsed = _run(cmd)
-    evaluate_payload = None
-    try:
-        evaluate_payload = json.loads(proc.stdout)
-        success = (
-            proc.returncode == 0
-            and evaluate_payload.get("ok") is True
-            and evaluate_payload.get("provenance", {})
-            .get("revision", {})
-            .get("revision")
-            == revision
-            and len(evaluate_payload.get("results", [])) > 0
-        )
-        detail = (
-            f"results={len(evaluate_payload.get('results', []))} "
-            f"revision_pinned={evaluate_payload.get('provenance', {}).get('revision', {}).get('revision') == revision}"
-        )
-    except json.JSONDecodeError:
+    proc, elapsed, payload, error = _run_json(command)
+    if error or not isinstance(payload, dict):
+        evaluate_payload = None
         success = False
         detail = "invalid JSON"
-    tasks.append(
-        {
-            "task": "evaluate",
-            "success": success,
-            "time_s": round(elapsed, 6),
-            "steps": 1,
-            "errors": 0 if success else 1,
-            "detail": detail,
-        }
-    )
+    else:
+        evaluate_payload = payload
+        provenance = payload.get("provenance", {})
+        revision_info = provenance.get("revision", {})
+        pinned = revision_info.get("revision") == revision
+        success = (
+            proc.returncode == 0
+            and payload.get("ok") is True
+            and pinned
+            and len(payload.get("results", [])) > 0
+        )
+        detail = (
+            f"results={len(payload.get('results', []))} "
+            f"revision_pinned={pinned}"
+        )
+    task = _task_record("evaluate", success, elapsed, detail=detail)
+    return task, evaluate_payload, command
 
-    cmd = [
+
+def _candidate_retrieve_task(workdir, evaluate_payload):
+    evaluate_out = workdir / "evaluate.json"
+    retrieve_out = workdir / "retrieve.json"
+    command = [
         PYTHON,
         PORTABLE,
         "retrieve",
@@ -316,12 +324,13 @@ def run_candidate(repo, revision, workdir):
         "--output",
         str(retrieve_out),
     ]
-    commands_chars += sum(len(part) for part in cmd)
-    proc, elapsed = _run(cmd)
-    try:
-        payload = json.loads(proc.stdout)
+    proc, elapsed, payload, error = _run_json(command)
+    if error or not isinstance(payload, dict):
+        success = False
+        detail = "invalid JSON"
+    else:
         expected_sig = (
-            (evaluate_payload or {}).get("findings_signature_hash")
+            evaluate_payload.get("findings_signature_hash")
             if isinstance(evaluate_payload, dict)
             else None
         )
@@ -336,21 +345,11 @@ def run_candidate(repo, revision, workdir):
             f"provenance_complete={payload.get('provenance_complete')} "
             f"signature_matches={payload.get('findings_signature_hash') == expected_sig}"
         )
-    except json.JSONDecodeError:
-        success = False
-        detail = "invalid JSON"
-    tasks.append(
-        {
-            "task": "retrieve",
-            "success": success,
-            "time_s": round(elapsed, 6),
-            "steps": 1,
-            "errors": 0 if success else 1,
-            "detail": detail,
-        }
-    )
+    return _task_record("retrieve", success, elapsed, detail=detail), command
 
-    cmd = [
+
+def _candidate_error_task(repo, revision):
+    command = [
         PYTHON,
         PORTABLE,
         "evaluate",
@@ -361,10 +360,11 @@ def run_candidate(repo, revision, workdir):
         "--scope",
         "framework/tests",
     ]
-    commands_chars += sum(len(part) for part in cmd)
-    proc, elapsed = _run(cmd)
-    try:
-        payload = json.loads(proc.stdout)
+    proc, elapsed, payload, error = _run_json(command)
+    if error or not isinstance(payload, dict):
+        success = False
+        detail = f"exit={proc.returncode} stdout_json=false"
+    else:
         code = (payload.get("error") or {}).get("code")
         success = (
             proc.returncode == 3
@@ -372,20 +372,22 @@ def run_candidate(repo, revision, workdir):
             and code == "SCOPE_ERROR"
         )
         detail = f"exit={proc.returncode} code={code} structured_json=true"
-    except json.JSONDecodeError:
-        success = False
-        detail = f"exit={proc.returncode} stdout_json=false"
-    tasks.append(
-        {
-            "task": "structured_error",
-            "success": success,
-            "time_s": round(elapsed, 6),
-            "steps": 1,
-            "errors": 0 if success else 1,
-            "detail": detail,
-        }
+    return _task_record("structured_error", success, elapsed, detail=detail), command
+
+
+def run_candidate(repo, revision, workdir):
+    workdir = _ensure_dir(workdir)
+    discover_task, discover_cmd = _candidate_discover_task(workdir)
+    evaluate_task, evaluate_payload, evaluate_cmd = _candidate_evaluate_task(
+        repo, revision, workdir
     )
-    return _summarize_run(tasks, commands_chars)
+    retrieve_task, retrieve_cmd = _candidate_retrieve_task(
+        workdir, evaluate_payload
+    )
+    error_task, error_cmd = _candidate_error_task(repo, revision)
+    tasks = [discover_task, evaluate_task, retrieve_task, error_task]
+    commands = [discover_cmd, evaluate_cmd, retrieve_cmd, error_cmd]
+    return _summarize_run(tasks, _total_command_chars(commands))
 
 
 def _summarize_run(tasks, commands_chars):
@@ -439,6 +441,105 @@ def _aggregate(runs):
     }
 
 
+def _collect_runs(repo, revision, warmups, repeats):
+    baseline_runs = []
+    candidate_runs = []
+    with tempfile.TemporaryDirectory(prefix="sf-usability-scenario-") as workspace:
+        root = Path(workspace)
+        target_dir = _extract_revision(repo, revision, root / "target")
+        for index in range(warmups + repeats):
+            measured = index >= warmups
+            run_dir = _ensure_dir(root / f"run-{index}")
+            baseline = run_baseline(repo, revision, target_dir, run_dir / "baseline")
+            candidate = run_candidate(repo, revision, run_dir / "candidate")
+            if measured:
+                baseline_runs.append(baseline)
+                candidate_runs.append(candidate)
+    return baseline_runs, candidate_runs
+
+
+def _comparison_summary(baseline_runs, candidate_runs):
+    return {
+        "baseline_task_success_rate": round(
+            sum(1 for run in baseline_runs if run["task_success"]) / len(baseline_runs), 6
+        ),
+        "candidate_task_success_rate": round(
+            sum(1 for run in candidate_runs if run["task_success"]) / len(candidate_runs), 6
+        ),
+        "baseline_steps": baseline_runs[0]["total_steps"],
+        "candidate_steps": candidate_runs[0]["total_steps"],
+        "baseline_errors": baseline_runs[0]["total_errors"],
+        "candidate_errors": candidate_runs[0]["total_errors"],
+        "baseline_command_chars": baseline_runs[0]["command_chars"],
+        "candidate_command_chars": candidate_runs[0]["command_chars"],
+        "baseline_total_time_median_s": _stats(
+            run["total_time_s"] for run in baseline_runs
+        )["median"],
+        "candidate_total_time_median_s": _stats(
+            run["total_time_s"] for run in candidate_runs
+        )["median"],
+    }
+
+
+SCENARIO_SECTION = {
+    "description": "Discover criteria/evaluators, evaluate a pinned revision, retrieve traceable results, and handle a structured out-of-scope error.",
+    "tasks": ["discover", "evaluate", "retrieve", "structured_error"],
+    "metrics": [
+        "task_success",
+        "completion_time_s",
+        "steps",
+        "errors",
+        "effort_proxy_command_chars",
+    ],
+}
+
+LIMITATIONS = [
+    "No human participants were involved: this is an agent-scripted walkthrough executed by the AFK agent, not observation of intended users.",
+    "A human study would add evidence about comprehension, learnability, error recovery, accessibility, satisfaction, and whether the chosen tasks represent real user goals.",
+    "Completion time is wall-clock time on one machine including Python process startup and is environment-dependent; it is not a universal performance claim.",
+    "Effort is approximated by step count and command characters, not by measured mental effort.",
+    "The baseline workflow is the direct fitness.py CLI without the portable JSON contract; the candidate workflow is the already-approved P0 portable contract, so this measures the existing usability difference rather than a newly merged code change.",
+]
+
+
+def _build_record(revision, warmups, repeats, baseline_runs, candidate_runs):
+    return {
+        "contract": "software-fitness-usability-scenario/1.0",
+        "ticket": "#32",
+        "requirement": "#14 (Epic #1 P1 usability)",
+        "pinned_revision": revision,
+        "environment": {
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+            "warmups": warmups,
+            "repeats": repeats,
+        },
+        "scenario": SCENARIO_SECTION,
+        "workflows": {
+            "baseline_direct_fitness_cli": {
+                "description": "Direct fitness.py list/run CLI without the portable JSON contract; retrieval requires manual extraction code.",
+                "runs": baseline_runs,
+                "aggregate": _aggregate(baseline_runs),
+            },
+            "candidate_portable_json_contract": {
+                "description": "Portable JSON-in/JSON-out CLI contract (discover/evaluate/retrieve) with structured error payloads.",
+                "runs": candidate_runs,
+                "aggregate": _aggregate(candidate_runs),
+            },
+        },
+        "comparison": _comparison_summary(baseline_runs, candidate_runs),
+        "limitations": LIMITATIONS,
+    }
+
+
+def _write_record(record, out_path):
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", encoding="utf-8") as handle:
+        json.dump(record, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+    print(json.dumps(record["comparison"], indent=2))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Run the repeatable empirical usability task scenario."
@@ -463,94 +564,16 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     repo = Path(args.repo).resolve()
-    baseline_runs = []
-    candidate_runs = []
-    with tempfile.TemporaryDirectory(prefix="sf-usability-scenario-") as tmp:
-        root = Path(tmp)
-        target_dir = _extract_revision(repo, args.revision, root / "target")
-        for index in range(args.warmups + args.repeats):
-            measured = index >= args.warmups
-            run_dir = root / f"run-{index}"
-            run_dir.mkdir(parents=True, exist_ok=True)
-            baseline = run_baseline(repo, args.revision, target_dir, run_dir / "baseline")
-            candidate = run_candidate(repo, args.revision, run_dir / "candidate")
-            if measured:
-                baseline_runs.append(baseline)
-                candidate_runs.append(candidate)
-
-    record = {
-        "contract": "software-fitness-usability-scenario/1.0",
-        "ticket": "#32",
-        "requirement": "#14 (Epic #1 P1 usability)",
-        "pinned_revision": args.revision,
-        "environment": {
-            "python": platform.python_version(),
-            "platform": platform.platform(),
-            "warmups": args.warmups,
-            "repeats": args.repeats,
-        },
-        "scenario": {
-            "description": "Discover criteria/evaluators, evaluate a pinned revision, retrieve traceable results, and handle a structured out-of-scope error.",
-            "tasks": [
-                "discover",
-                "evaluate",
-                "retrieve",
-                "structured_error",
-            ],
-            "metrics": [
-                "task_success",
-                "completion_time_s",
-                "steps",
-                "errors",
-                "effort_proxy_command_chars",
-            ],
-        },
-        "workflows": {
-            "baseline_direct_fitness_cli": {
-                "description": "Direct fitness.py list/run CLI without the portable JSON contract; retrieval requires manual extraction code.",
-                "runs": baseline_runs,
-                "aggregate": _aggregate(baseline_runs),
-            },
-            "candidate_portable_json_contract": {
-                "description": "Portable JSON-in/JSON-out CLI contract (discover/evaluate/retrieve) with structured error payloads.",
-                "runs": candidate_runs,
-                "aggregate": _aggregate(candidate_runs),
-            },
-        },
-        "comparison": {
-            "baseline_task_success_rate": round(
-                sum(1 for run in baseline_runs if run["task_success"]) / len(baseline_runs), 6
-            ),
-            "candidate_task_success_rate": round(
-                sum(1 for run in candidate_runs if run["task_success"]) / len(candidate_runs), 6
-            ),
-            "baseline_steps": baseline_runs[0]["total_steps"],
-            "candidate_steps": candidate_runs[0]["total_steps"],
-            "baseline_errors": baseline_runs[0]["total_errors"],
-            "candidate_errors": candidate_runs[0]["total_errors"],
-            "baseline_command_chars": baseline_runs[0]["command_chars"],
-            "candidate_command_chars": candidate_runs[0]["command_chars"],
-            "baseline_total_time_median_s": _stats(
-                run["total_time_s"] for run in baseline_runs
-            )["median"],
-            "candidate_total_time_median_s": _stats(
-                run["total_time_s"] for run in candidate_runs
-            )["median"],
-        },
-        "limitations": [
-            "No human participants were involved: this is an agent-scripted walkthrough executed by the AFK agent, not observation of intended users.",
-            "A human study would add evidence about comprehension, learnability, error recovery, accessibility, satisfaction, and whether the chosen tasks represent real user goals.",
-            "Completion time is wall-clock time on one machine including Python process startup and is environment-dependent; it is not a universal performance claim.",
-            "Effort is approximated by step count and command characters, not by measured mental effort.",
-            "The baseline workflow is the direct fitness.py CLI without the portable JSON contract; the candidate workflow is the already-approved P0 portable contract, so this measures the existing usability difference rather than a newly merged code change.",
-        ],
-    }
+    baseline_runs, candidate_runs = _collect_runs(
+        repo, args.revision, args.warmups, args.repeats
+    )
+    record = _build_record(
+        args.revision, args.warmups, args.repeats, baseline_runs, candidate_runs
+    )
     out_path = Path(args.out)
     if not out_path.is_absolute():
         out_path = (REPO_ROOT / out_path).resolve()
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps(record["comparison"], indent=2))
+    _write_record(record, out_path)
     return 0
 
 
