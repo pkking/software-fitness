@@ -1,0 +1,169 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.evolvability.behavior-preserving-change",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Keep structural changes behavior-preserving and verified in small steps",
+  "direction": "behavior-preserving-change",
+  "source_ref": "Refactoring (2nd ed.), Ch. 2 \"Principles in Refactoring\" / \"Defining Refactoring\", p. 45",
+  "source_claim": "Refactoring improves internal structure without altering externally observable behavior, and relies on small verified steps backed by self-testing code.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.evolvability.behavior-preserving-change",
+    "statement": "Structural changes should preserve externally observable behavior and be supported by behavior evidence for the changed scope, not inferred from the size of a diff.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Refactoring: Improving the Design of Existing Code (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Martin Fowler",
+          "Kent Beck (contributions)"
+        ],
+        "isbn": "978-0-13-475759-9",
+        "authority_ref": "#13 (P1 knowledge source direction) / #31 (bibliographic verification and derivation)"
+      },
+      "edition": "2nd edition, Addison-Wesley (Pearson), 2018 (copyright 2019)",
+      "section": "Ch. 2 \"Principles in Refactoring\" / \"Defining Refactoring\"",
+      "page": 45,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 2 \"Principles in Refactoring\" / \"The Two Hats\"",
+          "page": 46
+        },
+        {
+          "section": "Ch. 4 \"Building Tests\" / \"The Value of Self-Testing Code\"",
+          "page": 85
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "Behavior-preserving change separates restructuring from behavior change; confidence comes from recorded behavior checks covering the changed scope or an approved exception for an intentional behavior change. A small diff is not treated as evidence of better evolvability.",
+    "applicability": {
+      "in_scope": [
+        "declared change scenarios touching hand-written application or library source at the pinned revision"
+      ],
+      "out_of_scope": [
+        "generated or vendored code",
+        "documentation-only or configuration-only changes",
+        "changes with no declared scenario or behavior-check evidence (reported insufficient-evidence, not passed)"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.intentional-behavior-change",
+        "condition": "A change intentionally alters externally observable behavior under a recorded requirement reference with updated behavior checks; the exception record names the requirement and owner.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "Every declared in-scope change scenario has a recorded changed scope, at least the minimum number of passing behavior-preservation checks covering that scope with no unverified changed item, or an approved exception record for an intentional behavior change.",
+    "heuristic": {
+      "description": "Project-chosen evidence minimums, not source-stated numbers: at least 1 passing behavior check per declared change and 0 unverified changed items. Changing these limits is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.min-behavior-checks",
+          "parameter": "min_behavior_checks_per_change",
+          "value": 1,
+          "unit": "checks",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-unverified-changed-symbols",
+          "parameter": "max_unverified_changed_symbols",
+          "value": 0,
+          "unit": "items",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "declared change scenarios whose changed files or symbols intersect in-scope hand-written Python source files"
+      ],
+      "does_not_apply_to": [
+        "targets with no in-scope source files",
+        "declared scenarios that touch only documentation, configuration, generated, or vendored files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.change-scenario-record",
+        "kind": "context-record",
+        "description": "Declared change scenario record with id, changed_files, optional changed_symbols, and intent supplied through evaluator_config.",
+        "collection_hint": "Structured JSON context record; no network."
+      },
+      {
+        "id": "evidence.behavior-check-result",
+        "kind": "test-result",
+        "description": "Behavior-preservation check records with id, kind, status, and covered files or symbols, supplied through evaluator_config.",
+        "collection_hint": "Project test/differential-check records; the evaluator validates declared records and does not execute tests."
+      },
+      {
+        "id": "evidence.exception-record",
+        "kind": "context-record",
+        "description": "Approved exception record covering an intentional behavior change."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every declared in-scope change scenario has at least the minimum number of passing behavior-preservation checks covering all declared changed items, or an approved exception record covers an intentional behavior change.",
+      "violation": "A declared in-scope change scenario has a failing behavior check, fewer checks than required, or changed items not covered by any passing check and no approved exception record applies.",
+      "insufficient_evidence": "No declared change-scenario or behavior-check evidence is supplied, or a scenario/check record is incomplete, or a check did not establish behavior preservation (skipped/unknown); the evaluator returns not-evaluated and never infers compliance or violation from the tree alone.",
+      "non_applicability": "The target has no in-scope Python source files, or no declared change scenario touches in-scope source.",
+      "ambiguous_cases": [
+        {
+          "case": "A Python target with no change-scenario records supplied.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Behavior preservation cannot be judged from code alone; evidence is required."
+        },
+        {
+          "case": "A scenario with one skipped behavior check and no failing check.",
+          "outcome": "insufficient-evidence",
+          "rationale": "A skipped check does not establish behavior preservation."
+        },
+        {
+          "case": "An intentional behavior change covered by an approved exception record.",
+          "outcome": "compliance",
+          "rationale": "The approved exception applies and is referenced in evidence."
+        }
+      ]
+    },
+    "limitations": [
+      "The evaluator validates declared evidence records; it does not execute tests or prove behavioral equivalence.",
+      "A small diff is never treated as evidence of better evolvability; scope size alone is not scored.",
+      "Evidence trust depends on the project supplying accurate change-scenario and behavior-check records."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Deterministic validation over structured change-scenario and behavior-check records supplied via evaluator_config; without those records the evaluator reports insufficient-evidence rather than inferring behavior preservation from the source tree."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#13 (P1 evolvability requirement and knowledge source direction)",
+      "#31 (P1 evolvability criteria and evaluators)",
+      "#17 (citation and paraphrase-only licensing boundary)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 evolvability criterion derived from verified Refactoring 2nd edition section.",
+    "change_summary": "First version; approved under #31 approval record."
+  },
+  "content_hash": "sha256:b4e6104be4aa23fdac9ab15d9bca67b6634b382e290ea72bee2545695e7e563c"
+}

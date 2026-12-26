@@ -1,0 +1,90 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.evolvability.domain-boundary.isolation",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.evolvability.domain-boundary.isolation",
+    "version": "0.1.0",
+    "content_hash": "sha256:f140e0a5e3360735b8fea431adca9e22317f13b646099a6dcaf92f72b33da9b1"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON context records (declared change scenarios/behavior checks, exception records, or domain boundary declarations); thresholds are always read from the approved criterion, never from config."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One source-structure evidence item per declared domain module with outside-boundary imports, infrastructure imports, allowed adapter imports, approved limit, and exception status; unresolved boundary declarations are reported as context-record evidence."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "The evaluator does not decide whether domain modeling or additional abstraction is justified; it only checks declared boundaries.",
+        "Ubiquitous-language consistency is not reliably operationalizable from code alone and is declared unsupported; it requires human or domain-expert evidence.",
+        "Only direct static imports of documented infrastructure names or resolved outside-boundary modules are checked; runtime/reflection wiring is not captured.",
+        "Python AST only in the reference implementation; other source languages are reported unavailable/unsupported rather than evaluated."
+      ],
+      "cannot_evaluate_when": [
+        "No domain boundary or bounded context is declared (criterion is non-applicable unless a domain-complexity record is supplied).",
+        "A declared domain boundary matches no in-scope Python modules.",
+        "A domain module cannot be parsed or uses dynamic imports.",
+        "The approved criterion does not define max_direct_infrastructure_imports_per_domain_module.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.evolvability.domain-boundary.isolation --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree, approved criterion thresholds, and optional structured config records; evidence is emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.evolvability.domain-boundary.isolation/0.1.0.json + heldout/p1-evolvability",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.evolvability/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#31 (P1 evolvability criteria and evaluators)",
+      "#13 (P1 evolvability requirement)",
+      "#18 (evaluator-manifest contract)",
+      "#21 (independent validation harness)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 evolvability evaluator approved under #31 after independent public + held-out validation.",
+    "change_summary": "v0.1.0 approved after independent public + held-out validation (report.p1.evolvability@0.1.0)."
+  },
+  "content_hash": "sha256:a806af85640c2160a2758f65f1bb6111f506ed58d65653f54a3b437ae0a79c36"
+}

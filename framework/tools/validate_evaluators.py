@@ -570,6 +570,31 @@ def evaluate_thresholds(metrics, threshold_set, status="available", reason=None)
     return {"status": "evaluated", "passed": passed, "checks": checks}
 
 
+def select_config_manifests(config):
+    """Select the exact evaluator versions pinned by a validation config.
+
+    Falls back to active approved evaluators only when the config does not pin
+    an evaluator list. Config-pinned selection keeps dimension-scoped configs
+    (P0 code-quality, P1 evolvability, P1 reuse) reproducible as more approved
+    evaluators become active.
+    """
+    entries = config.get("evaluators") if isinstance(config, dict) else None
+    if not entries:
+        return active_evaluator_manifests()
+    selected = []
+    for entry in entries:
+        ref = entry.get("ref")
+        version = entry.get("version")
+        doc = load_evaluator_manifest(ref, version)
+        if doc.get("content_hash") != entry.get("content_hash"):
+            raise ManifestError(
+                f"config-pinned evaluator hash mismatch for {ref}@{version}: "
+                f"config {entry.get('content_hash')}, artifact {doc.get('content_hash')}"
+            )
+        selected.append((None, doc))
+    return selected
+
+
 def run_validation(
     config,
     cases_dir,
@@ -580,7 +605,7 @@ def run_validation(
     ticket="#21",
 ):
     if manifests is None:
-        manifests = active_evaluator_manifests()
+        manifests = select_config_manifests(config)
     seen_ids = set()
     for _path, manifest in manifests:
         if manifest["id"] in seen_ids:

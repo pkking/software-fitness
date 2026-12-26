@@ -144,7 +144,7 @@ class BaselineReproducibilityTests(unittest.TestCase):
             self.assertEqual(_validate_schema(baseline, "baseline-manifest.schema.json"), [])
 
             active = {doc["id"]: doc for _p, doc in active_evaluator_manifests()}
-            self.assertEqual(len(baseline["evaluator_set"]), 6)
+            self.assertEqual(len(baseline["evaluator_set"]), len(active))
             for ref in baseline["evaluator_set"]:
                 self.assertIn(ref["ref"], active)
                 self.assertEqual(ref["version"], active[ref["ref"]]["version"])
@@ -165,7 +165,7 @@ class BaselineReproducibilityTests(unittest.TestCase):
                     baseline["content_hash"],
                 )
                 self.assertEqual(_validate_schema(run, "evaluation-run.schema.json"), [])
-                self.assertEqual(len(run["findings"]), 6)
+                self.assertEqual(len(run["findings"]), len(active))
                 allowed = {
                     "passed",
                     "failed",

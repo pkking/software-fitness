@@ -1,0 +1,156 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.evolvability.change-propagation.coupling",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Keep change propagation bounded across module boundaries",
+  "direction": "modification-cost",
+  "source_ref": "Refactoring (2nd ed.), Ch. 3 \"Bad Smells in Code\" / \"Shotgun Surgery\", p. 76",
+  "source_claim": "When one conceptual change forces many scattered edits across modules, change propagation is costly and responsibilities should be localized.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.evolvability.change-propagation",
+    "statement": "A change to one concept should not require scattered edits across many modules; high change propagation signals a need to localize responsibilities.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Refactoring: Improving the Design of Existing Code (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Martin Fowler",
+          "Kent Beck (contributions)"
+        ],
+        "isbn": "978-0-13-475759-9",
+        "authority_ref": "#13 (P1 knowledge source direction) / #31 (bibliographic verification and derivation)"
+      },
+      "edition": "2nd edition, Addison-Wesley (Pearson), 2018 (copyright 2019)",
+      "section": "Ch. 3 \"Bad Smells in Code\" / \"Shotgun Surgery\"",
+      "page": 76,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 3 \"Bad Smells in Code\" / \"Divergent Change\"",
+          "page": 76
+        },
+        {
+          "section": "Ch. 2 \"Principles in Refactoring\" / \"Why Should We Refactor?\"",
+          "page": 47
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "Modification cost includes how many modules must be understood or changed together. Direct dependents (afferent coupling) is a static proxy for change propagation; exceeding a project limit triggers review, and coupling is not inherently bad. A small diff is not automatically better.",
+    "applicability": {
+      "in_scope": [
+        "hand-written application and library Python source code at the pinned revision"
+      ],
+      "out_of_scope": [
+        "generated or vendored code",
+        "test files, fixtures, and snapshots",
+        "configuration and documentation files"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.legacy-hub-approved",
+        "condition": "A legacy module that intentionally acts as a shared hub is recorded as an approved exception with owner, rationale, and review date.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "Each in-scope Python module's direct dependents count (number of other in-scope modules whose static imports resolve to it) stays at or below the project limit, or the module carries an approved exception record.",
+    "heuristic": {
+      "description": "Project-chosen limit, not a source-stated number: at most 4 direct dependent modules per module. Changing this limit is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.max-direct-dependents",
+          "parameter": "max_direct_dependents_per_module",
+          "value": 4,
+          "unit": "modules",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "Python modules defined in in-scope source files at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "generated or vendored code",
+        "documentation-only or configuration-only changes",
+        "repositories with no in-scope Python source files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.module-dependency-graph",
+        "kind": "source-structure",
+        "description": "Per-module static import resolution with the sorted list of direct dependent modules and the approved limit.",
+        "collection_hint": "Deterministic Python AST analysis of the pinned tree; no network."
+      },
+      {
+        "id": "evidence.exception-record",
+        "kind": "context-record",
+        "description": "Approved exception record covering a legacy hub module."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every in-scope module's direct dependents count is at or below the project limit, or the module is covered by an approved exception record.",
+      "violation": "At least one in-scope module's direct dependents count exceeds the project limit and no approved exception record applies, with evidence reporting the dependents and location.",
+      "insufficient_evidence": "The dependency graph cannot be fully determined because an in-scope file cannot be parsed or uses dynamic imports; the evaluator returns not-evaluated unless a definite violation was already established.",
+      "non_applicability": "The pinned revision contains no in-scope Python source files.",
+      "ambiguous_cases": [
+        {
+          "case": "A module with exactly 4 direct dependents.",
+          "outcome": "compliance",
+          "rationale": "At the limit is compliant; thresholds are inclusive upper bounds."
+        },
+        {
+          "case": "A module imported through importlib.import_module.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Static analysis cannot complete the dependency graph."
+        },
+        {
+          "case": "A legacy hub with 5 direct dependents covered by an approved exception record.",
+          "outcome": "compliance",
+          "rationale": "The approved exception applies and is referenced in evidence."
+        }
+      ]
+    },
+    "limitations": [
+      "Static import graphs are a proxy for change propagation; runtime wiring, reflection, and configuration-driven dependencies are not captured.",
+      "Coupling is not inherently bad; the limit is a project-chosen review trigger, not a universal design rule.",
+      "A small diff is not treated as inherently better; the criterion evaluates dependency structure, not change size."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Direct dependents per module are computed deterministically from the pinned Python AST and compared with the approved project limit; dynamic imports and parse failures route to insufficient-evidence."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#13 (P1 evolvability requirement and knowledge source direction)",
+      "#31 (P1 evolvability criteria and evaluators)",
+      "#17 (citation and paraphrase-only licensing boundary)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 evolvability criterion derived from verified Refactoring 2nd edition section.",
+    "change_summary": "First version; approved under #31 approval record."
+  },
+  "content_hash": "sha256:1ad12c0494f342c3acc4aa76c14e38b16760278448d49ffb1b43bbac9c75f482"
+}

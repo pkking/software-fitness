@@ -79,7 +79,9 @@ class EvaluatorApprovalTests(unittest.TestCase):
         approved_manifests = []
         for path in sorted((FRAMEWORK / "evaluators").glob("*/*.json")):
             doc = load_json(path)
-            if doc.get("version") == "0.1.0":
+            if doc.get("version") == "0.1.0" and doc.get(
+                "id", ""
+            ).startswith("evaluator.code-quality."):
                 approved_manifests.append(doc)
         self.assertEqual(len(approved_manifests), 6)
         for manifest in approved_manifests:

@@ -1,0 +1,185 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.evolvability.domain-boundary",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.evolvability.domain-boundary.isolation",
+    "version": "0.1.0",
+    "content_hash": "sha256:f140e0a5e3360735b8fea431adca9e22317f13b646099a6dcaf92f72b33da9b1"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #31",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #31 and are not copies of the evaluator fixtures or held-out cases.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "ev-boundary.compliant.clean-domain",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold max_direct_infrastructure_imports_per_domain_module=0",
+      "rationale": "Declared domain modules import only stdlib and each other, staying within the boundary.",
+      "files": {
+        "src/domain/model.py": "from dataclasses import dataclass\nfrom src.domain import value\n\n@dataclass\nclass Order:\n    identifier: str\n\ndef normalize(order):\n    return value.clean(order.identifier)\n",
+        "src/domain/value.py": "def clean(text):\n    return text.strip()\n"
+      },
+      "origin": "authored fresh for #31; not taken from evaluator fixtures or held-out cases",
+      "evaluator_config": {
+        "domain_boundaries": [
+          {
+            "id": "boundary.orders",
+            "paths": [
+              "src/domain/**"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev-boundary.compliant.allowed-adapter",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; ambiguous_cases (declared anticorruption adapter is allowed)",
+      "rationale": "Domain module imports only an explicitly declared allowed adapter outside the boundary.",
+      "files": {
+        "src/domain/model.py": "from src.adapters import acl\n\ndef translate(raw):\n    return acl.to_domain(raw)\n",
+        "src/adapters/acl.py": "def to_domain(raw):\n    return str(raw)\n"
+      },
+      "origin": "authored fresh for #31; not taken from evaluator fixtures or held-out cases",
+      "evaluator_config": {
+        "domain_boundaries": [
+          {
+            "id": "boundary.orders",
+            "paths": [
+              "src/domain/**"
+            ],
+            "allowed_dependencies": [
+              "src/adapters/acl.py"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev-boundary.violating.outside-boundary",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (domain module imports outside-boundary module)",
+      "rationale": "Domain module directly imports src.infra.repo outside the declared boundary.",
+      "files": {
+        "src/domain/model.py": "from src.infra import repo\n\ndef load_order(identifier):\n    return repo.fetch(identifier)\n",
+        "src/infra/repo.py": "def fetch(identifier):\n    return identifier\n"
+      },
+      "origin": "authored fresh for #31; not taken from evaluator fixtures or held-out cases",
+      "evaluator_config": {
+        "domain_boundaries": [
+          {
+            "id": "boundary.orders",
+            "paths": [
+              "src/domain/**"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev-boundary.violating.infrastructure",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (domain module imports infrastructure module)",
+      "rationale": "Domain module directly imports the sqlite3 infrastructure module.",
+      "files": {
+        "src/domain/model.py": "import sqlite3\n\ndef load_order(identifier):\n    return sqlite3.connect(identifier)\n"
+      },
+      "origin": "authored fresh for #31; not taken from evaluator fixtures or held-out cases",
+      "evaluator_config": {
+        "domain_boundaries": [
+          {
+            "id": "boundary.orders",
+            "paths": [
+              "src/domain/**"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev-boundary.ambiguous.unresolved-boundary",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; ambiguous_cases (boundary path matches no in-scope module)",
+      "rationale": "The declared boundary matches no in-scope Python module, so boundary evidence cannot be determined.",
+      "files": {
+        "src/app.py": "def main():\n    return 1\n"
+      },
+      "origin": "authored fresh for #31; not taken from evaluator fixtures or held-out cases",
+      "evaluator_config": {
+        "domain_boundaries": [
+          {
+            "id": "boundary.orders",
+            "paths": [
+              "src/domain/**"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev-boundary.ambiguous.dynamic-import",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (dynamic import in domain module)",
+      "rationale": "A domain module uses importlib.import_module, so boundary isolation cannot be determined.",
+      "files": {
+        "src/domain/model.py": "import importlib\n\ndef load(name):\n    return importlib.import_module(name)\n"
+      },
+      "origin": "authored fresh for #31; not taken from evaluator fixtures or held-out cases",
+      "evaluator_config": {
+        "domain_boundaries": [
+          {
+            "id": "boundary.orders",
+            "paths": [
+              "src/domain/**"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev-boundary.out-of-scope.no-boundary-declared",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; ambiguous_cases (no declared boundary, no domain-complexity record)",
+      "rationale": "No domain boundary or domain-complexity record is supplied; the criterion does not infer that abstraction is justified.",
+      "files": {
+        "src/app.py": "def main():\n    return 1\n"
+      },
+      "origin": "authored fresh for #31; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "ev-boundary.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.non_applicability; reference evaluator Python-only limitation",
+      "rationale": "Non-Python source target is reported unavailable/unsupported rather than judged.",
+      "files": {
+        "src/app.js": "function main() { return 1; }\n"
+      },
+      "origin": "authored fresh for #31; not taken from evaluator fixtures or held-out cases"
+    }
+  ],
+  "content_hash": "sha256:6171b045620d6ea067a14bf3276f6e6ffbc378882c57fe2c5bbe53f7ae87cdde"
+}

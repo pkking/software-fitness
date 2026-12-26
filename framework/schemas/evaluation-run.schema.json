@@ -182,6 +182,8 @@
                 "kind": {
                   "enum": [
                     "source-location",
+                    "source-structure",
+                    "context-record",
                     "command-output",
                     "metric",
                     "test-result",

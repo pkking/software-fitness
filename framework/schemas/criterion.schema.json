@@ -59,14 +59,17 @@
         "duplication-abstraction",
         "intent",
         "manageable-complexity",
-        "context-sensitive"
+        "context-sensitive",
+        "behavior-preserving-change",
+        "modification-cost",
+        "domain-boundary"
       ],
-      "description": "Mapping to the initial directions in ticket #2."
+      "description": "Mapping to the initial directions in ticket #2 (P0) and #13 (P1 evolvability)."
     },
     "source_ref": {
       "type": "string",
       "minLength": 10,
-      "description": "Citation per #17 convention: Clean Code (1st ed.), Ch. <n> \"<chapter>\" / \"<section>\", p. <verified page>. Chapter/section titles are bibliographic identifiers only."
+      "description": "Citation per #17/#31 convention: <Work> (<edition>), Ch. <n> \"<chapter>\" / \"<section>\", p. <verified page>. Chapter/section titles are bibliographic identifiers only."
     },
     "source_claim": {
       "type": "string",
