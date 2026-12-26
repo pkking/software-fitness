@@ -1651,5 +1651,5 @@
     "Semantic criteria are approximated by deterministic P0 rubrics; agreement measures rubric-to-label behavior, not human semantic equivalence.",
     "Acceptance thresholds are project-chosen initial proposals requiring maintainer approval (change_control: approval-required); no source authority is claimed for any number."
   ],
-  "content_hash": ""
+  "content_hash": "sha256:7054fa32735417bd1158d00882f5a5e8a39d4cdf4ef2393d06d8a9defa3ed570"
 }
