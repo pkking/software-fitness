@@ -1,0 +1,380 @@
+{
+  "kind": "verification-report",
+  "schema_version": "1.0",
+  "id": "verification.p1.evolvability-improvement",
+  "version": "0.1.0",
+  "status": "completed",
+  "baseline_ref": {
+    "ref": "baseline.p0.software-fitness",
+    "version": "0.1.0",
+    "content_hash": "sha256:079d3aa5142ae039399406a8261c54ff24f9d62842e1ebbda74bddb12189b820"
+  },
+  "candidate": {
+    "branch": "candidate/p1-evolvability-improvement",
+    "revision": "88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e",
+    "revision_type": "git-commit",
+    "base_revision": "7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432",
+    "proposer": {
+      "identity": "External Proposer",
+      "role": "external-proposer"
+    },
+    "commit_subject": "candidate: external proposer — introduce evaluation runtime API boundary for high-level consumers",
+    "changed_files": [
+      "framework/runtime/baseline.py",
+      "framework/runtime/evaluation_api.py",
+      "framework/runtime/portability.py",
+      "framework/runtime/verification.py",
+      "framework/tests/test_evaluation_api.py"
+    ]
+  },
+  "evaluator_parity": {
+    "identical_to_baseline": true,
+    "evaluators": [
+      {
+        "ref": "evaluator.evolvability.behavior-preserving-change.records",
+        "version": "0.1.0",
+        "content_hash": "sha256:5f4af37e1341d993efb487b3843627ce621eeddb38146a88216d9c5f3eae13af"
+      },
+      {
+        "ref": "evaluator.evolvability.change-propagation.coupling",
+        "version": "0.1.0",
+        "content_hash": "sha256:6aeb0228e9fc0fd01eab68bfab2198c3a9eeb64371649424d2fc0f20e8f5b299"
+      },
+      {
+        "ref": "evaluator.evolvability.domain-boundary.isolation",
+        "version": "0.1.0",
+        "content_hash": "sha256:a806af85640c2160a2758f65f1bb6111f506ed58d65653f54a3b437ae0a79c36"
+      }
+    ],
+    "criteria": [
+      {
+        "ref": "criterion.evolvability.behavior-preserving-change",
+        "version": "0.1.0",
+        "content_hash": "sha256:b4e6104be4aa23fdac9ab15d9bca67b6634b382e290ea72bee2545695e7e563c"
+      },
+      {
+        "ref": "criterion.evolvability.change-propagation.coupling",
+        "version": "0.1.0",
+        "content_hash": "sha256:1ad12c0494f342c3acc4aa76c14e38b16760278448d49ffb1b43bbac9c75f482"
+      },
+      {
+        "ref": "criterion.evolvability.domain-boundary.isolation",
+        "version": "0.1.0",
+        "content_hash": "sha256:f140e0a5e3360735b8fea431adca9e22317f13b646099a6dcaf92f72b33da9b1"
+      }
+    ],
+    "comparison_method": "The three approved P1 evolvability evaluator manifests and criteria pinned by config.p1.evolvability.json are verified against their criteria, then executed with identical thresholds and identical projected scope on git-archive trees of the baseline and candidate revisions; evaluator_config records describe the declared boundary (identical for both sides) and each side's actual rehearsal change."
+  },
+  "conditions": {
+    "extraction_method": "git archive of the pinned revision into a temporary directory; the working tree is never read; evaluator target is a projected tree containing framework/** only (same projection as the six-dimension assessment); rehearsal changes are applied in disposable git clones.",
+    "environment": {
+      "target_repository": "pkking/software-fitness",
+      "baseline_revision": "7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432",
+      "pinned_revision": "88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e",
+      "revision_type": "git-commit",
+      "evaluation_scope": "Projected tree: hand-written Python source under framework/** excluding framework/tests/** and framework/evaluators/fixtures/** at the pinned revision.",
+      "python_version": "3.15.3",
+      "platform": "linux",
+      "evaluator_selection": "approved P1 evolvability evaluators v0.1.0 (3 evaluators)",
+      "evaluator_versions": "evaluator.evolvability.behavior-preserving-change.records@0.1.0; evaluator.evolvability.change-propagation.coupling@0.1.0; evaluator.evolvability.domain-boundary.isolation@0.1.0",
+      "repeat_count": "2",
+      "network": "disabled",
+      "command": "python3 docs/dimensions/measure_evolvability_improvement.py --baseline-revision 7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432 --candidate-revision 88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e",
+      "baseline_reference_note": "baseline_ref identifies the approved baseline-manifest artifact contract; this P1 comparison evaluates the current main revision 7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432 against candidate revision 88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e using the approved P1 evolvability evaluator set."
+    },
+    "budget": {
+      "wall_clock_seconds": 300.0,
+      "max_cost": null,
+      "max_tokens": null,
+      "notes": "Local stdlib-only CPU evaluation with no network, external model provider, or monetary cost."
+    },
+    "repeat_runs": 2,
+    "variability": {
+      "metric": "repeat_run_structural_signature_mismatches",
+      "observed": {
+        "min": 0.0,
+        "max": 0.0,
+        "spread": 0.0
+      },
+      "threshold_for_stability": "spread == 0: identical per-module coupling counts, boundary outcomes, and behavior-preservation outcomes across repeats",
+      "stable": true
+    }
+  },
+  "regression_checks": [
+    {
+      "id": "check.test-suite",
+      "description": "Candidate revision's own stdlib unittest suite passes unchanged",
+      "status": "passed",
+      "command": "python3 -m unittest discover -s framework/tests",
+      "observed": "exit=0; ran=209 tests;  | OK"
+    },
+    {
+      "id": "check.validator-behavior",
+      "description": "Candidate validate.py behaves identically to the baseline validator on baseline artifacts and on identical mutated invalid artifacts",
+      "status": "passed",
+      "command": "python3 framework/tools/validate.py on baseline vs candidate trees for valid artifacts and six mutated invalid-artifact cases",
+      "observed": "7 differential cases match baseline validator exit codes and error output"
+    },
+    {
+      "id": "check.content-hash-chain",
+      "description": "Candidate revision's own artifact hash chain stays consistent",
+      "status": "passed",
+      "command": "python3 framework/tools/content_hash.py check",
+      "observed": "exit=0; [OK ] approvals/policy.software-fitness.p0.json: own hash sha256:d59bcc63d9d008b61d3dab977ab5028c3b7cc9aa6929c7e838aaf554bc81aaec | chain: consistent"
+    },
+    {
+      "id": "check.evaluator-parity",
+      "description": "Comparison uses the identical approved evolvability evaluator versions, hashes, and criteria pinned by config.p1.evolvability.json",
+      "status": "passed",
+      "command": "active_evaluator_manifests() vs config.p1.evolvability.json evaluator pins",
+      "observed": "3 approved evolvability evaluator manifests match the pinned config set"
+    },
+    {
+      "id": "check.yardstick-unchanged",
+      "description": "Approved criteria, evaluator manifests/implementations, validation config/cases/reports, approvals, and held-out pins are unchanged by the candidate",
+      "status": "passed",
+      "command": "git diff --name-only 7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432 88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e filtered to approved yardstick artifact paths",
+      "observed": "no approved yardstick artifact paths changed"
+    },
+    {
+      "id": "check.mandatory-gates",
+      "description": "P0 mandatory gates remain satisfied by the candidate comparison",
+      "status": "passed",
+      "command": "mandatory-gate assertions over the six-dimension run, assessment, and yardstick diff",
+      "observed": "all baseline mandatory gates upheld: context-sensitive criterion remains not-evaluated; no aggregate score synthesized; approved criteria thresholds, evaluator versions, and held-out pins unchanged"
+    },
+    {
+      "id": "check.yardstick-guard",
+      "description": "Yardstick protection guard reports no protected-path change for the candidate revision",
+      "status": "passed",
+      "command": "python3 framework/tools/check_protection.py --base 7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432 --head 88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e --json",
+      "observed": "guard ok; no protected-path changes"
+    },
+    {
+      "id": "check.cli-output-parity",
+      "description": "fitness.py verify and fitness.py demo outputs are byte-identical between baseline and candidate revisions",
+      "status": "passed",
+      "command": "python3 framework/tools/fitness.py verify; python3 framework/tools/fitness.py demo --format text",
+      "observed": "fitness verify exit=0 and demo output identical on both revisions"
+    }
+  ],
+  "benefit": {
+    "verified": true,
+    "summary": "verified improvement; declared consumer boundary criterion.evolvability.domain-boundary.isolation failed -> passed (3 -> 0 violating modules, 7 -> 0 outside-boundary imports); criterion.evolvability.change-propagation.coupling violating modules 5 -> 3 (manifests direct dependents 6 -> 4, runner 5 -> 3; both within limit 4; pre-existing contract/evaluators.base/evaluators.common violations unchanged); criterion.evolvability.behavior-preserving-change for the rehearsed future change passed -> passed with 0 unverified changed items; rehearsal affected scope 5 -> 2 files and 6 -> 3 changed symbols (added/removed lines are similar: +23/-9 vs +21/-2; affected scope, not diff size, is the evidence)",
+    "target": {
+      "criterion_ref": "criterion.evolvability.domain-boundary.isolation",
+      "location": "framework/runtime/baseline.py, framework/runtime/portability.py, framework/runtime/verification.py",
+      "function": "boundary.evaluation-runtime-consumers",
+      "baseline_observed": "3 of 3 declared consumer modules import outside-boundary runtime modules directly: baseline.py imports manifests+runner (2), portability.py imports manifests+runner+target (3), verification.py imports manifests+runner (2); limit<=0 outside-boundary imports",
+      "candidate_observed": "0 outside-boundary imports across the 3 declared consumer modules; each imports only the declared allowed adapter framework.runtime.evaluation_api; within limit",
+      "compliant_after": true
+    },
+    "metrics": [
+      {
+        "id": "metric.domain-boundary.isolation.violating-modules",
+        "criterion_ref": "criterion.evolvability.domain-boundary.isolation",
+        "baseline": 3,
+        "candidate": 0,
+        "delta": -3,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.domain-boundary.isolation.outside-boundary-imports",
+        "criterion_ref": "criterion.evolvability.domain-boundary.isolation",
+        "baseline": 7,
+        "candidate": 0,
+        "delta": -7,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.change-propagation.coupling.violating-modules",
+        "criterion_ref": "criterion.evolvability.change-propagation.coupling",
+        "baseline": 5,
+        "candidate": 3,
+        "delta": -2,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.change-propagation.coupling.manifests-direct-dependents",
+        "criterion_ref": "criterion.evolvability.change-propagation.coupling",
+        "baseline": 6,
+        "candidate": 4,
+        "delta": -2,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.change-propagation.coupling.runner-direct-dependents",
+        "criterion_ref": "criterion.evolvability.change-propagation.coupling",
+        "baseline": 5,
+        "candidate": 3,
+        "delta": -2,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.behavior-preserving-change.unverified-changed-items",
+        "criterion_ref": "criterion.evolvability.behavior-preserving-change",
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.rehearsal.affected-files",
+        "criterion_ref": "criterion.evolvability.behavior-preserving-change",
+        "baseline": 5,
+        "candidate": 2,
+        "delta": -3,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.rehearsal.changed-symbols",
+        "criterion_ref": "criterion.evolvability.behavior-preserving-change",
+        "baseline": 6,
+        "candidate": 3,
+        "delta": -3,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.rehearsal.added-lines",
+        "criterion_ref": "criterion.evolvability.behavior-preserving-change",
+        "baseline": 23,
+        "candidate": 21,
+        "delta": -2,
+        "direction": "changed"
+      },
+      {
+        "id": "metric.rehearsal.removed-lines",
+        "criterion_ref": "criterion.evolvability.behavior-preserving-change",
+        "baseline": 9,
+        "candidate": 2,
+        "delta": -7,
+        "direction": "changed"
+      }
+    ],
+    "status_transitions": [
+      {
+        "criterion_ref": "criterion.evolvability.behavior-preserving-change",
+        "baseline_status": "passed",
+        "candidate_status": "passed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.evolvability.change-propagation.coupling",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.evolvability.domain-boundary.isolation",
+        "baseline_status": "failed",
+        "candidate_status": "passed",
+        "direction": "improved"
+      }
+    ]
+  },
+  "adverse_effects": [
+    {
+      "severity": "low",
+      "criterion_ref": "criterion.evolvability.change-propagation.coupling",
+      "description": "Adds one adapter module (framework/runtime/evaluation_api.py) and one import indirection for three consumers; the coupling benefit depends on consumers importing through the boundary rather than bypassing it.",
+      "observed": "candidate adds framework/runtime/evaluation_api.py (3 direct dependents, within limit 4); no new coupling or boundary violation was introduced"
+    }
+  ],
+  "cost": {
+    "wall_clock_seconds": {
+      "baseline": 0.2505,
+      "candidate": 0.2495
+    },
+    "changed_files": 5,
+    "added_lines": 173,
+    "removed_lines": 7,
+    "notes": "Observed local wall clock for one projected-tree evaluation of the three approved evolvability evaluators (mean of two repeats); candidate diff is one adapter module, three import rewrites, and one test module; stdlib-only CPU evaluation, no network, no monetary cost."
+  },
+  "uncertainty": {
+    "level": "medium",
+    "sources": [
+      "The declared domain boundary (boundary.evaluation-runtime-consumers) is a project design declaration supplied through evaluator_config; the domain-boundary evaluator checks isolation against it but does not judge whether the abstraction is justified.",
+      "The static coupling evaluator counts direct import dependents only; it does not capture intra-module change propagation (e.g. central dispatch functions) or runtime wiring.",
+      "The representative future change is a simulated rehearsal applied in disposable git clones of both revisions, not a production change; its affected-scope counts and behavior checks are supplemental to approved evaluator verdicts.",
+      "The behavior-preserving-change evaluator validates declared scenario and check records and does not execute tests itself; the rehearsal checks were executed separately in both modified clones.",
+      "The sample of one representative future change does not establish evolvability improvement for every future change."
+    ],
+    "mitigations": [
+      "Identical approved evaluator manifests, criteria hashes, thresholds, and projected scope were used for baseline and candidate evaluations.",
+      "Structural evaluations were repeated twice per revision with identical outcomes (variability spread 0).",
+      "Regression checks covered the candidate test suite, validator behavioral differential, hash chain, evaluator parity, yardstick immutability, mandatory gates, protection guard, and CLI output parity.",
+      "Both rehearsal clones executed the full test suite and CLI/validator checks with passing results.",
+      "Recommendation is advisory; adoption requires maintainer review and approval."
+    ]
+  },
+  "yardstick_protection": {
+    "guard_command": "python3 framework/tools/check_protection.py --base 7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432 --head 88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e --json",
+    "guard_result": "ok",
+    "yardstick_modified": false,
+    "violations": [],
+    "notes": "Candidate changes only framework/runtime/baseline.py, framework/runtime/evaluation_api.py, framework/runtime/portability.py, framework/runtime/verification.py, and framework/tests/test_evaluation_api.py; no approved criteria, evaluator manifests/implementations, validation configs/cases/reports, approvals, runs, baselines, verifications, or held-out pins changed."
+  },
+  "recommendation": {
+    "outcome": "accept",
+    "rationale": "Verified bounded improvement for the representative future change: the declared evaluation-runtime consumer boundary moves from failed to passed under the identical approved domain-boundary evaluator, two module-level coupling violations (manifests 6 -> 4, runner 5 -> 3) are resolved under the identical approved coupling evaluator, the rehearsed future manifest-verification change touches fewer files and symbols with passing behavior checks on both sides, and all regression checks passed with observable CLI/test behavior unchanged. The change is not claimed as better because of diff size: added/removed lines are similar on both sides; the benefit is the reduced affected scope and boundary isolation.",
+    "conditions": [
+      "Applies only to baseline revision 7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432 and pinned candidate revision 88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e; any new revision requires re-verification.",
+      "Adoption remains under maintainer control; the verification actor does not merge candidate branches.",
+      "The boundary declaration boundary.evaluation-runtime-consumers is a project design decision; the evaluator verifies isolation against the declaration and does not judge whether the abstraction is justified (justification recorded in docs/dimensions/evolvability-improvement.md).",
+      "criterion.evolvability.change-propagation.coupling remains failed overall because pre-existing evaluator-core violations (contract 19, evaluators/base 17, evaluators/common 18) are unchanged; only the manifests and runner module violations are resolved.",
+      "The rehearsed future change is a simulated change in disposable checkouts; affected-scope counts and executed checks are supplemental evidence to approved evaluator verdicts.",
+      "The adapter uses only static re-exports and wrapper functions; a future change introducing dynamic discovery/importlib would make the static coupling evaluator report not-evaluated and requires separate review."
+    ],
+    "adoption_requires": [
+      "Maintainer review and a non-author approval record pinning the new content hashes before merge; the candidate changes framework/runtime/** and adds framework/tests/test_evaluation_api.py, and modifies no approved yardstick artifact.",
+      "Re-run the P1 six-dimension assessment or baseline after adoption to refresh pinned revisions and confirm no cross-dimensional regression.",
+      "Keep the candidate branch unmerged until maintainer approval; this report is advisory."
+    ],
+    "maintainer_control": true
+  },
+  "evidence": [
+    {
+      "kind": "baseline-manifest",
+      "ref": "baseline.p0.software-fitness",
+      "version": "0.1.0",
+      "content_hash": "sha256:079d3aa5142ae039399406a8261c54ff24f9d62842e1ebbda74bddb12189b820",
+      "note": "approved baseline-manifest artifact contract; this P1 comparison evaluates the current main revision against the candidate revision with the approved evolvability evaluator set"
+    },
+    {
+      "kind": "validation-config",
+      "ref": "validation.config.p1-evolvability",
+      "version": "0.1.0",
+      "content_hash": "sha256:a7b70881ed474983ee84f59f62f4904b480506481c62f1d5babd96c742ffb58e",
+      "note": "pins the approved P1 evolvability evaluators, criteria, and thresholds used unchanged on both revisions"
+    },
+    {
+      "kind": "validation-report",
+      "ref": "report.p1.evolvability",
+      "version": "0.1.0",
+      "content_hash": "sha256:44982cfbcf3065e0dd4b8522fea573d129d2d13b97c48a29fefc14dadf76b59e",
+      "note": "passing public and held-out validation evidence for the three approved evolvability evaluators"
+    },
+    {
+      "kind": "evaluator-manifest",
+      "ref": "evaluator.evolvability.behavior-preserving-change.records",
+      "version": "0.1.0",
+      "content_hash": "sha256:5f4af37e1341d993efb487b3843627ce621eeddb38146a88216d9c5f3eae13af",
+      "note": "approved evaluator manifest applied identically to baseline and candidate trees"
+    },
+    {
+      "kind": "evaluator-manifest",
+      "ref": "evaluator.evolvability.change-propagation.coupling",
+      "version": "0.1.0",
+      "content_hash": "sha256:6aeb0228e9fc0fd01eab68bfab2198c3a9eeb64371649424d2fc0f20e8f5b299",
+      "note": "approved evaluator manifest applied identically to baseline and candidate trees"
+    },
+    {
+      "kind": "evaluator-manifest",
+      "ref": "evaluator.evolvability.domain-boundary.isolation",
+      "version": "0.1.0",
+      "content_hash": "sha256:a806af85640c2160a2758f65f1bb6111f506ed58d65653f54a3b437ae0a79c36",
+      "note": "approved evaluator manifest applied identically to baseline and candidate trees"
+    }
+  ],
+  "content_hash": "sha256:d6b401746532a44ef8992816f5df6247b4fa7529ac3566d02f21b2c8001bd4e3"
+}

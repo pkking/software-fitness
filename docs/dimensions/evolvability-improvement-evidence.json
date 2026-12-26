@@ -1,0 +1,498 @@
+{
+  "kind": "evolvability-improvement-evidence",
+  "schema_version": "1.0",
+  "ticket": "#38",
+  "requirement": "#13 (acceptance bullet 4)",
+  "baseline_revision": "7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432",
+  "candidate_branch": "candidate/p1-evolvability-improvement",
+  "candidate_revision": "88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e",
+  "evaluators": [
+    "evaluator.evolvability.behavior-preserving-change.records",
+    "evaluator.evolvability.change-propagation.coupling",
+    "evaluator.evolvability.domain-boundary.isolation"
+  ],
+  "conditions": {
+    "evaluator_set": "approved P1 evolvability evaluators v0.1.0 (config.p1.evolvability.json)",
+    "thresholds": {
+      "min_behavior_checks_per_change": 1,
+      "max_unverified_changed_symbols": 0,
+      "max_direct_dependents_per_module": 4,
+      "max_direct_infrastructure_imports_per_domain_module": 0
+    },
+    "projection": "framework/** copied from a git archive of the pinned revision; tests/fixtures excluded by TargetTree; docs scripts excluded",
+    "boundary_declaration": [
+      {
+        "id": "boundary.evaluation-runtime-consumers",
+        "paths": [
+          "framework/runtime/baseline.py",
+          "framework/runtime/portability.py",
+          "framework/runtime/verification.py"
+        ],
+        "allowed_dependencies": [
+          "framework.runtime.evaluation_api"
+        ]
+      }
+    ],
+    "change_scenario_configuration": "identical evaluators, thresholds, and projected scope; the evaluator_config change-scenario records describe each side's actual rehearsal change",
+    "network": "disabled"
+  },
+  "structural": {
+    "baseline": {
+      "revision": "7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432",
+      "coupling": {
+        "criterion": "criterion.evolvability.change-propagation.coupling",
+        "outcome": "failed",
+        "module_count": 37,
+        "direct_dependents": {
+          "framework/runtime/__init__.py": 0,
+          "framework/runtime/baseline.py": 3,
+          "framework/runtime/contract.py": 19,
+          "framework/runtime/evaluators/__init__.py": 1,
+          "framework/runtime/evaluators/architecture_fitness.py": 1,
+          "framework/runtime/evaluators/base.py": 17,
+          "framework/runtime/evaluators/boy_scout.py": 1,
+          "framework/runtime/evaluators/classes_cohesion.py": 1,
+          "framework/runtime/evaluators/cli_analysis.py": 1,
+          "framework/runtime/evaluators/common.py": 18,
+          "framework/runtime/evaluators/context_sensitive.py": 1,
+          "framework/runtime/evaluators/do_one_thing.py": 1,
+          "framework/runtime/evaluators/duplication.py": 1,
+          "framework/runtime/evaluators/error_handling.py": 1,
+          "framework/runtime/evaluators/evolvability.py": 1,
+          "framework/runtime/evaluators/explain_in_code.py": 1,
+          "framework/runtime/evaluators/feedback_effectiveness.py": 1,
+          "framework/runtime/evaluators/naming.py": 1,
+          "framework/runtime/evaluators/overfitted_candidate.py": 1,
+          "framework/runtime/evaluators/performance.py": 1,
+          "framework/runtime/evaluators/qa_common.py": 3,
+          "framework/runtime/evaluators/regression_prevention.py": 1,
+          "framework/runtime/evaluators/risk_based_testing.py": 1,
+          "framework/runtime/evaluators/small_functions.py": 1,
+          "framework/runtime/evaluators/usability.py": 1,
+          "framework/runtime/manifests.py": 6,
+          "framework/runtime/portability.py": 1,
+          "framework/runtime/runner.py": 5,
+          "framework/runtime/target.py": 3,
+          "framework/runtime/verification.py": 1,
+          "framework/tools/check_protection.py": 0,
+          "framework/tools/content_hash.py": 0,
+          "framework/tools/fitness.py": 0,
+          "framework/tools/portable.py": 0,
+          "framework/tools/validate.py": 0,
+          "framework/tools/validate_evaluators.py": 0,
+          "framework/tools/verify_candidate.py": 0
+        },
+        "violations": [
+          {
+            "module": "framework.runtime.contract",
+            "path": "framework/runtime/contract.py",
+            "direct_dependents": 19
+          },
+          {
+            "module": "framework.runtime.evaluators.base",
+            "path": "framework/runtime/evaluators/base.py",
+            "direct_dependents": 17
+          },
+          {
+            "module": "framework.runtime.evaluators.common",
+            "path": "framework/runtime/evaluators/common.py",
+            "direct_dependents": 18
+          },
+          {
+            "module": "framework.runtime.manifests",
+            "path": "framework/runtime/manifests.py",
+            "direct_dependents": 6
+          },
+          {
+            "module": "framework.runtime.runner",
+            "path": "framework/runtime/runner.py",
+            "direct_dependents": 5
+          }
+        ],
+        "violating_module_count": 5
+      },
+      "boundary": {
+        "criterion": "criterion.evolvability.domain-boundary.isolation",
+        "outcome": "failed",
+        "boundary_id": "boundary.evaluation-runtime-consumers",
+        "modules": [
+          {
+            "module": "framework.runtime.baseline",
+            "path": "framework/runtime/baseline.py",
+            "outside_boundary_imports": [
+              "framework.runtime.manifests (framework/runtime/manifests.py)",
+              "framework.runtime.runner (framework/runtime/runner.py)"
+            ],
+            "infrastructure_imports": [],
+            "allowed_adapter_imports": [],
+            "within_limit": false
+          },
+          {
+            "module": "framework.runtime.portability",
+            "path": "framework/runtime/portability.py",
+            "outside_boundary_imports": [
+              "framework.runtime.manifests (framework/runtime/manifests.py)",
+              "framework.runtime.runner (framework/runtime/runner.py)",
+              "framework.runtime.target (framework/runtime/target.py)"
+            ],
+            "infrastructure_imports": [],
+            "allowed_adapter_imports": [],
+            "within_limit": false
+          },
+          {
+            "module": "framework.runtime.verification",
+            "path": "framework/runtime/verification.py",
+            "outside_boundary_imports": [
+              "framework.runtime.manifests (framework/runtime/manifests.py)",
+              "framework.runtime.runner (framework/runtime/runner.py)"
+            ],
+            "infrastructure_imports": [],
+            "allowed_adapter_imports": [],
+            "within_limit": false
+          }
+        ],
+        "violations": [
+          "framework/runtime/baseline.py",
+          "framework/runtime/portability.py",
+          "framework/runtime/verification.py"
+        ],
+        "violating_module_count": 3
+      },
+      "behavior_without_records": {
+        "criterion": "criterion.evolvability.behavior-preserving-change",
+        "outcome": "not-evaluated"
+      }
+    },
+    "candidate": {
+      "revision": "88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e",
+      "coupling": {
+        "criterion": "criterion.evolvability.change-propagation.coupling",
+        "outcome": "failed",
+        "module_count": 38,
+        "direct_dependents": {
+          "framework/runtime/__init__.py": 0,
+          "framework/runtime/baseline.py": 3,
+          "framework/runtime/contract.py": 19,
+          "framework/runtime/evaluation_api.py": 3,
+          "framework/runtime/evaluators/__init__.py": 1,
+          "framework/runtime/evaluators/architecture_fitness.py": 1,
+          "framework/runtime/evaluators/base.py": 17,
+          "framework/runtime/evaluators/boy_scout.py": 1,
+          "framework/runtime/evaluators/classes_cohesion.py": 1,
+          "framework/runtime/evaluators/cli_analysis.py": 1,
+          "framework/runtime/evaluators/common.py": 18,
+          "framework/runtime/evaluators/context_sensitive.py": 1,
+          "framework/runtime/evaluators/do_one_thing.py": 1,
+          "framework/runtime/evaluators/duplication.py": 1,
+          "framework/runtime/evaluators/error_handling.py": 1,
+          "framework/runtime/evaluators/evolvability.py": 1,
+          "framework/runtime/evaluators/explain_in_code.py": 1,
+          "framework/runtime/evaluators/feedback_effectiveness.py": 1,
+          "framework/runtime/evaluators/naming.py": 1,
+          "framework/runtime/evaluators/overfitted_candidate.py": 1,
+          "framework/runtime/evaluators/performance.py": 1,
+          "framework/runtime/evaluators/qa_common.py": 3,
+          "framework/runtime/evaluators/regression_prevention.py": 1,
+          "framework/runtime/evaluators/risk_based_testing.py": 1,
+          "framework/runtime/evaluators/small_functions.py": 1,
+          "framework/runtime/evaluators/usability.py": 1,
+          "framework/runtime/manifests.py": 4,
+          "framework/runtime/portability.py": 1,
+          "framework/runtime/runner.py": 3,
+          "framework/runtime/target.py": 3,
+          "framework/runtime/verification.py": 1,
+          "framework/tools/check_protection.py": 0,
+          "framework/tools/content_hash.py": 0,
+          "framework/tools/fitness.py": 0,
+          "framework/tools/portable.py": 0,
+          "framework/tools/validate.py": 0,
+          "framework/tools/validate_evaluators.py": 0,
+          "framework/tools/verify_candidate.py": 0
+        },
+        "violations": [
+          {
+            "module": "framework.runtime.contract",
+            "path": "framework/runtime/contract.py",
+            "direct_dependents": 19
+          },
+          {
+            "module": "framework.runtime.evaluators.base",
+            "path": "framework/runtime/evaluators/base.py",
+            "direct_dependents": 17
+          },
+          {
+            "module": "framework.runtime.evaluators.common",
+            "path": "framework/runtime/evaluators/common.py",
+            "direct_dependents": 18
+          }
+        ],
+        "violating_module_count": 3
+      },
+      "boundary": {
+        "criterion": "criterion.evolvability.domain-boundary.isolation",
+        "outcome": "passed",
+        "boundary_id": "boundary.evaluation-runtime-consumers",
+        "modules": [
+          {
+            "module": "framework.runtime.baseline",
+            "path": "framework/runtime/baseline.py",
+            "outside_boundary_imports": [],
+            "infrastructure_imports": [],
+            "allowed_adapter_imports": [
+              "framework.runtime.evaluation_api (framework/runtime/evaluation_api.py)"
+            ],
+            "within_limit": true
+          },
+          {
+            "module": "framework.runtime.portability",
+            "path": "framework/runtime/portability.py",
+            "outside_boundary_imports": [],
+            "infrastructure_imports": [],
+            "allowed_adapter_imports": [
+              "framework.runtime.evaluation_api (framework/runtime/evaluation_api.py)"
+            ],
+            "within_limit": true
+          },
+          {
+            "module": "framework.runtime.verification",
+            "path": "framework/runtime/verification.py",
+            "outside_boundary_imports": [],
+            "infrastructure_imports": [],
+            "allowed_adapter_imports": [
+              "framework.runtime.evaluation_api (framework/runtime/evaluation_api.py)"
+            ],
+            "within_limit": true
+          }
+        ],
+        "violations": [],
+        "violating_module_count": 0
+      },
+      "behavior_without_records": {
+        "criterion": "criterion.evolvability.behavior-preserving-change",
+        "outcome": "not-evaluated"
+      }
+    }
+  },
+  "rehearsal": {
+    "scenario": {
+      "id": "change.future-manifest-verification-api",
+      "intent": "Add strict manifest verification (verify_manifest_strict) that also requires a resolvable validation evidence record, and adopt it at every in-scope runtime call site."
+    },
+    "baseline": {
+      "side": "baseline",
+      "revision": "7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432",
+      "changed_files": [
+        "framework/runtime/baseline.py",
+        "framework/runtime/manifests.py",
+        "framework/runtime/portability.py",
+        "framework/runtime/runner.py",
+        "framework/runtime/verification.py"
+      ],
+      "changed_symbols": [
+        "framework/runtime/manifests.py::verify_manifest_strict",
+        "framework/runtime/manifests.py::verify_all",
+        "framework/runtime/runner.py::_run_manifest",
+        "framework/runtime/baseline.py::build_baseline",
+        "framework/runtime/portability.py::load_approved_configuration",
+        "framework/runtime/verification.py::baseline_evaluator_manifests"
+      ],
+      "added_lines": 23,
+      "removed_lines": 9,
+      "checks": [
+        {
+          "id": "check.rehearsal.baseline.test-suite",
+          "kind": "unit-tests",
+          "status": "passed",
+          "command": "python3 -m unittest discover -s framework/tests",
+          "observed": "exit=0; ran=206 tests",
+          "covers": [
+            "framework/runtime/manifests.py::verify_manifest_strict",
+            "framework/runtime/manifests.py::verify_all",
+            "framework/runtime/runner.py::_run_manifest",
+            "framework/runtime/baseline.py::build_baseline",
+            "framework/runtime/portability.py::load_approved_configuration",
+            "framework/runtime/verification.py::baseline_evaluator_manifests"
+          ]
+        },
+        {
+          "id": "check.rehearsal.baseline.fitness-verify",
+          "kind": "cli-differential",
+          "status": "passed",
+          "command": "python3 framework/tools/fitness.py verify",
+          "observed": "exit=0; All 27 evaluator manifest(s) verified against approved criteria.",
+          "covers": [
+            "framework/runtime/manifests.py::verify_manifest_strict",
+            "framework/runtime/manifests.py::verify_all",
+            "framework/runtime/runner.py::_run_manifest",
+            "framework/runtime/baseline.py::build_baseline",
+            "framework/runtime/portability.py::load_approved_configuration",
+            "framework/runtime/verification.py::baseline_evaluator_manifests"
+          ]
+        },
+        {
+          "id": "check.rehearsal.baseline.validate-artifacts",
+          "kind": "artifact-validation",
+          "status": "passed",
+          "command": "python3 framework/tools/validate.py",
+          "observed": "exit=0; All framework JSON artifacts valid; hash chain consistent.",
+          "covers": [
+            "framework/runtime/manifests.py::verify_manifest_strict",
+            "framework/runtime/manifests.py::verify_all",
+            "framework/runtime/runner.py::_run_manifest",
+            "framework/runtime/baseline.py::build_baseline",
+            "framework/runtime/portability.py::load_approved_configuration",
+            "framework/runtime/verification.py::baseline_evaluator_manifests"
+          ]
+        }
+      ]
+    },
+    "candidate": {
+      "side": "candidate",
+      "revision": "88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e",
+      "changed_files": [
+        "framework/runtime/evaluation_api.py",
+        "framework/runtime/manifests.py"
+      ],
+      "changed_symbols": [
+        "framework/runtime/manifests.py::verify_manifest_strict",
+        "framework/runtime/manifests.py::verify_all",
+        "framework/runtime/evaluation_api.py::verify_manifest"
+      ],
+      "added_lines": 21,
+      "removed_lines": 2,
+      "checks": [
+        {
+          "id": "check.rehearsal.candidate.test-suite",
+          "kind": "unit-tests",
+          "status": "passed",
+          "command": "python3 -m unittest discover -s framework/tests",
+          "observed": "exit=0; ran=209 tests",
+          "covers": [
+            "framework/runtime/manifests.py::verify_manifest_strict",
+            "framework/runtime/manifests.py::verify_all",
+            "framework/runtime/evaluation_api.py::verify_manifest"
+          ]
+        },
+        {
+          "id": "check.rehearsal.candidate.fitness-verify",
+          "kind": "cli-differential",
+          "status": "passed",
+          "command": "python3 framework/tools/fitness.py verify",
+          "observed": "exit=0; All 27 evaluator manifest(s) verified against approved criteria.",
+          "covers": [
+            "framework/runtime/manifests.py::verify_manifest_strict",
+            "framework/runtime/manifests.py::verify_all",
+            "framework/runtime/evaluation_api.py::verify_manifest"
+          ]
+        },
+        {
+          "id": "check.rehearsal.candidate.validate-artifacts",
+          "kind": "artifact-validation",
+          "status": "passed",
+          "command": "python3 framework/tools/validate.py",
+          "observed": "exit=0; All framework JSON artifacts valid; hash chain consistent.",
+          "covers": [
+            "framework/runtime/manifests.py::verify_manifest_strict",
+            "framework/runtime/manifests.py::verify_all",
+            "framework/runtime/evaluation_api.py::verify_manifest"
+          ]
+        }
+      ]
+    }
+  },
+  "behavior_preservation": {
+    "baseline": {
+      "criterion": "criterion.evolvability.behavior-preserving-change",
+      "outcome": "passed",
+      "notes": null,
+      "evidence": [
+        "scenario `change.future-manifest-verification-api` check `check.rehearsal.baseline.test-suite` kind=unit-tests status=passed covers=['framework/runtime/baseline.py::build_baseline', 'framework/runtime/manifests.py::verify_all', 'framework/runtime/manifests.py::verify_manifest_strict', 'framework/runtime/portability.py::load_approved_configuration', 'framework/runtime/runner.py::_run_manifest', 'framework/runtime/verification.py::baseline_evaluator_manifests']",
+        "scenario `change.future-manifest-verification-api` check `check.rehearsal.baseline.fitness-verify` kind=cli-differential status=passed covers=['framework/runtime/baseline.py::build_baseline', 'framework/runtime/manifests.py::verify_all', 'framework/runtime/manifests.py::verify_manifest_strict', 'framework/runtime/portability.py::load_approved_configuration', 'framework/runtime/runner.py::_run_manifest', 'framework/runtime/verification.py::baseline_evaluator_manifests']",
+        "scenario `change.future-manifest-verification-api` check `check.rehearsal.baseline.validate-artifacts` kind=artifact-validation status=passed covers=['framework/runtime/baseline.py::build_baseline', 'framework/runtime/manifests.py::verify_all', 'framework/runtime/manifests.py::verify_manifest_strict', 'framework/runtime/portability.py::load_approved_configuration', 'framework/runtime/runner.py::_run_manifest', 'framework/runtime/verification.py::baseline_evaluator_manifests']"
+      ]
+    },
+    "candidate": {
+      "criterion": "criterion.evolvability.behavior-preserving-change",
+      "outcome": "passed",
+      "notes": null,
+      "evidence": [
+        "scenario `change.future-manifest-verification-api` check `check.rehearsal.candidate.test-suite` kind=unit-tests status=passed covers=['framework/runtime/evaluation_api.py::verify_manifest', 'framework/runtime/manifests.py::verify_all', 'framework/runtime/manifests.py::verify_manifest_strict']",
+        "scenario `change.future-manifest-verification-api` check `check.rehearsal.candidate.fitness-verify` kind=cli-differential status=passed covers=['framework/runtime/evaluation_api.py::verify_manifest', 'framework/runtime/manifests.py::verify_all', 'framework/runtime/manifests.py::verify_manifest_strict']",
+        "scenario `change.future-manifest-verification-api` check `check.rehearsal.candidate.validate-artifacts` kind=artifact-validation status=passed covers=['framework/runtime/evaluation_api.py::verify_manifest', 'framework/runtime/manifests.py::verify_all', 'framework/runtime/manifests.py::verify_manifest_strict']"
+      ]
+    }
+  },
+  "repeatability": {
+    "repeats": 2,
+    "metric": "repeat_run_structural_signature_mismatches",
+    "observed": {
+      "min": 0.0,
+      "max": 0.0,
+      "spread": 0.0
+    },
+    "threshold_for_stability": "spread == 0: identical per-module coupling counts, boundary outcomes, and behavior-preservation outcomes across repeats",
+    "stable": true,
+    "wall_clock_seconds": {
+      "baseline": 0.2505,
+      "candidate": 0.2495
+    }
+  },
+  "regression_checks": [
+    {
+      "id": "check.test-suite",
+      "description": "Candidate revision's own stdlib unittest suite passes unchanged",
+      "status": "passed",
+      "command": "python3 -m unittest discover -s framework/tests",
+      "observed": "exit=0; ran=209 tests;  | OK"
+    },
+    {
+      "id": "check.validator-behavior",
+      "description": "Candidate validate.py behaves identically to the baseline validator on baseline artifacts and on identical mutated invalid artifacts",
+      "status": "passed",
+      "command": "python3 framework/tools/validate.py on baseline vs candidate trees for valid artifacts and six mutated invalid-artifact cases",
+      "observed": "7 differential cases match baseline validator exit codes and error output"
+    },
+    {
+      "id": "check.content-hash-chain",
+      "description": "Candidate revision's own artifact hash chain stays consistent",
+      "status": "passed",
+      "command": "python3 framework/tools/content_hash.py check",
+      "observed": "exit=0; [OK ] approvals/policy.software-fitness.p0.json: own hash sha256:d59bcc63d9d008b61d3dab977ab5028c3b7cc9aa6929c7e838aaf554bc81aaec | chain: consistent"
+    },
+    {
+      "id": "check.evaluator-parity",
+      "description": "Comparison uses the identical approved evolvability evaluator versions, hashes, and criteria pinned by config.p1.evolvability.json",
+      "status": "passed",
+      "command": "active_evaluator_manifests() vs config.p1.evolvability.json evaluator pins",
+      "observed": "3 approved evolvability evaluator manifests match the pinned config set"
+    },
+    {
+      "id": "check.yardstick-unchanged",
+      "description": "Approved criteria, evaluator manifests/implementations, validation config/cases/reports, approvals, and held-out pins are unchanged by the candidate",
+      "status": "passed",
+      "command": "git diff --name-only 7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432 88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e filtered to approved yardstick artifact paths",
+      "observed": "no approved yardstick artifact paths changed"
+    },
+    {
+      "id": "check.mandatory-gates",
+      "description": "P0 mandatory gates remain satisfied by the candidate comparison",
+      "status": "passed",
+      "command": "mandatory-gate assertions over the six-dimension run, assessment, and yardstick diff",
+      "observed": "all baseline mandatory gates upheld: context-sensitive criterion remains not-evaluated; no aggregate score synthesized; approved criteria thresholds, evaluator versions, and held-out pins unchanged"
+    },
+    {
+      "id": "check.yardstick-guard",
+      "description": "Yardstick protection guard reports no protected-path change for the candidate revision",
+      "status": "passed",
+      "command": "python3 framework/tools/check_protection.py --base 7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432 --head 88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e --json",
+      "observed": "guard ok; no protected-path changes"
+    },
+    {
+      "id": "check.cli-output-parity",
+      "description": "fitness.py verify and fitness.py demo outputs are byte-identical between baseline and candidate revisions",
+      "status": "passed",
+      "command": "python3 framework/tools/fitness.py verify; python3 framework/tools/fitness.py demo --format text",
+      "observed": "fitness verify exit=0 and demo output identical on both revisions"
+    }
+  ]
+}
