@@ -37,12 +37,14 @@ framework/
 ├── runs/<id>/<version>.json         evaluation runs and findings (#23 baseline)
 ├── baselines/<id>/<version>.json    baseline manifests (#23 baseline)
 ├── verifications/<id>/<version>.json  candidate verification reports (#24)
+├── portability/<id>/<version>.json  portable consumption comparison report (#25)
 ├── approvals/<id>/<version>.json    approval records
 │   └── policy.software-fitness.p0.json   protection-policy sketch
 └── tools/
     ├── content_hash.py        canonical-JSON SHA-256 stamp/check + hash chain
     ├── validate.py            stdlib structural + schema-subset validator
     ├── fitness.py             reference evaluator runtime CLI (list/verify/run/demo/baseline)
+    ├── portable.py            #25 portable JSON-in/JSON-out consumption CLI (discover/evaluate/retrieve/request)
     ├── verify_candidate.py    #24 candidate verification CLI (compare/regression/report)
     └── validate_evaluators.py #21 validation harness (public + held-out metrics/report)
 ```
@@ -131,6 +133,16 @@ same canonical hash chain (`content_hash.py`).
   (reject, guard rejected unauthorized threshold lowering + self-approval).
   Candidate branches stay unmerged; adoption remains under maintainer control.
   See `docs/verification/p0-verification.md`.
+- **Portable consumption (#25):** `tools/portable.py` /
+  `runtime/portability.py` provide a JSON-in/JSON-out contract
+  (`software-fitness-portability/1.0`) for `discover`, `evaluate`, `retrieve`,
+  and `request` actions with explicit structured errors and provenance.
+  `docs/portability/` documents a local developer workflow and an external
+  agent/CI workflow (`docs/portability/external-agent-demo.sh`,
+  `.github/workflows/fitness-evaluate.yml`). Both evaluate pinned revision
+  `f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4` with
+  `baseline.p0.software-fitness@0.1.0`; comparability and error-case evidence
+  are recorded in `portability/portability-report.p0/0.1.0.json`.
 - **Validation (#21):** public labeled cases live under `validation/cases/`
   (52 cases); held-out cases live only on branch `heldout/p0-v1` (24 cases) and
   are verified against the manifest hash pinned in `validation/config.p0.json`

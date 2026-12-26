@@ -1,0 +1,547 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/framework/schemas/portability-report.schema.json",
+  "title": "portability report",
+  "description": "P0 portable consumption evidence (#25): compares a developer workflow and an external agent/CI workflow consuming the same approved evaluation capability for the same pinned revision and approved configuration, and records structured error-case demonstrations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "version",
+    "status",
+    "ticket",
+    "contract",
+    "subject",
+    "approved_configuration",
+    "callers",
+    "comparability",
+    "error_cases",
+    "reproduction",
+    "limitations",
+    "content_hash"
+  ],
+  "properties": {
+    "kind": {
+      "const": "portability-report"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^portability-report\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "failed"
+      ]
+    },
+    "ticket": {
+      "type": "string"
+    },
+    "contract": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "revision_type"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "revision_type": {
+          "enum": [
+            "git-commit",
+            "tree-hash"
+          ]
+        }
+      }
+    },
+    "approved_configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline",
+        "evaluators",
+        "criteria",
+        "exception_config"
+      ],
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/artifact_ref"
+        },
+        "evaluators": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        },
+        "exception_config": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "content_hash"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "content_hash": {
+              "$ref": "#/$defs/hash"
+            }
+          }
+        }
+      }
+    },
+    "callers": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "runtime",
+          "credentials_owner",
+          "entrypoint",
+          "command",
+          "discovery",
+          "evaluation",
+          "retrieval"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "developer-workflow",
+              "external-ci",
+              "external-agent"
+            ]
+          },
+          "runtime": {
+            "type": "string"
+          },
+          "credentials_owner": {
+            "type": "string"
+          },
+          "entrypoint": {
+            "type": "string"
+          },
+          "command": {
+            "type": "string"
+          },
+          "discovery": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "criteria_count",
+              "evaluator_count",
+              "discovery_digest",
+              "baseline"
+            ],
+            "properties": {
+              "criteria_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "evaluator_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "discovery_digest": {
+                "$ref": "#/$defs/hash"
+              },
+              "baseline": {
+                "$ref": "#/$defs/artifact_ref"
+              }
+            }
+          },
+          "evaluation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "revision",
+              "findings_signature_hash",
+              "statuses",
+              "evaluator_set",
+              "criteria",
+              "evidence_count"
+            ],
+            "properties": {
+              "revision": {
+                "type": "string"
+              },
+              "findings_signature_hash": {
+                "$ref": "#/$defs/hash"
+              },
+              "statuses": {
+                "type": "object"
+              },
+              "evaluator_set": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/artifact_ref"
+                }
+              },
+              "criteria": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/artifact_ref"
+                }
+              },
+              "evidence_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "retrieval": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "contract",
+              "provenance_complete",
+              "results_count",
+              "findings_signature_hash",
+              "evidence_count"
+            ],
+            "properties": {
+              "contract": {
+                "type": "string"
+              },
+              "provenance_complete": {
+                "type": "boolean"
+              },
+              "results_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "findings_signature_hash": {
+                "$ref": "#/$defs/hash"
+              },
+              "evidence_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparable",
+        "checks",
+        "findings_signature",
+        "findings_signature_hash",
+        "statuses",
+        "evaluator_set",
+        "criteria",
+        "evidence_count"
+      ],
+      "properties": {
+        "comparable": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "passed",
+              "detail"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "findings_signature": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "criterion",
+              "evaluator",
+              "status",
+              "evidence_count",
+              "evidence_digest"
+            ],
+            "properties": {
+              "criterion": {
+                "$ref": "#/$defs/artifact_ref"
+              },
+              "evaluator": {
+                "$ref": "#/$defs/artifact_ref"
+              },
+              "status": {
+                "enum": [
+                  "passed",
+                  "failed",
+                  "not-applicable",
+                  "not-evaluated",
+                  "unavailable"
+                ]
+              },
+              "evidence_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "evidence_digest": {
+                "$ref": "#/$defs/hash"
+              }
+            }
+          }
+        },
+        "findings_signature_hash": {
+          "$ref": "#/$defs/hash"
+        },
+        "statuses": {
+          "type": "object"
+        },
+        "evaluator_set": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        },
+        "evidence_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "error_cases": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "code",
+          "command",
+          "expected_exit_code",
+          "observed_exit_code",
+          "nonzero_exit",
+          "structured_json",
+          "message",
+          "error_payload"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "scope",
+              "missing-evidence",
+              "access-denied",
+              "execution-failure"
+            ]
+          },
+          "code": {
+            "enum": [
+              "SCOPE_ERROR",
+              "MISSING_EVIDENCE",
+              "ACCESS_DENIED",
+              "EXECUTION_FAILURE"
+            ]
+          },
+          "command": {
+            "type": "string"
+          },
+          "expected_exit_code": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "observed_exit_code": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "nonzero_exit": {
+            "type": "boolean"
+          },
+          "structured_json": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "error_payload": {
+            "type": "object",
+            "required": [
+              "contract",
+              "action",
+              "ok",
+              "error"
+            ],
+            "properties": {
+              "contract": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "ok": {
+                "const": false
+              },
+              "error": {
+                "type": "object",
+                "required": [
+                  "category",
+                  "code",
+                  "message",
+                  "exit_code"
+                ],
+                "properties": {
+                  "category": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "exit_code": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reproduction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "developer_workflow",
+        "external_agent_workflow",
+        "ci_workflow",
+        "report_generation"
+      ],
+      "properties": {
+        "developer_workflow": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_agent_workflow": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "ci_workflow": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "report_generation": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "content_hash": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "version",
+        "content_hash"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    }
+  }
+}

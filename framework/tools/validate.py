@@ -40,6 +40,7 @@ KIND_TO_SCHEMA = {
     "validation-report": "validation-report.schema.json",
     "verification-report": "verification-report.schema.json",
     "heldout-manifest": "heldout-manifest.schema.json",
+    "portability-report": "portability-report.schema.json",
 }
 
 
@@ -441,12 +442,84 @@ def _check_validation_report_rules(rel, _path, doc, errors):
     )
 
 
+PORTABILITY_ERROR_CATEGORIES = {
+    "scope": "SCOPE_ERROR",
+    "missing-evidence": "MISSING_EVIDENCE",
+    "access-denied": "ACCESS_DENIED",
+    "execution-failure": "EXECUTION_FAILURE",
+}
+
+
+def _check_portability_comparability(rel, doc, errors):
+    comparability = doc.get("comparability", {})
+    if comparability.get("comparable") is not True:
+        errors.append(f"{rel}: portability comparability.comparable must be true")
+    checks = comparability.get("checks") or []
+    if not checks or not all(check.get("passed") is True for check in checks):
+        errors.append(f"{rel}: every portability comparability check must pass")
+
+
+def _check_portability_error_cases(rel, doc, errors):
+    cases = doc.get("error_cases") or []
+    seen = {}
+    for case in cases:
+        category = case.get("category")
+        seen[category] = case
+        if case.get("code") != PORTABILITY_ERROR_CATEGORIES.get(category):
+            errors.append(
+                f"{rel}: error case {case.get('id')} code does not match category {category!r}"
+            )
+        if case.get("nonzero_exit") is not True or case.get("observed_exit_code", 0) <= 0:
+            errors.append(
+                f"{rel}: error case {case.get('id')} must demonstrate a non-zero exit code"
+            )
+        if case.get("structured_json") is not True:
+            errors.append(
+                f"{rel}: error case {case.get('id')} must demonstrate a structured JSON payload"
+            )
+        payload = case.get("error_payload") or {}
+        if payload.get("ok") is not False:
+            errors.append(
+                f"{rel}: error case {case.get('id')} payload must set ok=false"
+            )
+        if (payload.get("error") or {}).get("code") != case.get("code"):
+            errors.append(
+                f"{rel}: error case {case.get('id')} payload code mismatch"
+            )
+    missing = sorted(set(PORTABILITY_ERROR_CATEGORIES) - set(seen))
+    if missing:
+        errors.append(f"{rel}: missing required portability error cases {missing}")
+
+
+def _check_portability_callers(rel, doc, errors):
+    callers = doc.get("callers") or []
+    kinds = {caller.get("kind") for caller in callers}
+    if "developer-workflow" not in kinds:
+        errors.append(f"{rel}: missing developer-workflow caller")
+    if not (kinds & {"external-agent", "external-ci"}):
+        errors.append(f"{rel}: missing external agent/CI caller")
+
+
+def _check_portability_report_rules(rel, _path, doc, errors):
+    _run_checks(
+        (
+            _check_portability_comparability,
+            _check_portability_error_cases,
+            _check_portability_callers,
+        ),
+        rel,
+        doc,
+        errors,
+    )
+
+
 KIND_RULE_CHECKS = {
     "criterion": _check_criterion_rules,
     "evaluator-manifest": _check_evaluator_manifest_rules,
     "validation-case-set": _check_case_set_rules,
     "validation-config": _check_validation_config_rules,
     "validation-report": _check_validation_report_rules,
+    "portability-report": _check_portability_report_rules,
 }
 
 

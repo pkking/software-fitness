@@ -11,7 +11,7 @@ Commands:
           and resolve cross-artifact references by matching ref -> id
   check   recompute hashes and verify every reference matches its target
 
-Artifacts live under framework/{criteria,evaluators,runs,baselines,verifications,approvals,validation}/.
+Artifacts live under framework/{criteria,evaluators,runs,baselines,verifications,approvals,validation,portability}/.
 Schemas are not hashed artifacts.
 """
 import hashlib
@@ -28,6 +28,7 @@ ARTIFACT_DIRS = [
     "verifications",
     "approvals",
     "validation",
+    "portability",
 ]
 
 KIND_ORDER = [
@@ -39,6 +40,7 @@ KIND_ORDER = [
     "evaluation-run",
     "baseline-manifest",
     "verification-report",
+    "portability-report",
     "approval-record",
     "protection-policy",
     "heldout-manifest",

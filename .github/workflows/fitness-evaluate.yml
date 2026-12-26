@@ -1,0 +1,85 @@
+name: fitness-evaluate
+
+# External CI caller demo (#25): a caller-owned GitHub Actions runner invokes
+# the plain JSON-in/JSON-out CLI. No framework service or agent runtime is
+# hosted here. The runner's checkout credential is used only by checkout; the
+# evaluation CLI reads no credentials and receives no repository secrets.
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "Pinned git revision (commit sha) to evaluate"
+        required: true
+        default: "f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4"
+      baseline_id:
+        description: "Approved baseline configuration id"
+        required: true
+        default: "baseline.p0.software-fitness"
+      baseline_version:
+        description: "Approved baseline configuration version"
+        required: true
+        default: "0.1.0"
+
+permissions:
+  contents: read
+
+jobs:
+  fitness-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Discover applicable criteria and approved evaluators
+        run: |
+          python3 framework/tools/portable.py discover \
+            --baseline-id "${{ inputs.baseline_id }}" \
+            --baseline-version "${{ inputs.baseline_version }}" \
+            --output out/discover.json > /dev/null
+
+      - name: Evaluate pinned revision with approved configuration
+        run: |
+          python3 framework/tools/portable.py evaluate \
+            --repo . \
+            --revision "${{ inputs.revision }}" \
+            --baseline-id "${{ inputs.baseline_id }}" \
+            --baseline-version "${{ inputs.baseline_version }}" \
+            --output out/evaluate.json > /dev/null
+
+      - name: Retrieve traceable results and evidence
+        run: |
+          python3 framework/tools/portable.py retrieve \
+            --input out/evaluate.json \
+            --output out/retrieve.json > /dev/null
+
+      - name: Verify provenance and retrieval contract
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          evaluate = json.loads(Path("out/evaluate.json").read_text(encoding="utf-8"))
+          retrieve = json.loads(Path("out/retrieve.json").read_text(encoding="utf-8"))
+          assert evaluate["ok"] is True and retrieve["ok"] is True
+          assert evaluate["findings_signature_hash"] == retrieve["findings_signature_hash"]
+          provenance = evaluate["provenance"]
+          assert provenance["revision"]["revision"] == "${{ inputs.revision }}"
+          assert provenance["baseline"]["ref"] == "${{ inputs.baseline_id }}"
+          assert provenance["baseline"]["version"] == "${{ inputs.baseline_version }}"
+          assert provenance["evaluator_set"] and provenance["criteria"]
+          print(json.dumps({
+              "contract": evaluate["contract"],
+              "pinned_revision": provenance["revision"]["revision"],
+              "findings_signature_hash": evaluate["findings_signature_hash"],
+              "statuses": evaluate["statuses"],
+              "evidence_count": evaluate["evidence_count"],
+          }, indent=2))
+          PY
+
+      - name: Upload portable evidence JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: fitness-portable-evidence
+          path: out/*.json
