@@ -1,0 +1,104 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.usability",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "criterion.usability.cognitive-load.concise-cli-output",
+      "criterion.usability.discoverability.self-explaining-cli",
+      "criterion.usability.task-validation.representative-user-task",
+      "evaluator.usability.cognitive-load.concise-cli-output.ast",
+      "evaluator.usability.discoverability.self-explaining-cli.ast",
+      "evaluator.usability.task-validation.representative-user-task.unsupported",
+      "cases.public.usability.cognitive-load",
+      "cases.public.usability.discoverability",
+      "cases.public.usability.task-validation",
+      "validation.config.p1.usability",
+      "report.p1.usability"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "criterion.usability.cognitive-load.concise-cli-output",
+      "version": "0.1.0",
+      "content_hash": "sha256:f51e01c0a1e1bc9afe756ff7325c566af6c89b785fe603d844310aedeac6bb86"
+    },
+    {
+      "ref": "criterion.usability.discoverability.self-explaining-cli",
+      "version": "0.1.0",
+      "content_hash": "sha256:e3b14b2b00bf4741bb926978f72ec0c2bba8a2cbe8f59e18c6c772022b215eb2"
+    },
+    {
+      "ref": "criterion.usability.task-validation.representative-user-task",
+      "version": "0.1.0",
+      "content_hash": "sha256:96cdace9bbb2527e1d9b1a32936489f83c727e9e1848ad079be4ccedd693e7fd"
+    },
+    {
+      "ref": "evaluator.usability.cognitive-load.concise-cli-output.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:a549662429b53315a1b39dff6b2a4e9b40161a5f50c94ea9cc4b9a24f465ad24"
+    },
+    {
+      "ref": "evaluator.usability.discoverability.self-explaining-cli.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:12a567cc282bd3d99ccb34c92aaf360d066ac96597b17eb89c1c8cd5add5247f"
+    },
+    {
+      "ref": "evaluator.usability.task-validation.representative-user-task.unsupported",
+      "version": "0.1.0",
+      "content_hash": "sha256:bf3246721316d09c3d3579bf6c007ca1d6ee4d9cf60e269a4f4645a0a300c705"
+    },
+    {
+      "ref": "cases.public.usability.cognitive-load",
+      "version": "0.1.0",
+      "content_hash": "sha256:32a52a66747c4b51072b29aaf1a8c4623019d8bbf0ad0a99cf3ffdb13bb40560"
+    },
+    {
+      "ref": "cases.public.usability.discoverability",
+      "version": "0.1.0",
+      "content_hash": "sha256:11c86d4acc9cff7f1221b6857de9b25d82497af455faa600acd5943b64dc0be4"
+    },
+    {
+      "ref": "cases.public.usability.task-validation",
+      "version": "0.1.0",
+      "content_hash": "sha256:e04d718c3d0161e64542f7c569b526e17d99942ce4f4542ebaff00a6dfdaa680"
+    },
+    {
+      "ref": "validation.config.p1.usability",
+      "version": "0.1.0",
+      "content_hash": "sha256:43396502aa2cfcde00916265ec056181f7fe8ed4b774f909ded35c6798f38c2c"
+    },
+    {
+      "ref": "report.p1.usability",
+      "version": "0.1.0",
+      "content_hash": "sha256:c2e96602191688e0a96fb8ee8118fe7ef09a7bc0b5cff275526256c3d6790e6a"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#32",
+    "commit": "73dd07ea2a74228db022e66ef79812317c3b4f4e0acf06246b1ef8e7916f35af",
+    "reviewed_at": "2026-12-26T18:00:00Z",
+    "notes": "Validation evidence: framework/validation/reports/report.p1.usability/0.1.0.json (public 24 + held-out 12 = 36 cases, agreement 1.0, FP 0, FN 0, repeatability 1.0, all_required_passed true; held-out manifest sha256:15d22f6f7fc66af9d9694568839d2c2d3e2feb90c91c621d507bc129721702ff on branch heldout/p1-usability, never merged). Validation config: framework/validation/config.p1.usability.json. Empirical task scenario: docs/usability/measure_task_scenario.py and usability/task-scenario.json (agent-scripted proxy, 5 repeats: baseline direct CLI task success 0.0, 9 steps, 1 error, 2908 command chars, median 1.205 s; portable JSON contract task success 1.0, 4 steps, 0 errors, 959 command chars, median 1.061 s; no human participants, limitations recorded in docs/dimensions/usability.md). Reviewed non-JSON protected changes: framework/evaluators/fixtures/evaluator.usability.cognitive-load.concise-cli-output.ast/ambiguous/example.py, framework/evaluators/fixtures/evaluator.usability.cognitive-load.concise-cli-output.ast/compliant/example.py, framework/evaluators/fixtures/evaluator.usability.cognitive-load.concise-cli-output.ast/violating/example.py, framework/evaluators/fixtures/evaluator.usability.discoverability.self-explaining-cli.ast/ambiguous/example.py, framework/evaluators/fixtures/evaluator.usability.discoverability.self-explaining-cli.ast/compliant/example.py, framework/evaluators/fixtures/evaluator.usability.discoverability.self-explaining-cli.ast/violating/example.py, framework/evaluators/fixtures/evaluator.usability.task-validation.representative-user-task.unsupported/ambiguous/example.py, framework/evaluators/fixtures/evaluator.usability.task-validation.representative-user-task.unsupported/compliant/example.py, framework/evaluators/fixtures/evaluator.usability.task-validation.representative-user-task.unsupported/no-cli/example.py, framework/evaluators/fixtures/evaluator.usability.task-validation.representative-user-task.unsupported/violating/example.py, framework/runtime/evaluators/__init__.py, framework/runtime/evaluators/cli_analysis.py, framework/runtime/evaluators/usability.py, framework/tools/validate.py."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the P1 usability criteria, evaluator manifests, public/held-out validation evidence, empirical CLI task-scenario measurements, and documentation for #32. Each evaluator pins its approved criterion ref/version/hash; the record also pins the public case sets, dimension validation config, and passing validation report.",
+    "conditions": [
+      "Acceptance thresholds remain project-chosen and change_control=approval-required; any threshold change needs a new non-author approval record pinning the new config hash.",
+      "Held-out split remains on branch heldout/p1-usability with manifest hash pinned; missing/mismatched held-out data yields unavailable, never a pass.",
+      "Residual limitation: GitHub collaborators can read all branches, so branch separation is not access control.",
+      "Task-validation criterion remains context-required and is never auto-passed or auto-failed; the empirical task scenario is an agent-scripted proxy with no human participants and does not substitute for a human study.",
+      "GUI-only visual/typographic/physical-affordance principles are declared non-applicable to this text CLI; semantic help-text quality and human factors outcomes are declared unsupported for automated verdicts.",
+      "Any future evaluator revision requires a new version, preserved criterion lineage, independent validation evidence on unchanged held-out cases and thresholds, and a non-author approval record with previous_version lineage."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:834a81d890e450a76dcf14c49936096b79f8980efd06e677957ad0f1492dd86c"
+}
