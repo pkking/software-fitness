@@ -139,3 +139,39 @@ python3 framework/tools/check_protection.py --base main --head HEAD
   `verification-report` artifacts require a non-author approval pin.
 - Verification artifacts are pinned by
   `framework/approvals/approval.p0.verification/0.1.0.json`.
+
+## 6. P1 cross-project reuse and feedback revision (#34)
+
+- Adaptation record:
+  `framework/validation/adaptations/adaptation.p1.small-functions-workflows/0.1.0.json`
+  (`sha256:3602c393fbc14d3bbc85c3bb27ca29552f4d90911dadd89bc7b1c3e32a4040ac`)
+  reuses approved `criterion.code-quality.complexity.small-functions@0.1.0` and
+  evaluator v0.1.0 on `pkking/workflows@24a9c0a0...` with documented
+  scope/exception adaptation and preserved lineage.
+- Adapted public cases:
+  `cases.public.small-functions.workflows@0.1.0`
+  (`sha256:a17ded31f46c913fea4f5a7fb49812abc2d2c54ea7be846610f312731c059116`);
+  held-out split on branch `heldout/p1-reuse` (never merged), manifest
+  `heldout.p1.reuse@0.1.0` pinned at
+  `sha256:72b743bb78b47c5a5e785554e99420c375c1c8a0edaeb1309d84f9c24cf12b8f`.
+- Validation comparison under unchanged case sets/thresholds:
+  `report.p1.adaptation@0.1.0`
+  (`sha256:fc37c9a2e775aa1027f52cd6f38a545085faa433339a54cca5c91191385f0b51`,
+  v0.1.0 failed: overall agreement 0.973684, FP 2, FN 0) vs
+  `report.p1.feedback@0.1.0`
+  (`sha256:83c9d840d1e71a62fd83448900f729d9a7bb2c9ee1cffb2a9eaa4ccf0e953cd8`,
+  v0.3.0 completed: agreement 1.0, FP 0, FN 0, `all_required_passed: true`).
+- Confirmed defect and revision:
+  `docs/reuse/finding.small-functions-exception-scope.md`;
+  `evaluator.code-quality.complexity.small-functions.ast@0.3.0`
+  (`sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881`)
+  adds version-gated qualified exception scope matching; v0.1.0 retained
+  approved, rejected overfit candidate v0.2.0 retained `candidate`.
+- Approval records:
+  `approval.p1.reuse-adaptation@0.1.0`
+  (`sha256:d0fb35611a1a579e5a098e2415d4ca6d66e2f4d423c96b4a83761ed8c2b15984`)
+  and `approval.p1.small-functions-qualified-exception@0.1.0`
+  (`sha256:eae83fe6716308a1d1fff19fdb2acd567a1dab31d1f170c35708ec7d62153387`).
+- Subsequent assessment of `pkking/workflows@24a9c0a0...`: violating functions
+  102 -> 101 and exception-covered 0 -> 1 at fixed 335 functions, with all
+  other 101 violations retained and mandatory gates unchanged.

@@ -1,0 +1,62 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.small-functions-qualified-exception",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "adaptation.p1.small-functions-workflows",
+      "cases.public.small-functions.workflows",
+      "validation.config.p1-reuse",
+      "report.p1.adaptation",
+      "report.p1.feedback",
+      "evaluator.code-quality.complexity.small-functions.ast",
+      "heldout.p1.reuse"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "evaluator.code-quality.complexity.small-functions.ast",
+      "version": "0.3.0",
+      "content_hash": "sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881"
+    },
+    {
+      "ref": "validation.config.p1-reuse",
+      "version": "0.2.0",
+      "content_hash": "sha256:81bae760d05470083e273e8f4389171a1749586b9c521bb43c09f36bb458bb89"
+    },
+    {
+      "ref": "report.p1.feedback",
+      "version": "0.1.0",
+      "content_hash": "sha256:83c9d840d1e71a62fd83448900f729d9a7bb2c9ee1cffb2a9eaa4ccf0e953cd8"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#34",
+    "commit": "c2143150129647a02363c18cbf43d872720249dc297f9b94589e25ba5f012aca",
+    "reviewed_at": "2026-12-26T17:30:00Z",
+    "notes": "P1 cross-project reuse and maintainer-feedback improvement loop (#34). Second repository pkking/workflows at pinned commit 24a9c0a04e9d056197737f372c2f104f0ec9b4c1 (public, MIT). Reused approved criterion.code-quality.complexity.small-functions@0.1.0 and evaluator v0.1.0 with documented scope/exception adaptation and preserved lineage. Held-out split is on branch heldout/p1-reuse (manifest heldout.p1.reuse@0.1.0 sha256:72b743bb78b47c5a5e785554e99420c375c1c8a0edaeb1309d84f9c24cf12b8f, never merged). Reviewed protected non-JSON changes: framework/runtime/evaluators/small_functions.py, framework/evaluators/README.md, framework/validation/README.md, framework/tools/validate.py, framework/tools/content_hash.py, framework/tools/check_protection.py. Non-protected changes: framework/runtime/verification.py (verification uses baseline-pinned evaluator set so approved revisions do not confuse baseline comparisons), framework/schemas/adaptation-record.schema.json, framework/tests/test_reuse_feedback.py, framework/tests/test_evaluators.py, framework/tests/test_governance.py, docs/reuse/**."
+  },
+  "previous_version": {
+    "ref": "evaluator.code-quality.complexity.small-functions.ast",
+    "version": "0.1.0",
+    "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
+  },
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer confirmed the defect finding docs/reuse/finding.small-functions-exception-scope.md and approved evaluator revision v0.3.0. Under identical public + held-out case sets and thresholds, v0.1.0 scored agreement 0.973684 with FP 2 / FN 0 / repeatability 1.0 while v0.3.0 scored agreement 1.0 with FP 0 / FN 0 / repeatability 1.0 and all_required_passed true; sibling same-named violating methods remain detected. Subsequent assessment of pkking/workflows@24a9c0a0 removed one confirmed false positive (102 -> 101 violating functions, 0 -> 1 exception-covered) without weakening mandatory gates.",
+    "conditions": [
+      "Criterion ref/version/hash and thresholds are unchanged; v0.1.0 manifest remains approved and retained for lineage; rejected overfit candidate v0.2.0 remains status=candidate.",
+      "v0.3.0 qualified exception matching is version-gated; unqualified path::name records remain supported and v0.1.0 behavior is preserved.",
+      "Held-out cases and acceptance thresholds are unchanged; no mandatory gate is removed or weakened.",
+      "Future evaluator revisions require a new version file, preserved criterion lineage, independent validation evidence, and a new non-author approval record."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:eae83fe6716308a1d1fff19fdb2acd567a1dab31d1f170c35708ec7d62153387"
+}
