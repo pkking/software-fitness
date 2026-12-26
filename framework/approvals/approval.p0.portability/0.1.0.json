@@ -1,0 +1,42 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p0.portability",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "portability-report.p0"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "portability-report.p0",
+      "version": "0.1.0",
+      "content_hash": "sha256:bd89b28d69776aa4f73c03393119e48c00fcb999372107c526ee96164b891379"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#25",
+    "commit": "f349929ea50fac8404055edf401ccb7c750abb132a325ddb717326a39a6a38f0",
+    "reviewed_at": "2026-12-26T20:00:00Z",
+    "notes": "Portable consumption demonstration (#25): developer workflow and external agent/CI workflow consume the same approved evaluation capability at pinned revision f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4 with baseline.p0.software-fitness@0.1.0. Both callers discover 6 approved criteria/evaluators, produce identical findings signature sha256:6c4b99f03c716d8ee1d6bfff35596a42568dd7851fa1c125bb445b9309a7bc26 (statuses: passed 1, failed 4, not-evaluated 1; 569 evidence items), and retrieve complete provenance. Error cases demonstrated: SCOPE_ERROR (exit 3), MISSING_EVIDENCE (exit 4), ACCESS_DENIED (exit 5), EXECUTION_FAILURE (exit 6). Reviewed protected non-JSON changes: framework/tools/portable.py, framework/tools/content_hash.py, framework/tools/validate.py. Non-protected additions: framework/runtime/portability.py, framework/schemas/portability-report.schema.json, framework/portability/portability-report.p0/0.1.0.json, framework/tests/test_portability.py, docs/portability/**, .github/workflows/fitness-evaluate.yml, Makefile, framework/README.md. Approved criteria/evaluators/thresholds/held-out cases/baseline/verification artifacts unchanged."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the #25 portable consumption contract, workflow demos, comparability report, structured error demonstrations, and supporting tooling changes. The JSON-in/JSON-out CLI adds discover/evaluate/retrieve/request actions without changing existing fitness.py commands; both caller workflows retrieve comparable outcomes and provenance without a framework service or caller credentials.",
+    "conditions": [
+      "Approved criteria, evaluator manifests/implementations, thresholds, held-out pins, baseline manifest, and verification artifacts are unchanged.",
+      "The approved evaluator configuration remains pinned to baseline.p0.software-fitness@0.1.0; any change requires a separate non-author approval record.",
+      "External callers keep ownership of their runtime and credentials; the framework CLI reads no credential environment variables.",
+      "Portability report is regenerated with docs/portability/build_report.py and re-stamped after any protected tooling change."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:0eca287e23dc394a26f18f4a3eb610578fa9ee07f5a970812bc63e5f0dff2e52"
+}
