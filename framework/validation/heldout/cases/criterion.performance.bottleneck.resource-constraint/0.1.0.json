@@ -1,0 +1,75 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.performance-bottleneck",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.performance.bottleneck.resource-constraint",
+    "version": "0.1.0",
+    "content_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #28",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved criterion artifacts before running the evaluators against held-out cases. Cases use different records, workloads, and metric names from the public split.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while authoring held-out cases; criterion clauses and rationales are recorded for independent review."
+  },
+  "cases": [
+    {
+      "id": "heldout-perf-bottleneck.compliant.quantified-constraint",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; quantitative bottleneck evidence and passing correctness",
+      "rationale": "Improvement claim identifies the parsing constraint quantitatively, links the change to the user-visible metric, reports trade-offs, and records a passing check.",
+      "files": {
+        "src/heldout.py": "def heldout_work(x):\n    return x * 2\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"heldout_cli\",\n    \"workload\": {\n      \"name\": \"batch evaluate\",\n      \"units\": 12,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"p95_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"heldout-box-c\",\n      \"config\": \"release\",\n      \"workload\": \"batch x12\",\n      \"warmup_runs\": 2\n    },\n    \"candidate\": {\n      \"hardware\": \"heldout-box-c\",\n      \"config\": \"release\",\n      \"workload\": \"batch x12\",\n      \"warmup_runs\": 2\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"p95_latency_ms\": [\n        210.0,\n        214.0,\n        208.0,\n        212.0\n      ]\n    },\n    \"candidate\": {\n      \"p95_latency_ms\": [\n        150.0,\n        153.0,\n        148.0,\n        151.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 208.0,\n      \"max\": 214.0,\n      \"median\": 211.0\n    },\n    \"candidate\": {\n      \"min\": 148.0,\n      \"max\": 153.0,\n      \"median\": 150.5\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"paired control invocation\",\n    \"estimated_overhead_ms\": 0.08\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"parse_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 240,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in repeated parsing\",\n    \"evidence\": [\n      {\n        \"metric\": \"parse_cumtime\",\n        \"observed\": 0.42,\n        \"unit\": \"s\"\n      }\n    ],\n    \"addressed_by\": \"reuse parsed syntax tree within one evaluation pass\",\n    \"user_visible_metric\": \"p95_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"extra in-memory cache per evaluation\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"regression suite\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"improvement\",\n    \"baseline_revision\": \"held-base\",\n    \"candidate_revision\": \"held-cand\",\n    \"metric\": \"p95_latency_ms\",\n    \"summary\": \"candidate lowers p95 latency\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28 held-out split; not copied from public cases or evaluator fixtures"
+    },
+    {
+      "id": "heldout-perf-bottleneck.violating.no-addressed-by",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; bottleneck.addressed_by required",
+      "rationale": "Bottleneck is named but the record does not explain how the candidate change addresses it.",
+      "files": {
+        "src/heldout.py": "def heldout_work(x):\n    return x * 2\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"heldout_cli\",\n    \"workload\": {\n      \"name\": \"batch evaluate\",\n      \"units\": 12,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"p95_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"heldout-box-c\",\n      \"config\": \"release\",\n      \"workload\": \"batch x12\",\n      \"warmup_runs\": 2\n    },\n    \"candidate\": {\n      \"hardware\": \"heldout-box-c\",\n      \"config\": \"release\",\n      \"workload\": \"batch x12\",\n      \"warmup_runs\": 2\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"p95_latency_ms\": [\n        210.0,\n        214.0,\n        208.0,\n        212.0\n      ]\n    },\n    \"candidate\": {\n      \"p95_latency_ms\": [\n        150.0,\n        153.0,\n        148.0,\n        151.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 208.0,\n      \"max\": 214.0,\n      \"median\": 211.0\n    },\n    \"candidate\": {\n      \"min\": 148.0,\n      \"max\": 153.0,\n      \"median\": 150.5\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"paired control invocation\",\n    \"estimated_overhead_ms\": 0.08\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"parse_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 240,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in repeated parsing\",\n    \"evidence\": [\n      {\n        \"metric\": \"parse_cumtime\",\n        \"observed\": 0.42,\n        \"unit\": \"s\"\n      }\n    ],\n    \"user_visible_metric\": \"p95_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"extra in-memory cache per evaluation\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"regression suite\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"improvement\",\n    \"baseline_revision\": \"held-base\",\n    \"candidate_revision\": \"held-cand\",\n    \"metric\": \"p95_latency_ms\",\n    \"summary\": \"candidate lowers p95 latency\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28 held-out split; not copied from public cases or evaluator fixtures"
+    },
+    {
+      "id": "heldout-perf-bottleneck.ambiguous.qualitative-only",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; qualitative bottleneck evidence",
+      "rationale": "Bottleneck evidence has no quantitative observation with metric, value, and unit.",
+      "files": {
+        "src/heldout.py": "def heldout_work(x):\n    return x * 2\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"heldout_cli\",\n    \"workload\": {\n      \"name\": \"batch evaluate\",\n      \"units\": 12,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"p95_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"heldout-box-c\",\n      \"config\": \"release\",\n      \"workload\": \"batch x12\",\n      \"warmup_runs\": 2\n    },\n    \"candidate\": {\n      \"hardware\": \"heldout-box-c\",\n      \"config\": \"release\",\n      \"workload\": \"batch x12\",\n      \"warmup_runs\": 2\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"p95_latency_ms\": [\n        210.0,\n        214.0,\n        208.0,\n        212.0\n      ]\n    },\n    \"candidate\": {\n      \"p95_latency_ms\": [\n        150.0,\n        153.0,\n        148.0,\n        151.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 208.0,\n      \"max\": 214.0,\n      \"median\": 211.0\n    },\n    \"candidate\": {\n      \"min\": 148.0,\n      \"max\": 153.0,\n      \"median\": 150.5\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"paired control invocation\",\n    \"estimated_overhead_ms\": 0.08\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"parse_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 240,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"parsing CPU\",\n    \"evidence\": [\n      \"parsing seems to dominate\"\n    ],\n    \"addressed_by\": \"reuse parsed tree\",\n    \"user_visible_metric\": \"p95_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"extra in-memory cache per evaluation\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"regression suite\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"improvement\",\n    \"baseline_revision\": \"held-base\",\n    \"candidate_revision\": \"held-cand\",\n    \"metric\": \"p95_latency_ms\",\n    \"summary\": \"candidate lowers p95 latency\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28 held-out split; not copied from public cases or evaluator fixtures"
+    },
+    {
+      "id": "heldout-perf-bottleneck.out-of-scope.exploratory",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; exception.no-improvement-claim",
+      "rationale": "Exploratory record makes no improvement claim.",
+      "files": {
+        "src/heldout.py": "def heldout_work(x):\n    return x * 2\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"heldout_cli\",\n    \"workload\": {\n      \"name\": \"batch evaluate\",\n      \"units\": 12,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"p95_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"heldout-box-c\",\n      \"config\": \"release\",\n      \"workload\": \"batch x12\",\n      \"warmup_runs\": 2\n    },\n    \"candidate\": {\n      \"hardware\": \"heldout-box-c\",\n      \"config\": \"release\",\n      \"workload\": \"batch x12\",\n      \"warmup_runs\": 2\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"p95_latency_ms\": [\n        210.0,\n        214.0,\n        208.0,\n        212.0\n      ]\n    },\n    \"candidate\": {\n      \"p95_latency_ms\": [\n        150.0,\n        153.0,\n        148.0,\n        151.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 208.0,\n      \"max\": 214.0,\n      \"median\": 211.0\n    },\n    \"candidate\": {\n      \"min\": 148.0,\n      \"max\": 153.0,\n      \"median\": 150.5\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"paired control invocation\",\n    \"estimated_overhead_ms\": 0.08\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"parse_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 240,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in repeated parsing\",\n    \"evidence\": [\n      {\n        \"metric\": \"parse_cumtime\",\n        \"observed\": 0.42,\n        \"unit\": \"s\"\n      }\n    ],\n    \"addressed_by\": \"reuse parsed syntax tree within one evaluation pass\",\n    \"user_visible_metric\": \"p95_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"extra in-memory cache per evaluation\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"regression suite\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"exploratory\",\n    \"baseline_revision\": \"held-base\",\n    \"candidate_revision\": \"held-cand\",\n    \"metric\": \"p95_latency_ms\",\n    \"summary\": \"candidate lowers p95 latency\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28 held-out split; not copied from public cases or evaluator fixtures"
+    }
+  ],
+  "content_hash": "sha256:88bf0586df2aad14df71026289539cd3caf812fdafdeb0deb4762e66ff7c5d0a"
+}

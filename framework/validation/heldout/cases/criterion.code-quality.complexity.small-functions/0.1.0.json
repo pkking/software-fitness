@@ -1,0 +1,72 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.small-functions",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.code-quality.complexity.small-functions",
+    "version": "0.1.0",
+    "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #21",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #21 and are not copies of the #20 evaluator-generation fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and #20 fixtures while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "heldout.small-functions.compliant.sum-positive",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; thresholds <=25 statements, <=40 lines, nesting <=3",
+      "rationale": "Small function with one loop and one guard is within all approved limits.",
+      "files": {
+        "src/sums.py": "def sum_positive(numbers):\n    total = 0\n    for number in numbers:\n        if number > 0:\n            total += number\n    return total\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.small-functions.violating.many-statements",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-statements = 25",
+      "rationale": "Function has 27 statements, exceeding the approved statement limit with no exception.",
+      "files": {
+        "src/long.py": "def build_snapshot(records):\n    total = 0\n    snap_01 = total + 1\n    snap_02 = snap_01 + 1\n    snap_03 = snap_02 + 1\n    snap_04 = snap_03 + 1\n    snap_05 = snap_04 + 1\n    snap_06 = snap_05 + 1\n    snap_07 = snap_06 + 1\n    snap_08 = snap_07 + 1\n    snap_09 = snap_08 + 1\n    snap_10 = snap_09 + 1\n    snap_11 = snap_10 + 1\n    snap_12 = snap_11 + 1\n    snap_13 = snap_12 + 1\n    snap_14 = snap_13 + 1\n    snap_15 = snap_14 + 1\n    snap_16 = snap_15 + 1\n    snap_17 = snap_16 + 1\n    snap_18 = snap_17 + 1\n    snap_19 = snap_18 + 1\n    snap_20 = snap_19 + 1\n    snap_21 = snap_20 + 1\n    snap_22 = snap_21 + 1\n    snap_23 = snap_22 + 1\n    snap_24 = snap_23 + 1\n    snap_25 = snap_24 + 1\n    snap_26 = snap_25 + 1\n    return snap_26\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.small-functions.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (in-scope function set cannot be fully determined)",
+      "rationale": "One file parses and one cannot, so the in-scope function set is incomplete.",
+      "files": {
+        "src/ok.py": "def tiny(values):\n    return len(values)\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.small-functions.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.applicability; manifest cannot_evaluate_when (non-Python only)",
+      "rationale": "Only a Go source file is present; P0 evaluator reports unavailable.",
+      "files": {
+        "src/service.go": "package service\n\nfunc Run() int { return 1 }\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    }
+  ],
+  "content_hash": "sha256:06bb867f3e8a678dd2520ec3c17b496581ea7c4f890a29cbd4b53b8e8e3ff37e"
+}
