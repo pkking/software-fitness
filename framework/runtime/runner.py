@@ -57,6 +57,10 @@ def run_all(target, revision=None, config=None, manifests=None):
 
 
 def fixture_expectation(evaluator_id, fixture_name):
+    if "task-validation" in evaluator_id:
+        if fixture_name in ("no-cli", "out-of-scope"):
+            return "not-applicable"
+        return "not-evaluated"
     if evaluator_id.endswith(".unsupported"):
         if fixture_name == "no-comments":
             return "not-applicable"

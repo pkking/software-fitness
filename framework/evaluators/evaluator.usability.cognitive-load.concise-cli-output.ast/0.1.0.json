@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.usability.cognitive-load.concise-cli-output.ast",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.usability.cognitive-load.concise-cli-output",
+    "version": "0.1.0",
+    "content_hash": "sha256:f51e01c0a1e1bc9afe756ff7325c566af6c89b785fe603d844310aedeac6bb86"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python CLI modules are in scope for the reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Per CLI module: output-call structure summary plus one source-location evidence item per multi-line message, decorative separator, or over-limit consecutive output block."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Static output conciseness is a proxy for cognitive load; concise output can still be confusing and verbose output can be necessary for structured data.",
+        "Python AST only in the reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "Output delegated to helpers outside the analysed module cannot be measured and routes to not-evaluated.",
+        "The evaluator does not measure comprehension by intended users."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed (unless a definite violation is already established).",
+        "A CLI module emits no statically visible output and calls a helper that may produce output outside the module.",
+        "The target contains only non-Python source languages.",
+        "The approved criterion does not define both conciseness thresholds."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.usability.cognitive-load.concise-cli-output.ast --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree and approved criterion thresholds; evidence is emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.usability.cognitive-load.concise-cli-output/0.1.0.json + heldout/p1-usability",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.usability/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#32 (P1 usability criteria and evaluators)",
+      "#14 (P1 usability requirement)",
+      "#18 (evaluator-manifest contract)",
+      "#21 (independent validation harness)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 usability evaluator approved under #32 after independent public + held-out validation.",
+    "change_summary": "v0.1.0 approved after independent public + held-out validation (report.p1.usability@0.1.0)."
+  },
+  "content_hash": "sha256:a549662429b53315a1b39dff6b2a4e9b40161a5f50c94ea9cc4b9a24f465ad24"
+}

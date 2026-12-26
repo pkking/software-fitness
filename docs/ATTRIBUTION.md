@@ -100,3 +100,24 @@ The same licensing boundary as the P0 source applies: no body text, code
 listings, figures, tables, or excerpts of any length; no quote field;
 contributors asserting source-grounded claims must hold an authorized copy of
 the named edition; the repository's MIT license covers only original content.
+
+## Authorized P1 usability sources (ticket #32)
+
+- **Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability**,
+  Steve Krug, 3rd edition, New Riders (Pearson Education), 2014 (copyright
+  2014), 216 pp., print ISBN-13 978-0-321-96551-6 (ISBN-10 0-321-96551-5).
+  Primary source for the P1 usability dimension under #14 and the #17
+  paraphrase-only boundary. Edition, chapter/section headings, and verified
+  page identifiers were checked against publisher table-of-contents/product
+  material and library catalogue records; unverified section pages are marked
+  `page unverified` rather than guessed. Only original paraphrases and derived
+  criteria are stored.
+- **The Design of Everyday Things: Revised and Expanded Edition**, Don Norman,
+  Revised and Expanded edition, Basic Books, 2013 (copyright 2013), 368 pp.,
+  ISBN-13 978-0-465-05065-9. Supporting source for the P1 usability dimension,
+  used for the discoverability/feedback principle with GUI-only physical
+  affordance/constraint aspects declared non-applicable to a text CLI.
+  Bibliographic facts and chapter/section headings were verified against
+  publisher/author table-of-contents material and catalogue records; section
+  page is recorded as unverified. Only original paraphrases and derived
+  criteria are stored.

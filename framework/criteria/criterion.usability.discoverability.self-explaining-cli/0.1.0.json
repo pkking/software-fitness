@@ -1,0 +1,162 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "version": "0.1.0",
+  "status": "approved",
+  "id": "criterion.usability.discoverability.self-explaining-cli",
+  "title": "Make CLI choices and failures self-explaining",
+  "direction": "usability-discoverability-feedback",
+  "source_ref": "The Design of Everyday Things (Revised and Expanded ed.), Ch. 4 \"Knowing What to Do: Constraints, Discoverability, and Feedback\" / \"Applying Affordances, Signifiers, and Constraints to Everyday Objects\", page unverified",
+  "source_claim": "An interface should make available actions and the result of an action evident, so users can tell what to do and what happened without guessing.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.usability.discoverability-feedback",
+    "statement": "Interfaces should communicate what actions are available and provide visible feedback when actions fail, rather than leaving users to infer behaviour or silent outcomes.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "The Design of Everyday Things: Revised and Expanded Edition (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Don Norman"
+        ],
+        "isbn": "978-0-465-05065-9",
+        "authority_ref": "#14 (P1 usability supporting source direction) / #32 (bibliographic verification and derivation)"
+      },
+      "edition": "Revised and Expanded edition, Basic Books, 2013 (copyright 2013)",
+      "section": "Ch. 4 \"Knowing What to Do: Constraints, Discoverability, and Feedback\" / \"Applying Affordances, Signifiers, and Constraints to Everyday Objects\"",
+      "page": null,
+      "page_verification": "unverified",
+      "related_sections": [
+        {
+          "section": "Ch. 4 chapter range (verified pp. 123-161)",
+          "page": 123
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "For a CLI, discoverability means a usage description and per-argument help text are present; feedback means failures are reported or propagated rather than swallowed. Norman's visual/physical affordance examples are declared non-applicable to a text CLI in this iteration; the derived rule uses only textual usage metadata and error-handling evidence.",
+    "applicability": {
+      "in_scope": [
+        "hand-written Python CLI/tooling modules at the pinned revision that expose a CLI entry point"
+      ],
+      "out_of_scope": [
+        "GUI visual layout, physical affordances, touch gestures, and graphical navigation",
+        "library-only modules with no CLI entry point",
+        "generated or vendored code",
+        "test files, fixtures, and snapshots"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.framework-provided-help",
+        "condition": "Help or error feedback is rendered entirely by an approved external CLI framework and the module supplies its metadata through framework configuration rather than argparse.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "In-scope argparse CLI modules declare a non-empty usage description or epilog, give every add_argument call non-empty help text, and contain no exception handler that neither reports nor propagates the failure.",
+    "heuristic": {
+      "description": "Project-chosen policy, not source-stated numbers: help text must be non-empty (minimum 1 character) and silent exception handlers are limited to 0 per CLI module. Changing these limits is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.min-help-text-chars",
+          "parameter": "min_help_text_chars",
+          "value": 1,
+          "unit": "characters",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-silent-exception-handlers",
+          "parameter": "max_silent_exception_handlers",
+          "value": 0,
+          "unit": "handlers",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "Python CLI modules with argparse metadata in the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "library-only modules with no CLI entry point",
+        "GUI applications and graphical navigation",
+        "generated or vendored code",
+        "documentation-only or configuration-only changes"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.parser-metadata",
+        "kind": "source-structure",
+        "description": "ArgumentParser calls with description/epilog and add_argument calls with help text, including resolved module constants and locations.",
+        "collection_hint": "Deterministic Python AST inspection of argparse calls in the pinned tree; no network."
+      },
+      {
+        "id": "evidence.exception-feedback",
+        "kind": "source-structure",
+        "description": "Exception handlers in CLI modules and whether each handler reports, raises, or silently swallows the failure."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every in-scope argparse CLI module declares a non-empty description or epilog, every add_argument call has non-empty help text, and no exception handler silently swallows failures.",
+      "violation": "At least one in-scope argparse CLI module lacks a usage description/epilog, has an add_argument call without non-empty help text, or contains a silent exception handler, with evidence reporting the location.",
+      "insufficient_evidence": "A CLI module builds its parser through an imported factory or click/typer API the reference evaluator cannot inspect, or help text is dynamically constructed and cannot be resolved statically, or an in-scope file fails to parse without an established violation; the evaluator reports not-evaluated.",
+      "non_applicability": "No in-scope Python module exposes a CLI entry point, or the target contains only documentation/configuration or non-CLI library code.",
+      "ambiguous_cases": [
+        {
+          "case": "A CLI module imports click and defines a command with a decorator, with no argparse parser.",
+          "outcome": "insufficient-evidence",
+          "rationale": "The reference implementation inspects argparse metadata; click/typer metadata is not resolved and must not be guessed."
+        },
+        {
+          "case": "An argparse CLI has a description, all arguments have help text, and a failing subprocess is raised.",
+          "outcome": "compliance",
+          "rationale": "Usage and failure feedback are both present."
+        },
+        {
+          "case": "An argparse CLI catches an exception with a bare pass statement.",
+          "outcome": "violation",
+          "rationale": "The failure is swallowed with no visible feedback."
+        }
+      ]
+    },
+    "limitations": [
+      "Presence of help text does not establish that the help text is accurate, clear, or complete; semantic quality requires human or model judgment.",
+      "The reference implementation inspects argparse metadata only; click/typer or hand-rolled CLI surfaces route to not-evaluated.",
+      "Python AST only; other source languages are reported unavailable.",
+      "The criterion does not cover visual discoverability, layout, or accessibility."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Presence of argparse descriptions, per-argument help text, and silent exception handlers can be checked deterministically; whether help text is genuinely clear remains a semantic/human judgment."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#32 (P1 usability criteria and evaluators)",
+      "#14 (P1 usability requirement)",
+      "#18 (artifact contracts)",
+      "#21 (independent validation harness)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 usability criterion approved under #32 after independent public + held-out validation.",
+    "change_summary": "v0.1.0 approved; source is The Design of Everyday Things revised/expanded ed. (paraphrase-only; section page unverified)."
+  },
+  "content_hash": "sha256:e3b14b2b00bf4741bb926978f72ec0c2bba8a2cbe8f59e18c6c772022b215eb2"
+}

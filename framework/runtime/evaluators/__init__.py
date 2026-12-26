@@ -23,6 +23,11 @@ from .performance import (
     PerformanceUnitResourceCostEvaluator,
 )
 from .small_functions import SmallFunctionsEvaluator
+from .usability import (
+    CognitiveLoadConciseOutputEvaluator,
+    DiscoverabilitySelfExplainingCliEvaluator,
+    TaskValidationUnsupportedEvaluator,
+)
 
 _EVALUATORS = [
     SmallFunctionsEvaluator(),
@@ -43,6 +48,9 @@ _EVALUATORS = [
     RiskBasedTestingEvaluator(),
     RegressionPreventionEvaluator(),
     FeedbackEffectivenessEvaluator(),
+    CognitiveLoadConciseOutputEvaluator(),
+    DiscoverabilitySelfExplainingCliEvaluator(),
+    TaskValidationUnsupportedEvaluator(),
 ]
 
 _BY_ID = {evaluator.id: evaluator for evaluator in _EVALUATORS}

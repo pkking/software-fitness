@@ -1,0 +1,120 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.usability.cognitive-load",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.usability.cognitive-load.concise-cli-output",
+    "version": "0.1.0",
+    "content_hash": "sha256:f51e01c0a1e1bc9afe756ff7325c566af6c89b785fe603d844310aedeac6bb86"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #32",
+      "role": "validation-labeler"
+    },
+    "process": "Labels were authored from the approved P1 usability criterion artifacts (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators. Source snippets were authored fresh for #32 and are not copies of evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "usability-cognitive.compliant.single-line-json",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold.max-lines-per-message; threshold.max-consecutive-output-calls",
+      "rationale": "The CLI prints one single-line JSON message; no consecutive run exceeds the limit and no banner is present.",
+      "files": {
+        "src/cli.py": "import argparse\nimport json\n\n\ndef build_parser():\n    parser = argparse.ArgumentParser(description=\"Inspect a revision.\")\n    parser.add_argument(\"--revision\", help=\"Revision to inspect.\")\n    return parser\n\n\ndef main():\n    args = build_parser().parse_args()\n    print(json.dumps({\"revision\": args.revision, \"ok\": True}))\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-cognitive.compliant.two-short-messages",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold.max-consecutive-output-calls",
+      "rationale": "Two consecutive single-line output calls are within the limit of three.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Show status.\")\n    parser.add_argument(\"--target\", help=\"Target path.\")\n    parser.parse_args()\n    print(\"checking target\")\n    print(\"status ready\")\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-cognitive.violating.four-print-block",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-consecutive-output-calls",
+      "rationale": "Four consecutive user-facing print calls exceed the approved limit of three.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Verbose report.\")\n    parser.parse_args()\n    print(\"line one\")\n    print(\"line two\")\n    print(\"line three\")\n    print(\"line four\")\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-cognitive.violating.multiline-banner",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-lines-per-message",
+      "rationale": "One static message spans multiple lines and contains a decorative separator.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Banner output.\")\n    parser.parse_args()\n    print(\"Report\\n======\\nDone\")\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-cognitive.ambiguous.delegated-output",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; criterion.definitions.ambiguous_cases[1]",
+      "rationale": "The CLI module has no statically visible output call and delegates to an imported helper.",
+      "files": {
+        "src/cli.py": "from reporting_helpers import emit_summary\n\n\ndef main():\n    emit_summary()\n\n\nif __name__ == \"__main__\":\n    main()\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-cognitive.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence",
+      "rationale": "One compliant CLI file coexists with an unparseable file, so applicability/absence of hidden output cannot be fully verified.",
+      "files": {
+        "src/cli.py": "import argparse\nimport json\n\n\ndef build_parser():\n    parser = argparse.ArgumentParser(description=\"Inspect a revision.\")\n    parser.add_argument(\"--revision\", help=\"Revision to inspect.\")\n    return parser\n\n\ndef main():\n    args = build_parser().parse_args()\n    print(json.dumps({\"revision\": args.revision, \"ok\": True}))\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-cognitive.out-of-scope.library-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability",
+      "rationale": "The target is a library module with no CLI entry point or CLI library usage.",
+      "files": {
+        "src/library.py": "def add(left, right):\n    return left + right\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-cognitive.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.non_applicability; manifest limitation: Python AST only",
+      "rationale": "The target contains only non-Python source, which the reference evaluator reports unavailable.",
+      "files": {
+        "src/tool.js": "export function run() {\n  console.log(\"hi\");\n}\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    }
+  ],
+  "content_hash": "sha256:32a52a66747c4b51072b29aaf1a8c4623019d8bbf0ad0a99cf3ffdb13bb40560"
+}
