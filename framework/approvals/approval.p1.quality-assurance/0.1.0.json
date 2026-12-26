@@ -1,0 +1,107 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.quality-assurance",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "criterion.quality-assurance.risk-based-testing",
+      "criterion.quality-assurance.regression-prevention",
+      "criterion.quality-assurance.feedback-effectiveness",
+      "evaluator.quality-assurance.risk-based-testing.structured",
+      "evaluator.quality-assurance.regression-prevention.structured",
+      "evaluator.quality-assurance.feedback-effectiveness.structured",
+      "cases.public.qa-risk",
+      "cases.public.qa-regression",
+      "cases.public.qa-feedback",
+      "cases.heldout.qa-risk",
+      "cases.heldout.qa-regression",
+      "cases.heldout.qa-feedback",
+      "validation.config.p1.quality-assurance",
+      "report.p1.quality-assurance",
+      "heldout.p1.v1"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "criterion.quality-assurance.risk-based-testing",
+      "version": "0.1.0",
+      "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+    },
+    {
+      "ref": "criterion.quality-assurance.regression-prevention",
+      "version": "0.1.0",
+      "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+    },
+    {
+      "ref": "criterion.quality-assurance.feedback-effectiveness",
+      "version": "0.1.0",
+      "content_hash": "sha256:1e77077f1581141086efe39953d7ec9257f84cb9f910c06a712d17275a24d5e8"
+    },
+    {
+      "ref": "evaluator.quality-assurance.risk-based-testing.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:052c06869dadab14f39a1887aefa9001cdbcff399a1826478de8bad4e0fd67a3"
+    },
+    {
+      "ref": "evaluator.quality-assurance.regression-prevention.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b"
+    },
+    {
+      "ref": "evaluator.quality-assurance.feedback-effectiveness.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:4edb3bfd6793684d42c11199989e105dc0a9ba90f0f63dc4b2f6b0f682d7ad21"
+    },
+    {
+      "ref": "cases.public.qa-risk",
+      "version": "0.1.0",
+      "content_hash": "sha256:d8a0c177e6246cbf9542000d26d95cd2020e59cbbbb842aeff14a0769a1afaf1"
+    },
+    {
+      "ref": "cases.public.qa-regression",
+      "version": "0.1.0",
+      "content_hash": "sha256:916e89551bc9388cdd2897f397256ad2de3ae329035910dbea13a1c8ff734c3f"
+    },
+    {
+      "ref": "cases.public.qa-feedback",
+      "version": "0.1.0",
+      "content_hash": "sha256:799c42193365c12c7f47c313f2f8ce024bac00a07b3dc4b2697a2967a99fc02c"
+    },
+    {
+      "ref": "validation.config.p1.quality-assurance",
+      "version": "0.1.0",
+      "content_hash": "sha256:b9abf0a1f314cafa97ec7b8656b4850dc22f50cd603cf57282d283950ee45e98"
+    },
+    {
+      "ref": "report.p1.quality-assurance",
+      "version": "0.1.0",
+      "content_hash": "sha256:348288fcce1c9ec1b7407e9f42b28610fb4681d8bf4cb5ecc01884f9f972088e"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#33",
+    "commit": "b7263e52ba7e8a674493e3829147c85451aa42234f98b13bff5b72da729600a4",
+    "reviewed_at": "2026-12-26T18:00:00Z",
+    "notes": "P1 quality-assurance dimension (#33): three source-grounded criteria (risk-based testing, regression prevention, feedback effectiveness), three deterministic evaluators, 18 public labeled cases, 12 held-out cases on branch heldout/p1-quality-assurance (manifest heldout.p1.v1@0.1.0 pinned in validation.config.p1.quality-assurance@0.1.0, never merged), validation report report.p1.quality-assurance@0.1.0 (public 18 + held-out 12 = 30, agreement 1.0, FP 0, FN 0, repeatability 1.0, all_required_passed true), and repo test-effectiveness evidence under qa/ and docs/dimensions/quality-assurance.md. Sources verified from publisher TOC/catalog pages; paraphrase-only licensing boundary, no verbatim text, no quote field. Reviewed protected non-JSON changes: framework/runtime/evaluators/__init__.py, framework/runtime/evaluators/qa_common.py, framework/runtime/evaluators/risk_based_testing.py, framework/runtime/evaluators/regression_prevention.py, framework/runtime/evaluators/feedback_effectiveness.py, framework/tools/validate.py, framework/tools/validate_evaluators.py, framework/tools/content_hash.py. Reviewed new evaluator fixture target trees: framework/evaluators/fixtures/evaluator.quality-assurance.feedback-effectiveness.structured/ambiguous/qa/feedback-evidence.json, framework/evaluators/fixtures/evaluator.quality-assurance.feedback-effectiveness.structured/ambiguous/src/calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.feedback-effectiveness.structured/ambiguous/tests/test_calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.feedback-effectiveness.structured/compliant/qa/feedback-evidence.json, framework/evaluators/fixtures/evaluator.quality-assurance.feedback-effectiveness.structured/compliant/src/calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.feedback-effectiveness.structured/compliant/tests/test_calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.feedback-effectiveness.structured/violating/qa/feedback-evidence.json, framework/evaluators/fixtures/evaluator.quality-assurance.feedback-effectiveness.structured/violating/src/calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.feedback-effectiveness.structured/violating/tests/test_calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.regression-prevention.structured/ambiguous/qa/regression-evidence.json, framework/evaluators/fixtures/evaluator.quality-assurance.regression-prevention.structured/ambiguous/src/calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.regression-prevention.structured/ambiguous/tests/test_calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.regression-prevention.structured/compliant/qa/regression-evidence.json, framework/evaluators/fixtures/evaluator.quality-assurance.regression-prevention.structured/compliant/src/calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.regression-prevention.structured/compliant/tests/test_calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.regression-prevention.structured/violating/qa/regression-evidence.json, framework/evaluators/fixtures/evaluator.quality-assurance.regression-prevention.structured/violating/src/calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.regression-prevention.structured/violating/tests/test_calc.py, framework/evaluators/fixtures/evaluator.quality-assurance.risk-based-testing.structured/ambiguous/qa/risk-map.json, framework/evaluators/fixtures/evaluator.quality-assurance.risk-based-testing.structured/ambiguous/src/auth.py, framework/evaluators/fixtures/evaluator.quality-assurance.risk-based-testing.structured/ambiguous/tests/test_broken.py, framework/evaluators/fixtures/evaluator.quality-assurance.risk-based-testing.structured/compliant/qa/risk-map.json, framework/evaluators/fixtures/evaluator.quality-assurance.risk-based-testing.structured/compliant/src/auth.py, framework/evaluators/fixtures/evaluator.quality-assurance.risk-based-testing.structured/compliant/tests/test_auth.py, framework/evaluators/fixtures/evaluator.quality-assurance.risk-based-testing.structured/violating/qa/risk-map.json, framework/evaluators/fixtures/evaluator.quality-assurance.risk-based-testing.structured/violating/src/auth.py, framework/evaluators/fixtures/evaluator.quality-assurance.risk-based-testing.structured/violating/tests/test_auth.py. Non-protected changes: framework/schemas/criterion.schema.json, framework/schemas/validation-config.schema.json, framework/runtime/baseline.py and framework/runtime/verification.py (baseline-pinned evaluator set also used when running verification repeats, so added dimensions do not break P0 baseline comparisons), framework/tests/test_evaluators.py, framework/tests/test_governance.py, framework/tests/test_baseline.py, framework/tests/test_quality_assurance.py, docs/ATTRIBUTION.md, docs/dimensions/**, qa/**."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer approved the P1 quality-assurance criteria and evaluators after independent public and held-out validation (30 cases, agreement 1.0, zero false positives/negatives, repeatability 1.0) and review of repository test-effectiveness evidence (risk mapping, mutation/negative-case detection, feedback timing). Thresholds are project-chosen and remain approval-required; unsupported/non-applicable items are declared in docs/dimensions/quality-assurance.md.",
+    "conditions": [
+      "Approved P0 criteria, evaluators, thresholds, held-out P0 split, baseline, verification, and portability artifacts are unchanged.",
+      "Held-out P1 quality-assurance cases remain only on branch heldout/p1-quality-assurance and are never merged; main pins only the manifest hash.",
+      "Thresholds remain project-chosen initial proposals with change_control=approval-required.",
+      "No verbatim source text may be added to any criterion or evidence record; no quote field exists.",
+      "P1 reference evaluators inspect structured qa/ evidence and Python test files statically; limitations and unsupported items remain documented."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:6fab784f4293ef2b72ad1420250a35a5765df980205f8be2b49fe12a186320dc"
+}

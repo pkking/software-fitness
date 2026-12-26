@@ -159,13 +159,13 @@ bounded demonstration, not a full mutation-testing campaign.
 ### 4.3 Feedback time and reliability measurement
 
 Three consecutive runs of `python3 -m unittest discover -s framework/tests`
-(108 tests) were measured on this repository:
+(131 tests) were measured on this repository:
 
 | Run | Outcome | Duration (s) | Complete | Flaky | Skipped |
 |---|---|---:|---|---|---:|
-| 1 | passed | 5.7887 | yes | no | 0 |
-| 2 | passed | 5.8810 | yes | no | 0 |
-| 3 | passed | 5.8419 | yes | no | 0 |
+| 1 | passed | 6.1649 | yes | no | 0 |
+| 2 | passed | 6.1868 | yes | no | 0 |
+| 3 | passed | 6.1914 | yes | no | 0 |
 
 All complete runs are far below the project-chosen 60-second limit; repeat runs
 agree (0 mismatches, 3 repeat runs) and the suite detected both seeded defects

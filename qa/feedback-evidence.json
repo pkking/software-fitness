@@ -4,7 +4,7 @@
     {
       "id": "run.1",
       "command": "python3 -m unittest discover -s framework/tests",
-      "duration_seconds": 5.7887,
+      "duration_seconds": 6.1649,
       "outcome": "passed",
       "complete": true,
       "flaky": false,
@@ -14,7 +14,7 @@
     {
       "id": "run.2",
       "command": "python3 -m unittest discover -s framework/tests",
-      "duration_seconds": 5.881,
+      "duration_seconds": 6.1868,
       "outcome": "passed",
       "complete": true,
       "flaky": false,
@@ -24,7 +24,7 @@
     {
       "id": "run.3",
       "command": "python3 -m unittest discover -s framework/tests",
-      "duration_seconds": 5.8419,
+      "duration_seconds": 6.1914,
       "outcome": "passed",
       "complete": true,
       "flaky": false,

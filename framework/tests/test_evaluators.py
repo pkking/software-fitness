@@ -62,7 +62,7 @@ class ManifestTests(unittest.TestCase):
             self.assertTrue(doc["outputs"]["limitations"]["must_report"])
             self.assertEqual(doc["implementation"]["runtime"], "python3-stdlib")
         self.assertEqual(kinds, {"deterministic", "semantic"})
-        self.assertEqual(len(criteria), 12)
+        self.assertEqual(len(criteria), len(manifests))
         self.assertEqual(
             versions["evaluator.code-quality.naming.intention-revealing.rubric"],
             "0.1.1",
