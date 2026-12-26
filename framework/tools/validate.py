@@ -42,6 +42,7 @@ KIND_TO_SCHEMA = {
     "heldout-manifest": "heldout-manifest.schema.json",
     "portability-report": "portability-report.schema.json",
     "adaptation-record": "adaptation-record.schema.json",
+    "six-dimension-assessment": "six-dimension-assessment.schema.json",
 }
 
 

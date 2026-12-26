@@ -181,13 +181,21 @@
               "properties": {
                 "kind": {
                   "enum": [
+                    "cli-help-feedback",
+                    "cli-metadata",
+                    "cli-metadata-unresolved",
+                    "cli-parser",
+                    "command-output",
+                    "context-record",
+                    "context-required",
+                    "judgment",
+                    "metric",
+                    "output-block",
+                    "output-delegation",
+                    "parse-error",
                     "source-location",
                     "source-structure",
-                    "context-record",
-                    "command-output",
-                    "metric",
-                    "test-result",
-                    "judgment"
+                    "test-result"
                   ]
                 },
                 "location": {
