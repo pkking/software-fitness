@@ -1,0 +1,88 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.usability.task-validation.representative-user-task.unsupported",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.usability.task-validation.representative-user-task",
+    "version": "0.1.0",
+    "content_hash": "sha256:96cdace9bbb2527e1d9b1a32936489f83c727e9e1848ad079be4ccedd693e7fd"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python CLI modules are in scope for the reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One context-required evidence item per located CLI module with scenario-like function names where present; never emits a passed or failed verdict."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "This principle is not reliably operationalizable without additional context; any automatic verdict from code alone would manufacture confidence the evidence does not support.",
+        "The evaluator only locates CLI entry points and scenario-like names; it never assigns passed or failed.",
+        "Agent-scripted walkthroughs are proxy evidence, not observations of intended human users.",
+        "Python AST only in the reference implementation; other source languages are reported unavailable/unsupported rather than evaluated."
+      ],
+      "cannot_evaluate_when": [
+        "Required context is absent: representative user tasks, intended user population, task success criteria, completion time/steps, errors, effort measurements, and human-versus-proxy provenance.",
+        "An in-scope Python file cannot be parsed.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.usability.task-validation.representative-user-task.unsupported --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree; only CLI entry-point and scenario-like name locations are extracted, never a pass/fail verdict."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.usability.task-validation.representative-user-task/0.1.0.json + heldout/p1-usability",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.usability/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#32 (P1 usability criteria and evaluators)",
+      "#14 (P1 usability requirement)",
+      "#18 (evaluator-manifest contract)",
+      "#21 (independent validation harness)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 usability context-required routing evaluator approved under #32; never auto-judges task validation.",
+    "change_summary": "v0.1.0 approved after independent public + held-out validation (report.p1.usability@0.1.0)."
+  },
+  "content_hash": "sha256:bf3246721316d09c3d3579bf6c007ca1d6ee4d9cf60e269a4f4645a0a300c705"
+}

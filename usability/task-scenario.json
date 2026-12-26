@@ -1,0 +1,685 @@
+{
+  "contract": "software-fitness-usability-scenario/1.0",
+  "ticket": "#32",
+  "requirement": "#14 (Epic #1 P1 usability)",
+  "pinned_revision": "f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4",
+  "environment": {
+    "python": "3.15.3",
+    "platform": "Linux-7.3.9-1-cachyos-x86_64-with-glibc2.44",
+    "warmups": 1,
+    "repeats": 5
+  },
+  "scenario": {
+    "description": "Discover criteria/evaluators, evaluate a pinned revision, retrieve traceable results, and handle a structured out-of-scope error.",
+    "tasks": [
+      "discover",
+      "evaluate",
+      "retrieve",
+      "structured_error"
+    ],
+    "metrics": [
+      "task_success",
+      "completion_time_s",
+      "steps",
+      "errors",
+      "effort_proxy_command_chars"
+    ]
+  },
+  "workflows": {
+    "baseline_direct_fitness_cli": {
+      "description": "Direct fitness.py list/run CLI without the portable JSON contract; retrieval requires manual extraction code.",
+      "runs": [
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.042787,
+              "steps": 1,
+              "errors": 0,
+              "detail": "evaluators_listed=18"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 1.106128,
+              "steps": 6,
+              "errors": 0,
+              "detail": "evaluator.code-quality.comments.context-sensitive.unsupported:not-evaluated; evaluator.code-quality.complexity.small-functions.ast:failed; evaluator.code-quality.duplication.avoid-repetition.rubric:failed; evaluator.code-quality.functions.do-one-thing.rubric:failed; evaluator.code-quality.intent.explain-in-code.rubric:passed; evaluator.code-quality.naming.intention-revealing.rubric:failed"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.015342,
+              "steps": 1,
+              "errors": 0,
+              "detail": "manually extracted results=6"
+            },
+            {
+              "task": "structured_error",
+              "success": false,
+              "time_s": 0.040388,
+              "steps": 1,
+              "errors": 1,
+              "detail": "plain stderr only; exit=1; stdout_json=false"
+            }
+          ],
+          "task_success": false,
+          "tasks_succeeded": 3,
+          "tasks_total": 4,
+          "total_time_s": 1.204645,
+          "total_steps": 9,
+          "total_errors": 1,
+          "command_chars": 2908
+        },
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.043089,
+              "steps": 1,
+              "errors": 0,
+              "detail": "evaluators_listed=18"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 1.1118,
+              "steps": 6,
+              "errors": 0,
+              "detail": "evaluator.code-quality.comments.context-sensitive.unsupported:not-evaluated; evaluator.code-quality.complexity.small-functions.ast:failed; evaluator.code-quality.duplication.avoid-repetition.rubric:failed; evaluator.code-quality.functions.do-one-thing.rubric:failed; evaluator.code-quality.intent.explain-in-code.rubric:passed; evaluator.code-quality.naming.intention-revealing.rubric:failed"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.014998,
+              "steps": 1,
+              "errors": 0,
+              "detail": "manually extracted results=6"
+            },
+            {
+              "task": "structured_error",
+              "success": false,
+              "time_s": 0.041143,
+              "steps": 1,
+              "errors": 1,
+              "detail": "plain stderr only; exit=1; stdout_json=false"
+            }
+          ],
+          "task_success": false,
+          "tasks_succeeded": 3,
+          "tasks_total": 4,
+          "total_time_s": 1.21103,
+          "total_steps": 9,
+          "total_errors": 1,
+          "command_chars": 2908
+        },
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.040597,
+              "steps": 1,
+              "errors": 0,
+              "detail": "evaluators_listed=18"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 1.099416,
+              "steps": 6,
+              "errors": 0,
+              "detail": "evaluator.code-quality.comments.context-sensitive.unsupported:not-evaluated; evaluator.code-quality.complexity.small-functions.ast:failed; evaluator.code-quality.duplication.avoid-repetition.rubric:failed; evaluator.code-quality.functions.do-one-thing.rubric:failed; evaluator.code-quality.intent.explain-in-code.rubric:passed; evaluator.code-quality.naming.intention-revealing.rubric:failed"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.014917,
+              "steps": 1,
+              "errors": 0,
+              "detail": "manually extracted results=6"
+            },
+            {
+              "task": "structured_error",
+              "success": false,
+              "time_s": 0.042909,
+              "steps": 1,
+              "errors": 1,
+              "detail": "plain stderr only; exit=1; stdout_json=false"
+            }
+          ],
+          "task_success": false,
+          "tasks_succeeded": 3,
+          "tasks_total": 4,
+          "total_time_s": 1.197839,
+          "total_steps": 9,
+          "total_errors": 1,
+          "command_chars": 2908
+        },
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.041543,
+              "steps": 1,
+              "errors": 0,
+              "detail": "evaluators_listed=18"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 1.107018,
+              "steps": 6,
+              "errors": 0,
+              "detail": "evaluator.code-quality.comments.context-sensitive.unsupported:not-evaluated; evaluator.code-quality.complexity.small-functions.ast:failed; evaluator.code-quality.duplication.avoid-repetition.rubric:failed; evaluator.code-quality.functions.do-one-thing.rubric:failed; evaluator.code-quality.intent.explain-in-code.rubric:passed; evaluator.code-quality.naming.intention-revealing.rubric:failed"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.015035,
+              "steps": 1,
+              "errors": 0,
+              "detail": "manually extracted results=6"
+            },
+            {
+              "task": "structured_error",
+              "success": false,
+              "time_s": 0.041585,
+              "steps": 1,
+              "errors": 1,
+              "detail": "plain stderr only; exit=1; stdout_json=false"
+            }
+          ],
+          "task_success": false,
+          "tasks_succeeded": 3,
+          "tasks_total": 4,
+          "total_time_s": 1.205181,
+          "total_steps": 9,
+          "total_errors": 1,
+          "command_chars": 2908
+        },
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.041615,
+              "steps": 1,
+              "errors": 0,
+              "detail": "evaluators_listed=18"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 1.105776,
+              "steps": 6,
+              "errors": 0,
+              "detail": "evaluator.code-quality.comments.context-sensitive.unsupported:not-evaluated; evaluator.code-quality.complexity.small-functions.ast:failed; evaluator.code-quality.duplication.avoid-repetition.rubric:failed; evaluator.code-quality.functions.do-one-thing.rubric:failed; evaluator.code-quality.intent.explain-in-code.rubric:passed; evaluator.code-quality.naming.intention-revealing.rubric:failed"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.014986,
+              "steps": 1,
+              "errors": 0,
+              "detail": "manually extracted results=6"
+            },
+            {
+              "task": "structured_error",
+              "success": false,
+              "time_s": 0.041945,
+              "steps": 1,
+              "errors": 1,
+              "detail": "plain stderr only; exit=1; stdout_json=false"
+            }
+          ],
+          "task_success": false,
+          "tasks_succeeded": 3,
+          "tasks_total": 4,
+          "total_time_s": 1.204322,
+          "total_steps": 9,
+          "total_errors": 1,
+          "command_chars": 2908
+        }
+      ],
+      "aggregate": {
+        "runs": 5,
+        "task_success_rate": 0.0,
+        "tasks_succeeded_per_run": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "tasks_total_per_run": 4,
+        "total_time_s": {
+          "runs": 5,
+          "min": 1.197839,
+          "median": 1.204645,
+          "max": 1.21103,
+          "mean": 1.204603,
+          "spread": 0.013191,
+          "stdev": 0.004676
+        },
+        "total_steps_per_run": 9,
+        "total_errors_per_run": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "command_chars_per_run": 2908,
+        "task_time_s": {
+          "discover": {
+            "runs": 5,
+            "min": 0.040597,
+            "median": 0.041615,
+            "max": 0.043089,
+            "mean": 0.041926,
+            "spread": 0.002492,
+            "stdev": 0.001013
+          },
+          "evaluate": {
+            "runs": 5,
+            "min": 1.099416,
+            "median": 1.106128,
+            "max": 1.1118,
+            "mean": 1.106028,
+            "spread": 0.012384,
+            "stdev": 0.004418
+          },
+          "retrieve": {
+            "runs": 5,
+            "min": 0.014917,
+            "median": 0.014998,
+            "max": 0.015342,
+            "mean": 0.015056,
+            "spread": 0.000425,
+            "stdev": 0.000166
+          },
+          "structured_error": {
+            "runs": 5,
+            "min": 0.040388,
+            "median": 0.041585,
+            "max": 0.042909,
+            "mean": 0.041594,
+            "spread": 0.002521,
+            "stdev": 0.000937
+          }
+        },
+        "task_success_by_task": {
+          "discover": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "evaluate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "retrieve": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "structured_error": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "candidate_portable_json_contract": {
+      "description": "Portable JSON-in/JSON-out CLI contract (discover/evaluate/retrieve) with structured error payloads.",
+      "runs": [
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.041542,
+              "steps": 1,
+              "errors": 0,
+              "detail": "criteria=6 evaluators=6"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 0.9168,
+              "steps": 1,
+              "errors": 0,
+              "detail": "results=6 revision_pinned=True"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.041181,
+              "steps": 1,
+              "errors": 0,
+              "detail": "provenance_complete=True signature_matches=True"
+            },
+            {
+              "task": "structured_error",
+              "success": true,
+              "time_s": 0.063271,
+              "steps": 1,
+              "errors": 0,
+              "detail": "exit=3 code=SCOPE_ERROR structured_json=true"
+            }
+          ],
+          "task_success": true,
+          "tasks_succeeded": 4,
+          "tasks_total": 4,
+          "total_time_s": 1.062794,
+          "total_steps": 4,
+          "total_errors": 0,
+          "command_chars": 959
+        },
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.044466,
+              "steps": 1,
+              "errors": 0,
+              "detail": "criteria=6 evaluators=6"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 0.908263,
+              "steps": 1,
+              "errors": 0,
+              "detail": "results=6 revision_pinned=True"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.04294,
+              "steps": 1,
+              "errors": 0,
+              "detail": "provenance_complete=True signature_matches=True"
+            },
+            {
+              "task": "structured_error",
+              "success": true,
+              "time_s": 0.064856,
+              "steps": 1,
+              "errors": 0,
+              "detail": "exit=3 code=SCOPE_ERROR structured_json=true"
+            }
+          ],
+          "task_success": true,
+          "tasks_succeeded": 4,
+          "tasks_total": 4,
+          "total_time_s": 1.060525,
+          "total_steps": 4,
+          "total_errors": 0,
+          "command_chars": 959
+        },
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.041809,
+              "steps": 1,
+              "errors": 0,
+              "detail": "criteria=6 evaluators=6"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 0.9219,
+              "steps": 1,
+              "errors": 0,
+              "detail": "results=6 revision_pinned=True"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.042093,
+              "steps": 1,
+              "errors": 0,
+              "detail": "provenance_complete=True signature_matches=True"
+            },
+            {
+              "task": "structured_error",
+              "success": true,
+              "time_s": 0.066206,
+              "steps": 1,
+              "errors": 0,
+              "detail": "exit=3 code=SCOPE_ERROR structured_json=true"
+            }
+          ],
+          "task_success": true,
+          "tasks_succeeded": 4,
+          "tasks_total": 4,
+          "total_time_s": 1.072008,
+          "total_steps": 4,
+          "total_errors": 0,
+          "command_chars": 959
+        },
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.044231,
+              "steps": 1,
+              "errors": 0,
+              "detail": "criteria=6 evaluators=6"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 0.907458,
+              "steps": 1,
+              "errors": 0,
+              "detail": "results=6 revision_pinned=True"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.041911,
+              "steps": 1,
+              "errors": 0,
+              "detail": "provenance_complete=True signature_matches=True"
+            },
+            {
+              "task": "structured_error",
+              "success": true,
+              "time_s": 0.065133,
+              "steps": 1,
+              "errors": 0,
+              "detail": "exit=3 code=SCOPE_ERROR structured_json=true"
+            }
+          ],
+          "task_success": true,
+          "tasks_succeeded": 4,
+          "tasks_total": 4,
+          "total_time_s": 1.058733,
+          "total_steps": 4,
+          "total_errors": 0,
+          "command_chars": 959
+        },
+        {
+          "tasks": [
+            {
+              "task": "discover",
+              "success": true,
+              "time_s": 0.042248,
+              "steps": 1,
+              "errors": 0,
+              "detail": "criteria=6 evaluators=6"
+            },
+            {
+              "task": "evaluate",
+              "success": true,
+              "time_s": 0.91023,
+              "steps": 1,
+              "errors": 0,
+              "detail": "results=6 revision_pinned=True"
+            },
+            {
+              "task": "retrieve",
+              "success": true,
+              "time_s": 0.042376,
+              "steps": 1,
+              "errors": 0,
+              "detail": "provenance_complete=True signature_matches=True"
+            },
+            {
+              "task": "structured_error",
+              "success": true,
+              "time_s": 0.065524,
+              "steps": 1,
+              "errors": 0,
+              "detail": "exit=3 code=SCOPE_ERROR structured_json=true"
+            }
+          ],
+          "task_success": true,
+          "tasks_succeeded": 4,
+          "tasks_total": 4,
+          "total_time_s": 1.060378,
+          "total_steps": 4,
+          "total_errors": 0,
+          "command_chars": 959
+        }
+      ],
+      "aggregate": {
+        "runs": 5,
+        "task_success_rate": 1.0,
+        "tasks_succeeded_per_run": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "tasks_total_per_run": 4,
+        "total_time_s": {
+          "runs": 5,
+          "min": 1.058733,
+          "median": 1.060525,
+          "max": 1.072008,
+          "mean": 1.062888,
+          "spread": 0.013275,
+          "stdev": 0.005299
+        },
+        "total_steps_per_run": 4,
+        "total_errors_per_run": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "command_chars_per_run": 959,
+        "task_time_s": {
+          "discover": {
+            "runs": 5,
+            "min": 0.041542,
+            "median": 0.042248,
+            "max": 0.044466,
+            "mean": 0.042859,
+            "spread": 0.002924,
+            "stdev": 0.001385
+          },
+          "evaluate": {
+            "runs": 5,
+            "min": 0.907458,
+            "median": 0.91023,
+            "max": 0.9219,
+            "mean": 0.91293,
+            "spread": 0.014442,
+            "stdev": 0.006214
+          },
+          "retrieve": {
+            "runs": 5,
+            "min": 0.041181,
+            "median": 0.042093,
+            "max": 0.04294,
+            "mean": 0.0421,
+            "spread": 0.001759,
+            "stdev": 0.000645
+          },
+          "structured_error": {
+            "runs": 5,
+            "min": 0.063271,
+            "median": 0.065133,
+            "max": 0.066206,
+            "mean": 0.064998,
+            "spread": 0.002935,
+            "stdev": 0.001091
+          }
+        },
+        "task_success_by_task": {
+          "discover": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "evaluate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "retrieve": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "structured_error": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    }
+  },
+  "comparison": {
+    "baseline_task_success_rate": 0.0,
+    "candidate_task_success_rate": 1.0,
+    "baseline_steps": 9,
+    "candidate_steps": 4,
+    "baseline_errors": 1,
+    "candidate_errors": 0,
+    "baseline_command_chars": 2908,
+    "candidate_command_chars": 959,
+    "baseline_total_time_median_s": 1.204645,
+    "candidate_total_time_median_s": 1.060525
+  },
+  "limitations": [
+    "No human participants were involved: this is an agent-scripted walkthrough executed by the AFK agent, not observation of intended users.",
+    "A human study would add evidence about comprehension, learnability, error recovery, accessibility, satisfaction, and whether the chosen tasks represent real user goals.",
+    "Completion time is wall-clock time on one machine including Python process startup and is environment-dependent; it is not a universal performance claim.",
+    "Effort is approximated by step count and command characters, not by measured mental effort.",
+    "The baseline workflow is the direct fitness.py CLI without the portable JSON contract; the candidate workflow is the already-approved P0 portable contract, so this measures the existing usability difference rather than a newly merged code change."
+  ]
+}

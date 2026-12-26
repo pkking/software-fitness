@@ -61,6 +61,10 @@ def fixture_expectation(evaluator_id, fixture_name):
         if fixture_name == "no-comments":
             return "not-applicable"
         return "not-evaluated"
+    if "task-validation" in evaluator_id:
+        if fixture_name in ("no-cli", "out-of-scope"):
+            return "not-applicable"
+        return "not-evaluated"
     return {
         "compliant": "passed",
         "violating": "failed",

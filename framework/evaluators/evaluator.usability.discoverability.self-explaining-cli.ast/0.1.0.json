@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.usability.discoverability.self-explaining-cli.ast",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.usability.discoverability.self-explaining-cli",
+    "version": "0.1.0",
+    "content_hash": "sha256:e3b14b2b00bf4741bb926978f72ec0c2bba8a2cbe8f59e18c6c772022b215eb2"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python CLI modules are in scope for the reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Per CLI module: argparse metadata summary plus one source-location evidence item per missing/empty description, argument without help text, silent exception handler, or unresolved metadata."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Presence of help text does not establish that the help text is accurate, clear, or complete; semantic quality requires human or model judgment.",
+        "The reference implementation inspects argparse metadata only; click/typer or hand-rolled CLI surfaces route to not-evaluated.",
+        "Python AST only in the reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "Visual discoverability, layout, and accessibility are not covered by this evaluator."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed (unless a definite violation is already established).",
+        "A CLI module constructs its parser through an imported factory or click/typer API that the reference evaluator cannot inspect.",
+        "Help or description text is dynamically constructed and cannot be resolved statically.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.usability.discoverability.self-explaining-cli.ast --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree and approved criterion; evidence is emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.usability.discoverability.self-explaining-cli/0.1.0.json + heldout/p1-usability",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.usability/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#32 (P1 usability criteria and evaluators)",
+      "#14 (P1 usability requirement)",
+      "#18 (evaluator-manifest contract)",
+      "#21 (independent validation harness)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 usability evaluator approved under #32 after independent public + held-out validation.",
+    "change_summary": "v0.1.0 approved after independent public + held-out validation (report.p1.usability@0.1.0)."
+  },
+  "content_hash": "sha256:12a567cc282bd3d99ccb34c92aaf360d066ac96597b17eb89c1c8cd5add5247f"
+}

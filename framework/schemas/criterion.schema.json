@@ -66,9 +66,12 @@
         "measurement-driven-analysis",
         "bottleneck-identification",
         "resource-efficiency",
-        "hardware-software-interaction"
+        "hardware-software-interaction",
+        "usability-cognitive-load",
+        "usability-discoverability-feedback",
+        "usability-task-validation"
       ],
-      "description": "Mapping to the initial directions in tickets #2 (code quality), #10 (performance efficiency), and #13 (evolvability)."
+      "description": "Mapping to the initial directions in tickets #2 (code quality), #10 (performance efficiency), #13 (evolvability), and #14 (usability)."
     },
     "source_ref": {
       "type": "string",
