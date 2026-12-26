@@ -86,7 +86,7 @@ python3 framework/tools/check_protection.py --base main --head HEAD
 ## 4. Yardstick protection guard
 
 - Policy: `framework/approvals/policy.software-fitness.p0.json`
-  (`status: approved`, `sha256:ca3dd403ecd23776e77895fb82221f37eff8466391cea6bc6df6db13d65e86b7`).
+  (`status: approved`, `sha256:d59bcc63ecd23776e77895fb82221f37eff8466391cea6bc6df6db13d65e86b7`).
   Protects criteria, evaluator manifests/docs, evaluator runtime
   implementations, validation configs/cases/reports, approvals, held-out paths,
   governance tooling, and the CI workflow. Self-approval is rejected.
