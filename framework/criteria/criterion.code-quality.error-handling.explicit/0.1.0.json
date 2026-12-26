@@ -1,0 +1,185 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.code-quality.error-handling.explicit",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Signal and handle errors explicitly",
+  "direction": "error-handling",
+  "source_ref": "Clean Code (1st ed.), Ch. 7 \"Error Handling\" / \"Use Exceptions Rather Than Return Codes\", p. 104",
+  "source_claim": "Failures should be reported through explicit error signals such as exceptions rather than ambiguous return values, and caught errors should be handled rather than silently discarded.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.code-quality.error-handling.explicit",
+    "statement": "Failures should be reported through explicit error signals such as exceptions rather than ambiguous return values, and caught errors should be handled rather than silently discarded.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Clean Code: A Handbook of Agile Software Craftsmanship (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Robert C. Martin"
+        ],
+        "isbn": "978-0-13-235088-4",
+        "authority_ref": "#17 (maintainer-confirmed authorized source; P1 code-quality extension under #29)"
+      },
+      "edition": "1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009)",
+      "section": "Ch. 7 \"Error Handling\" / \"Use Exceptions Rather Than Return Codes\"",
+      "page": 104,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 7 \"Error Handling\" / \"Don't Return Null\"",
+          "page": 110
+        },
+        {
+          "section": "Ch. 7 \"Error Handling\" / \"Don't Pass Null\"",
+          "page": 111
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "Return codes and null-like sentinels make failure easy to overlook and force every caller to remember an out-of-band convention; raising an exception makes failure explicit at the call site. Once an error is caught, silently discarding it hides the failure from callers and operators; handling it with context (logging, translation, recovery, or re-raising) keeps the failure observable.",
+    "applicability": {
+      "in_scope": [
+        "hand-written application and library source code at the pinned revision"
+      ],
+      "out_of_scope": [
+        "generated or vendored code",
+        "test fixtures and snapshots",
+        "configuration and documentation files"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.boundary-translation",
+        "condition": "An error is caught at a process, API, or framework boundary to translate it into that boundary's documented error contract (for example a structured error response or documented status code), and the translation is recorded.",
+        "requires_record": true
+      },
+      {
+        "id": "exception.documented-optional-result",
+        "condition": "A function's documented contract uses a null/None result to represent a legitimate absence rather than an error, and callers handle that absence explicitly.",
+        "requires_record": true
+      },
+      {
+        "id": "exception.best-effort-cleanup",
+        "condition": "An exception is deliberately ignored during best-effort cleanup where a failure must not mask the primary operation, and the reason is recorded.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "In-scope error paths signal failures explicitly: functions raise exceptions or return documented explicit results instead of ambiguous error sentinels, and exception handlers do not silently swallow errors; caught errors are handled with context or re-raised unless an approved exception applies.",
+    "heuristic": {
+      "description": "Project-chosen limits, not source-stated numbers: zero silently swallowed exception handlers and zero ambiguous sentinel error returns. A handler that contains no raise and no handling call (only pass/continue/return) is a swallow candidate; a literal -1 return, or a None return contradicting a non-optional return annotation, is an ambiguous sentinel candidate. Changing these limits is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.max-swallowed-exceptions",
+          "parameter": "max_silently_swallowed_exception_handlers",
+          "value": 0,
+          "unit": "handlers",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-ambiguous-sentinel-returns",
+          "parameter": "max_ambiguous_sentinel_error_returns",
+          "value": 0,
+          "unit": "returns",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "functions, exception handlers, and return paths defined in in-scope source files at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "generated or vendored code",
+        "documentation-only changes",
+        "repositories with no in-scope source files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.exception-handlers",
+        "kind": "source-structure",
+        "description": "Exception handlers with caught type, handler body actions, and whether the handler raises, logs, translates, recovers, or only discards the error, with file path and line range.",
+        "collection_hint": "Deterministic AST extraction of try/except handlers; no network."
+      },
+      {
+        "id": "evidence.error-return-paths",
+        "kind": "source-structure",
+        "description": "Return statements in error branches with literal sentinel values (-1, None) and the enclosing function's return annotation, with file path and line range.",
+        "collection_hint": "Deterministic AST extraction of return statements and annotations; no network."
+      },
+      {
+        "id": "evidence.error-handling-context",
+        "kind": "human-judgment",
+        "description": "Assessment of whether a handler's logging, translation, or recovery is adequate and whether a null-like result is a documented legitimate absence."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every in-scope exception handler handles the caught error explicitly (re-raises, logs with context, translates, or recovers), and no in-scope function signals failure with an ambiguous sentinel return value, or each such occurrence is covered by an approved exception record.",
+      "violation": "At least one in-scope exception handler silently swallows an exception (a handler whose body contains no raise and no handling call, only pass/continue/return), or an in-scope function returns an ambiguous sentinel error value (-1, or None contradicting a non-optional return annotation) without an approved exception, with evidence locating the handler or return.",
+      "insufficient_evidence": "The handler's purpose or the function's error contract cannot be determined from the code (for example an unannotated None return that may be a documented absence or an error sentinel), or one or more in-scope files cannot be parsed; the evaluator reports not-evaluated or unavailable and does not claim a violation.",
+      "non_applicability": "The pinned revision contains no in-scope executable code (for example documentation-only, configuration-only, or generated-only targets).",
+      "ambiguous_cases": [
+        {
+          "case": "A handler that catches a specific exception, logs context, and re-raises.",
+          "outcome": "compliance",
+          "rationale": "The error is handled explicitly and remains observable to callers."
+        },
+        {
+          "case": "A bare `except: pass` around a persistence call with no recorded justification.",
+          "outcome": "violation",
+          "rationale": "The handler silently discards the error with no handling action and no approved exception."
+        },
+        {
+          "case": "A function returning None when a lookup finds no record, with no return annotation or documented contract.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Without a documented contract the code alone does not settle whether None is a legitimate absence or an ambiguous error sentinel; flag for review rather than asserting a violation."
+        },
+        {
+          "case": "A function annotated Optional[str] returning None when no record is found.",
+          "outcome": "compliance",
+          "rationale": "The return annotation documents absence as part of the contract; no error sentinel is implied."
+        }
+      ]
+    },
+    "limitations": [
+      "Exception-handling adequacy depends on the caller's contract and operational context; a rubric can only flag clearly swallowed errors and ambiguous sentinels.",
+      "Python-only reference implementation; other source languages are reported unavailable rather than evaluated.",
+      "Passing this criterion does not establish that error messages carry sufficient diagnostic context or that failure paths are tested."
+    ]
+  },
+  "operationalization": {
+    "hint": "semantic",
+    "reliably_operationalizable": true,
+    "rationale": "Handler and return-path extraction is deterministic; judging whether a handler's handling is adequate or whether a sentinel is a documented absence requires a semantic rubric and reviewer-visible evidence."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#29 (P1 code-quality criteria and evaluators)",
+      "#11 (code-quality dimension requirement)",
+      "#17 (authorized source and citation convention)",
+      "#18 (artifact contracts)",
+      "#19 (P0 criteria set reused as the contract baseline)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 criterion extending code-quality coverage to explicit error handling, a representative direction from Clean Code not covered by the six P0 criteria.",
+    "change_summary": "First P1 criterion v0.1.0 derived from Clean Code 1st ed. Ch. 7; thresholds are project-chosen and approval-required."
+  },
+  "content_hash": "sha256:a88807a856367c648b10d2f7a93de620bb463af3224bf152b10c3ebb7ea4bdd9"
+}

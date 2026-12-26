@@ -69,9 +69,10 @@
         "hardware-software-interaction",
         "risk-based-testing",
         "regression-prevention",
-        "feedback-effectiveness"
+        "feedback-effectiveness",
+        "error-handling"
       ],
-      "description": "Mapping to the initial directions in tickets #2 (code quality), #10 (performance efficiency), #13 (evolvability), and #15 (quality assurance)."
+      "description": "Mapping to the initial directions in tickets #2 (code quality), #10 (performance efficiency), #13 (evolvability), #15 (quality assurance), and #29 (P1 code-quality error handling)."
     },
     "source_ref": {
       "type": "string",

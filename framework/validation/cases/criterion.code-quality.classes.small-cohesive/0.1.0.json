@@ -1,0 +1,141 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.code-quality.classes",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.code-quality.classes.small-cohesive",
+    "version": "0.1.0",
+    "content_hash": "sha256:6a503dc4b69e64bed6b839ad18e8640a1fd8cd308807fdf9300aa57e3489f929"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #29",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved P1 criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #29 and are not copies of the P0 evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "classes.compliant.small-service",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; thresholds methods<=12, lines<=200",
+      "rationale": "Small class with three methods is within all approved limits.",
+      "files": {
+        "src/pricing.py": "class PriceCalculator:\n    def __init__(self, tax_rate):\n        self.tax_rate = tax_rate\n\n    def gross(self, net):\n        return net * (1 + self.tax_rate)\n\n    def tax(self, net):\n        return net * self.tax_rate\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "classes.compliant.boundary-limits",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; criterion.definitions.ambiguous_cases[0] (at limits is compliant)",
+      "rationale": "Class has exactly 12 methods and fewer than 200 lines; thresholds are inclusive upper bounds.",
+      "files": {
+        "src/boundary.py": "class BoundaryService:\n    def step_01(self, value):\n        return value + 1\n\n    def step_02(self, value):\n        return value + 2\n\n    def step_03(self, value):\n        return value + 3\n\n    def step_04(self, value):\n        return value + 4\n\n    def step_05(self, value):\n        return value + 5\n\n    def step_06(self, value):\n        return value + 6\n\n    def step_07(self, value):\n        return value + 7\n\n    def step_08(self, value):\n        return value + 8\n\n    def step_09(self, value):\n        return value + 9\n\n    def step_10(self, value):\n        return value + 10\n\n    def step_11(self, value):\n        return value + 11\n\n    def step_12(self, value):\n        return value + 12\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "classes.compliant.approved-exception",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.legacy-approved",
+      "rationale": "Class exceeds the method limit but an approved exception record covers it.",
+      "files": {
+        "src/legacy.py": "class LegacyService:\n    def step_01(self, value):\n        return value + 1\n\n    def step_02(self, value):\n        return value + 2\n\n    def step_03(self, value):\n        return value + 3\n\n    def step_04(self, value):\n        return value + 4\n\n    def step_05(self, value):\n        return value + 5\n\n    def step_06(self, value):\n        return value + 6\n\n    def step_07(self, value):\n        return value + 7\n\n    def step_08(self, value):\n        return value + 8\n\n    def step_09(self, value):\n        return value + 9\n\n    def step_10(self, value):\n        return value + 10\n\n    def step_11(self, value):\n        return value + 11\n\n    def step_12(self, value):\n        return value + 12\n\n    def step_13(self, value):\n        return value + 13\n\n    def step_14(self, value):\n        return value + 14\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures",
+      "evaluator_config": {
+        "exceptions": [
+          {
+            "id": "exception.legacy-approved",
+            "class": "src/legacy.py::LegacyService",
+            "justification": "Legacy service approved for P1 validation case."
+          }
+        ]
+      }
+    },
+    {
+      "id": "classes.violating.too-many-methods",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-methods-per-class = 12",
+      "rationale": "Class defines 14 methods, exceeding the approved maximum, with no exception.",
+      "files": {
+        "src/overloaded.py": "class OverloadedService:\n    def step_01(self, value):\n        return value + 1\n\n    def step_02(self, value):\n        return value + 2\n\n    def step_03(self, value):\n        return value + 3\n\n    def step_04(self, value):\n        return value + 4\n\n    def step_05(self, value):\n        return value + 5\n\n    def step_06(self, value):\n        return value + 6\n\n    def step_07(self, value):\n        return value + 7\n\n    def step_08(self, value):\n        return value + 8\n\n    def step_09(self, value):\n        return value + 9\n\n    def step_10(self, value):\n        return value + 10\n\n    def step_11(self, value):\n        return value + 11\n\n    def step_12(self, value):\n        return value + 12\n\n    def step_13(self, value):\n        return value + 13\n\n    def step_14(self, value):\n        return value + 14\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "classes.violating.too-many-lines",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-lines-per-class = 200",
+      "rationale": "Class spans more than 200 lines, exceeding the approved limit, with no exception.",
+      "files": {
+        "src/long.py": "class LongService:\n    def accumulate(self):\n        total = 0\n        total += 1\n        total += 2\n        total += 3\n        total += 4\n        total += 5\n        total += 6\n        total += 7\n        total += 8\n        total += 9\n        total += 10\n        total += 11\n        total += 12\n        total += 13\n        total += 14\n        total += 15\n        total += 16\n        total += 17\n        total += 18\n        total += 19\n        total += 20\n        total += 21\n        total += 22\n        total += 23\n        total += 24\n        total += 25\n        total += 26\n        total += 27\n        total += 28\n        total += 29\n        total += 30\n        total += 31\n        total += 32\n        total += 33\n        total += 34\n        total += 35\n        total += 36\n        total += 37\n        total += 38\n        total += 39\n        total += 40\n        total += 41\n        total += 42\n        total += 43\n        total += 44\n        total += 45\n        total += 46\n        total += 47\n        total += 48\n        total += 49\n        total += 50\n        total += 51\n        total += 52\n        total += 53\n        total += 54\n        total += 55\n        total += 56\n        total += 57\n        total += 58\n        total += 59\n        total += 60\n        total += 61\n        total += 62\n        total += 63\n        total += 64\n        total += 65\n        total += 66\n        total += 67\n        total += 68\n        total += 69\n        total += 70\n        total += 71\n        total += 72\n        total += 73\n        total += 74\n        total += 75\n        total += 76\n        total += 77\n        total += 78\n        total += 79\n        total += 80\n        total += 81\n        total += 82\n        total += 83\n        total += 84\n        total += 85\n        total += 86\n        total += 87\n        total += 88\n        total += 89\n        total += 90\n        total += 91\n        total += 92\n        total += 93\n        total += 94\n        total += 95\n        total += 96\n        total += 97\n        total += 98\n        total += 99\n        total += 100\n        total += 101\n        total += 102\n        total += 103\n        total += 104\n        total += 105\n        total += 106\n        total += 107\n        total += 108\n        total += 109\n        total += 110\n        total += 111\n        total += 112\n        total += 113\n        total += 114\n        total += 115\n        total += 116\n        total += 117\n        total += 118\n        total += 119\n        total += 120\n        total += 121\n        total += 122\n        total += 123\n        total += 124\n        total += 125\n        total += 126\n        total += 127\n        total += 128\n        total += 129\n        total += 130\n        total += 131\n        total += 132\n        total += 133\n        total += 134\n        total += 135\n        total += 136\n        total += 137\n        total += 138\n        total += 139\n        total += 140\n        total += 141\n        total += 142\n        total += 143\n        total += 144\n        total += 145\n        total += 146\n        total += 147\n        total += 148\n        total += 149\n        total += 150\n        total += 151\n        total += 152\n        total += 153\n        total += 154\n        total += 155\n        total += 156\n        total += 157\n        total += 158\n        total += 159\n        total += 160\n        total += 161\n        total += 162\n        total += 163\n        total += 164\n        total += 165\n        total += 166\n        total += 167\n        total += 168\n        total += 169\n        total += 170\n        total += 171\n        total += 172\n        total += 173\n        total += 174\n        total += 175\n        total += 176\n        total += 177\n        total += 178\n        total += 179\n        total += 180\n        total += 181\n        total += 182\n        total += 183\n        total += 184\n        total += 185\n        total += 186\n        total += 187\n        total += 188\n        total += 189\n        total += 190\n        total += 191\n        total += 192\n        total += 193\n        total += 194\n        total += 195\n        total += 196\n        total += 197\n        total += 198\n        total += 199\n        total += 200\n        total += 201\n        total += 202\n        total += 203\n        total += 204\n        total += 205\n        return total\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "classes.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (in-scope class set cannot be fully determined)",
+      "rationale": "One in-scope file parses and one cannot be parsed, so the in-scope class set is incomplete.",
+      "files": {
+        "src/ok.py": "class SmallThing:\n    def value(self):\n        return 1\n",
+        "src/broken.py": "class Broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "classes.ambiguous.unparseable-only",
+      "category": "ambiguous",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (reports not-evaluated or unavailable)",
+      "rationale": "The only in-scope file cannot be parsed; the evaluator reports unavailable and must not claim a violation.",
+      "files": {
+        "src/broken.py": "class Broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "classes.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (documentation-only target)",
+      "rationale": "Documentation-only target has no in-scope classes.",
+      "files": {
+        "docs/guide.md": "# Guide\n\nThis repository contains documentation only.\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "classes.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; manifest limitations (non-Python source unsupported)",
+      "rationale": "Only non-Python source is present; the P1 Python reference evaluator reports unavailable rather than a verdict.",
+      "files": {
+        "src/app.js": "export class App { run() { return 1; } }\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    }
+  ],
+  "content_hash": "sha256:526639e5b533a72cc1752d327a586c4c13a080b1e18edd5d1bd951c049b57a64"
+}
