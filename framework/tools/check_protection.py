@@ -300,6 +300,16 @@ def evaluate_change(
                 )
                 continue
 
+        if kind == "validation-report":
+            if approved_pin(ref, version, content_hash_value) is None and rejected_pin(
+                ref, version, content_hash_value
+            ) is None:
+                violations.append(
+                    f"protected artifact changed without non-author approval-record pin: "
+                    f"{path} ({ref}@{version} {content_hash_value})"
+                )
+            continue
+
         if approved_pin(ref, version, content_hash_value) is None:
             violations.append(
                 f"protected artifact changed without non-author approval-record pin: "
