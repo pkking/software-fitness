@@ -1,0 +1,71 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.context",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.code-quality.comments.context-sensitive",
+    "version": "0.1.0",
+    "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #21",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #21 and are not copies of the #20 evaluator-generation fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and #20 fixtures while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "heldout.context.compliant.rationale",
+      "category": "compliant",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.compliance requires available context; criterion.definitions.insufficient_evidence (code-only default)",
+      "rationale": "With context this rationale comment could be compliance, but code-only evaluation must not auto-pass.",
+      "files": {
+        "src/cache.py": "def cache_ttl_seconds():\n    # Cache for 60 seconds because the upstream index refreshes each minute; see #620.\n    return 60\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.context.violating.what-comment",
+      "category": "violating",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.violation requires available context; criterion.definitions.insufficient_evidence (code-only default)",
+      "rationale": "With context this could be a violation, but code-only evaluation must not auto-fail.",
+      "files": {
+        "src/opaque.py": "def h(data):\n    # calculate result from data\n    result = data * 3 - 1\n    return result\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.context.ambiguous.paraphrase",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.ambiguous_cases[1] (comment paraphrases next line -> insufficient-evidence)",
+      "rationale": "Comment paraphrases the next line; without author context it must route to insufficient evidence.",
+      "files": {
+        "src/item.py": "def item_label(item):\n    # return item label\n    return item.label\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "heldout.context.out-of-scope.no-comments",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (no in-scope comments)",
+      "rationale": "In-scope Python file contains no comments; criterion non-applicability applies.",
+      "files": {
+        "src/plain.py": "def timeout_seconds():\n    return 15\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    }
+  ],
+  "content_hash": "sha256:ac089a61c46f3ecb2cb71c4deb0469ddfc412359aa272418050ba32405fe064e"
+}
