@@ -162,6 +162,7 @@ def build_candidate_runs(
     run_version=DEFAULT_RUN_VERSION,
     budget_seconds=DEFAULT_BUDGET_SECONDS,
     config=None,
+    command=None,
 ):
     """Run the approved evaluators on the candidate revision with repeats."""
     if repeats < 1:
@@ -171,10 +172,11 @@ def build_candidate_runs(
     selected_manifests = [(None, doc) for doc in manifests]
     sha = resolve_commit(repo, revision)
     base_env = dict(baseline_doc["evaluation_conditions"]["environment"])
-    command = (
-        "python3 framework/tools/verify_candidate.py compare "
-        f"--repo {repo} --candidate-revision {sha} --repeats {repeats}"
-    )
+    if command is None:
+        command = (
+            "python3 framework/tools/verify_candidate.py compare "
+            f"--repo {repo} --candidate-revision {sha} --repeats {repeats}"
+        )
     run_results = []
     wall_clock = []
     for _index in range(repeats):
@@ -374,6 +376,60 @@ def _intent_detail(finding):
     return {"violating_count": violations}
 
 
+def _error_handling_detail(finding):
+    evidence = finding.get("evidence") or []
+    swallowed = sorted(
+        {
+            item.get("location", "")
+            for item in evidence
+            if "silently swallows" in item.get("observed", "")
+        }
+    )
+    sentinels = sorted(
+        {
+            item.get("location", "")
+            for item in evidence
+            if "returns literal -1" in item.get("observed", "")
+        }
+    )
+    ambiguous = sorted(
+        {
+            item.get("location", "")
+            for item in evidence
+            if "returns None without a return annotation" in item.get("observed", "")
+        }
+    )
+    return {
+        "swallowed_locations": swallowed,
+        "swallowed_count": len(swallowed),
+        "sentinel_locations": sentinels,
+        "sentinel_count": len(sentinels),
+        "violating_locations": sorted(set(swallowed) | set(sentinels)),
+        "ambiguous_count": len(ambiguous),
+    }
+
+
+def _classes_detail(finding):
+    evidence = finding.get("evidence") or []
+    violating = sorted(
+        {
+            item.get("location", "")
+            for item in evidence
+            if "EXCEEDS LIMITS" in item.get("observed", "")
+        }
+    )
+    classes = [
+        item
+        for item in evidence
+        if item.get("observed", "").startswith("class `")
+    ]
+    return {
+        "violating_locations": violating,
+        "violating_count": len(violating),
+        "class_count": len(classes),
+    }
+
+
 def _target_evidence(finding, target):
     rel_path = target.get("rel_path", "")
     function = target.get("function", "")
@@ -532,6 +588,71 @@ def _compare_criterion(ref, base_finding, cand_finding, target, metrics, adverse
                 False,
             )
         )
+    elif ref.endswith("error-handling.explicit"):
+        base_detail = _error_handling_detail(base_finding)
+        cand_detail = _error_handling_detail(cand_finding)
+        metrics.append(
+            _metric_entry(
+                f"metric.{suffix}.swallowed-exception-handlers",
+                ref,
+                base_detail["swallowed_count"],
+                cand_detail["swallowed_count"],
+                False,
+            )
+        )
+        metrics.append(
+            _metric_entry(
+                f"metric.{suffix}.sentinel-returns",
+                ref,
+                base_detail["sentinel_count"],
+                cand_detail["sentinel_count"],
+                False,
+            )
+        )
+        metrics.append(
+            _metric_entry(
+                f"metric.{suffix}.insufficient-evidence-candidates",
+                ref,
+                base_detail["ambiguous_count"],
+                cand_detail["ambiguous_count"],
+                False,
+            )
+        )
+        _record_new_locations(
+            adverse,
+            ref,
+            base_detail,
+            cand_detail,
+            "new swallowed-exception or sentinel-return violation",
+        )
+    elif ref.endswith("classes.small-cohesive"):
+        base_detail = _classes_detail(base_finding)
+        cand_detail = _classes_detail(cand_finding)
+        metrics.append(
+            _metric_entry(
+                f"metric.{suffix}.violating-classes",
+                ref,
+                base_detail["violating_count"],
+                cand_detail["violating_count"],
+                False,
+            )
+        )
+        metrics.append(
+            _metric_entry(
+                f"metric.{suffix}.class-count",
+                ref,
+                base_detail["class_count"],
+                cand_detail["class_count"],
+                None,
+            )
+        )
+        _record_new_locations(
+            adverse,
+            ref,
+            base_detail,
+            cand_detail,
+            "new class exceeding approved limits",
+        )
     return direction
 
 
@@ -636,7 +757,11 @@ def _benefit_summary(target_detail, metrics, benefit_verified):
     for metric in metrics:
         if metric["id"].endswith("violating-functions") or metric["id"].endswith(
             "violation-candidates"
-        ) or metric["id"].endswith("duplicate-groups"):
+        ) or metric["id"].endswith("duplicate-groups") or metric[
+            "id"
+        ].endswith("swallowed-exception-handlers") or metric["id"].endswith(
+            "violating-classes"
+        ):
             parts.append(
                 f"{metric['id']}: {metric['baseline']} -> {metric['candidate']} "
                 f"({metric['direction']})"
@@ -671,11 +796,22 @@ def _extract_tree(repo, revision, destination):
 
 def _test_suite_check(repo, candidate_revision):
     with tempfile.TemporaryDirectory(prefix="software-fitness-verify-") as tmp:
-        tree = _extract_tree(repo, candidate_revision, tmp)
-        proc = _run_cmd(
-            [sys.executable, "-m", "unittest", "discover", "-s", "framework/tests"],
-            tree,
+        tree = Path(tmp) / "tree"
+        added = _git(
+            repo,
+            ["worktree", "add", "--detach", "--quiet", str(tree), candidate_revision],
         )
+        worktree_added = added.returncode == 0
+        if not worktree_added:
+            tree = _extract_tree(repo, candidate_revision, tmp)
+        try:
+            proc = _run_cmd(
+                [sys.executable, "-m", "unittest", "discover", "-s", "framework/tests"],
+                tree,
+            )
+        finally:
+            if worktree_added:
+                _git(repo, ["worktree", "remove", "--force", str(tree)])
         combined = (proc.stdout + proc.stderr).strip().splitlines()
         match = re.search(r"Ran (\d+) tests?", "\n".join(combined))
         ran = int(match.group(1)) if match else 0
@@ -683,7 +819,8 @@ def _test_suite_check(repo, candidate_revision):
         return {
             "id": "check.test-suite",
             "description": (
-                "Candidate revision's own stdlib unittest suite passes unchanged"
+                "Candidate revision's own stdlib unittest suite passes unchanged "
+                "in a detached git worktree of the pinned candidate commit"
             ),
             "status": "passed" if proc.returncode == 0 else "failed",
             "command": "python3 -m unittest discover -s framework/tests",
@@ -1058,16 +1195,23 @@ def _recommendation(
         ]
     elif comparison["benefit_verified"] and not high_adverse:
         outcome = "accept"
+        protected_change = bool(guard["violations"])
         rationale = (
             "Verified bounded improvement: the confirmed target finding is resolved "
             "under the identical approved evaluator set, no criterion worsened, no new "
             "violation or duplicate group was introduced, repeat runs are stable, and "
             "all regression checks passed. Adoption requires a non-author maintainer "
-            "approval record because the candidate touches protected tooling."
+            "approval record"
+            + (
+                " because the candidate touches protected tooling."
+                if protected_change
+                else " before merge."
+            )
         )
         adoption = [
             "Maintainer review and a non-author maintainer approval record pinning the "
-            "new content hashes before merge (protected tooling path changed).",
+            "new content hashes before merge"
+            + (" (protected tooling path changed)." if protected_change else "."),
             "Re-run the baseline assessment after adoption to refresh the pinned "
             "baseline for the new revision.",
         ]
@@ -1283,6 +1427,7 @@ def compare_candidate(
     target=None,
     guard_script=None,
     measure_baseline_cost=True,
+    command=None,
 ):
     """Run the full verification comparison for one candidate revision."""
     baseline_doc, baseline_run = load_baseline(baseline_id, baseline_version)
@@ -1299,6 +1444,7 @@ def compare_candidate(
         run_version=run_version,
         budget_seconds=budget_seconds,
         config=config,
+        command=command,
     )
     candidate_findings = candidate_runs["runs"][0]["findings"]
     comparison = compare_findings(
