@@ -1,0 +1,71 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.usability.task-validation",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.usability.task-validation.representative-user-task",
+    "version": "0.1.0",
+    "content_hash": "sha256:96cdace9bbb2527e1d9b1a32936489f83c727e9e1848ad079be4ccedd693e7fd"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #32",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved P1 usability criterion artifacts and frozen before evaluator validation; source snippets authored fresh for the held-out split.",
+    "independence": "Residual limitation: this AFK labeler had repository access including evaluator implementations; strict blind labeling was not possible. Cases are stored only on heldout/p1-usability."
+  },
+  "cases": [
+    {
+      "id": "usability-task-validation.compliant.scenario-evidence",
+      "category": "compliant",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "unsupported",
+      "criterion_clause": "criterion.operationalization.context-required",
+      "rationale": "A scenario-like CLI function still requires human/project context; never auto-passed.",
+      "files": {
+        "src/tool.py": "import argparse\n\n\ndef run_task_scenario():\n    return {\"success\": True}\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Task scenario.\")\n    parser.parse_args()\n    return run_task_scenario()\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    },
+    {
+      "id": "usability-task-validation.violating.missing-scenario",
+      "category": "violating",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "unsupported",
+      "criterion_clause": "criterion.operationalization.context-required",
+      "rationale": "A CLI without scenario evidence is routed to not-evaluated rather than auto-failed.",
+      "files": {
+        "src/tool.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Evaluate.\")\n    parser.parse_args()\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    },
+    {
+      "id": "usability-task-validation.ambiguous.partial-scenario",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "unsupported",
+      "criterion_clause": "criterion.operationalization.context-required",
+      "rationale": "A partial scenario-like function lacks measurements and provenance; no automated verdict.",
+      "files": {
+        "src/tool.py": "import argparse\n\n\ndef run_task_scenario():\n    return None\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Partial scenario.\")\n    parser.parse_args()\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    },
+    {
+      "id": "usability-task-validation.out-of-scope.library-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability",
+      "rationale": "A library-only module with no CLI entry point does not apply.",
+      "files": {
+        "src/library.py": "def helper(value):\n    return value\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    }
+  ],
+  "content_hash": "sha256:5ceb1a0676792adebac5a5688079134dbff49a0b0b7dc3570809b8dc9e6268a3"
+}

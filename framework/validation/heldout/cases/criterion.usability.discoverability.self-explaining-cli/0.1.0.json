@@ -1,0 +1,71 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.usability.discoverability",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.usability.discoverability.self-explaining-cli",
+    "version": "0.1.0",
+    "content_hash": "sha256:e3b14b2b00bf4741bb926978f72ec0c2bba8a2cbe8f59e18c6c772022b215eb2"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #32",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved P1 usability criterion artifacts and frozen before evaluator validation; source snippets authored fresh for the held-out split.",
+    "independence": "Residual limitation: this AFK labeler had repository access including evaluator implementations; strict blind labeling was not possible. Cases are stored only on heldout/p1-usability."
+  },
+  "cases": [
+    {
+      "id": "usability-discoverability.compliant.help-metadata",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance",
+      "rationale": "The argparse CLI declares a description and help text for every argument.",
+      "files": {
+        "src/tool.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Evaluate a revision.\")\n    parser.add_argument(\"--revision\", help=\"Revision to evaluate.\")\n    parser.parse_args()\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    },
+    {
+      "id": "usability-discoverability.violating.no-description-no-help",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.min-help-text-chars",
+      "rationale": "The parser omits a description and its argument omits help text.",
+      "files": {
+        "src/tool.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--revision\")\n    parser.parse_args()\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    },
+    {
+      "id": "usability-discoverability.ambiguous.imported-factory",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence",
+      "rationale": "The parser is created by an imported factory, so metadata cannot be inspected.",
+      "files": {
+        "src/tool.py": "from parser_helpers import build_parser\n\n\ndef main():\n    build_parser().parse_args()\n\n\nif __name__ == \"__main__\":\n    main()\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    },
+    {
+      "id": "usability-discoverability.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.non_applicability; manifest limitation: Python AST only",
+      "rationale": "A non-Python target is reported unavailable by the reference evaluator.",
+      "files": {
+        "src/tool.js": "export function main() {}\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    }
+  ],
+  "content_hash": "sha256:7336a75892d5722440d8568a1b7bb03c33212f828cf172528c9003003655237c"
+}

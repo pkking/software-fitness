@@ -1,0 +1,71 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.usability.cognitive-load",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.usability.cognitive-load.concise-cli-output",
+    "version": "0.1.0",
+    "content_hash": "sha256:f51e01c0a1e1bc9afe756ff7325c566af6c89b785fe603d844310aedeac6bb86"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #32",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved P1 usability criterion artifacts and frozen before evaluator validation; source snippets authored fresh for the held-out split.",
+    "independence": "Residual limitation: this AFK labeler had repository access including evaluator implementations; strict blind labeling was not possible. Cases are stored only on heldout/p1-usability."
+  },
+  "cases": [
+    {
+      "id": "usability-cognitive.compliant.one-line-status",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance",
+      "rationale": "One single-line status message in a CLI with description and help is within both limits.",
+      "files": {
+        "src/tool.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Check a target.\")\n    parser.add_argument(\"--target\", help=\"Target path.\")\n    parser.parse_args()\n    print(\"status ready\")\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    },
+    {
+      "id": "usability-cognitive.violating.over-limit-prints",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-consecutive-output-calls",
+      "rationale": "Four consecutive output calls exceed the limit of three.",
+      "files": {
+        "src/tool.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Verbose output.\")\n    parser.parse_args()\n    print(\"one\")\n    print(\"two\")\n    print(\"three\")\n    print(\"four\")\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    },
+    {
+      "id": "usability-cognitive.ambiguous.delegated-helper",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence",
+      "rationale": "The CLI delegates output to an imported helper with no static output call in the module.",
+      "files": {
+        "src/tool.py": "from output_helpers import emit_result\n\n\ndef main():\n    emit_result()\n\n\nif __name__ == \"__main__\":\n    main()\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    },
+    {
+      "id": "usability-cognitive.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability",
+      "rationale": "A documentation-only target contains no in-scope Python CLI modules.",
+      "files": {
+        "docs/notes.md": "# Notes\n\nNo CLI here.\n"
+      },
+      "origin": "authored fresh for #32 held-out split; not taken from evaluator fixtures or public cases"
+    }
+  ],
+  "content_hash": "sha256:b4e39c78b3e68e29c635015ed14254bbb55aaced3ae9a1e026956663e6571dde"
+}

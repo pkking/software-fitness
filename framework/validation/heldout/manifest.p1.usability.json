@@ -1,0 +1,41 @@
+{
+  "kind": "heldout-manifest",
+  "schema_version": "1.0",
+  "id": "heldout.p1.usability",
+  "version": "0.1.0",
+  "split": "heldout",
+  "source_branch": "heldout/p1-usability",
+  "protection": {
+    "storage": "Separate git branch heldout/p1-usability; never merged into main. Manifest content_hash is pinned in framework/validation/config.p1.usability.json on p1/usability.",
+    "on_hash_mismatch": "report unavailable, never passed",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents accidental mainline/optimization feedback but is not access control."
+  },
+  "case_sets": [
+    {
+      "path": "cases/criterion.usability.cognitive-load.concise-cli-output/0.1.0.json",
+      "id": "cases.heldout.usability.cognitive-load",
+      "criterion_ref": "criterion.usability.cognitive-load.concise-cli-output",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:b4e39c78b3e68e29c635015ed14254bbb55aaced3ae9a1e026956663e6571dde",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.usability.discoverability.self-explaining-cli/0.1.0.json",
+      "id": "cases.heldout.usability.discoverability",
+      "criterion_ref": "criterion.usability.discoverability.self-explaining-cli",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:7336a75892d5722440d8568a1b7bb03c33212f828cf172528c9003003655237c",
+      "case_count": 4
+    },
+    {
+      "path": "cases/criterion.usability.task-validation.representative-user-task/0.1.0.json",
+      "id": "cases.heldout.usability.task-validation",
+      "criterion_ref": "criterion.usability.task-validation.representative-user-task",
+      "criterion_version": "0.1.0",
+      "content_hash": "sha256:5ceb1a0676792adebac5a5688079134dbff49a0b0b7dc3570809b8dc9e6268a3",
+      "case_count": 4
+    }
+  ],
+  "case_count": 12,
+  "content_hash": "sha256:15d22f6f7fc66af9d9694568839d2c2d3e2feb90c91c621d507bc129721702ff"
+}
