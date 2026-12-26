@@ -74,3 +74,25 @@ Hardware/software microarchitectural locality (the CS:APP supporting source)
 is declared unsupported for automated verdict in P1 rather than manufactured
 into a rule. See `docs/dimensions/performance.md` for empirical evidence,
 measurements, limitations, and unsupported items.
+
+# Architecture-fitness criteria index (P1, ticket #30)
+
+Three architecture-fitness criteria are `status: approved`, version `0.1.0`,
+derived under the #17 paraphrase-only boundary from *Software Architecture in
+Practice* (Bass, Clements, Kazman, 4th edition, Addison-Wesley Professional,
+2021, ISBN-13 978-0-13-688609-9) and the supporting *Designing Data-Intensive
+Applications* (Kleppmann and Riccomini, 2nd edition, O'Reilly Media, 2026,
+ISBN-13 978-1-0981-1906-5). Edition and chapter/section titles are verified
+bibliographic identifiers; page numbers are unverified (`page: null`). Every
+`source_claim` is an original paraphrase with no `quote` field.
+
+| ID | Version | Direction | Title | Operationalization | Source location |
+|---|---|---|---|---|---|
+| `criterion.architecture-fitness.quality.scenario-evidence` | 0.1.0 | scenario-driven-quality | Specify quality attributes as measurable architecture scenarios | deterministic | Software Architecture in Practice (4th ed.), Ch. 3 "Understanding Quality Attributes" / "Specifying Quality Attribute Requirements: Quality Attribute Scenarios" |
+| `criterion.architecture-fitness.dependencies.boundary-direction` | 0.1.0 | dependency-boundaries | Respect declared dependency boundaries between architecture layers | deterministic | Software Architecture in Practice (4th ed.), Ch. 8 "Modifiability" / "Tactics for Modifiability" |
+| `criterion.architecture-fitness.tradeoffs.decision-evidence` | 0.1.0 | architecture-tradeoffs | Record alternatives and quality-attribute trade-offs for architecture decisions | deterministic | Designing Data-Intensive Applications (2nd ed.), Ch. 1 "Trade-Offs in Data Systems Architecture" / "Distributed Versus Single-Node Systems" |
+
+Stakeholder scenario elicitation, runtime quality-attribute achievement, and
+expert architecture trade-off judgment are declared unsupported for automated
+verdict. See `docs/dimensions/architecture-fitness.md` for record conventions,
+validation evidence, limitations, and unsupported items.

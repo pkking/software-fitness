@@ -153,6 +153,15 @@ same canonical hash chain (`content_hash.py`).
   Validation uses `validation/config.p1.performance.json` with held-out cases
   on branch `heldout/p1-performance` (never merged; manifest hash pinned);
   report `validation/reports/report.p1.performance/0.1.0.json`.
+- **Architecture-fitness dimension (#30):** three approved v0.1.0 criteria and
+  evaluators cover measurable quality-attribute scenarios, declared
+  dependency/boundary fitness, and architecture decision trade-off evidence,
+  reading language-neutral records under `architecture/` in the target tree.
+  Evidence and declared unsupported items live in
+  `docs/dimensions/architecture-fitness.md`. Validation uses
+  `validation/config.p1.architecture-fitness.json` with held-out cases on
+  branch `heldout/p1-architecture-fitness` (never merged; manifest hash
+  pinned); report `validation/reports/report.p1.architecture-fitness/0.1.0.json`.
 - **Validation (#21):** public labeled cases live under `validation/cases/`
   (52 cases); held-out cases live only on branch `heldout/p0-v1` (24 cases) and
   are verified against the manifest hash pinned in `validation/config.p0.json`

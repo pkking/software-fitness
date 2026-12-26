@@ -1,0 +1,33 @@
+{
+  "layers": [
+    {
+      "id": "domain",
+      "paths": [
+        "src/domain/**"
+      ]
+    },
+    {
+      "id": "application",
+      "paths": [
+        "src/application/**"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "paths": [
+        "src/infrastructure/**"
+      ]
+    }
+  ],
+  "allowed_dependencies": {
+    "domain": [],
+    "application": [
+      "domain"
+    ],
+    "infrastructure": [
+      "application",
+      "domain"
+    ]
+  },
+  "content_hash": "sha256:bccfc9eee26b987e30477ca46787d99fae5bb3e936cad5ddbca25e8f6b6cd9b2"
+}

@@ -1,0 +1,121 @@
+{
+  "kind": "validation-config",
+  "schema_version": "1.0",
+  "id": "validation.config.p1.architecture-fitness",
+  "version": "0.1.0",
+  "status": "approved",
+  "ticket": "#30",
+  "criteria": [
+    {
+      "ref": "criterion.architecture-fitness.quality.scenario-evidence",
+      "version": "0.1.0",
+      "content_hash": "sha256:b50184ab74da8bea41681060b7323e2383f8931ab1e412481d538cd979895a94"
+    },
+    {
+      "ref": "criterion.architecture-fitness.dependencies.boundary-direction",
+      "version": "0.1.0",
+      "content_hash": "sha256:6d36569bf0757016a4e0dae38ef188fb04b2a6d9e95842c90613f552ae94239f"
+    },
+    {
+      "ref": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+      "version": "0.1.0",
+      "content_hash": "sha256:709c24d235e66ed5dfdd26bd4e15b5b85c20f0afdc81692e14b6b07ee561f16a"
+    }
+  ],
+  "evaluators": [
+    {
+      "ref": "evaluator.architecture-fitness.quality.scenario-evidence.record",
+      "version": "0.1.0",
+      "content_hash": "sha256:ce862e1d9bcb49b349aebb142a2db6d39de6096d289a83eed26f0b9a2a4ca349"
+    },
+    {
+      "ref": "evaluator.architecture-fitness.dependencies.boundary-direction.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:d0e2f0351bd731f10e1f1600b99e13f39dffe1f11e5f98126589580abeeb4938"
+    },
+    {
+      "ref": "evaluator.architecture-fitness.tradeoffs.decision-evidence.record",
+      "version": "0.1.0",
+      "content_hash": "sha256:3e73fb6483f181673f72c9a6e0982b6cb7d3bbe19cfc0e1ea8f7d569c5486eb6"
+    }
+  ],
+  "splits": {
+    "public": {
+      "path": "framework/validation/cases",
+      "case_count": 30,
+      "case_sets": [
+        {
+          "ref": "cases.public.architecture-scenarios",
+          "version": "0.1.0",
+          "content_hash": "sha256:df95ca11adca71d414a97dc8f5af1eb28d145722b85a8042e899c2b7de4e68c1"
+        },
+        {
+          "ref": "cases.public.architecture-boundaries",
+          "version": "0.1.0",
+          "content_hash": "sha256:336a432869326477f3de064d716a44797a95af4baf3e2803a4fdb2fd20a2384b"
+        },
+        {
+          "ref": "cases.public.architecture-tradeoffs",
+          "version": "0.1.0",
+          "content_hash": "sha256:86846a1b50320d2d7a04c2b5b57b89e1037ff194746a37e8453d9c7881df413b"
+        }
+      ]
+    },
+    "heldout": {
+      "branch": "heldout/p1-architecture-fitness",
+      "manifest_path": "framework/validation/heldout/manifest.p1.architecture-fitness.json",
+      "manifest_filename": "manifest.p1.architecture-fitness.json",
+      "manifest_id": "heldout.p1.architecture-fitness",
+      "pinned_manifest_hash": "sha256:06b1d24516bf79bd42f54c253f348735aa1826032c23e313489b4ea7674d5f4a",
+      "case_count": 12,
+      "required": true,
+      "on_hash_mismatch": "unavailable"
+    }
+  },
+  "thresholds": {
+    "change_control": "approval-required",
+    "basis": "Project-chosen initial acceptance thresholds for the P1 architecture-fitness dimension, mirroring the P0 baseline thresholds. Neither Software Architecture in Practice nor Designing Data-Intensive Applications is cited as authority for any number; maintainer approval is required to change these thresholds.",
+    "public": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "heldout": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "overall": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    }
+  },
+  "protection": {
+    "heldout_storage": "Held-out case sets and manifest live on separate git branch heldout/p1-architecture-fitness, never merged to main; only the manifest content hash is pinned in validation.config.p1.architecture-fitness on p1/architecture-fitness.",
+    "on_missing_or_hash_mismatch": "unavailable",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents mainline/optimization feedback but is not access control."
+  },
+  "limitations": [
+    "Public and held-out cases are finite hand-authored JSON records and Python snippets; they cannot cover every architecture style, language, or project convention.",
+    "Labels were authored by the AFK agent from approved criterion definitions, but the agent had repository access including evaluator implementations; strict blind labeling is a residual limitation.",
+    "Held-out protection relies on branch separation plus hash pinning; GitHub collaborators can read all branches, so stronger isolation requires a separate repository or sealed archive outside this ticket.",
+    "The three evaluators check declared architecture records (architecture/scenarios.json, architecture/boundaries.json, architecture/decisions.json); projects without those records are reported not-applicable rather than failed.",
+    "Boundary analysis supports direct static Python imports only; dynamic imports and non-Python targets route to not-evaluated or unavailable.",
+    "Scenario and trade-off evaluators check specification/record completeness, not runtime quality-attribute achievement or the correctness of a trade-off analysis.",
+    "Thresholds are project-chosen and require maintainer approval (change_control: approval-required)."
+  ],
+  "content_hash": "sha256:34f70755fc3e8f410d7d06447b4cd7e22bafa94cb203302cc8e02bf7f363f7c6"
+}

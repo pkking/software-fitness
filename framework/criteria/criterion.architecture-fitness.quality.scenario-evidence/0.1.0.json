@@ -1,0 +1,170 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.architecture-fitness.quality.scenario-evidence",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Specify quality attributes as measurable architecture scenarios",
+  "direction": "scenario-driven-quality",
+  "source_ref": "Software Architecture in Practice (4th ed.), Ch. 3 \"Understanding Quality Attributes\" / \"Specifying Quality Attribute Requirements: Quality Attribute Scenarios\"",
+  "source_claim": "Quality attribute requirements should be stated as concrete scenarios naming the stimulus source, stimulus, affected artifact, environment, expected response, and a measurable response criterion so the requirement can be tested rather than left as an adjective.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.architecture-fitness.quality.scenario-evidence",
+    "statement": "Quality attributes should be specified as concrete, testable scenarios covering stimulus source, stimulus, artifact, environment, expected response, and a measurable response criterion.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Software Architecture in Practice (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Len Bass",
+          "Paul Clements",
+          "Rick Kazman"
+        ],
+        "isbn": "978-0-13-688609-9",
+        "authority_ref": "#12 (P1 architecture fitness source direction) / #30 (bibliographic verification and derivation)"
+      },
+      "edition": "4th edition, Addison-Wesley Professional (Pearson), 2021 (copyright 2022)",
+      "section": "Ch. 3 \"Understanding Quality Attributes\" / \"Specifying Quality Attribute Requirements: Quality Attribute Scenarios\"",
+      "page": null,
+      "page_verification": "unverified",
+      "related_sections": [
+        {
+          "section": "Ch. 3 \"Understanding Quality Attributes\" / \"Quality Attribute Considerations\"",
+          "page": null
+        },
+        {
+          "section": "Ch. 21 \"Evaluating an Architecture\"",
+          "page": null
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "A quality attribute is actionable only when a scenario makes its stimulus, operating environment, expected response, and measurable outcome explicit. The criterion checks whether declared scenarios have all six parts and a quantified response measure; it does not judge whether runtime behavior actually meets the scenario, nor does it replace stakeholder scenario elicitation.",
+    "applicability": {
+      "in_scope": [
+        "repositories at the pinned revision that declare architecture quality-attribute scenarios in architecture/scenarios.json"
+      ],
+      "out_of_scope": [
+        "projects with no architecture/scenarios.json record",
+        "runtime quality-attribute measurement or benchmarking",
+        "quality of stakeholder workshop facilitation or scenario prioritization"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.scenario-part-approved",
+        "condition": "A declared scenario intentionally omits a part or uses an unquantified measure under a recorded project exception with owner and justification.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "Every scenario declared in architecture/scenarios.json names id, quality_attribute, source, stimulus, artifact, environment, response, and response_measure as non-empty strings; each response_measure contains a numeric target or unit; every quality attribute listed in declared_quality_attributes has at least the approved minimum number of scenarios; otherwise an approved exception record applies.",
+    "heuristic": {
+      "description": "Project-chosen evidence minimums, not source-stated numbers: at least 1 scenario per declared quality attribute and quantified response measures required. Changing these limits is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.min-scenarios-per-quality-attribute",
+          "parameter": "min_scenarios_per_quality_attribute",
+          "value": 1,
+          "unit": "scenarios",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.require-quantified-response-measure",
+          "parameter": "require_quantified_response_measure",
+          "value": true,
+          "unit": "boolean",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "repositories at the pinned revision that provide architecture/scenarios.json"
+      ],
+      "does_not_apply_to": [
+        "projects with no architecture/scenarios.json record",
+        "runtime quality-attribute measurement targets",
+        "documentation-only or configuration-only targets without a scenario record"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.scenario-record",
+        "kind": "context-record",
+        "description": "Machine-readable scenario record at architecture/scenarios.json with scenario parts and declared quality attributes.",
+        "collection_hint": "Read architecture/scenarios.json from the pinned tree; no network."
+      },
+      {
+        "id": "evidence.exception-record",
+        "kind": "context-record",
+        "description": "Approved exception record covering a scenario with a recorded justification."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every declared scenario has all required non-empty parts and a quantified response measure, and every declared quality attribute has at least the minimum number of scenarios, or an approved exception record applies.",
+      "violation": "At least one declared scenario is missing a required part or has an unquantified response measure, or a declared quality attribute lacks the minimum scenario count, without an approved exception record.",
+      "insufficient_evidence": "The scenario record is malformed, does not declare a scenarios list, or declares an empty scenario list; the evaluator reports not-evaluated and does not claim compliance or violation.",
+      "non_applicability": "No architecture/scenarios.json record exists at the pinned revision; the criterion applies only where scenarios are declared.",
+      "ambiguous_cases": [
+        {
+          "case": "A scenario response_measure states 'within 2 seconds' or '100 ms'.",
+          "outcome": "compliance",
+          "rationale": "The response measure contains a numeric target and unit, so it is quantified."
+        },
+        {
+          "case": "A scenario omits the environment field.",
+          "outcome": "violation",
+          "rationale": "All six scenario parts are required; a missing part is a violation unless an approved exception applies."
+        },
+        {
+          "case": "architecture/scenarios.json declares an empty scenarios list.",
+          "outcome": "insufficient-evidence",
+          "rationale": "No scenario can be judged; the evaluator reports not-evaluated rather than inventing a verdict."
+        },
+        {
+          "case": "A target has source files but no architecture/scenarios.json.",
+          "outcome": "non-applicability",
+          "rationale": "The criterion applies only to repositories that declare scenario records."
+        }
+      ]
+    },
+    "limitations": [
+      "The criterion checks scenario specification completeness and quantification, not whether runtime behavior satisfies the scenario.",
+      "Scenario elicitation quality, stakeholder coverage, and prioritization are human activities and are not judged by this evaluator.",
+      "A quantified response measure is approximated by the presence of a numeric target or unit; semantic adequacy of the number requires human review.",
+      "A project without architecture/scenarios.json is reported not-applicable, which is a coverage gap rather than evidence that quality attributes are satisfied."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Required scenario parts, declared quality-attribute coverage, and numeric response measures are read directly from the pinned architecture/scenarios.json record."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#30 (P1 architecture fitness criteria and evaluators)",
+      "#12 (architecture fitness requirement)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 architecture-fitness criterion for scenario-driven quality attributes under #30.",
+    "change_summary": "v0.1.0; criterion and thresholds submitted for independent validation and maintainer approval."
+  },
+  "content_hash": "sha256:b50184ab74da8bea41681060b7323e2383f8931ab1e412481d538cd979895a94"
+}

@@ -1,0 +1,170 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Record alternatives and quality-attribute trade-offs for architecture decisions",
+  "direction": "architecture-tradeoffs",
+  "source_ref": "Designing Data-Intensive Applications (2nd ed.), Ch. 1 \"Trade-Offs in Data Systems Architecture\" / \"Distributed Versus Single-Node Systems\"",
+  "source_claim": "Architecture choices involve trade-offs across competing quality attributes, and recording the alternatives and their consequences makes those trade-offs explicit rather than implicit.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.architecture-fitness.tradeoffs.decision-evidence",
+    "statement": "Architecture decisions should record the alternatives considered, the quality attributes traded off, the rationale, and the consequences so trade-offs are reviewable.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Martin Kleppmann",
+          "Chris Riccomini"
+        ],
+        "isbn": "978-1-0981-1906-5",
+        "authority_ref": "#12 (P1 architecture fitness supporting source direction) / #30 (bibliographic verification and derivation)"
+      },
+      "edition": "2nd edition, O'Reilly Media, 2026",
+      "section": "Ch. 1 \"Trade-Offs in Data Systems Architecture\" / \"Distributed Versus Single-Node Systems\"",
+      "page": null,
+      "page_verification": "unverified",
+      "related_sections": [
+        {
+          "section": "Designing Data-Intensive Applications (2nd ed.) Ch. 2 \"Defining Nonfunctional Requirements\" / \"Reliability and Fault Tolerance\"",
+          "page": null
+        },
+        {
+          "section": "Software Architecture in Practice (4th ed.) Ch. 20 \"Designing an Architecture\" / \"More on ADD Step 6: Creating Preliminary Documentation during the Design\"",
+          "page": null
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "A decision record makes a trade-off reviewable when it states the context, the chosen decision, at least two alternatives considered, at least two quality attributes affected with the trade-off for each, rationale, and consequences. The evaluator checks record completeness; it does not judge whether the chosen trade-off is optimal or empirically achieved.",
+    "applicability": {
+      "in_scope": [
+        "architecture decisions with status accepted or approved in architecture/decisions.json at the pinned revision"
+      ],
+      "out_of_scope": [
+        "projects with no architecture/decisions.json record",
+        "proposed or draft decisions not yet accepted",
+        "superseded, rejected, or deprecated decisions",
+        "runtime measurement of the traded quality attributes"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.decision-evidence-approved",
+        "condition": "An accepted decision intentionally omits a required trade-off field under a recorded project exception with owner and justification.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "Every accepted architecture decision in architecture/decisions.json names id, title, context, decision, rationale, and consequences; lists at least the approved minimum number of alternatives considered; and records at least the approved minimum number of quality attributes with an explicit trade-off, unless an approved exception record applies.",
+    "heuristic": {
+      "description": "Project-chosen evidence minimums, not source-stated numbers: at least 2 alternatives considered and at least 2 quality attributes with trade-off evidence per accepted decision. Changing these limits is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.min-alternatives-considered",
+          "parameter": "min_alternatives_considered",
+          "value": 2,
+          "unit": "alternatives",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.min-quality-attributes-traded-off",
+          "parameter": "min_quality_attributes_traded_off",
+          "value": 2,
+          "unit": "quality attributes",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "repositories at the pinned revision that provide architecture/decisions.json with accepted or approved decisions"
+      ],
+      "does_not_apply_to": [
+        "projects with no architecture/decisions.json record",
+        "records containing only proposed, draft, superseded, rejected, or deprecated decisions",
+        "runtime quality-attribute measurement targets"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.decision-record",
+        "kind": "context-record",
+        "description": "Machine-readable architecture decision record at architecture/decisions.json with status, alternatives, quality attributes, trade-offs, rationale, and consequences.",
+        "collection_hint": "Read architecture/decisions.json from the pinned tree; no network."
+      },
+      {
+        "id": "evidence.exception-record",
+        "kind": "context-record",
+        "description": "Approved exception record covering an accepted decision with a recorded justification."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every accepted decision records required fields, at least the minimum alternatives, and at least the minimum quality attributes with trade-off evidence, or an approved exception record applies.",
+      "violation": "At least one accepted decision is missing a required field, records fewer than the minimum alternatives, or records fewer than the minimum quality attributes with trade-off evidence, without an approved exception record.",
+      "insufficient_evidence": "The decision record is malformed, does not declare a decisions list, declares an empty list, or contains only non-binding proposed/draft decisions; the evaluator reports not-evaluated and does not claim compliance or violation.",
+      "non_applicability": "No architecture/decisions.json record exists, or it contains only superseded/rejected/deprecated decisions.",
+      "ambiguous_cases": [
+        {
+          "case": "An accepted decision lists exactly two alternatives and two quality attributes with trade-offs.",
+          "outcome": "compliance",
+          "rationale": "At the minimums is compliant; thresholds are inclusive lower bounds."
+        },
+        {
+          "case": "An accepted decision lists only one alternative.",
+          "outcome": "violation",
+          "rationale": "Fewer than the approved minimum alternatives without an approved exception."
+        },
+        {
+          "case": "Only a proposed decision is present and it is incomplete.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Proposed decisions are not yet binding; no accepted decision can be judged."
+        },
+        {
+          "case": "The decision record contains only superseded decisions.",
+          "outcome": "non-applicability",
+          "rationale": "Inactive decisions are out of scope for the criterion."
+        }
+      ]
+    },
+    "limitations": [
+      "The criterion checks whether trade-off evidence is recorded, not whether the trade-off analysis is correct or whether the decision is the best choice.",
+      "Qualitative architecture evaluation methods such as sensitivity-point and trade-off-point analysis require human expert judgment and are not automated.",
+      "Proposed or draft decisions are reported as not-evaluated until accepted; this is a coverage gap rather than evidence of sound trade-offs.",
+      "Data-consistency, scalability, and fault-tolerance claims from the supporting source require runtime measurement or protocol analysis outside this criterion's record-completeness check."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Decision status, required fields, alternative counts, and quality-attribute trade-off entries are read directly from the pinned architecture/decisions.json record."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#30 (P1 architecture fitness criteria and evaluators)",
+      "#12 (architecture fitness requirement)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 architecture-fitness criterion for decision and trade-off evidence under #30.",
+    "change_summary": "v0.1.0; criterion and thresholds submitted for independent validation and maintainer approval."
+  },
+  "content_hash": "sha256:709c24d235e66ed5dfdd26bd4e15b5b85c20f0afdc81692e14b6b07ee561f16a"
+}

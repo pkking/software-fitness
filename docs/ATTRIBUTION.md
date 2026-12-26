@@ -65,3 +65,27 @@ The same licensing boundary as the P0 source applies: no body text, code
 listings, figures, tables, or excerpts of any length; no quote field;
 contributors asserting source-grounded claims must hold an authorized copy of
 the named edition; the repository's MIT license covers only original content.
+
+## Authorized P1 architecture-fitness sources (ticket #30)
+
+- **Software Architecture in Practice**, Len Bass, Paul Clements, and Rick
+  Kazman, 4th edition, Addison-Wesley Professional (Pearson), 2021 (copyright
+  2022), ISBN-13 978-0-13-688609-9 (print), 978-0-13-688567-2 (eText). Primary
+  source for the P1 architecture-fitness dimension under #12 and the #17
+  paraphrase-only boundary. Edition and chapter/section identifiers verified
+  against publisher catalogue/table-of-contents material; page numbers are
+  unverified (`page: null`, `page_verification: unverified`).
+- **Designing Data-Intensive Applications: The Big Ideas Behind Reliable,
+  Scalable, and Maintainable Systems**, Martin Kleppmann and Chris Riccomini,
+  2nd edition, O'Reilly Media, 2026, ISBN-13 978-1-0981-1906-5 (print),
+  978-1-0981-1905-8 (digital). Supporting source for the architecture
+  trade-off evidence principle; the 2nd edition was selected over the 2017
+  first edition (Martin Kleppmann, ISBN 978-1-4493-7332-0) for its direct
+  treatment of data-system architecture trade-offs and nonfunctional
+  requirements. Edition and chapter/section identifiers verified against
+  publisher table-of-contents material; page numbers are unverified.
+
+The same licensing boundary as the P0 source applies: no body text, code
+listings, figures, tables, or excerpts of any length; no quote field;
+contributors asserting source-grounded claims must hold an authorized copy of
+the named edition; the repository's MIT license covers only original content.

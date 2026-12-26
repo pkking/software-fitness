@@ -1,0 +1,87 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.architecture-fitness.quality.scenario-evidence.record",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.architecture-fitness.quality.scenario-evidence",
+    "version": "0.1.0",
+    "content_hash": "sha256:b50184ab74da8bea41681060b7323e2383f8931ab1e412481d538cd979895a94"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target tree; reads the project-convention architecture record from that tree; language-neutral JSON, no network."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Record-level and per-item evidence with concrete observed values and reproduction command."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "The evaluator checks scenario-record completeness and quantified response measures; it does not verify that runtime behavior meets the scenario.",
+        "A quantified response measure is approximated by the presence of a numeric target or unit; semantic adequacy requires human review.",
+        "Missing architecture/scenarios.json yields not-applicable; malformed or empty scenario records yield not-evaluated, never a forced pass/fail.",
+        "Exception records must be supplied via evaluator_config; an exception not supplied is treated as absent."
+      ],
+      "cannot_evaluate_when": [
+        "No architecture/scenarios.json record exists at the pinned revision (reported not-applicable).",
+        "The record is malformed JSON, lacks a scenarios list, or declares an empty scenario list (reported not-evaluated).",
+        "The approved criterion does not define the required threshold parameters."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.architecture-fitness.quality.scenario-evidence.record --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree's architecture/scenarios.json, the approved criterion thresholds, and optional exception config; evidence is emitted in deterministic order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.architecture-fitness.quality.scenario-evidence/0.1.0.json + heldout/p1-architecture-fitness",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.architecture-fitness/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#30 (P1 architecture fitness criteria and evaluators)",
+      "#12 (architecture fitness requirement)",
+      "#18 (evaluator-manifest contract)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 architecture-fitness scenario evaluator submitted for independent public + held-out validation and maintainer approval under #30.",
+    "change_summary": "v0.1.0; criterion lineage pinned to approved scenario-evidence criterion v0.1.0."
+  },
+  "content_hash": "sha256:ce862e1d9bcb49b349aebb142a2db6d39de6096d289a83eed26f0b9a2a4ca349"
+}

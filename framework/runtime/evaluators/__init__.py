@@ -1,5 +1,10 @@
 """Candidate evaluator registry (P0 reference implementations)."""
 
+from .architecture_fitness import (
+    DependencyBoundaryEvaluator,
+    ScenarioEvidenceEvaluator,
+    TradeoffDecisionEvaluator,
+)
 from .context_sensitive import CommentsContextSensitiveEvaluator
 from .do_one_thing import DoOneThingEvaluator
 from .duplication import DuplicationAvoidRepetitionEvaluator
@@ -25,6 +30,9 @@ _EVALUATORS = [
     DuplicationAvoidRepetitionEvaluator(),
     IntentExplainInCodeEvaluator(),
     CommentsContextSensitiveEvaluator(),
+    ScenarioEvidenceEvaluator(),
+    DependencyBoundaryEvaluator(),
+    TradeoffDecisionEvaluator(),
     BehaviorPreservingChangeEvaluator(),
     ChangePropagationCouplingEvaluator(),
     DomainBoundaryIsolationEvaluator(),

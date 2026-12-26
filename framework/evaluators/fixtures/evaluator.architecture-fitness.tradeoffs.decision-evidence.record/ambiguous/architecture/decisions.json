@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "id": "adr.003-deployment-topology",
+      "title": "Proposed topology",
+      "status": "proposed",
+      "context": "Draft discussion.",
+      "decision": "Undecided."
+    }
+  ],
+  "content_hash": "sha256:68c67e7531c1e82eb56482cec6f4d68bec610d43f3ebeacf9dd07b8b0dd2e9b3"
+}

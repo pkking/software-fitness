@@ -1,0 +1,170 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.architecture-fitness.dependencies.boundary-direction",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Respect declared dependency boundaries between architecture layers",
+  "direction": "dependency-boundaries",
+  "source_ref": "Software Architecture in Practice (4th ed.), Ch. 8 \"Modifiability\" / \"Tactics for Modifiability\"",
+  "source_claim": "Restricting which modules may depend on others according to explicit boundaries helps contain the ripple effects of change.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.architecture-fitness.dependencies.boundary-direction",
+    "statement": "Declared architecture boundaries should restrict cross-component dependencies so that changes do not ripple across unrelated layers.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Software Architecture in Practice (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Len Bass",
+          "Paul Clements",
+          "Rick Kazman"
+        ],
+        "isbn": "978-0-13-688609-9",
+        "authority_ref": "#12 (P1 architecture fitness source direction) / #30 (bibliographic verification and derivation)"
+      },
+      "edition": "4th edition, Addison-Wesley Professional (Pearson), 2021 (copyright 2022)",
+      "section": "Ch. 8 \"Modifiability\" / \"Tactics for Modifiability\"",
+      "page": null,
+      "page_verification": "unverified",
+      "related_sections": [
+        {
+          "section": "Ch. 8 \"Modifiability\" / \"Modifiability General Scenario\"",
+          "page": null
+        },
+        {
+          "section": "Ch. 15 \"Software Interfaces\"",
+          "page": null
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "Explicit layer boundaries with allowed dependency directions are a structural fitness constraint: a domain layer should not depend directly on infrastructure, and lower layers should not depend on higher ones unless declared. The criterion evaluates direct static Python imports against a declared boundary record; it does not infer boundaries where none are declared and does not measure transitive coupling beyond direct edges.",
+    "applicability": {
+      "in_scope": [
+        "hand-written Python modules at the pinned revision whose paths match layers declared in architecture/boundaries.json"
+      ],
+      "out_of_scope": [
+        "projects with no architecture/boundaries.json record",
+        "unassigned modules outside declared layers",
+        "non-Python source languages in the reference implementation",
+        "runtime or dynamic dependency analysis"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.boundary-edge-approved",
+        "condition": "A declared dependency edge crossing layers is explicitly approved in an exception record naming the source module, target module or layer, and justification.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "For every in-scope Python module assigned to a declared layer, direct static imports may target only its own layer or layers listed in allowed_dependencies for its source layer; forbidden cross-layer imports stay at or below the approved per-module limit, or an approved exception record covers the edge.",
+    "heuristic": {
+      "description": "Project-chosen limit, not a source-stated number: at most 0 forbidden cross-layer imports per in-scope module unless an approved exception covers the edge. Changing this limit is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.max-forbidden-cross-layer-imports",
+          "parameter": "max_forbidden_cross_layer_imports_per_module",
+          "value": 0,
+          "unit": "imports",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "repositories at the pinned revision that provide architecture/boundaries.json and contain in-scope Python modules matched by its layers"
+      ],
+      "does_not_apply_to": [
+        "projects with no architecture/boundaries.json record",
+        "targets with no in-scope Python source files",
+        "modules that match no declared layer",
+        "non-Python source languages"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.boundary-record",
+        "kind": "context-record",
+        "description": "Declared layers with path patterns and allowed_dependencies mapping at architecture/boundaries.json.",
+        "collection_hint": "Read architecture/boundaries.json from the pinned tree; no network."
+      },
+      {
+        "id": "evidence.import-edges",
+        "kind": "source-structure",
+        "description": "Per-module static import edges with line numbers, source/target layers, allowed/forbidden classification, and exception references.",
+        "collection_hint": "Python AST import analysis of the pinned tree."
+      },
+      {
+        "id": "evidence.exception-record",
+        "kind": "context-record",
+        "description": "Approved exception record covering a specific cross-layer dependency edge."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every in-scope assigned module has at most the approved number of forbidden cross-layer imports, with approved exception records noted where they cover an edge.",
+      "violation": "At least one in-scope assigned module has more forbidden cross-layer imports than the approved limit and no approved exception covers the edge.",
+      "insufficient_evidence": "The boundary record is malformed or incomplete, declared layers match no in-scope module, an in-scope file cannot be parsed, or dynamic imports prevent static resolution; the evaluator reports not-evaluated and does not claim compliance.",
+      "non_applicability": "No architecture/boundaries.json record exists, no in-scope Python source files exist, or no in-scope module is assigned to a declared layer.",
+      "ambiguous_cases": [
+        {
+          "case": "A domain module imports a module in the same declared domain layer.",
+          "outcome": "compliance",
+          "rationale": "Same-layer dependencies are allowed by the declared boundary model."
+        },
+        {
+          "case": "A domain module imports an infrastructure module with no allowed_dependencies entry and no exception.",
+          "outcome": "violation",
+          "rationale": "The cross-layer edge exceeds the forbidden-import limit of 0."
+        },
+        {
+          "case": "A domain module uses importlib.import_module for a target module.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Static import analysis cannot resolve the dependency edge; the evaluator reports not-evaluated."
+        },
+        {
+          "case": "Declared boundary layers match no in-scope Python module.",
+          "outcome": "insufficient-evidence",
+          "rationale": "The boundary declaration may be stale or the scope may not contain the governed modules; no verdict is forced."
+        }
+      ]
+    },
+    "limitations": [
+      "Only direct static Python imports are analyzed; dynamic imports, reflection, runtime plugin loading, and transitive dependencies are not resolved.",
+      "Modules not matching any declared layer are outside the boundary model and are ignored, so incomplete layer patterns can hide edges.",
+      "The reference implementation parses Python only; other source languages report unavailable rather than a verdict.",
+      "Declaring boundaries does not prove that the boundaries are architecturally appropriate; the evaluator checks conformance to declared rules only."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Declared layer rules and Python AST import edges are directly observable and compared with the approved per-module limit."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#30 (P1 architecture fitness criteria and evaluators)",
+      "#12 (architecture fitness requirement)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 architecture-fitness criterion for dependency and boundary fitness under #30.",
+    "change_summary": "v0.1.0; criterion and thresholds submitted for independent validation and maintainer approval."
+  },
+  "content_hash": "sha256:6d36569bf0757016a4e0dae38ef188fb04b2a6d9e95842c90613f552ae94239f"
+}

@@ -37,7 +37,7 @@ def fixture_dir(evaluator_id, name):
 class ManifestTests(unittest.TestCase):
     def test_active_approved_manifests_verify(self):
         manifests = active_evaluator_manifests()
-        self.assertEqual(len(manifests), 12)
+        self.assertEqual(len(manifests), 15)
         kinds = set()
         criteria = set()
         versions = {}
@@ -62,7 +62,7 @@ class ManifestTests(unittest.TestCase):
             self.assertTrue(doc["outputs"]["limitations"]["must_report"])
             self.assertEqual(doc["implementation"]["runtime"], "python3-stdlib")
         self.assertEqual(kinds, {"deterministic", "semantic"})
-        self.assertEqual(len(criteria), 12)
+        self.assertEqual(len(criteria), 15)
         self.assertEqual(
             versions["evaluator.code-quality.naming.intention-revealing.rubric"],
             "0.1.1",
@@ -209,6 +209,9 @@ class DemoOutcomeTests(unittest.TestCase):
             "evaluator.performance.measurement.reproducible-baseline.record",
             "evaluator.performance.bottleneck.resource-constraint.rubric",
             "evaluator.performance.efficiency.unit-resource-cost.record",
+            "evaluator.architecture-fitness.quality.scenario-evidence.record",
+            "evaluator.architecture-fitness.dependencies.boundary-direction.ast",
+            "evaluator.architecture-fitness.tradeoffs.decision-evidence.record",
         }
         for evaluator_id in ambiguous:
             result = run_evaluator(
@@ -329,6 +332,9 @@ class RuntimeEdgeCaseTests(unittest.TestCase):
                 "criterion.evolvability.behavior-preserving-change",
                 "criterion.evolvability.change-propagation.coupling",
                 "criterion.evolvability.domain-boundary.isolation",
+                "criterion.architecture-fitness.quality.scenario-evidence",
+                "criterion.architecture-fitness.dependencies.boundary-direction",
+                "criterion.architecture-fitness.tradeoffs.decision-evidence",
             }
             <= refs
         )
