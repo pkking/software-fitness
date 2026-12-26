@@ -27,6 +27,17 @@ from framework.runtime.manifests import (  # noqa: E402
     list_evaluator_manifests,
     verify_all,
 )
+from framework.runtime.baseline import (  # noqa: E402
+    DEFAULT_BASELINE_ID,
+    DEFAULT_BASELINE_VERSION,
+    DEFAULT_BUDGET_SECONDS,
+    DEFAULT_REPOSITORY,
+    DEFAULT_RUN_ID_PREFIX,
+    DEFAULT_RUN_VERSION,
+    build_baseline,
+    summarize,
+    write_artifacts,
+)
 from framework.runtime.runner import (  # noqa: E402
     load_config,
     run_all,
@@ -155,6 +166,63 @@ def cmd_demo(args):
     return 0
 
 
+def cmd_baseline(args):
+    try:
+        config = load_config(args.config)
+        result = build_baseline(
+            repo=args.repo,
+            revision=args.revision,
+            repeats=args.repeats,
+            run_id_prefix=args.run_id_prefix,
+            run_version=args.run_version,
+            baseline_id=args.baseline_id,
+            baseline_version=args.baseline_version,
+            baseline_status=args.baseline_status,
+            repository=args.repository,
+            config=config,
+            budget_seconds=args.budget_seconds,
+            command=args.command,
+        )
+    except (ManifestError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    if args.write:
+        write_artifacts(result, args.runs_dir, args.baselines_dir)
+    summary = summarize(result)
+    if args.format == "text":
+        print(
+            f"pinned_revision={summary['pinned_revision']} "
+            f"scope_files={summary['scope_file_count']}"
+        )
+        print(
+            f"baseline={summary['baseline']['id']}@"
+            f"{summary['baseline']['version']} "
+            f"status={summary['baseline']['status']} "
+            f"hash={summary['baseline']['content_hash']}"
+        )
+        for run in summary["runs"]:
+            print(
+                f"run={run['id']}@{run['version']} "
+                f"findings={run['finding_count']} hash={run['content_hash']}"
+            )
+        print(
+            "variability: "
+            f"metric={summary['variability']['metric']} "
+            f"min={summary['variability']['observed']['min']} "
+            f"max={summary['variability']['observed']['max']} "
+            f"spread={summary['variability']['observed']['spread']} "
+            f"stable={summary['variability']['stable']}"
+        )
+        for finding in summary["findings"]:
+            print(
+                f"  {finding['criterion']}: {finding['status']} "
+                f"(evidence={finding['evidence_count']})"
+            )
+        return 0
+    _print_json(summary)
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="fitness",
@@ -178,6 +246,64 @@ def build_parser():
     p_run.add_argument("--config", help="optional JSON config (approved exceptions)")
     p_run.add_argument("--format", choices=["json", "sarif"], default="json")
     p_run.set_defaults(func=cmd_run)
+
+    p_baseline = sub.add_parser(
+        "baseline",
+        help="run a pinned-revision baseline assessment with repeat runs",
+    )
+    p_baseline.add_argument("--repo", default=str(REPO_ROOT), help="git repository path")
+    p_baseline.add_argument(
+        "--revision", required=True, help="pinned git commit revision to assess"
+    )
+    p_baseline.add_argument(
+        "--repeats", type=int, default=3, help="number of repeat runs (default: 3)"
+    )
+    p_baseline.add_argument(
+        "--run-id-prefix", default=DEFAULT_RUN_ID_PREFIX, help="evaluation-run id prefix"
+    )
+    p_baseline.add_argument(
+        "--run-version", default=DEFAULT_RUN_VERSION, help="evaluation-run artifact version"
+    )
+    p_baseline.add_argument(
+        "--baseline-id", default=DEFAULT_BASELINE_ID, help="baseline manifest id"
+    )
+    p_baseline.add_argument(
+        "--baseline-version",
+        default=DEFAULT_BASELINE_VERSION,
+        help="baseline manifest version",
+    )
+    p_baseline.add_argument(
+        "--baseline-status",
+        choices=["draft", "proposed", "approved", "superseded", "retired"],
+        default="proposed",
+        help="baseline manifest status (default: proposed)",
+    )
+    p_baseline.add_argument(
+        "--repository", default=DEFAULT_REPOSITORY, help="target repository identity"
+    )
+    p_baseline.add_argument("--config", help="optional JSON config (approved exceptions)")
+    p_baseline.add_argument(
+        "--budget-seconds",
+        type=float,
+        default=DEFAULT_BUDGET_SECONDS,
+        help="wall-clock budget cap per repeat run",
+    )
+    p_baseline.add_argument(
+        "--command", help="reproduction command recorded in artifacts"
+    )
+    p_baseline.add_argument(
+        "--runs-dir", default=str(FRAMEWORK_ROOT / "runs"), help="output runs directory"
+    )
+    p_baseline.add_argument(
+        "--baselines-dir",
+        default=str(FRAMEWORK_ROOT / "baselines"),
+        help="output baselines directory",
+    )
+    p_baseline.add_argument(
+        "--write", action="store_true", help="write run/baseline artifacts to disk"
+    )
+    p_baseline.add_argument("--format", choices=["json", "text"], default="json")
+    p_baseline.set_defaults(func=cmd_baseline)
 
     p_demo = sub.add_parser("demo", help="run evaluator demos on fixture examples")
     p_demo.add_argument(

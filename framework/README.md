@@ -24,6 +24,7 @@ framework/
 │   ├── manifests.py                 manifest/criterion hash + version checks
 │   ├── target.py                    pinned target tree discovery/revision identity
 │   ├── runner.py                    evaluation/demo runner
+│   ├── baseline.py                  pinned-revision repeat-run baseline assessment
 │   └── evaluators/                  evaluator contract base + candidate evaluators
 ├── validation/                      #21 independent evaluator validation
 │   ├── README.md                    split, protection limits, metrics, thresholds
@@ -31,14 +32,14 @@ framework/
 │   ├── cases/<criterion-id>/0.1.0.json  public labeled case sets (held-out lives on heldout/p0-v1)
 │   └── reports/report.p0.baseline/0.1.0.json  baseline validation report
 ├── tests/                           stdlib unittest tests for runtime/evaluators/validation
-├── runs/<id>/<version>.json         evaluation runs and findings (introduced later)
-├── baselines/<id>/<version>.json    baseline manifests (introduced later)
+├── runs/<id>/<version>.json         evaluation runs and findings (#23 baseline)
+├── baselines/<id>/<version>.json    baseline manifests (#23 baseline)
 ├── approvals/<id>/<version>.json    approval records (introduced later)
 │   └── policy.software-fitness.p0.json   protection-policy sketch
 └── tools/
     ├── content_hash.py        canonical-JSON SHA-256 stamp/check + hash chain
     ├── validate.py            stdlib structural + schema-subset validator
-    ├── fitness.py             reference evaluator runtime CLI (list/verify/run/demo)
+    ├── fitness.py             reference evaluator runtime CLI (list/verify/run/demo/baseline)
     └── validate_evaluators.py #21 validation harness (public + held-out metrics/report)
 ```
 

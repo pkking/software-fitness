@@ -24,6 +24,8 @@ EXCLUDED_DIR_SEGMENTS = {
     "test",
     "spec",
     "specs",
+    "fixtures",
+    "snapshots",
 }
 
 TEST_FILE_PATTERNS = ("test_*.py", "*_test.py", "conftest.py")
@@ -127,7 +129,7 @@ def resolve_revision(target, explicit_revision=None):
     if explicit_revision:
         revision_type = (
             "git-commit"
-            if re.fullmatch(r"[0-9a-f]{40}", explicit_revision)
+            if re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", explicit_revision)
             else "tree-hash"
         )
         dirty = False

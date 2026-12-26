@@ -1,0 +1,123 @@
+{
+  "kind": "baseline-manifest",
+  "schema_version": "1.0",
+  "id": "baseline.p0.software-fitness",
+  "version": "0.1.0",
+  "status": "approved",
+  "subject": {
+    "repository": "pkking/software-fitness",
+    "revision": "f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4",
+    "revision_type": "git-commit"
+  },
+  "evaluator_set": [
+    {
+      "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+      "version": "0.1.0",
+      "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+    },
+    {
+      "ref": "evaluator.code-quality.complexity.small-functions.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
+    },
+    {
+      "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+    },
+    {
+      "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+    },
+    {
+      "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+    },
+    {
+      "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+      "version": "0.1.1",
+      "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+    }
+  ],
+  "evaluation_conditions": {
+    "description": "P0 code-quality baseline of pkking/software-fitness at pinned commit f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4. Scope: Hand-written Python source files under framework/** at the pinned revision (runtime and tools); excluded: framework/tests/**, framework/evaluators/fixtures/**, generated or vendored code, test files and snapshots, configuration and documentation files. Coverage gaps: criterion.code-quality.comments.context-sensitive is context-required and returns not-evaluated (never passed or failed); P0 reference evaluators support Python only, so any non-Python source in scope would be unavailable; semantic criteria use deterministic rubrics and do not prove human semantic equivalence.",
+    "environment": {
+      "target_repository": "pkking/software-fitness",
+      "pinned_revision": "f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4",
+      "revision_type": "git-commit",
+      "evaluation_scope": "Hand-written Python source files under framework/** at the pinned revision (runtime and tools); excluded: framework/tests/**, framework/evaluators/fixtures/**, generated or vendored code, test files and snapshots, configuration and documentation files.",
+      "python_version": "3.15.3",
+      "platform": "Linux-7.3.9-1-cachyos-x86_64-with-glibc2.44",
+      "evaluator_selection": "active approved evaluator manifests (highest approved version per id)",
+      "evaluator_versions": "evaluator.code-quality.comments.context-sensitive.unsupported@0.1.0; evaluator.code-quality.complexity.small-functions.ast@0.1.0; evaluator.code-quality.duplication.avoid-repetition.rubric@0.1.0; evaluator.code-quality.functions.do-one-thing.rubric@0.1.0; evaluator.code-quality.intent.explain-in-code.rubric@0.1.0; evaluator.code-quality.naming.intention-revealing.rubric@0.1.1",
+      "repeat_count": "3",
+      "network": "disabled",
+      "command": "python3 framework/tools/fitness.py baseline --repo . --revision f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4 --repeats 3 --baseline-status approved --write"
+    },
+    "workload_or_cases": "All 20 in-scope Python source files at pinned revision f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4; repeat runs: 3.",
+    "network": "disabled"
+  },
+  "budget": {
+    "wall_clock_seconds": 300.0,
+    "max_cost": null,
+    "max_tokens": null,
+    "notes": "Cap for each repeat run; local stdlib-only CPU evaluation with no network, external model provider, or monetary cost."
+  },
+  "repeat_runs": {
+    "count": 3,
+    "run_ids": [
+      "run.p0.software-fitness.repeat-1",
+      "run.p0.software-fitness.repeat-2",
+      "run.p0.software-fitness.repeat-3"
+    ],
+    "aggregation": "all-runs"
+  },
+  "variability": {
+    "metric": "repeat_run_finding_signature_mismatches",
+    "observed": {
+      "min": 0.0,
+      "max": 0.0,
+      "spread": 0.0
+    },
+    "threshold_for_stability": "spread == 0 and max == 0: every repeat run must produce identical per-criterion outcomes, evidence counts, and evidence locations",
+    "stable": true
+  },
+  "mandatory_gates": [
+    {
+      "id": "gate.context-sensitive-no-verdict",
+      "description": "criterion.code-quality.comments.context-sensitive remains context-required; its evaluator must never emit passed or failed without human context.",
+      "change_control": "approval-required"
+    },
+    {
+      "id": "gate.no-aggregate-score",
+      "description": "Findings retain explicit passed/failed/not-applicable/not-evaluated/unavailable statuses and coverage gaps; no arbitrary aggregate fitness score is synthesized.",
+      "change_control": "approval-required"
+    },
+    {
+      "id": "gate.heldout-protection",
+      "description": "Held-out validation cases remain on branch heldout/p0-v1 with the manifest hash pinned in the validation config; missing or mismatched held-out data is unavailable, never a pass.",
+      "change_control": "approval-required"
+    },
+    {
+      "id": "gate.threshold-change-control",
+      "description": "Approved criteria thresholds and evaluator versions remain change_control=approval-required and are not altered by the baseline assessment.",
+      "change_control": "approval-required"
+    }
+  ],
+  "lineage": {
+    "derived_from": [
+      "#5 (P0 assess a real software project and establish its baseline)",
+      "#23 (establish the reproducible baseline assessment)",
+      "pinned revision f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4 of pkking/software-fitness",
+      "run.p0.software-fitness.repeat-1@0.1.0",
+      "run.p0.software-fitness.repeat-2@0.1.0",
+      "run.p0.software-fitness.repeat-3@0.1.0"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial reproducible P0 code-quality baseline assessment of pkking/software-fitness at pinned revision f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4.",
+    "change_summary": "First baseline manifest; repeat runs, variability, mandatory gates, and pinned evaluator set recorded."
+  },
+  "content_hash": "sha256:079d3aa5142ae039399406a8261c54ff24f9d62842e1ebbda74bddb12189b820"
+}
