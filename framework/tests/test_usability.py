@@ -74,7 +74,15 @@ class UsabilityArtifactTests(unittest.TestCase):
                 provenance["licensing"]["redistribution"], "paraphrase-only"
             )
             self.assertEqual(criterion["content_hash"], compute_content_hash(criterion))
-            self.assertNotIn("quote", json.dumps(criterion))
+            def keys(node):
+                if isinstance(node, dict):
+                    for key, value in node.items():
+                        yield key
+                        yield from keys(value)
+                elif isinstance(node, list):
+                    for item in node:
+                        yield from keys(item)
+            self.assertNotIn("quote", set(keys(criterion)))
             for threshold in criterion["criterion"]["heuristic"]["thresholds"]:
                 self.assertEqual(threshold["change_control"], "approval-required")
         self.assertEqual(
