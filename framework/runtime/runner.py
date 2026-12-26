@@ -48,9 +48,10 @@ def run_evaluator(evaluator_id, target, version=None, revision=None, config=None
     return _run_manifest(manifest, target, revision=revision, config=config)
 
 
-def run_all(target, revision=None, config=None):
+def run_all(target, revision=None, config=None, manifests=None):
+    selected = manifests if manifests is not None else active_evaluator_manifests()
     results = []
-    for _path, manifest in active_evaluator_manifests():
+    for _path, manifest in selected:
         results.append(_run_manifest(manifest, target, revision=revision, config=config))
     return results
 
@@ -81,7 +82,13 @@ def run_demo(fixtures_dir, evaluator_filter=None, revision=None):
         for fixture_dir in sorted(p for p in fixture_root.iterdir() if p.is_dir()):
             if not any(fixture_dir.rglob("*.py")):
                 continue
-            result = _run_manifest(manifest, fixture_dir, revision=revision)
+            config_path = fixture_dir / "fixture-config.cfg"
+            fixture_config = (
+                load_config(config_path) if config_path.is_file() else None
+            )
+            result = _run_manifest(
+                manifest, fixture_dir, revision=revision, config=fixture_config
+            )
             expected = fixture_expectation(evaluator_id, fixture_dir.name)
             entries.append(
                 {

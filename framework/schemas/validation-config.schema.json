@@ -29,12 +29,12 @@
     "ticket": { "type": "string" },
     "criteria": {
       "type": "array",
-      "minItems": 6,
+      "minItems": 1,
       "items": { "$ref": "#/$defs/artifact_ref" }
     },
     "evaluators": {
       "type": "array",
-      "minItems": 6,
+      "minItems": 1,
       "items": { "$ref": "#/$defs/artifact_ref" }
     },
     "splits": {
@@ -51,7 +51,7 @@
             "case_count": { "type": "integer", "minimum": 1 },
             "case_sets": {
               "type": "array",
-              "minItems": 6,
+              "minItems": 1,
               "items": { "$ref": "#/$defs/artifact_ref" }
             }
           }

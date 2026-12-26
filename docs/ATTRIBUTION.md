@@ -29,3 +29,24 @@ published works. It does not redistribute those works.
   McConnell, 2nd edition, Microsoft Press, 2004 — optional supporting source,
   not required for P0 criteria. Bibliographic details must be verified before
   any citation is added.
+
+## Authorized P1 evolvability sources (ticket #31)
+
+- **Refactoring: Improving the Design of Existing Code**, Martin Fowler with
+  Kent Beck (contributions), 2nd edition, Addison-Wesley (Pearson), 2018
+  (copyright 2019), 448 pp., print ISBN-13 978-0-13-475759-9. Primary source
+  for the P1 evolvability dimension. Bibliographic facts and chapter/section
+  page identifiers verified against publisher catalogue/table-of-contents
+  material; only original paraphrases and derived criteria are stored.
+- **Domain-Driven Design: Tackling Complexity in the Heart of Software**,
+  Eric Evans, 1st edition, Addison-Wesley (Pearson), 2003 (copyright 2004),
+  560 pp., ISBN-13 978-0-321-12521-7. Supporting source for the P1
+  evolvability dimension, used only where domain boundaries are justified.
+  Bibliographic facts and chapter/section page identifiers verified against
+  publisher catalogue/sample-pages table-of-contents material; only original
+  paraphrases and derived criteria are stored.
+
+The same licensing boundary as the P0 source applies: no body text, code
+listings, figures, tables, or excerpts of any length; no quote field;
+contributors asserting source-grounded claims must hold an authorized copy of
+the named edition; the repository's MIT license covers only original content.

@@ -3,6 +3,11 @@
 from .context_sensitive import CommentsContextSensitiveEvaluator
 from .do_one_thing import DoOneThingEvaluator
 from .duplication import DuplicationAvoidRepetitionEvaluator
+from .evolvability import (
+    BehaviorPreservingChangeEvaluator,
+    ChangePropagationCouplingEvaluator,
+    DomainBoundaryIsolationEvaluator,
+)
 from .explain_in_code import IntentExplainInCodeEvaluator
 from .naming import NamingIntentionRevealingEvaluator
 from .overfitted_candidate import OverfittedSmallFunctionsEvaluator
@@ -15,6 +20,9 @@ _EVALUATORS = [
     DuplicationAvoidRepetitionEvaluator(),
     IntentExplainInCodeEvaluator(),
     CommentsContextSensitiveEvaluator(),
+    BehaviorPreservingChangeEvaluator(),
+    ChangePropagationCouplingEvaluator(),
+    DomainBoundaryIsolationEvaluator(),
 ]
 
 _BY_ID = {evaluator.id: evaluator for evaluator in _EVALUATORS}

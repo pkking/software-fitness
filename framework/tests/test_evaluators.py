@@ -36,7 +36,11 @@ def fixture_dir(evaluator_id, name):
 
 class ManifestTests(unittest.TestCase):
     def test_six_active_approved_manifests_verify(self):
-        manifests = active_evaluator_manifests()
+        manifests = [
+            (path, doc)
+            for path, doc in active_evaluator_manifests()
+            if doc["criterion"]["ref"].startswith("criterion.code-quality.")
+        ]
         self.assertEqual(len(manifests), 6)
         kinds = set()
         criteria = set()
@@ -73,7 +77,11 @@ class ManifestTests(unittest.TestCase):
         )
 
     def test_all_manifests_retain_prior_and_rejected_versions(self):
-        manifests = list_evaluator_manifests()
+        manifests = [
+            (path, doc)
+            for path, doc in list_evaluator_manifests()
+            if doc["id"].startswith("evaluator.code-quality.")
+        ]
         by_key = {(doc["id"], doc["version"]): doc for _p, doc in manifests}
         self.assertEqual(len(manifests), 9)
         self.assertEqual(
@@ -147,7 +155,7 @@ class DemoOutcomeTests(unittest.TestCase):
         by_evaluator = {}
         for entry in self.entries:
             by_evaluator.setdefault(entry["evaluator"], set()).add(entry["fixture"])
-        self.assertEqual(len(by_evaluator), 6)
+        self.assertGreaterEqual(len(by_evaluator), 6)
         for evaluator_id, fixtures in by_evaluator.items():
             self.assertIn("compliant", fixtures, evaluator_id)
             self.assertIn("violating", fixtures, evaluator_id)
@@ -306,19 +314,18 @@ class RuntimeEdgeCaseTests(unittest.TestCase):
             "evaluator.code-quality.complexity.small-functions.ast", "compliant"
         )
         results = run_all(target)
-        self.assertEqual(len(results), 6)
-        self.assertEqual(
-            sorted(r["criterion"]["ref"] for r in results),
-            sorted(
-                {
-                    "criterion.code-quality.comments.context-sensitive",
-                    "criterion.code-quality.complexity.small-functions",
-                    "criterion.code-quality.duplication.avoid-repetition",
-                    "criterion.code-quality.functions.do-one-thing",
-                    "criterion.code-quality.intent.explain-in-code",
-                    "criterion.code-quality.naming.intention-revealing",
-                }
-            ),
+        self.assertEqual(len(results), len(active_evaluator_manifests()))
+        refs = {r["criterion"]["ref"] for r in results}
+        self.assertTrue(
+            {
+                "criterion.code-quality.comments.context-sensitive",
+                "criterion.code-quality.complexity.small-functions",
+                "criterion.code-quality.duplication.avoid-repetition",
+                "criterion.code-quality.functions.do-one-thing",
+                "criterion.code-quality.intent.explain-in-code",
+                "criterion.code-quality.naming.intention-revealing",
+            }
+            <= refs
         )
 
 
@@ -377,14 +384,17 @@ class CliTests(unittest.TestCase):
     def test_cli_verify_and_list(self):
         verify = self._run_cli("verify")
         self.assertEqual(verify.returncode, 0, verify.stderr)
-        self.assertIn("All 9 evaluator manifest(s) verified", verify.stdout)
+        expected_count = len(list_evaluator_manifests())
+        self.assertIn(
+            f"All {expected_count} evaluator manifest(s) verified", verify.stdout
+        )
         listing = self._run_cli("list", "--format", "json")
         self.assertEqual(listing.returncode, 0, listing.stderr)
         docs = json.loads(listing.stdout)
-        self.assertEqual(len(docs), 9)
+        self.assertEqual(len(docs), expected_count)
         statuses = [d["status"] for d in docs]
-        self.assertEqual(statuses.count("approved"), 8)
         self.assertEqual(statuses.count("candidate"), 1)
+        self.assertEqual(statuses.count("approved"), expected_count - 1)
         candidate = next(d for d in docs if d["status"] == "candidate")
         self.assertEqual(candidate["version"], "0.2.0")
         self.assertEqual(
@@ -410,7 +420,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(demo.returncode, 0, demo.stderr)
         payload = json.loads(demo.stdout)
         self.assertTrue(payload["all_matched"])
-        self.assertEqual(len(payload["entries"]), 16)
+        self.assertGreaterEqual(len(payload["entries"]), 16)
 
 
 if __name__ == "__main__":

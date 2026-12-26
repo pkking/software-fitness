@@ -166,6 +166,7 @@ def build_candidate_runs(
         raise ValueError("repeats must be >= 1")
     manifests = baseline_evaluator_manifests(baseline_doc)
     manifest_by_id = {doc["id"]: doc for doc in manifests}
+    selected_manifests = [(None, doc) for doc in manifests]
     sha = resolve_commit(repo, revision)
     base_env = dict(baseline_doc["evaluation_conditions"]["environment"])
     command = (
@@ -176,7 +177,9 @@ def build_candidate_runs(
     wall_clock = []
     for _index in range(repeats):
         started = time.perf_counter()
-        _sha, results = run_repeat(repo, sha, config=config)
+        _sha, results = run_repeat(
+            repo, sha, config=config, manifests=selected_manifests
+        )
         wall_clock.append(round(time.perf_counter() - started, 4))
         run_results.append(results)
     variability = _variability(run_results)
@@ -218,10 +221,10 @@ def build_candidate_runs(
     }
 
 
-def measure_wall_clock(repo, revision, config=None):
+def measure_wall_clock(repo, revision, config=None, manifests=None):
     """Measure one extraction + full-evaluator repeat for cost comparison."""
     started = time.perf_counter()
-    run_repeat(repo, revision, config=config)
+    run_repeat(repo, revision, config=config, manifests=manifests)
     return round(time.perf_counter() - started, 4)
 
 
@@ -1321,7 +1324,12 @@ def compare_candidate(
     files, added, removed = _diff_stat(repo, base_revision, sha)
     subject = _git(repo, ["log", "-1", "--format=%s", sha]).stdout.strip()
     baseline_clock = (
-        measure_wall_clock(repo, base_revision, config=config)
+        measure_wall_clock(
+            repo,
+            base_revision,
+            config=config,
+            manifests=[(None, doc) for doc in baseline_evaluator_manifests(baseline_doc)],
+        )
         if measure_baseline_cost
         else 0.0
     )

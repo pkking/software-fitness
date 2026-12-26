@@ -162,13 +162,19 @@ def _load_criterion(rel, crit_ref, errors):
     return crit_path, json.loads(crit_path.read_text(encoding="utf-8"))
 
 
+CITATION_PATTERNS = (
+    r'^Clean Code \(1st ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
+    r'^Refactoring \(2nd ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
+    r'^Domain-Driven Design \(1st ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
+)
+
+
 def _check_citation(rel, doc, errors):
     source_ref = doc.get("source_ref", "")
-    if not re.match(
-        r'^Clean Code \(1st ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
-        source_ref,
-    ):
-        errors.append(f"{rel}: source_ref does not follow #17 citation convention")
+    if not any(re.match(pattern, source_ref) for pattern in CITATION_PATTERNS):
+        errors.append(
+            f"{rel}: source_ref does not follow authorized #17/#31 citation convention"
+        )
 
 
 def _context_text_problems(op):

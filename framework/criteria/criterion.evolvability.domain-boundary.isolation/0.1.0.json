@@ -1,0 +1,164 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.evolvability.domain-boundary.isolation",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Isolate declared domain boundaries from infrastructure",
+  "direction": "domain-boundary",
+  "source_ref": "Domain-Driven Design (1st ed.), Ch. 4 \"Isolating the Domain\" / \"LAYERED ARCHITECTURE\", p. 68",
+  "source_claim": "Keep the domain model isolated from infrastructure behind explicit layers and boundaries, with shared domain language inside a bounded context.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.evolvability.domain-boundary",
+    "statement": "Where domain complexity warrants a model boundary, isolate the domain layer from infrastructure and keep domain terminology consistent within its bounded context.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Domain-Driven Design: Tackling Complexity in the Heart of Software (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Eric Evans"
+        ],
+        "isbn": "978-0-321-12521-7",
+        "authority_ref": "#13 (P1 knowledge source direction) / #31 (bibliographic verification and derivation)"
+      },
+      "edition": "1st edition, Addison-Wesley (Pearson), 2003 (copyright 2004)",
+      "section": "Ch. 4 \"Isolating the Domain\" / \"LAYERED ARCHITECTURE\"",
+      "page": 68,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 14 \"Maintaining Model Integrity\" / \"BOUNDED CONTEXT\"",
+          "page": 335
+        },
+        {
+          "section": "Ch. 14 \"Maintaining Model Integrity\" / \"ANTICORRUPTION LAYER\"",
+          "page": 364
+        },
+        {
+          "section": "Ch. 2 \"Communication and the Use of Language\" / \"UBIQUITOUS LANGUAGE\"",
+          "page": 24
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "A declared domain boundary should keep domain code free of direct infrastructure or outside-boundary dependencies, except through explicitly declared adapters. Whether to introduce a domain boundary at all depends on domain complexity and must be declared, not inferred from code shape; abstraction that is not justified adds unnecessary complexity.",
+    "applicability": {
+      "in_scope": [
+        "projects that declare at least one domain boundary or bounded context in the evaluation context"
+      ],
+      "out_of_scope": [
+        "projects with no declared domain boundary or bounded context",
+        "generated or vendored code",
+        "documentation-only or configuration-only targets"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.legacy-boundary-coupling",
+        "condition": "A declared domain module has a recorded approved exception for a direct infrastructure dependency with owner, rationale, and review date.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "For each declared domain boundary with in-scope domain modules, each domain module has at most the approved number of direct infrastructure or outside-boundary imports, unless the dependency is an explicitly declared allowed adapter or an approved exception record applies.",
+    "heuristic": {
+      "description": "Project-chosen policy, not a source-stated number: 0 direct infrastructure/outside-boundary imports per declared domain module. Changing this limit is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.max-direct-infrastructure-imports",
+          "parameter": "max_direct_infrastructure_imports_per_domain_module",
+          "value": 0,
+          "unit": "imports",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "in-scope Python modules matched by a declared domain boundary path pattern"
+      ],
+      "does_not_apply_to": [
+        "targets with no declared domain boundary and no domain-complexity record",
+        "generated or vendored code",
+        "repositories with no in-scope Python source files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.boundary-declaration",
+        "kind": "context-record",
+        "description": "Declared domain boundary record with id, path patterns, and optional allowed_dependencies (for example an anticorruption adapter) supplied through evaluator_config."
+      },
+      {
+        "id": "evidence.domain-imports",
+        "kind": "source-structure",
+        "description": "Per-domain-module resolved in-scope imports, external infrastructure module names, allowed adapter imports, and the approved limit.",
+        "collection_hint": "Deterministic Python AST analysis of the pinned tree; no network."
+      },
+      {
+        "id": "evidence.exception-record",
+        "kind": "context-record",
+        "description": "Approved exception record covering a domain module dependency."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every declared boundary with in-scope domain modules has no domain module exceeding the approved direct infrastructure/outside-boundary import limit, or covered by an approved exception or declared allowed adapter.",
+      "violation": "At least one in-scope domain module imports an infrastructure or outside-boundary module beyond the approved limit without a declared allowed adapter or approved exception record.",
+      "insufficient_evidence": "A declared boundary matches no in-scope modules, a domain module cannot be parsed, a domain module uses dynamic imports, or domain complexity is recorded without any boundary declaration; the evaluator returns not-evaluated rather than inventing a verdict.",
+      "non_applicability": "No domain boundary is declared and no domain-complexity record is supplied, or the target has no in-scope Python source files. The evaluator does not recommend adding abstraction where none is declared.",
+      "ambiguous_cases": [
+        {
+          "case": "A domain module imports a declared anticorruption adapter listed in allowed_dependencies.",
+          "outcome": "compliance",
+          "rationale": "The dependency is an explicitly declared adapter boundary."
+        },
+        {
+          "case": "A boundary path pattern matches no in-scope module.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Boundary evidence cannot be resolved from the tree."
+        },
+        {
+          "case": "A Python target with no declared domain boundary and no domain-complexity record.",
+          "outcome": "non-applicability",
+          "rationale": "The criterion does not infer that domain abstraction is justified."
+        }
+      ]
+    },
+    "limitations": [
+      "The evaluator does not decide whether domain modeling or additional abstraction is justified; it only checks declared boundaries.",
+      "Ubiquitous-language consistency is not reliably operationalizable from code alone and is declared unsupported; it requires human or domain-expert evidence.",
+      "Only direct static imports of documented infrastructure names or resolved outside-boundary modules are checked; runtime/reflection wiring is not captured."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Deterministic validation of declared domain boundary declarations against the pinned Python import graph; without a declared boundary the criterion is non-applicable, and unresolved boundaries or dynamic imports route to insufficient-evidence."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#13 (P1 evolvability requirement and knowledge source direction)",
+      "#31 (P1 evolvability criteria and evaluators)",
+      "#17 (citation and paraphrase-only licensing boundary)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 evolvability criterion derived from verified Domain-Driven Design 1st edition section.",
+    "change_summary": "First version; approved under #31 approval record."
+  },
+  "content_hash": "sha256:f140e0a5e3360735b8fea431adca9e22317f13b646099a6dcaf92f72b33da9b1"
+}

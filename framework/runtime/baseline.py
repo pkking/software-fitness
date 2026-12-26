@@ -474,11 +474,11 @@ def _normalize_result_target(results, target_path):
     return results
 
 
-def run_repeat(repo, revision, config=None):
+def run_repeat(repo, revision, config=None, manifests=None):
     """Extract the pinned revision and run all active approved evaluators."""
     with tempfile.TemporaryDirectory(prefix="software-fitness-pinned-") as tmp:
         sha = extract_pinned_revision(repo, revision, tmp)
-        results = run_all(tmp, revision=sha, config=config)
+        results = run_all(tmp, revision=sha, config=config, manifests=manifests)
         _normalize_result_target(results, tmp)
     return sha, results
 

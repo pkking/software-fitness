@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.evolvability.behavior-preserving-change.records",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.evolvability.behavior-preserving-change",
+    "version": "0.1.0",
+    "content_hash": "sha256:b4e6104be4aa23fdac9ab15d9bca67b6634b382e290ea72bee2545695e7e563c"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON context records (declared change scenarios/behavior checks, exception records, or domain boundary declarations); thresholds are always read from the approved criterion, never from config."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One context-record evidence item per declared change scenario and one test-result item per behavior check with scenario/check ids, status, coverage, and the approved minimum/maximum limits."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Validates declared change-scenario and behavior-check records only; it does not execute tests or prove behavioral equivalence.",
+        "A small diff is never treated as evidence of better evolvability; scope size alone is not scored.",
+        "Evidence trust depends on the project supplying accurate change-scenario and behavior-check records.",
+        "Python-only reference implementation; other source languages are reported unavailable/unsupported."
+      ],
+      "cannot_evaluate_when": [
+        "No change-scenario or behavior-check records are supplied via evaluator_config.",
+        "A declared change scenario or behavior-check record is incomplete.",
+        "A behavior check is skipped or has an unknown status.",
+        "The approved criterion does not define both required thresholds."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.evolvability.behavior-preserving-change.records --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree, approved criterion thresholds, and optional structured config records; evidence is emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.evolvability.behavior-preserving-change/0.1.0.json + heldout/p1-evolvability",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.evolvability/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#31 (P1 evolvability criteria and evaluators)",
+      "#13 (P1 evolvability requirement)",
+      "#18 (evaluator-manifest contract)",
+      "#21 (independent validation harness)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 evolvability evaluator approved under #31 after independent public + held-out validation.",
+    "change_summary": "v0.1.0 approved after independent public + held-out validation (report.p1.evolvability@0.1.0)."
+  },
+  "content_hash": "sha256:5f4af37e1341d993efb487b3843627ce621eeddb38146a88216d9c5f3eae13af"
+}

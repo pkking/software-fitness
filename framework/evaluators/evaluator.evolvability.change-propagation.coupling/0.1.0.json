@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.evolvability.change-propagation.coupling",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.evolvability.change-propagation.coupling",
+    "version": "0.1.0",
+    "content_hash": "sha256:1ad12c0494f342c3acc4aa76c14e38b16760278448d49ffb1b43bbac9c75f482"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON context records (declared change scenarios/behavior checks, exception records, or domain boundary declarations); thresholds are always read from the approved criterion, never from config."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One source-structure evidence item per in-scope module with resolved in-scope imports, external modules, direct dependents count, dependents list, approved limit, and exception status."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Static import graphs are a proxy for change propagation; runtime wiring, reflection, and configuration-driven dependencies are not captured.",
+        "Coupling is not inherently bad; the limit is a project-chosen review trigger, not a universal design rule.",
+        "Python AST only in the reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "Exception records must be supplied via evaluator_config; an exception not supplied is treated as absent."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed (unless a definite violation is already established).",
+        "An in-scope module uses a dynamic import, leaving the dependency graph incomplete.",
+        "The approved criterion does not define max_direct_dependents_per_module.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.evolvability.change-propagation.coupling --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree, approved criterion thresholds, and optional structured config records; evidence is emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.evolvability.change-propagation.coupling/0.1.0.json + heldout/p1-evolvability",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.evolvability/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#31 (P1 evolvability criteria and evaluators)",
+      "#13 (P1 evolvability requirement)",
+      "#18 (evaluator-manifest contract)",
+      "#21 (independent validation harness)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 evolvability evaluator approved under #31 after independent public + held-out validation.",
+    "change_summary": "v0.1.0 approved after independent public + held-out validation (report.p1.evolvability@0.1.0)."
+  },
+  "content_hash": "sha256:6aeb0228e9fc0fd01eab68bfab2198c3a9eeb64371649424d2fc0f20e8f5b299"
+}

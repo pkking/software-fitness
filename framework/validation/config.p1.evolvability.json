@@ -1,0 +1,120 @@
+{
+  "kind": "validation-config",
+  "schema_version": "1.0",
+  "id": "validation.config.p1-evolvability",
+  "version": "0.1.0",
+  "status": "approved",
+  "ticket": "#31",
+  "criteria": [
+    {
+      "ref": "criterion.evolvability.behavior-preserving-change",
+      "version": "0.1.0",
+      "content_hash": "sha256:b4e6104be4aa23fdac9ab15d9bca67b6634b382e290ea72bee2545695e7e563c"
+    },
+    {
+      "ref": "criterion.evolvability.change-propagation.coupling",
+      "version": "0.1.0",
+      "content_hash": "sha256:1ad12c0494f342c3acc4aa76c14e38b16760278448d49ffb1b43bbac9c75f482"
+    },
+    {
+      "ref": "criterion.evolvability.domain-boundary.isolation",
+      "version": "0.1.0",
+      "content_hash": "sha256:f140e0a5e3360735b8fea431adca9e22317f13b646099a6dcaf92f72b33da9b1"
+    }
+  ],
+  "evaluators": [
+    {
+      "ref": "evaluator.evolvability.behavior-preserving-change.records",
+      "version": "0.1.0",
+      "content_hash": "sha256:5f4af37e1341d993efb487b3843627ce621eeddb38146a88216d9c5f3eae13af"
+    },
+    {
+      "ref": "evaluator.evolvability.change-propagation.coupling",
+      "version": "0.1.0",
+      "content_hash": "sha256:6aeb0228e9fc0fd01eab68bfab2198c3a9eeb64371649424d2fc0f20e8f5b299"
+    },
+    {
+      "ref": "evaluator.evolvability.domain-boundary.isolation",
+      "version": "0.1.0",
+      "content_hash": "sha256:a806af85640c2160a2758f65f1bb6111f506ed58d65653f54a3b437ae0a79c36"
+    }
+  ],
+  "splits": {
+    "public": {
+      "path": "framework/validation/cases",
+      "case_count": 24,
+      "case_sets": [
+        {
+          "ref": "cases.public.evolvability.behavior-preserving-change",
+          "version": "0.1.0",
+          "content_hash": "sha256:353ba0e200d6a0e6f2b028ef1b84b9ce1073449f0e9cce67cb241cb81afc56eb"
+        },
+        {
+          "ref": "cases.public.evolvability.change-propagation",
+          "version": "0.1.0",
+          "content_hash": "sha256:d63c3945776f86a371d8846e881c8ecc3f65fbb039402bf6fca23d8d255c1484"
+        },
+        {
+          "ref": "cases.public.evolvability.domain-boundary",
+          "version": "0.1.0",
+          "content_hash": "sha256:6171b045620d6ea067a14bf3276f6e6ffbc378882c57fe2c5bbe53f7ae87cdde"
+        }
+      ]
+    },
+    "heldout": {
+      "branch": "heldout/p1-evolvability",
+      "manifest_path": "framework/validation/heldout/manifest.p1.evolvability.json",
+      "manifest_filename": "manifest.p1.evolvability.json",
+      "manifest_id": "heldout.p1.evolvability",
+      "pinned_manifest_hash": "sha256:1c129dac7068a8d0c1f26573b43220b57c998ebd3fb72da509ea7d47d7f427ff",
+      "case_count": 12,
+      "required": true,
+      "on_hash_mismatch": "unavailable"
+    }
+  },
+  "thresholds": {
+    "change_control": "approval-required",
+    "basis": "Project-chosen initial acceptance thresholds for the P1 evolvability dimension, mirroring the P0 baseline thresholds. Neither Refactoring nor Domain-Driven Design is cited as authority for any number; maintainer approval is required to change these thresholds.",
+    "public": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "heldout": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "overall": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    }
+  },
+  "protection": {
+    "heldout_storage": "Held-out case sets and manifest live on separate git branch heldout/p1-evolvability, never merged to main; only the manifest content hash is pinned in framework/validation/config.p1.evolvability.json on p1/evolvability.",
+    "on_missing_or_hash_mismatch": "unavailable",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents mainline/optimization feedback but is not access control."
+  },
+  "limitations": [
+    "Public and held-out cases are finite hand-authored Python examples; they cannot cover every code pattern, language, or domain convention.",
+    "Labels were authored by the AFK agent from approved criterion definitions, but the agent had repository access including evaluator implementations; strict blind labeling is a residual limitation.",
+    "Held-out protection relies on branch separation plus hash pinning; GitHub collaborators can read all branches, so stronger isolation requires a separate repository or sealed archive outside scope.",
+    "P1 reference evaluators support Python only; non-Python out-of-scope examples expect unavailable rather than a pass/fail verdict.",
+    "Behavior-preservation evidence and domain-boundary declarations are supplied as structured evaluator_config records; the evaluator validates those records and does not execute tests or judge whether domain abstraction is justified.",
+    "Thresholds are project-chosen initial proposals and require maintainer approval (change_control: approval-required)."
+  ],
+  "content_hash": "sha256:a7b70881ed474983ee84f59f62f4904b480506481c62f1d5babd96c742ffb58e"
+}
