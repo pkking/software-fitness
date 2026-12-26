@@ -33,13 +33,13 @@ from .baseline import (
     resolve_commit,
     run_repeat,
 )
-from .manifests import (
+from .evaluation_api import (
     ManifestError,
+    _run_manifest,
     compute_content_hash,
     load_evaluator_manifest,
     verify_manifest,
 )
-from .runner import _run_manifest
 
 FRAMEWORK_ROOT = Path(__file__).resolve().parent.parent
 

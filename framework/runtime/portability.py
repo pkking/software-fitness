@@ -36,17 +36,18 @@ from .baseline import (
     extract_pinned_revision,
     resolve_commit,
 )
-from .manifests import (
+from .evaluation_api import (
     FRAMEWORK_ROOT,
     ManifestError,
+    TargetTree,
+    _run_manifest,
     active_evaluator_manifests,
     compute_content_hash,
     load_criterion,
     load_evaluator_manifest,
+    resolve_revision,
     verify_manifest,
 )
-from .runner import _run_manifest
-from .target import TargetTree, resolve_revision
 
 CONTRACT = "software-fitness-portability/1.0"
 

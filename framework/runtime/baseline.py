@@ -15,13 +15,14 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from .manifests import (
+from .evaluation_api import (
     ManifestError,
+    _run_manifest,
     active_evaluator_manifests,
     compute_content_hash,
+    run_all,
     verify_manifest,
 )
-from .runner import _run_manifest, run_all
 
 DEFAULT_REPOSITORY = "pkking/software-fitness"
 DEFAULT_BASELINE_ID = "baseline.p0.software-fitness"
