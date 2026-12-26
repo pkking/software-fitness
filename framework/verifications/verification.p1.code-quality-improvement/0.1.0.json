@@ -1,0 +1,531 @@
+{
+  "kind": "verification-report",
+  "schema_version": "1.0",
+  "id": "verification.p1.code-quality-improvement",
+  "version": "0.1.0",
+  "status": "completed",
+  "baseline_ref": {
+    "ref": "baseline.p1.code-quality",
+    "version": "0.1.0",
+    "content_hash": "sha256:829532acabc1363b3ddc6c376fda04f19dbe1cc46264f61e75b0f3523e985cdd"
+  },
+  "candidate": {
+    "branch": "candidate/p1-code-quality-improvement",
+    "revision": "35655786bc57ebe3ba998e00efce31bbd1c4a9a632bda8b432dfc83bbcf69cea",
+    "revision_type": "git-commit",
+    "base_revision": "744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be",
+    "proposer": {
+      "identity": "External Proposer",
+      "role": "external-proposer"
+    },
+    "commit_subject": "candidate: external proposer — make usability scenario error handling explicit",
+    "changed_files": [
+      "docs/usability/measure_task_scenario.py"
+    ]
+  },
+  "evaluator_parity": {
+    "identical_to_baseline": true,
+    "evaluators": [
+      {
+        "ref": "evaluator.code-quality.boy-scout.improvement.unsupported",
+        "version": "0.1.0",
+        "content_hash": "sha256:915030f395846b95da286179ae2cf9971a59cb05e4c707794599cbd18b426d00"
+      },
+      {
+        "ref": "evaluator.code-quality.classes.small-cohesive.ast",
+        "version": "0.1.0",
+        "content_hash": "sha256:d6177a403d584443b37ed38d31870960c3084bb9d15bd9345f123afdf33b9774"
+      },
+      {
+        "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+        "version": "0.1.0",
+        "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+      },
+      {
+        "ref": "evaluator.code-quality.complexity.small-functions.ast",
+        "version": "0.3.0",
+        "content_hash": "sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881"
+      },
+      {
+        "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+        "version": "0.1.0",
+        "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+      },
+      {
+        "ref": "evaluator.code-quality.error-handling.explicit.rubric",
+        "version": "0.1.0",
+        "content_hash": "sha256:781897cbb325eb6a8afc5dfc23e14aba243726534e55b0754377227e120733a5"
+      },
+      {
+        "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+        "version": "0.1.0",
+        "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+      },
+      {
+        "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+        "version": "0.1.0",
+        "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+      },
+      {
+        "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+        "version": "0.1.1",
+        "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+      }
+    ],
+    "criteria": [
+      {
+        "ref": "criterion.code-quality.boy-scout.improvement",
+        "version": "0.1.0",
+        "content_hash": "sha256:db855e38b1552052e8ff052a78ee02c70925efdb83d0a154441fa988cff520dc"
+      },
+      {
+        "ref": "criterion.code-quality.classes.small-cohesive",
+        "version": "0.1.0",
+        "content_hash": "sha256:6a503dc4b69e64bed6b839ad18e8640a1fd8cd308807fdf9300aa57e3489f929"
+      },
+      {
+        "ref": "criterion.code-quality.comments.context-sensitive",
+        "version": "0.1.0",
+        "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+      },
+      {
+        "ref": "criterion.code-quality.complexity.small-functions",
+        "version": "0.1.0",
+        "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+      },
+      {
+        "ref": "criterion.code-quality.duplication.avoid-repetition",
+        "version": "0.1.0",
+        "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+      },
+      {
+        "ref": "criterion.code-quality.error-handling.explicit",
+        "version": "0.1.0",
+        "content_hash": "sha256:a88807a856367c648b10d2f7a93de620bb463af3224bf152b10c3ebb7ea4bdd9"
+      },
+      {
+        "ref": "criterion.code-quality.functions.do-one-thing",
+        "version": "0.1.0",
+        "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+      },
+      {
+        "ref": "criterion.code-quality.intent.explain-in-code",
+        "version": "0.1.0",
+        "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+      },
+      {
+        "ref": "criterion.code-quality.naming.intention-revealing",
+        "version": "0.1.0",
+        "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+      }
+    ],
+    "comparison_method": "Active approved evaluator manifests (highest approved version per id) are verified against their approved criteria, then executed against the candidate tree extracted at its pinned commit, with the same evaluator versions, hashes, scope, environment, budget, and repeat-run aggregation as the baseline assessment."
+  },
+  "conditions": {
+    "extraction_method": "git archive of the pinned commit into a temporary directory; the working tree is never read (same extraction method as the baseline assessment)",
+    "environment": {
+      "target_repository": "pkking/software-fitness",
+      "pinned_revision": "35655786bc57ebe3ba998e00efce31bbd1c4a9a632bda8b432dfc83bbcf69cea",
+      "revision_type": "git-commit",
+      "evaluation_scope": "Hand-written Python source files under framework/** at the pinned revision (runtime and tools); excluded: framework/tests/**, framework/evaluators/fixtures/**, generated or vendored code, test files and snapshots, configuration and documentation files.",
+      "python_version": "3.15.3",
+      "platform": "Linux-7.3.9-1-cachyos-x86_64-with-glibc2.44",
+      "evaluator_selection": "active approved evaluator manifests (highest approved version per id)",
+      "evaluator_versions": "evaluator.code-quality.boy-scout.improvement.unsupported@0.1.0; evaluator.code-quality.classes.small-cohesive.ast@0.1.0; evaluator.code-quality.comments.context-sensitive.unsupported@0.1.0; evaluator.code-quality.complexity.small-functions.ast@0.3.0; evaluator.code-quality.duplication.avoid-repetition.rubric@0.1.0; evaluator.code-quality.error-handling.explicit.rubric@0.1.0; evaluator.code-quality.functions.do-one-thing.rubric@0.1.0; evaluator.code-quality.intent.explain-in-code.rubric@0.1.0; evaluator.code-quality.naming.intention-revealing.rubric@0.1.1",
+      "repeat_count": "3",
+      "network": "disabled",
+      "command": "python3 -m framework.runtime.code_quality_verification compare --repo . --candidate-branch candidate/p1-code-quality-improvement --candidate-revision 35655786bc57ebe3ba998e00efce31bbd1c4a9a632bda8b432dfc83bbcf69cea --report-id verification.p1.code-quality-improvement --baseline-id baseline.p1.code-quality --repeats 3 --target-criterion criterion.code-quality.complexity.small-functions --target-location docs/usability/measure_task_scenario.py:79-226 --target-rel-path docs/usability/measure_task_scenario.py --target-function run_baseline",
+      "repeat_index": "1/3"
+    },
+    "budget": {
+      "wall_clock_seconds": 300.0,
+      "max_cost": null,
+      "max_tokens": null,
+      "notes": "Per-repeat wall-clock cap; local stdlib-only CPU evaluation with no network, external model provider, or monetary cost."
+    },
+    "repeat_runs": 3,
+    "variability": {
+      "metric": "repeat_run_finding_signature_mismatches",
+      "observed": {
+        "min": 0.0,
+        "max": 0.0,
+        "spread": 0.0
+      },
+      "threshold_for_stability": "spread == 0 and max == 0: every repeat run must produce identical per-criterion outcomes, evidence counts, and evidence locations",
+      "stable": true
+    }
+  },
+  "regression_checks": [
+    {
+      "id": "check.test-suite",
+      "description": "Candidate revision's own stdlib unittest suite passes unchanged in a detached git worktree of the pinned candidate commit",
+      "status": "passed",
+      "command": "python3 -m unittest discover -s framework/tests",
+      "observed": "exit=0; ran=194 tests; Ran 194 tests in 9.211s | OK"
+    },
+    {
+      "id": "check.validator-behavior",
+      "description": "Candidate validate.py behaves identically to the baseline validator on baseline artifacts and on identical mutated invalid artifacts",
+      "status": "passed",
+      "command": "python3 framework/tools/validate.py on baseline vs candidate trees for valid artifacts and six mutated invalid-artifact cases",
+      "observed": "7 differential cases match baseline validator exit codes and error output"
+    },
+    {
+      "id": "check.content-hash-chain",
+      "description": "Candidate revision's own artifact hash chain stays consistent",
+      "status": "passed",
+      "command": "python3 framework/tools/content_hash.py check",
+      "observed": "exit=0; [OK ] approvals/policy.software-fitness.p0.json: own hash sha256:d59bcc63d9d008b61d3dab977ab5028c3b7cc9aa6929c7e838aaf554bc81aaec | chain: consistent"
+    },
+    {
+      "id": "check.evaluator-parity",
+      "description": "Comparison uses the identical approved evaluator versions, hashes, and criteria pinned by the baseline",
+      "status": "passed",
+      "command": "framework.runtime.verification.baseline_evaluator_manifests(baseline_doc) vs baseline evaluator_set",
+      "observed": "9 baseline-pinned approved evaluator manifests match the baseline evaluator_set exactly (9 criteria)"
+    },
+    {
+      "id": "check.yardstick-unchanged",
+      "description": "Approved criteria, evaluator manifests/implementations, validation config/cases/reports, approvals, and held-out pins are unchanged by the candidate",
+      "status": "passed",
+      "command": "git diff --name-only 744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be 35655786bc57ebe3ba998e00efce31bbd1c4a9a632bda8b432dfc83bbcf69cea filtered to approved yardstick artifact paths",
+      "observed": "no approved yardstick artifact paths changed"
+    },
+    {
+      "id": "check.mandatory-gates",
+      "description": "Baseline mandatory gates remain satisfied by the candidate comparison",
+      "status": "passed",
+      "command": "verification runtime mandatory-gate assertions",
+      "observed": "all 4 baseline mandatory gates upheld: context-sensitive criterion remains not-evaluated; no aggregate score synthesized; approved criteria thresholds, evaluator versions, and held-out pins unchanged"
+    }
+  ],
+  "benefit": {
+    "verified": true,
+    "summary": "verified improvement; target docs/usability/measure_task_scenario.py:79-226 function `run_baseline`: compliant after change; metric.classes.small-cohesive.violating-classes: 15 -> 15 (unchanged); metric.complexity.small-functions.violating-functions: 86 -> 83 (improved); metric.duplication.avoid-repetition.duplicate-groups: 154 -> 150 (improved); metric.error-handling.explicit.swallowed-exception-handlers: 16 -> 8 (improved); metric.functions.do-one-thing.violation-candidates: 35 -> 31 (improved); metric.intent.explain-in-code.violation-candidates: 0 -> 0 (unchanged); metric.naming.intention-revealing.violation-candidates: 9 -> 8 (improved)",
+    "target": {
+      "criterion_ref": "criterion.code-quality.complexity.small-functions",
+      "location": "docs/usability/measure_task_scenario.py:79-226",
+      "function": "run_baseline",
+      "baseline_observed": "function `run_baseline`: statements=61, lines=148, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 61 > max 25; lines 148 > max 40",
+      "candidate_observed": "function `run_baseline`: statements=8, lines=13, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "compliant_after": true
+    },
+    "metrics": [
+      {
+        "id": "metric.boy-scout.improvement.evidence-count",
+        "criterion_ref": "criterion.code-quality.boy-scout.improvement",
+        "baseline": 42,
+        "candidate": 42,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.classes.small-cohesive.evidence-count",
+        "criterion_ref": "criterion.code-quality.classes.small-cohesive",
+        "baseline": 35,
+        "candidate": 35,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.classes.small-cohesive.violating-classes",
+        "criterion_ref": "criterion.code-quality.classes.small-cohesive",
+        "baseline": 15,
+        "candidate": 15,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.classes.small-cohesive.class-count",
+        "criterion_ref": "criterion.code-quality.classes.small-cohesive",
+        "baseline": 35,
+        "candidate": 35,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.comments.context-sensitive.evidence-count",
+        "criterion_ref": "criterion.code-quality.comments.context-sensitive",
+        "baseline": 47,
+        "candidate": 47,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.complexity.small-functions.evidence-count",
+        "criterion_ref": "criterion.code-quality.complexity.small-functions",
+        "baseline": 462,
+        "candidate": 481,
+        "delta": 19,
+        "direction": "changed"
+      },
+      {
+        "id": "metric.complexity.small-functions.violating-functions",
+        "criterion_ref": "criterion.code-quality.complexity.small-functions",
+        "baseline": 86,
+        "candidate": 83,
+        "delta": -3,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.complexity.small-functions.function-count",
+        "criterion_ref": "criterion.code-quality.complexity.small-functions",
+        "baseline": 462,
+        "candidate": 481,
+        "delta": 19,
+        "direction": "changed"
+      },
+      {
+        "id": "metric.duplication.avoid-repetition.evidence-count",
+        "criterion_ref": "criterion.code-quality.duplication.avoid-repetition",
+        "baseline": 656,
+        "candidate": 637,
+        "delta": -19,
+        "direction": "changed"
+      },
+      {
+        "id": "metric.duplication.avoid-repetition.duplicate-groups",
+        "criterion_ref": "criterion.code-quality.duplication.avoid-repetition",
+        "baseline": 154,
+        "candidate": 150,
+        "delta": -4,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.error-handling.explicit.evidence-count",
+        "criterion_ref": "criterion.code-quality.error-handling.explicit",
+        "baseline": 123,
+        "candidate": 116,
+        "delta": -7,
+        "direction": "changed"
+      },
+      {
+        "id": "metric.error-handling.explicit.swallowed-exception-handlers",
+        "criterion_ref": "criterion.code-quality.error-handling.explicit",
+        "baseline": 16,
+        "candidate": 8,
+        "delta": -8,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.error-handling.explicit.sentinel-returns",
+        "criterion_ref": "criterion.code-quality.error-handling.explicit",
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.error-handling.explicit.insufficient-evidence-candidates",
+        "criterion_ref": "criterion.code-quality.error-handling.explicit",
+        "baseline": 49,
+        "candidate": 49,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.functions.do-one-thing.evidence-count",
+        "criterion_ref": "criterion.code-quality.functions.do-one-thing",
+        "baseline": 463,
+        "candidate": 482,
+        "delta": 19,
+        "direction": "changed"
+      },
+      {
+        "id": "metric.functions.do-one-thing.violation-candidates",
+        "criterion_ref": "criterion.code-quality.functions.do-one-thing",
+        "baseline": 35,
+        "candidate": 31,
+        "delta": -4,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.functions.do-one-thing.insufficient-evidence-candidates",
+        "criterion_ref": "criterion.code-quality.functions.do-one-thing",
+        "baseline": 128,
+        "candidate": 128,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.intent.explain-in-code.evidence-count",
+        "criterion_ref": "criterion.code-quality.intent.explain-in-code",
+        "baseline": 19,
+        "candidate": 19,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.intent.explain-in-code.violation-candidates",
+        "criterion_ref": "criterion.code-quality.intent.explain-in-code",
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.naming.intention-revealing.evidence-count",
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline": 135,
+        "candidate": 129,
+        "delta": -6,
+        "direction": "changed"
+      },
+      {
+        "id": "metric.naming.intention-revealing.violation-candidates",
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline": 9,
+        "candidate": 8,
+        "delta": -1,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.naming.intention-revealing.insufficient-evidence-candidates",
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline": 66,
+        "candidate": 61,
+        "delta": -5,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.naming.intention-revealing.declared-exceptions",
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline": 59,
+        "candidate": 59,
+        "delta": 0,
+        "direction": "unchanged"
+      }
+    ],
+    "status_transitions": [
+      {
+        "criterion_ref": "criterion.code-quality.boy-scout.improvement",
+        "baseline_status": "not-evaluated",
+        "candidate_status": "not-evaluated",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.classes.small-cohesive",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.comments.context-sensitive",
+        "baseline_status": "not-evaluated",
+        "candidate_status": "not-evaluated",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.complexity.small-functions",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.duplication.avoid-repetition",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.error-handling.explicit",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.functions.do-one-thing",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.intent.explain-in-code",
+        "baseline_status": "passed",
+        "candidate_status": "passed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      }
+    ]
+  },
+  "adverse_effects": [],
+  "cost": {
+    "wall_clock_seconds": {
+      "baseline": 2.9144,
+      "candidate": 2.8769
+    },
+    "changed_files": 1,
+    "added_lines": 308,
+    "removed_lines": 285,
+    "notes": "Observed local wall clock for one extraction + full approved evaluator repeat (baseline) and the mean of candidate repeats; stdlib-only CPU evaluation, no network, no monetary cost."
+  },
+  "uncertainty": {
+    "level": "low",
+    "sources": [
+      "Semantic criteria (duplication, do-one-thing, intent, naming) use deterministic P0 rubrics rather than human semantic equivalence.",
+      "Scope is limited to hand-written Python under framework/** at the pinned candidate revision; non-Python or out-of-scope code is not assessed.",
+      "Regression checks cover the candidate's test suite, validator behavior on mutated artifacts, hash chain, evaluator parity, yardstick immutability, and mandatory gates; they cannot prove absence of other regressions."
+    ],
+    "mitigations": [
+      "Identical approved evaluator manifests, criteria hashes, scope, environment, and budget were used for baseline and candidate runs.",
+      "Repeat runs were compared for finding-signature stability.",
+      "Recommendation is advisory; adoption requires maintainer review and approval."
+    ]
+  },
+  "yardstick_protection": {
+    "guard_command": "python3 framework/tools/check_protection.py --base 744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be --head 35655786bc57ebe3ba998e00efce31bbd1c4a9a632bda8b432dfc83bbcf69cea --json",
+    "guard_result": "ok",
+    "yardstick_modified": false,
+    "violations": [],
+    "notes": "Yardstick artifacts unchanged by the candidate."
+  },
+  "recommendation": {
+    "outcome": "accept",
+    "rationale": "Verified bounded improvement: the confirmed target finding is resolved under the identical approved evaluator set, no criterion worsened, no new violation or duplicate group was introduced, repeat runs are stable, and all regression checks passed. Adoption requires a non-author maintainer approval record before merge.",
+    "conditions": [
+      "Applies only to pinned candidate revision 35655786bc57ebe3ba998e00efce31bbd1c4a9a632bda8b432dfc83bbcf69cea assessed against the approved baseline and evaluator set; any new revision requires re-verification.",
+      "Adoption remains under maintainer control; the verification actor does not merge candidate branches."
+    ],
+    "adoption_requires": [
+      "Maintainer review and a non-author maintainer approval record pinning the new content hashes before merge.",
+      "Re-run the baseline assessment after adoption to refresh the pinned baseline for the new revision."
+    ],
+    "maintainer_control": true
+  },
+  "evidence": [
+    {
+      "kind": "baseline-manifest",
+      "ref": "baseline.p1.code-quality",
+      "version": "0.1.0",
+      "content_hash": "sha256:829532acabc1363b3ddc6c376fda04f19dbe1cc46264f61e75b0f3523e985cdd",
+      "note": "approved baseline manifest used as the fixed comparison reference"
+    },
+    {
+      "kind": "evaluation-run",
+      "ref": "run.p1.code-quality-improvement.repeat-1",
+      "version": "0.1.0",
+      "content_hash": "sha256:93ffe94bdbdcc0827fbb4bbc628dceecaa6cf8e43bbe8a25974fb705105560d4",
+      "note": "candidate evaluation run under identical approved evaluators"
+    },
+    {
+      "kind": "evaluation-run",
+      "ref": "run.p1.code-quality-improvement.repeat-2",
+      "version": "0.1.0",
+      "content_hash": "sha256:373d9dcccaf9e984796405c1685740c331eb451a0e13d3dd347930cba2fea16a",
+      "note": "candidate evaluation run under identical approved evaluators"
+    },
+    {
+      "kind": "evaluation-run",
+      "ref": "run.p1.code-quality-improvement.repeat-3",
+      "version": "0.1.0",
+      "content_hash": "sha256:351c77af60e9c157c98fa1bde617bc955c5c65ebcc5082125f6f1fb5e0801de1",
+      "note": "candidate evaluation run under identical approved evaluators"
+    }
+  ],
+  "content_hash": "sha256:5beef3b728d23a9e1e5da1ffb90d95b4c2667c0e1d85af904d24a8c25e3b946e"
+}
