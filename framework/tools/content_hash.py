@@ -11,7 +11,7 @@ Commands:
           and resolve cross-artifact references by matching ref -> id
   check   recompute hashes and verify every reference matches its target
 
-Artifacts live under framework/{criteria,evaluators,runs,baselines,approvals}/.
+Artifacts live under framework/{criteria,evaluators,runs,baselines,approvals,validation}/.
 Schemas are not hashed artifacts.
 """
 import hashlib
@@ -20,15 +20,19 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARTIFACT_DIRS = ["criteria", "evaluators", "runs", "baselines", "approvals"]
+ARTIFACT_DIRS = ["criteria", "evaluators", "runs", "baselines", "approvals", "validation"]
 
 KIND_ORDER = [
     "criterion",
     "evaluator-manifest",
+    "validation-case-set",
+    "validation-config",
+    "validation-report",
     "evaluation-run",
     "baseline-manifest",
     "approval-record",
     "protection-policy",
+    "heldout-manifest",
 ]
 
 EXCLUDED = {"content_hash", "signature", "approval"}

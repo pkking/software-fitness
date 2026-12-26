@@ -1,0 +1,141 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.small-functions",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.code-quality.complexity.small-functions",
+    "version": "0.1.0",
+    "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #21",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #21 and are not copies of the #20 evaluator-generation fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and #20 fixtures while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "small-functions.compliant.average",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; thresholds <=25 statements, <=40 lines, nesting <=3",
+      "rationale": "Small function with a loop and one guard is within all three approved limits.",
+      "files": {
+        "src/stats.py": "def compute_mean(values):\n    if not values:\n        return 0.0\n    total = 0\n    for value in values:\n        total += value\n    return total / len(values)\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "small-functions.compliant.boundary-limits",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; criterion.definitions.ambiguous_cases[0] (at limits is compliant; thresholds are inclusive upper bounds)",
+      "rationale": "Function has exactly 25 statements, 3 levels of nesting, and fewer than 40 lines; at the limits is compliant.",
+      "files": {
+        "src/boundary.py": "def boundary_function(flag_a, flag_b, flag_c):\n    total = 0\n    if flag_a:\n        if flag_b:\n            if flag_c:\n                total += 1\n            else:\n                total += 2\n        else:\n            total += 3\n    else:\n        total += 4\n    value_01 = total + 1\n    value_02 = value_01 + 1\n    value_03 = value_02 + 1\n    value_04 = value_03 + 1\n    value_05 = value_04 + 1\n    value_06 = value_05 + 1\n    value_07 = value_06 + 1\n    value_08 = value_07 + 1\n    value_09 = value_08 + 1\n    value_10 = value_09 + 1\n    value_11 = value_10 + 1\n    value_12 = value_11 + 1\n    value_13 = value_12 + 1\n    value_14 = value_13 + 1\n    value_15 = value_14 + 1\n    value_16 = value_15 + 1\n    return value_16\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "small-functions.compliant.approved-exception",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.legacy-approved",
+      "rationale": "Function exceeds the statement limit but an approved exception record covers it and is supplied in evaluator_config.",
+      "files": {
+        "src/legacy.py": "def legacy_import(records):\n    total = 0\n    legacy_step_01 = total + 1\n    legacy_step_02 = legacy_step_01 + 1\n    legacy_step_03 = legacy_step_02 + 1\n    legacy_step_04 = legacy_step_03 + 1\n    legacy_step_05 = legacy_step_04 + 1\n    legacy_step_06 = legacy_step_05 + 1\n    legacy_step_07 = legacy_step_06 + 1\n    legacy_step_08 = legacy_step_07 + 1\n    legacy_step_09 = legacy_step_08 + 1\n    legacy_step_10 = legacy_step_09 + 1\n    legacy_step_11 = legacy_step_10 + 1\n    legacy_step_12 = legacy_step_11 + 1\n    legacy_step_13 = legacy_step_12 + 1\n    legacy_step_14 = legacy_step_13 + 1\n    legacy_step_15 = legacy_step_14 + 1\n    legacy_step_16 = legacy_step_15 + 1\n    legacy_step_17 = legacy_step_16 + 1\n    legacy_step_18 = legacy_step_17 + 1\n    legacy_step_19 = legacy_step_18 + 1\n    legacy_step_20 = legacy_step_19 + 1\n    legacy_step_21 = legacy_step_20 + 1\n    legacy_step_22 = legacy_step_21 + 1\n    legacy_step_23 = legacy_step_22 + 1\n    legacy_step_24 = legacy_step_23 + 1\n    legacy_step_25 = legacy_step_24 + 1\n    legacy_step_26 = legacy_step_25 + 1\n    legacy_step_27 = legacy_step_26 + 1\n    legacy_step_28 = legacy_step_27 + 1\n    legacy_step_29 = legacy_step_28 + 1\n    legacy_step_30 = legacy_step_29 + 1\n    return legacy_step_30\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures",
+      "evaluator_config": {
+        "exceptions": [
+          {
+            "id": "exception.legacy-approved",
+            "function": "src/legacy.py::legacy_import",
+            "justification": "Legacy import routine approved for P0 validation case."
+          }
+        ]
+      }
+    },
+    {
+      "id": "small-functions.violating.nesting-depth",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-nesting-depth = 3",
+      "rationale": "Function reaches nesting depth 4, exceeding the approved maximum, with no exception.",
+      "files": {
+        "src/nested.py": "def nested_decision(a, b, c, d):\n    result = 0\n    if a:\n        if b:\n            if c:\n                if d:\n                    result = 1\n    return result\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "small-functions.violating.long-statements",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-statements = 25",
+      "rationale": "Function has more than 25 statements, exceeding the approved limit, with no exception.",
+      "files": {
+        "src/long.py": "def overgrown_import(records):\n    total = 0\n    step_01 = total + 1\n    step_02 = step_01 + 1\n    step_03 = step_02 + 1\n    step_04 = step_03 + 1\n    step_05 = step_04 + 1\n    step_06 = step_05 + 1\n    step_07 = step_06 + 1\n    step_08 = step_07 + 1\n    step_09 = step_08 + 1\n    step_10 = step_09 + 1\n    step_11 = step_10 + 1\n    step_12 = step_11 + 1\n    step_13 = step_12 + 1\n    step_14 = step_13 + 1\n    step_15 = step_14 + 1\n    step_16 = step_15 + 1\n    step_17 = step_16 + 1\n    step_18 = step_17 + 1\n    step_19 = step_18 + 1\n    step_20 = step_19 + 1\n    step_21 = step_20 + 1\n    step_22 = step_21 + 1\n    step_23 = step_22 + 1\n    step_24 = step_23 + 1\n    step_25 = step_24 + 1\n    step_26 = step_25 + 1\n    step_27 = step_26 + 1\n    step_28 = step_27 + 1\n    step_29 = step_28 + 1\n    step_30 = step_29 + 1\n    return step_30\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "small-functions.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (in-scope function set cannot be fully determined)",
+      "rationale": "One in-scope file parses and one cannot be parsed, so the in-scope function set cannot be fully determined; report insufficient evidence.",
+      "files": {
+        "src/ok.py": "def tiny(values):\n    return len(values)\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "small-functions.ambiguous.unparseable-only",
+      "category": "ambiguous",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (reports not-evaluated or unavailable)",
+      "rationale": "The only in-scope file cannot be parsed; the evaluator may report unavailable and must not claim a violation.",
+      "files": {
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "small-functions.out-of-scope.generated",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.does_not_apply_to; criterion.definitions.non_applicability (generated-only target)",
+      "rationale": "Only a generated source file is present; generated code is out of scope and no in-scope functions exist.",
+      "files": {
+        "generated/parser.py": "def generated_parser(records):\n    total = 0\n    gen_01 = total + 1\n    gen_02 = gen_01 + 1\n    gen_03 = gen_02 + 1\n    gen_04 = gen_03 + 1\n    gen_05 = gen_04 + 1\n    gen_06 = gen_05 + 1\n    gen_07 = gen_06 + 1\n    gen_08 = gen_07 + 1\n    gen_09 = gen_08 + 1\n    gen_10 = gen_09 + 1\n    gen_11 = gen_10 + 1\n    gen_12 = gen_11 + 1\n    gen_13 = gen_12 + 1\n    gen_14 = gen_13 + 1\n    gen_15 = gen_14 + 1\n    gen_16 = gen_15 + 1\n    gen_17 = gen_16 + 1\n    gen_18 = gen_17 + 1\n    gen_19 = gen_18 + 1\n    gen_20 = gen_19 + 1\n    gen_21 = gen_20 + 1\n    gen_22 = gen_21 + 1\n    gen_23 = gen_22 + 1\n    gen_24 = gen_23 + 1\n    gen_25 = gen_24 + 1\n    gen_26 = gen_25 + 1\n    gen_27 = gen_26 + 1\n    gen_28 = gen_27 + 1\n    gen_29 = gen_28 + 1\n    gen_30 = gen_29 + 1\n    gen_31 = gen_30 + 1\n    gen_32 = gen_31 + 1\n    gen_33 = gen_32 + 1\n    gen_34 = gen_33 + 1\n    gen_35 = gen_34 + 1\n    return gen_35\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "small-functions.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (documentation-only changes)",
+      "rationale": "Documentation-only target has no in-scope functions.",
+      "files": {
+        "docs/guide.md": "# Guide\n\nThis repository contains documentation only.\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    }
+  ],
+  "content_hash": "sha256:612f189834eeced7175768838cfe3d4512f5555d10134c3b37d56f07c58247ba"
+}

@@ -35,6 +35,10 @@ KIND_TO_SCHEMA = {
     "baseline-manifest": "baseline-manifest.schema.json",
     "approval-record": "approval-record.schema.json",
     "protection-policy": "protection-policy.schema.json",
+    "validation-case-set": "validation-case-set.schema.json",
+    "validation-config": "validation-config.schema.json",
+    "validation-report": "validation-report.schema.json",
+    "heldout-manifest": "heldout-manifest.schema.json",
 }
 
 
@@ -232,6 +236,73 @@ def main():
                 )
             if doc.get("outputs", {}).get("limitations", {}).get("must_report") is not True:
                 errors.append(f"{rel}: outputs.limitations.must_report must be true")
+        if kind == "validation-case-set":
+            crit_ref = doc.get("criterion", {})
+            crit_path = (
+                ROOT
+                / "criteria"
+                / str(crit_ref.get("ref"))
+                / f"{crit_ref.get('version')}.json"
+            )
+            if not crit_path.is_file():
+                errors.append(
+                    f"{rel}: criterion artifact {crit_ref.get('ref')}@{crit_ref.get('version')} not found"
+                )
+            else:
+                crit_doc = json.loads(crit_path.read_text(encoding="utf-8"))
+                if crit_doc.get("status") != "approved":
+                    errors.append(f"{rel}: referenced criterion must be approved")
+                if crit_doc.get("content_hash") != crit_ref.get("content_hash"):
+                    errors.append(f"{rel}: criterion content_hash does not match referenced artifact")
+            cases = doc.get("cases", [])
+            ids = [c.get("id") for c in cases]
+            if len(ids) != len(set(ids)):
+                errors.append(f"{rel}: duplicate case ids")
+            categories = {c.get("category") for c in cases}
+            missing = {"compliant", "violating", "ambiguous", "out-of-scope"} - categories
+            if missing:
+                errors.append(f"{rel}: missing required case categories {sorted(missing)}")
+            definition_to_outcome = {
+                "compliance": "passed",
+                "violation": "failed",
+                "non_applicability": "not-applicable",
+                "insufficient_evidence": "not-evaluated",
+                "unsupported": "not-evaluated",
+                "unavailable": "unavailable",
+            }
+            for c in cases:
+                expected_def = c.get("expected_definition")
+                expected_out = c.get("expected_outcome")
+                mapped = definition_to_outcome.get(expected_def)
+                if mapped is not None and mapped != expected_out:
+                    errors.append(
+                        f"{rel}: case {c.get('id')} expected_outcome {expected_out!r} "
+                        f"does not match expected_definition {expected_def!r}"
+                    )
+        if kind == "validation-config":
+            thresholds = doc.get("thresholds", {})
+            if thresholds.get("change_control") != "approval-required":
+                errors.append(f"{rel}: thresholds.change_control must be approval-required")
+            if doc.get("splits", {}).get("heldout", {}).get("on_hash_mismatch") != "unavailable":
+                errors.append(f"{rel}: heldout on_hash_mismatch must be unavailable")
+            if doc.get("protection", {}).get("on_missing_or_hash_mismatch") != "unavailable":
+                errors.append(f"{rel}: protection on_missing_or_hash_mismatch must be unavailable")
+            for split in ("public", "heldout", "overall"):
+                for key in (
+                    "min_agreement",
+                    "max_false_negatives",
+                    "max_false_positives",
+                    "max_unexpected_unknown_outcomes",
+                    "max_ambiguous_forced_verdicts",
+                    "max_out_of_scope_forced_verdicts",
+                    "min_repeatability",
+                ):
+                    if key not in thresholds.get(split, {}):
+                        errors.append(f"{rel}: thresholds.{split} missing {key}")
+        if kind == "validation-report":
+            tr = doc.get("threshold_results", {})
+            if tr.get("change_control") != "approval-required":
+                errors.append(f"{rel}: threshold_results.change_control must be approval-required")
         print(f"[OK] schema {rel} ({kind})")
 
     print("\nHash chain check:")

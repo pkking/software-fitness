@@ -25,7 +25,12 @@ framework/
 │   ├── target.py                    pinned target tree discovery/revision identity
 │   ├── runner.py                    evaluation/demo runner
 │   └── evaluators/                  evaluator contract base + candidate evaluators
-├── tests/                           stdlib unittest tests for runtime/evaluators
+├── validation/                      #21 independent evaluator validation
+│   ├── README.md                    split, protection limits, metrics, thresholds
+│   ├── config.p0.json               pinned splits, held-out manifest hash, thresholds
+│   ├── cases/<criterion-id>/0.1.0.json  public labeled case sets (held-out lives on heldout/p0-v1)
+│   └── reports/report.p0.baseline/0.1.0.json  baseline validation report
+├── tests/                           stdlib unittest tests for runtime/evaluators/validation
 ├── runs/<id>/<version>.json         evaluation runs and findings (introduced later)
 ├── baselines/<id>/<version>.json    baseline manifests (introduced later)
 ├── approvals/<id>/<version>.json    approval records (introduced later)
@@ -33,7 +38,8 @@ framework/
 └── tools/
     ├── content_hash.py        canonical-JSON SHA-256 stamp/check + hash chain
     ├── validate.py            stdlib structural + schema-subset validator
-    └── fitness.py             reference evaluator runtime CLI (list/verify/run/demo)
+    ├── fitness.py             reference evaluator runtime CLI (list/verify/run/demo)
+    └── validate_evaluators.py #21 validation harness (public + held-out metrics/report)
 ```
 
 Each artifact is one file versioned by directory: `<id>` is the artifact's
@@ -84,7 +90,15 @@ check.
 - **Candidate evaluators:** the six evaluator manifests under `evaluators/`
   are `status: candidate` (v0.1.0), one per approved criterion (deterministic
   and evidence-based semantic kinds). They are not approved; independent
-  validation is pending #21. The evaluator-manifest schema `status` enum
-  includes `candidate` additively, matching the criterion schema. See
-  `evaluators/README.md` for rubrics, runtime contract, unsupported routing,
-  and demo/test commands.
+  validation evidence now exists under `validation/` (baseline report
+  `report.p0.baseline@0.1.0`), with approval/revision governance still pending
+  #22. The evaluator-manifest schema `status` enum includes `candidate`
+  additively, matching the criterion schema. See `evaluators/README.md` for
+  rubrics, runtime contract, unsupported routing, and demo/test commands.
+- **Validation (#21):** public labeled cases live under `validation/cases/`
+  (52 cases); held-out cases live only on branch `heldout/p0-v1` (24 cases) and
+  are verified against the manifest hash pinned in `validation/config.p0.json`
+  (missing/mismatch -> `unavailable`, never silent pass). Acceptance thresholds
+  are project-chosen and `change_control: approval-required`. See
+  `validation/README.md` for split protection limits (GitHub collaborators can
+  read all branches), metrics, baseline results, and how to run the harness.

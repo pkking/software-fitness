@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/framework/schemas/validation-case-set.schema.json",
+  "title": "validation case set",
+  "description": "Independently labeled validation examples for one approved criterion version. Introduced in #21; labels are derived from criterion definitions and carry labeling provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "version",
+    "split",
+    "criterion",
+    "labeling",
+    "cases",
+    "content_hash"
+  ],
+  "properties": {
+    "kind": { "const": "validation-case-set" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^cases\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "split": { "enum": ["public", "heldout"] },
+    "criterion": { "$ref": "#/$defs/artifact_ref" },
+    "labeling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["labeler", "process", "independence"],
+      "properties": {
+        "labeler": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["identity", "role"],
+          "properties": {
+            "identity": { "type": "string" },
+            "role": { "type": "string" }
+          }
+        },
+        "process": { "type": "string" },
+        "independence": { "type": "string" }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "expected_outcome",
+          "expected_definition",
+          "criterion_clause",
+          "rationale",
+          "files",
+          "origin"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+          "category": {
+            "enum": ["compliant", "violating", "ambiguous", "out-of-scope"]
+          },
+          "expected_outcome": {
+            "enum": [
+              "passed",
+              "failed",
+              "not-applicable",
+              "not-evaluated",
+              "unavailable"
+            ]
+          },
+          "expected_definition": {
+            "enum": [
+              "compliance",
+              "violation",
+              "non_applicability",
+              "insufficient_evidence",
+              "unsupported",
+              "unavailable"
+            ]
+          },
+          "criterion_clause": { "type": "string", "minLength": 1 },
+          "rationale": { "type": "string", "minLength": 1 },
+          "files": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": { "type": "string" }
+          },
+          "origin": { "type": "string", "minLength": 1 },
+          "evaluator_config": { "type": "object" }
+        }
+      }
+    },
+    "content_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "version", "content_hash"],
+      "properties": {
+        "ref": { "type": "string" },
+        "version": { "type": "string" },
+        "content_hash": { "$ref": "#/$defs/hash" }
+      }
+    }
+  }
+}

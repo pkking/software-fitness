@@ -1,0 +1,132 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.do-one-thing",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.code-quality.functions.do-one-thing",
+    "version": "0.1.0",
+    "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #21",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #21 and are not copies of the #20 evaluator-generation fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and #20 fixtures while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "do-one-thing.compliant.orchestration-handler",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; criterion.definitions.ambiguous_cases[1] (short handler delegates steps)",
+      "rationale": "Short handler calls three helpers in sequence with no business logic of its own; single orchestration responsibility.",
+      "files": {
+        "src/imports.py": "def import_customer(payload, parser, repository, notifier):\n    record = parser(payload)\n    repository.save(record)\n    notifier.publish(record)\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "do-one-thing.compliant.pure-calculation",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance",
+      "rationale": "Pure calculation with no side effect has one coherent responsibility.",
+      "files": {
+        "src/invoice.py": "def calculate_invoice_total(line_items, tax_rate):\n    subtotal = 0\n    for item in line_items:\n        subtotal += item.price * item.quantity\n    return subtotal + subtotal * tax_rate\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "do-one-thing.violating.validate-and-persist",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; criterion.definitions.ambiguous_cases[0] (validation and persistence)",
+      "rationale": "Function both validates/decides and persists to storage; two independently describable responsibilities.",
+      "files": {
+        "src/records.py": "def check_and_commit(entry, database):\n    if entry.amount <= 0:\n        raise ValueError(\"amount must be positive\")\n    database.commit(entry)\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "do-one-thing.violating.compute-and-write",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (compute/decide plus distinct side effect)",
+      "rationale": "Function computes an aggregate and writes it to a file; computation and I/O are distinct responsibilities.",
+      "files": {
+        "src/export.py": "def export_summary(records, output_path):\n    total = 0\n    for record in records:\n        total += record.amount\n    with open(output_path, \"w\") as handle:\n        handle.write(str(total))\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "do-one-thing.ambiguous.branches-and-helpers",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; criterion.definitions.ambiguous_cases[2] (several branches, undocumented responsibility)",
+      "rationale": "Function has several branches and two helper calls; code alone does not settle whether this is one cohesive workflow or multiple responsibilities.",
+      "files": {
+        "src/classify.py": "def classify_record(record, normalizer, validator):\n    if record is None:\n        return None\n    if record[\"kind\"] == \"alpha\":\n        value = normalizer(record)\n    elif record[\"kind\"] == \"beta\":\n        value = validator(record)\n    else:\n        value = record\n    return value\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "do-one-thing.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (function body cannot be analyzed)",
+      "rationale": "One in-scope file cannot be parsed, so the function set cannot be fully analyzed; report insufficient evidence.",
+      "files": {
+        "src/ok.py": "def add(a, b):\n    return a + b\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "do-one-thing.out-of-scope.generated",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.does_not_apply_to (generated code); criterion.definitions.non_applicability",
+      "rationale": "Only generated code is present; out of scope with no in-scope functions.",
+      "files": {
+        "generated/models.py": "def generated_model():\n    return 1\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "do-one-thing.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (documentation-only changes)",
+      "rationale": "Documentation-only target has no in-scope functions.",
+      "files": {
+        "docs/design.md": "# Design\n\nNo source code here.\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "do-one-thing.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.applicability; manifest cannot_evaluate_when (non-Python only)",
+      "rationale": "Only non-Python source is present; P0 reference evaluator reports unavailable.",
+      "files": {
+        "src/service.go": "package service\n\nfunc Run() int { return 1 }\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    }
+  ],
+  "content_hash": "sha256:ce722d83805c6dd68f0a02a6123935101f77224cf4f41f5e791fd36cb0b958ba"
+}

@@ -1,0 +1,120 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.duplication",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.code-quality.duplication.avoid-repetition",
+    "version": "0.1.0",
+    "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #21",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #21 and are not copies of the #20 evaluator-generation fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and #20 fixtures while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "duplication.compliant.below-threshold",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; thresholds min 6 statements or 3 occurrences",
+      "rationale": "Two similar 2-statement functions repeat only twice, below both thresholds; third function differs.",
+      "files": {
+        "src/formatters.py": "def format_city(city_name):\n    cleaned_city = city_name.strip()\n    return cleaned_city.title()\n\n\ndef format_country(country_name):\n    cleaned_country = country_name.strip()\n    return cleaned_country.title()\n\n\ndef format_postal_code(postal_code):\n    cleaned_postal = postal_code.strip().replace(\" \", \"\")\n    return cleaned_postal.upper()\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "duplication.compliant.distinct-functions",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance",
+      "rationale": "Two distinct geometry functions share no duplicated block meeting the thresholds.",
+      "files": {
+        "src/geometry.py": "def calculate_area(radius):\n    return 3.14159 * radius * radius\n\n\ndef calculate_perimeter(radius):\n    return 2 * 3.14159 * radius\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "duplication.violating.long-block",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; criterion.definitions.ambiguous_cases[0] (similar blocks meeting threshold)",
+      "rationale": "Two functions contain an identical normalized 6+ statement block implementing the same payroll calculation with no exception.",
+      "files": {
+        "src/payroll.py": "def compute_payroll_totals(employees):\n    gross = 0\n    for employee in employees:\n        if employee.hours > 40:\n            gross += employee.rate * 40 + employee.rate * 1.5 * (employee.hours - 40)\n        else:\n            gross += employee.rate * employee.hours\n    tax = gross * 0.2\n    net = gross - tax\n    return net\n\n\ndef compute_contractor_totals(contractors):\n    gross = 0\n    for contractor in contractors:\n        if contractor.hours > 40:\n            gross += contractor.rate * 40 + contractor.rate * 1.5 * (contractor.hours - 40)\n        else:\n            gross += contractor.rate * contractor.hours\n    tax = gross * 0.2\n    net = gross - tax\n    return net\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "duplication.violating.repeated-short-logic",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.min-duplicate-occurrences = 3",
+      "rationale": "The same two-statement logic appears three times across distinct functions, meeting the occurrence threshold with no exception.",
+      "files": {
+        "src/adjust.py": "def adjust_alpha(value):\n    result = value + 1\n    return result\n\n\ndef adjust_beta(value):\n    result = value + 1\n    return result\n\n\ndef adjust_gamma(value):\n    result = value + 1\n    return result\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "duplication.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (candidate blocks cannot be parsed or compared)",
+      "rationale": "One in-scope file cannot be parsed, so duplicate comparison is incomplete; report insufficient evidence.",
+      "files": {
+        "src/ok.py": "def tiny(value):\n    return value + 1\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "duplication.ambiguous.unparseable-only",
+      "category": "ambiguous",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (reports not-evaluated or unavailable)",
+      "rationale": "The only in-scope file cannot be parsed; report unavailable rather than claiming compliance or violation.",
+      "files": {
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "duplication.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (no in-scope source files)",
+      "rationale": "Documentation-only target has no in-scope source files.",
+      "files": {
+        "docs/repetition.md": "# Repetition\n\nNotes only.\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "duplication.out-of-scope.generated",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.out_of_scope (generated code); criterion.definitions.non_applicability",
+      "rationale": "Generated-only target is out of scope and has no in-scope source files.",
+      "files": {
+        "generated/client.py": "def compute_payroll_totals(employees):\n    gross = 0\n    for employee in employees:\n        if employee.hours > 40:\n            gross += employee.rate * 40 + employee.rate * 1.5 * (employee.hours - 40)\n        else:\n            gross += employee.rate * employee.hours\n    tax = gross * 0.2\n    net = gross - tax\n    return net\n\n\ndef compute_contractor_totals(contractors):\n    gross = 0\n    for contractor in contractors:\n        if contractor.hours > 40:\n            gross += contractor.rate * 40 + contractor.rate * 1.5 * (contractor.hours - 40)\n        else:\n            gross += contractor.rate * contractor.hours\n    tax = gross * 0.2\n    net = gross - tax\n    return net\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    }
+  ],
+  "content_hash": "sha256:247ba92ec0463a9e9e11997afd5a18d89050117c543dc1ba1329bbb6ca01b908"
+}

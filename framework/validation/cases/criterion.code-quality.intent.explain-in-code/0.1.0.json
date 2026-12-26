@@ -1,0 +1,120 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.intent",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.code-quality.intent.explain-in-code",
+    "version": "0.1.0",
+    "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #21",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #21 and are not copies of the #20 evaluator-generation fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and #20 fixtures while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "intent.compliant.rationale-comment",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.external-constraint-comment",
+      "rationale": "Comment records an external constraint/rationale (why) rather than compensating for unclear code; code intent is evident from its name and structure.",
+      "files": {
+        "src/upload.py": "def maximum_upload_size_bytes():\n    # Capped at 5 MiB because the upstream gateway rejects larger bodies; see #812.\n    return 5 * 1024 * 1024\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "intent.compliant.redundant-clear-comment",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance (intent evident from names/structure)",
+      "rationale": "The what-comment sits above code whose names already make the intent evident; the comment is redundant but not compensating for unclear code.",
+      "files": {
+        "src/tax.py": "def calculate_tax_amount(price, tax_rate):\n    # compute tax from price and rate\n    return price * tax_rate\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "intent.violating.opaque-function-what-comment",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; criterion.definitions.ambiguous_cases[1] (opaque function explained only by comment)",
+      "rationale": "Opaque function name p plus a what-comment is the only explanation of the calculation; clearer naming or structure could express intent directly.",
+      "files": {
+        "src/opaque.py": "def p(inputs):\n    # calculate the weighted result from the raw inputs\n    scaled = inputs * 2.5 - 3\n    return scaled\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "intent.violating.opaque-locals-what-comment",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (reader must rely on comment to learn what code does)",
+      "rationale": "The block uses single-letter identifiers and relies on a what-comment to convey its calculation; no external constraint is recorded.",
+      "files": {
+        "src/locals.py": "def run(a, b):\n    # compute result from a and b\n    c = a + b\n    return c\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "intent.ambiguous.dense-what-comment",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; criterion.definitions.ambiguous_cases[2] (what-comment above dense inline logic)",
+      "rationale": "What-comment sits above dense inline logic; without author context it is unclear whether the special case is an external constraint or unclear code to refactor.",
+      "files": {
+        "src/reading.py": "def score_reading(sample, low, high, bias, factor):\n    # handle special case\n    if (sample * factor + bias > high and sample - bias < high) or (sample / factor < low and sample + bias > low):\n        return sample * factor - bias\n    return 0\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "intent.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (comment purpose or intended behavior cannot be resolved)",
+      "rationale": "One in-scope file cannot be parsed, so comment association is incomplete; report insufficient evidence.",
+      "files": {
+        "src/ok.py": "def identity(value):\n    return value\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "intent.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (no in-scope executable code)",
+      "rationale": "Documentation-only target has no in-scope executable code.",
+      "files": {
+        "docs/intent.md": "# Intent\n\nExplain in code.\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    },
+    {
+      "id": "intent.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.applicability; manifest cannot_evaluate_when (non-Python only)",
+      "rationale": "Only non-Python source is present; P0 reference evaluator reports unavailable.",
+      "files": {
+        "src/widget.ts": "export function p(inputs: number[]) { return inputs; }\n"
+      },
+      "origin": "authored fresh for #21; not taken from #20 fixtures"
+    }
+  ],
+  "content_hash": "sha256:137558229397e1800180676cf4a9b7144b97bb329555de641929b2fb582a7750"
+}

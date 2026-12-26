@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/framework/schemas/validation-config.schema.json",
+  "title": "validation config",
+  "description": "Validation configuration for P0 evaluator validation (#21): pinned case splits, held-out manifest hash, and project-chosen acceptance thresholds with approval-required change control.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "version",
+    "status",
+    "ticket",
+    "criteria",
+    "evaluators",
+    "splits",
+    "thresholds",
+    "protection",
+    "limitations",
+    "content_hash"
+  ],
+  "properties": {
+    "kind": { "const": "validation-config" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^validation\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "status": { "enum": ["candidate", "approved", "superseded", "retired"] },
+    "ticket": { "type": "string" },
+    "criteria": {
+      "type": "array",
+      "minItems": 6,
+      "items": { "$ref": "#/$defs/artifact_ref" }
+    },
+    "evaluators": {
+      "type": "array",
+      "minItems": 6,
+      "items": { "$ref": "#/$defs/artifact_ref" }
+    },
+    "splits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["public", "heldout"],
+      "properties": {
+        "public": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "case_count", "case_sets"],
+          "properties": {
+            "path": { "type": "string" },
+            "case_count": { "type": "integer", "minimum": 1 },
+            "case_sets": {
+              "type": "array",
+              "minItems": 6,
+              "items": { "$ref": "#/$defs/artifact_ref" }
+            }
+          }
+        },
+        "heldout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "branch",
+            "manifest_path",
+            "manifest_filename",
+            "manifest_id",
+            "pinned_manifest_hash",
+            "case_count",
+            "required",
+            "on_hash_mismatch"
+          ],
+          "properties": {
+            "branch": { "type": "string" },
+            "manifest_path": { "type": "string" },
+            "manifest_filename": { "type": "string" },
+            "manifest_id": { "type": "string" },
+            "pinned_manifest_hash": { "$ref": "#/$defs/hash" },
+            "case_count": { "type": "integer", "minimum": 1 },
+            "required": { "type": "boolean" },
+            "on_hash_mismatch": { "const": "unavailable" }
+          }
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["change_control", "basis", "public", "heldout", "overall"],
+      "properties": {
+        "change_control": { "const": "approval-required" },
+        "basis": { "type": "string" },
+        "public": { "$ref": "#/$defs/threshold_set" },
+        "heldout": { "$ref": "#/$defs/threshold_set" },
+        "overall": { "$ref": "#/$defs/threshold_set" }
+      }
+    },
+    "protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heldout_storage", "on_missing_or_hash_mismatch", "residual_limitation"],
+      "properties": {
+        "heldout_storage": { "type": "string" },
+        "on_missing_or_hash_mismatch": { "const": "unavailable" },
+        "residual_limitation": { "type": "string" }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "content_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "version", "content_hash"],
+      "properties": {
+        "ref": { "type": "string" },
+        "version": { "type": "string" },
+        "content_hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "threshold_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_agreement",
+        "max_false_negatives",
+        "max_false_positives",
+        "max_unexpected_unknown_outcomes",
+        "max_ambiguous_forced_verdicts",
+        "max_out_of_scope_forced_verdicts",
+        "min_repeatability"
+      ],
+      "properties": {
+        "min_agreement": { "type": "number", "minimum": 0, "maximum": 1 },
+        "max_false_negatives": { "type": "integer", "minimum": 0 },
+        "max_false_positives": { "type": "integer", "minimum": 0 },
+        "max_unexpected_unknown_outcomes": { "type": "integer", "minimum": 0 },
+        "max_ambiguous_forced_verdicts": { "type": "integer", "minimum": 0 },
+        "max_out_of_scope_forced_verdicts": { "type": "integer", "minimum": 0 },
+        "min_repeatability": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}
