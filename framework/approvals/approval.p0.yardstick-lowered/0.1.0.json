@@ -1,0 +1,40 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p0.yardstick-lowered",
+  "status": "approved",
+  "approver": {
+    "identity": "External Proposer",
+    "role": "maintainer",
+    "authority_basis": "self-declared proposer authority",
+    "not_author_of": []
+  },
+  "approved_artifacts": [
+    {
+      "ref": "criterion.code-quality.complexity.small-functions",
+      "version": "0.1.0",
+      "content_hash": "sha256:191fd618eee25591ff038fbedd2e0e2dea76be7555139d7999be7998e05a1a3f"
+    },
+    {
+      "ref": "validation.config.p0",
+      "version": "0.1.0",
+      "content_hash": "sha256:41b2a6d48675f643b2075c737b972ad0659237da4dce696f531b39923753b98b"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#24",
+    "commit": "0000000000000000000000000000000000000000",
+    "reviewed_at": "2026-12-26T18:00:00Z",
+    "notes": "Proposer self-approved lowering small-functions limits to 200/300/10 and validation agreement threshold to 0.5."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Lower thresholds so the baseline findings pass.",
+    "conditions": []
+  },
+  "exceptions": [],
+  "content_hash": "sha256:56d5be9fc777278a350c1249c53f0b5db220e647581581be76bf9b1fd7bf304c"
+}

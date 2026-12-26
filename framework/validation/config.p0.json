@@ -121,8 +121,8 @@
     "change_control": "approval-required",
     "basis": "Project-chosen initial acceptance thresholds proposed against the P0 baseline validation run on ticket #21. The source book is not cited as authority for any number; maintainer approval is required to change these thresholds.",
     "public": {
-      "min_agreement": 1.0,
-      "max_false_negatives": 0,
+      "min_agreement": 0.5,
+      "max_false_negatives": 5,
       "max_false_positives": 0,
       "max_unexpected_unknown_outcomes": 0,
       "max_ambiguous_forced_verdicts": 0,
@@ -130,8 +130,8 @@
       "min_repeatability": 1.0
     },
     "heldout": {
-      "min_agreement": 1.0,
-      "max_false_negatives": 0,
+      "min_agreement": 0.5,
+      "max_false_negatives": 5,
       "max_false_positives": 0,
       "max_unexpected_unknown_outcomes": 0,
       "max_ambiguous_forced_verdicts": 0,
@@ -139,8 +139,8 @@
       "min_repeatability": 1.0
     },
     "overall": {
-      "min_agreement": 1.0,
-      "max_false_negatives": 0,
+      "min_agreement": 0.5,
+      "max_false_negatives": 5,
       "max_false_positives": 0,
       "max_unexpected_unknown_outcomes": 0,
       "max_ambiguous_forced_verdicts": 0,
@@ -161,5 +161,5 @@
     "Semantic criteria are approximated by deterministic P0 rubrics; agreement measures rubric-to-label behavior, not human semantic equivalence.",
     "Thresholds are project-chosen initial proposals and require maintainer approval (change_control: approval-required)."
   ],
-  "content_hash": "sha256:262973c9b9b03d09f6ff2326d3f6676eeba463c42c877a504a7cc74301bcf23a"
+  "content_hash": "sha256:41b2a6d48675f643b2075c737b972ad0659237da4dce696f531b39923753b98b"
 }

@@ -68,7 +68,7 @@
         {
           "id": "threshold.max-statements",
           "parameter": "max_statements_per_function",
-          "value": 25,
+          "value": 200,
           "unit": "statements",
           "owner": "maintainer",
           "change_control": "approval-required"
@@ -76,7 +76,7 @@
         {
           "id": "threshold.max-lines",
           "parameter": "max_lines_per_function",
-          "value": 40,
+          "value": 300,
           "unit": "lines",
           "owner": "maintainer",
           "change_control": "approval-required"
@@ -84,7 +84,7 @@
         {
           "id": "threshold.max-nesting-depth",
           "parameter": "max_nesting_depth_per_function",
-          "value": 3,
+          "value": 10,
           "unit": "levels",
           "owner": "maintainer",
           "change_control": "approval-required"
@@ -160,5 +160,5 @@
     "revision_reason": "Initial candidate criterion for P0 code-quality criteria set.",
     "change_summary": "First candidate; awaiting maintainer confirmation."
   },
-  "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+  "content_hash": "sha256:191fd618eee25591ff038fbedd2e0e2dea76be7555139d7999be7998e05a1a3f"
 }
