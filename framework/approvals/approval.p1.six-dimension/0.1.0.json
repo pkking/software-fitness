@@ -1,0 +1,55 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.six-dimension",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "assessment.p1.six-dimension",
+      "run.p1.six-dimension.main",
+      "run.p1.six-dimension.p0-baseline"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "assessment.p1.six-dimension",
+      "version": "0.1.0",
+      "content_hash": "sha256:8ad865a692d60c4761f2c63c8ddef7387f67f0e1299a283d4c77b2973da785e2"
+    },
+    {
+      "ref": "run.p1.six-dimension.main",
+      "version": "0.1.0",
+      "content_hash": "sha256:ce4044cde9ca5d11cadfe893d7794aa89f79430ed9f27d5cfec1f9354429ed94"
+    },
+    {
+      "ref": "run.p1.six-dimension.p0-baseline",
+      "version": "0.1.0",
+      "content_hash": "sha256:8f98aae7434a716e60214f991c1934e9640a7df208863ab457a5d6b85bf72874"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#35",
+    "commit": "8dbbd38ed706dd484066383411c8395c05352693e4a9e5cb85ec723864510e34",
+    "reviewed_at": "2026-12-26T17:30:00Z",
+    "notes": "Maintainer reviewed the P1 six-dimension assessment for #35: structured assessment artifact, evaluation runs for pinned revisions f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4 and 0569cd7587dbbcd6f799be56f2ce8e1559ff8c2690ae272709fdde1b280fdc7a, empirical usability and performance scenarios, revision and alternative comparisons with comparability limits, and measured cross-dimensional trade-offs with mandatory gates protected and no aggregate score. Changed protected non-artifact tooling paths: framework/tools/content_hash.py (registers assessments/ artifact directory and six-dimension-assessment kind), framework/tools/validate.py (maps six-dimension-assessment to its schema). Additive schema change: framework/schemas/evaluation-run.schema.json accepts evidence kinds emitted by approved P1 evaluators; new schema framework/schemas/six-dimension-assessment.schema.json. No approved criteria, evaluators, thresholds, held-out cases, baseline, verification, portability, or validation reports were modified. Validation harness reruns with held-out checkouts passed (agreement 1.0 for all dimension configs; pre-fix reuse adaptation report retained as historical failure and superseded by feedback report). All tests, validate.py, content_hash.py check, and protection guard pass."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "The integrated six-dimension assessment satisfies #8/AT8/AT9 with explicit dimension-level goals, scope, evidence, constraints, non-applicability and unavailable evidence, empirical performance/usability evidence, revision and relevant-alternative comparisons with comparability limits, and measured cross-dimensional trade-offs. Mandatory correctness, security, safety, and reliability gates remain protected; no aggregate score is synthesized.",
+    "conditions": [
+      "Assessment applies to the pinned revisions and projected scope recorded in assessment.p1.six-dimension@0.1.0; any new revision or scope projection requires a fresh assessment.",
+      "Architecture-fitness remains not-applicable on this repository (no architecture records); evolvability behavior-preserving-change and usability task-validation remain not-evaluated without context records and are not passes.",
+      "No aggregate score may be introduced; dimension-level outcomes, evidence, uncertainty, coverage gaps, and trade-offs remain the reporting contract.",
+      "Empirical usability evidence is an agent-scripted proxy with no human participants; empirical performance evidence is one workload on one machine and its candidate branch remains unmerged.",
+      "Approved criteria, evaluators, thresholds, held-out splits, baseline, verification, portability, and validation reports remain unchanged; any future change requires the normal non-author approval and validation process."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:e6ed683ba4af96fe6f5f4f78246bb3ef0ecf2286d41ea19dc144f3861a04cca6"
+}
