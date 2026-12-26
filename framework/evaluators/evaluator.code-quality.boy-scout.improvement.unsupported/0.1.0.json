@@ -1,0 +1,88 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.code-quality.boy-scout.improvement.unsupported",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.code-quality.boy-scout.improvement",
+    "version": "0.1.0",
+    "content_hash": "sha256:db855e38b1552052e8ff052a78ee02c70925efdb83d0a154441fa988cff520dc"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the P1 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config may carry base-revision/reviewer context records; the v0.1.0 evaluator only locates candidate files and never auto-judges improvement."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One source-location evidence item per in-scope Python file candidate, plus aggregate judgment evidence; unreadable files report source-location evidence."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "The Boy Scout Rule is comparative and context-dependent; a static evaluator cannot judge it from one revision.",
+        "Python-only reference implementation reports candidate file locations; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "The evaluator never emits passed or failed without supplied base-revision and reviewer context."
+      ],
+      "cannot_evaluate_when": [
+        "No base revision or diff identifying the touched code is supplied.",
+        "No reviewer or author assessment of intended cleanup scope is supplied.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.code-quality.boy-scout.improvement.unsupported --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Locates in-scope files in deterministic sorted order and always routes to not-evaluated when context is missing; never auto-passes or auto-fails."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.code-quality.boy-scout.improvement/0.1.0.json + heldout/p1-code-quality (12 cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.code-quality/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#29 (P1 code-quality criteria and evaluators)",
+      "#11 (code-quality dimension requirement)",
+      "#17 (authorized source and citation convention)",
+      "#18 (evaluator-manifest contract)",
+      "#20 (P0 unsupported routing pattern reused)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 evaluator for criterion.code-quality.boy-scout.improvement@0.1.0, approved after independent public + held-out validation (report.p1.code-quality@0.1.0).",
+    "change_summary": "v0.1.0 approved; criterion lineage pinned to approved criterion v0.1.0; context-required routing never auto-passes or auto-fails."
+  },
+  "content_hash": "sha256:915030f395846b95da286179ae2cf9971a59cb05e4c707794599cbd18b426d00"
+}

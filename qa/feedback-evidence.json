@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "suite_runs": [
+    {
+      "id": "run.1",
+      "command": "python3 -m unittest discover -s framework/tests",
+      "duration_seconds": 6.1649,
+      "outcome": "passed",
+      "complete": true,
+      "flaky": false,
+      "skipped_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "id": "run.2",
+      "command": "python3 -m unittest discover -s framework/tests",
+      "duration_seconds": 6.1868,
+      "outcome": "passed",
+      "complete": true,
+      "flaky": false,
+      "skipped_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "id": "run.3",
+      "command": "python3 -m unittest discover -s framework/tests",
+      "duration_seconds": 6.1914,
+      "outcome": "passed",
+      "complete": true,
+      "flaky": false,
+      "skipped_tests": 0,
+      "exit_code": 0
+    }
+  ],
+  "reliability": {
+    "repeat_runs": 3,
+    "mismatched_runs": 0,
+    "flaky_tests": []
+  },
+  "effectiveness": {
+    "evidence_type": "mutation",
+    "seeded_defects": 2,
+    "detected_defects": 2,
+    "detected_by": [
+      "framework/tests/test_evaluators.py::DemoOutcomeTests::test_all_demo_fixtures_match_expected_outcomes",
+      "framework/tests/test_evaluators.py::ManifestTests::test_manifest_own_hash_mismatch_is_detected"
+    ],
+    "coverage_percent": null
+  }
+}

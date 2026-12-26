@@ -1,0 +1,119 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.usability.discoverability",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.usability.discoverability.self-explaining-cli",
+    "version": "0.1.0",
+    "content_hash": "sha256:e3b14b2b00bf4741bb926978f72ec0c2bba8a2cbe8f59e18c6c772022b215eb2"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #32",
+      "role": "validation-labeler"
+    },
+    "process": "Labels were authored from the approved P1 usability criterion artifacts (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators. Source snippets were authored fresh for #32 and are not copies of evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "usability-discoverability.compliant.argparse-help",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold.min-help-text-chars; threshold.max-silent-exception-handlers",
+      "rationale": "The argparse CLI declares a usage description, per-argument help text, and no silent exception handler.",
+      "files": {
+        "src/cli.py": "import argparse\nimport json\n\n\ndef build_parser():\n    parser = argparse.ArgumentParser(description=\"Inspect a revision.\")\n    parser.add_argument(\"--revision\", help=\"Revision to inspect.\")\n    return parser\n\n\ndef main():\n    args = build_parser().parse_args()\n    print(json.dumps({\"revision\": args.revision, \"ok\": True}))\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-discoverability.compliant.module-constant-help",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance",
+      "rationale": "Description and help text are supplied through resolvable module-level string constants.",
+      "files": {
+        "src/cli.py": "import argparse\n\nDESCRIPTION = \"Evaluate a pinned revision.\"\nHELP_REVISION = \"Revision to evaluate.\"\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=DESCRIPTION)\n    parser.add_argument(\"--revision\", help=HELP_REVISION)\n    parser.parse_args()\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-discoverability.violating.missing-help",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.min-help-text-chars",
+      "rationale": "The parser has no description and the argument has no help text.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--revision\")\n    parser.parse_args()\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-discoverability.violating.silent-except",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-silent-exception-handlers; criterion.definitions.ambiguous_cases[2]",
+      "rationale": "A CLI exception handler swallows failures with a bare pass statement.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Evaluate a revision.\")\n    parser.add_argument(\"--revision\", help=\"Revision to evaluate.\")\n    try:\n        parser.parse_args()\n    except Exception:\n        pass\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-discoverability.ambiguous.parser-factory",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; criterion.definitions.ambiguous_cases[0]",
+      "rationale": "The CLI builds its parser through an imported factory, so help metadata cannot be inspected.",
+      "files": {
+        "src/cli.py": "from parser_helpers import build_parser\n\n\ndef main():\n    build_parser().parse_args()\n\n\nif __name__ == \"__main__\":\n    main()\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-discoverability.ambiguous.dynamic-help",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence",
+      "rationale": "Help text is passed as a runtime parameter and cannot be resolved statically.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef main(help_text):\n    parser = argparse.ArgumentParser(description=\"Evaluate a revision.\")\n    parser.add_argument(\"--revision\", help=help_text)\n    parser.parse_args()\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-discoverability.out-of-scope.library-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability",
+      "rationale": "The target is a library module with no CLI entry point.",
+      "files": {
+        "src/library.py": "def subtract(left, right):\n    return left - right\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-discoverability.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.non_applicability; manifest limitation: Python AST only",
+      "rationale": "The target contains only non-Python source, which the reference evaluator reports unavailable.",
+      "files": {
+        "src/tool.js": "export const value = 1;\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    }
+  ],
+  "content_hash": "sha256:11c86d4acc9cff7f1221b6857de9b25d82497af455faa600acd5943b64dc0be4"
+}

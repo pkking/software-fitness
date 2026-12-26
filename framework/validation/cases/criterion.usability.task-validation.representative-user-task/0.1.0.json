@@ -1,0 +1,120 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.usability.task-validation",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.usability.task-validation.representative-user-task",
+    "version": "0.1.0",
+    "content_hash": "sha256:96cdace9bbb2527e1d9b1a32936489f83c727e9e1848ad079be4ccedd693e7fd"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #32",
+      "role": "validation-labeler"
+    },
+    "process": "Labels were authored from the approved P1 usability criterion artifacts (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators. Source snippets were authored fresh for #32 and are not copies of evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "usability-task-validation.compliant.scenario-harness",
+      "category": "compliant",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "unsupported",
+      "criterion_clause": "criterion.operationalization.context-required; criterion.definitions.insufficient_evidence",
+      "rationale": "A CLI module with a scenario-like function still requires human/project context; the evaluator never assigns passed.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef run_task_scenario():\n    return {\"task\": \"discover\", \"success\": True}\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Run task scenario.\")\n    parser.parse_args()\n    return run_task_scenario()\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-task-validation.compliant.measurement-helper",
+      "category": "compliant",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "unsupported",
+      "criterion_clause": "criterion.operationalization.context-required",
+      "rationale": "A task measurement helper in code is not sufficient to auto-validate representative user evidence.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef measure_task_walkthrough():\n    return {\"steps\": 4}\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Measure a task.\")\n    parser.parse_args()\n    return measure_task_walkthrough()\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-task-validation.violating.no-scenario",
+      "category": "violating",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "unsupported",
+      "criterion_clause": "criterion.operationalization.context-required; criterion.definitions.violation",
+      "rationale": "A CLI with no scenario evidence is not auto-failed; the evaluator routes task validation to not-evaluated.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Evaluate a revision.\")\n    parser.parse_args()\n    print(\"done\")\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-task-validation.violating.claim-only",
+      "category": "violating",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "unsupported",
+      "criterion_clause": "criterion.operationalization.context-required",
+      "rationale": "The module contains no task-validation context; automated verdict is withheld.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Claim usability.\")\n    parser.add_argument(\"--target\", help=\"Target.\")\n    parser.parse_args()\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-task-validation.ambiguous.partial-scenario",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "unsupported",
+      "criterion_clause": "criterion.operationalization.context-required; criterion.definitions.ambiguous_cases[0]",
+      "rationale": "A partial scenario-like function lacks measurement and participant provenance; evaluator reports not-evaluated.",
+      "files": {
+        "src/cli.py": "import argparse\n\n\ndef run_task_scenario():\n    return None\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Partial task.\")\n    parser.parse_args()\n    return run_task_scenario()\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-task-validation.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "unsupported",
+      "criterion_clause": "criterion.operationalization.context-required",
+      "rationale": "A valid CLI module coexists with an unparseable file; task-validation applicability remains not-evaluated.",
+      "files": {
+        "src/cli.py": "import argparse\nimport json\n\n\ndef build_parser():\n    parser = argparse.ArgumentParser(description=\"Inspect a revision.\")\n    parser.add_argument(\"--revision\", help=\"Revision to inspect.\")\n    return parser\n\n\ndef main():\n    args = build_parser().parse_args()\n    print(json.dumps({\"revision\": args.revision, \"ok\": True}))\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-task-validation.out-of-scope.library-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability",
+      "rationale": "The target is a library module with no CLI/user task workflow.",
+      "files": {
+        "src/library.py": "def multiply(left, right):\n    return left * right\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    },
+    {
+      "id": "usability-task-validation.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definition.non_applicability; manifest limitation: Python AST only",
+      "rationale": "The target contains only non-Python source, which the reference evaluator reports unavailable.",
+      "files": {
+        "src/tool.js": "export function main() {}\n"
+      },
+      "origin": "authored fresh for #32; not taken from evaluator fixtures"
+    }
+  ],
+  "content_hash": "sha256:e04d718c3d0161e64542f7c569b526e17d99942ce4f4542ebaff00a6dfdaa680"
+}

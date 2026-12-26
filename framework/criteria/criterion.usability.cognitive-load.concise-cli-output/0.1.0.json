@@ -1,0 +1,166 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "version": "0.1.0",
+  "status": "approved",
+  "id": "criterion.usability.cognitive-load.concise-cli-output",
+  "title": "Keep CLI output concise to reduce avoidable cognitive load",
+  "direction": "usability-cognitive-load",
+  "source_ref": "Don't Make Me Think, Revisited (3rd ed.), Ch. 1 \"Don't make me think!\" / \"Krug's First Law of Usability\", p. 10",
+  "source_claim": "Users should not have to spend avoidable mental effort decoding an interface; user-facing output should carry the task rather than compete with it.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.usability.cognitive-load",
+    "statement": "Interface output should require no avoidable interpretation effort; keep messages concise and free of material that competes with the user's task.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Steve Krug"
+        ],
+        "isbn": "978-0-321-96551-6",
+        "authority_ref": "#14 (P1 usability knowledge source direction) / #32 (bibliographic verification and derivation)"
+      },
+      "edition": "3rd edition, New Riders (Pearson Education), 2014 (copyright 2014)",
+      "section": "Ch. 1 \"Don't make me think!\" / \"Krug's First Law of Usability\"",
+      "page": 10,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 5 \"Omit needless words\" / \"Happy talk must die\"",
+          "page": null
+        },
+        {
+          "section": "Ch. 4 \"Animal, Vegetable, or Mineral?\" / \"Why users like mindless choices\"",
+          "page": 42
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "For a CLI or developer tool, unnecessary cognitive load appears as verbose multi-line banners, decorative separators, or long bursts of static output that bury the result. Concise single-purpose output lets the user see the outcome with minimal scanning.",
+    "applicability": {
+      "in_scope": [
+        "hand-written Python CLI/tooling modules at the pinned revision that import argparse, click, or typer, construct an argument parser, or expose a __main__ entry point"
+      ],
+      "out_of_scope": [
+        "library-only modules with no CLI entry point",
+        "generated or vendored code",
+        "test files, fixtures, and snapshots",
+        "GUI visual design, typography, color, layout, and scanning behaviour"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.framework-generated-output",
+        "condition": "User-facing output is produced by an approved external CLI framework's own formatter and is not authored in this repository.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "In-scope CLI modules keep static user-facing output concise: each static message spans at most the approved line limit, no block contains more consecutive output calls than the approved limit, and no message contains a decorative separator or banner line.",
+    "heuristic": {
+      "description": "Project-chosen conciseness limits, not source-stated numbers: at most 1 line per static message and at most 3 consecutive user-facing output calls in a statement block. Changing these limits is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.max-lines-per-message",
+          "parameter": "max_lines_per_message",
+          "value": 1,
+          "unit": "lines",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-consecutive-output-calls",
+          "parameter": "max_consecutive_output_calls",
+          "value": 3,
+          "unit": "calls",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "Python modules in the pinned revision that expose or implement a CLI surface"
+      ],
+      "does_not_apply_to": [
+        "library-only modules with no CLI surface",
+        "generated or vendored code",
+        "documentation-only or configuration-only changes",
+        "repositories with no in-scope Python CLI modules"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.cli-output-calls",
+        "kind": "source-structure",
+        "description": "Per CLI module: output call locations, static message line counts, maximum consecutive output-call run, and the approved limits.",
+        "collection_hint": "Deterministic Python AST analysis of print and sys.stdout/stderr.write calls in the pinned tree; no network."
+      },
+      {
+        "id": "evidence.output-summary",
+        "kind": "metric",
+        "description": "Aggregate counts of output calls, maximum message lines, and maximum consecutive run per CLI module."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every in-scope CLI module has no static message exceeding the line limit, no consecutive output-call run exceeding the call limit, and no decorative separator/banner line.",
+      "violation": "At least one in-scope CLI module contains a static message above the line limit, a decorative separator/banner line, or a consecutive output-call run above the call limit, with evidence reporting the location and measured value.",
+      "insufficient_evidence": "A CLI module emits no statically visible output and calls a helper that may produce output outside the analysed module, or an in-scope Python file fails to parse without an already-established violation; the evaluator reports not-evaluated rather than assuming compliance.",
+      "non_applicability": "No in-scope Python module exposes a CLI entry point, or the target contains only documentation/configuration or non-CLI library code.",
+      "ambiguous_cases": [
+        {
+          "case": "A CLI module has exactly 3 consecutive print calls and each message is one line.",
+          "outcome": "compliance",
+          "rationale": "Limits are inclusive upper bounds; at the limit is compliant."
+        },
+        {
+          "case": "A CLI module calls a helper imported from another module and has no visible print/write call.",
+          "outcome": "insufficient-evidence",
+          "rationale": "Output may be produced by the helper; static evidence cannot establish conciseness or a violation."
+        },
+        {
+          "case": "A CLI module prints a message containing three lines.",
+          "outcome": "violation",
+          "rationale": "Static message line count exceeds the project limit of 1."
+        }
+      ]
+    },
+    "limitations": [
+      "Static output conciseness is a proxy for cognitive load; concise output can still be confusing and verbose output can be necessary for structured data.",
+      "Python AST only in the reference implementation; other languages and non-argparse CLI frameworks are reported unavailable or not-evaluated rather than judged.",
+      "Dynamic output generated outside the analysed module cannot be measured; the evaluator routes such cases to not-evaluated.",
+      "This criterion does not measure comprehension by intended users."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Static output-call structure and message line counts are extractable deterministically from Python AST, while the choice of limits is a project policy."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#32 (P1 usability criteria and evaluators)",
+      "#14 (P1 usability requirement)",
+      "#18 (artifact contracts)",
+      "#21 (independent validation harness)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 usability criterion approved under #32 after independent public + held-out validation.",
+    "change_summary": "v0.1.0 approved; source is Don't Make Me Think, Revisited 3rd ed. (paraphrase-only)."
+  },
+  "content_hash": "sha256:f51e01c0a1e1bc9afe756ff7325c566af6c89b785fe603d844310aedeac6bb86"
+}

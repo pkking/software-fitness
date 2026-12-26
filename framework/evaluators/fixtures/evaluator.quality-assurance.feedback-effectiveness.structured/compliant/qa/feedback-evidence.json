@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "suite_runs": [
+    {
+      "id": "run.1",
+      "command": "python3 -m unittest discover -s tests",
+      "duration_seconds": 0.42,
+      "outcome": "passed",
+      "complete": true,
+      "flaky": false,
+      "skipped_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "id": "run.2",
+      "command": "python3 -m unittest discover -s tests",
+      "duration_seconds": 0.4,
+      "outcome": "passed",
+      "complete": true,
+      "flaky": false,
+      "skipped_tests": 0,
+      "exit_code": 0
+    }
+  ],
+  "reliability": {
+    "repeat_runs": 3,
+    "mismatched_runs": 0,
+    "flaky_tests": []
+  },
+  "effectiveness": {
+    "evidence_type": "mutation",
+    "seeded_defects": 2,
+    "detected_defects": 2,
+    "detected_by": [
+      "tests/test_calc.py::test_total_empty"
+    ],
+    "coverage_percent": 80
+  }
+}

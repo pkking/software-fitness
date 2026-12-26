@@ -1,0 +1,106 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.code-quality",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "criterion.code-quality.error-handling.explicit",
+      "criterion.code-quality.classes.small-cohesive",
+      "criterion.code-quality.boy-scout.improvement",
+      "evaluator.code-quality.error-handling.explicit.rubric",
+      "evaluator.code-quality.classes.small-cohesive.ast",
+      "evaluator.code-quality.boy-scout.improvement.unsupported",
+      "cases.public.code-quality.error-handling",
+      "cases.public.code-quality.classes",
+      "cases.public.code-quality.boy-scout",
+      "validation.config.p1-code-quality",
+      "report.p1.code-quality",
+      "heldout.p1.code-quality"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "criterion.code-quality.error-handling.explicit",
+      "version": "0.1.0",
+      "content_hash": "sha256:a88807a856367c648b10d2f7a93de620bb463af3224bf152b10c3ebb7ea4bdd9"
+    },
+    {
+      "ref": "criterion.code-quality.classes.small-cohesive",
+      "version": "0.1.0",
+      "content_hash": "sha256:6a503dc4b69e64bed6b839ad18e8640a1fd8cd308807fdf9300aa57e3489f929"
+    },
+    {
+      "ref": "criterion.code-quality.boy-scout.improvement",
+      "version": "0.1.0",
+      "content_hash": "sha256:db855e38b1552052e8ff052a78ee02c70925efdb83d0a154441fa988cff520dc"
+    },
+    {
+      "ref": "evaluator.code-quality.error-handling.explicit.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:781897cbb325eb6a8afc5dfc23e14aba243726534e55b0754377227e120733a5"
+    },
+    {
+      "ref": "evaluator.code-quality.classes.small-cohesive.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:d6177a403d584443b37ed38d31870960c3084bb9d15bd9345f123afdf33b9774"
+    },
+    {
+      "ref": "evaluator.code-quality.boy-scout.improvement.unsupported",
+      "version": "0.1.0",
+      "content_hash": "sha256:915030f395846b95da286179ae2cf9971a59cb05e4c707794599cbd18b426d00"
+    },
+    {
+      "ref": "cases.public.code-quality.error-handling",
+      "version": "0.1.0",
+      "content_hash": "sha256:947ae88e33dd76bdedcad0fa7120de8bfab0a6f8e93aa72b7faef04cafee433b"
+    },
+    {
+      "ref": "cases.public.code-quality.classes",
+      "version": "0.1.0",
+      "content_hash": "sha256:526639e5b533a72cc1752d327a586c4c13a080b1e18edd5d1bd951c049b57a64"
+    },
+    {
+      "ref": "cases.public.code-quality.boy-scout",
+      "version": "0.1.0",
+      "content_hash": "sha256:33bdb3ed19ab06b4b7efdcbedc517dbd4503b4c52c6a9f5b2e5fba192f675a77"
+    },
+    {
+      "ref": "validation.config.p1-code-quality",
+      "version": "0.1.0",
+      "content_hash": "sha256:84df46a12c3ef953f53f009482d6e807da86771520f8fceb10afafad4dc5ea1f"
+    },
+    {
+      "ref": "report.p1.code-quality",
+      "version": "0.1.0",
+      "content_hash": "sha256:cd3d137e7a03825a2764b17fddbabe09c6920c2654eecde67cfff7f0ca52a4ed"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#29",
+    "commit": "c6009b12a101431a3ad18306d66923df0ebb656b88f6dc1363fa5999908c59fb",
+    "reviewed_at": "2026-12-26T18:00:00Z",
+    "notes": "Validation evidence: framework/validation/reports/report.p1.code-quality/0.1.0.json (public 28 + held-out 12 = 40 cases, agreement 1.0, FP 0, FN 0, repeatability 1.0, all_required_passed true; held-out manifest sha256:aef2c87bcaca1f843b3d7ec3176be5e29017997f3f305368c7fd6ac63815375e on branch heldout/p1-code-quality, never merged). Validation config: framework/validation/config.p1-code-quality.json. Reviewed non-JSON protected changes: framework/runtime/evaluators/__init__.py, framework/runtime/evaluators/error_handling.py, framework/runtime/evaluators/classes_cohesion.py, framework/runtime/evaluators/boy_scout.py, framework/evaluators/fixtures/evaluator.code-quality.error-handling.explicit.rubric/compliant/example.py, framework/evaluators/fixtures/evaluator.code-quality.error-handling.explicit.rubric/violating/example.py, framework/evaluators/fixtures/evaluator.code-quality.error-handling.explicit.rubric/ambiguous/example.py, framework/evaluators/fixtures/evaluator.code-quality.classes.small-cohesive.ast/compliant/example.py, framework/evaluators/fixtures/evaluator.code-quality.classes.small-cohesive.ast/violating/example.py, framework/evaluators/fixtures/evaluator.code-quality.classes.small-cohesive.ast/ambiguous/ok.py, framework/evaluators/fixtures/evaluator.code-quality.classes.small-cohesive.ast/ambiguous/broken.py, framework/evaluators/fixtures/evaluator.code-quality.boy-scout.improvement.unsupported/compliant/example.py, framework/evaluators/fixtures/evaluator.code-quality.boy-scout.improvement.unsupported/violating/example.py, framework/evaluators/fixtures/evaluator.code-quality.boy-scout.improvement.unsupported/ambiguous/example.py."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the P1 code-quality criteria, evaluator manifests, public/held-out validation evidence, and dimension documentation for #29. Each evaluator pins its approved criterion ref/version/hash; the record also pins the public case sets, dimension validation config, and passing validation report.",
+    "conditions": [
+      "Acceptance thresholds remain project-chosen and change_control=approval-required; any threshold change needs a new non-author approval record pinning the new config hash.",
+      "Held-out split remains on branch heldout/p1-code-quality with manifest hash pinned; missing/mismatched held-out data yields unavailable, never a pass.",
+      "Residual limitation: GitHub collaborators can read all branches, so branch separation is not access control.",
+      "criterion.code-quality.boy-scout.improvement remains context-required and not reliably operationalizable; its evaluator must never emit passed or failed without supplied base-revision and reviewer context.",
+      "criterion.code-quality.error-handling.explicit and criterion.code-quality.classes.small-cohesive are approximated by deterministic P1 rubrics; size/exception rubrics are proxies and do not replace human review of semantic cohesion or error-handling adequacy.",
+      "P0 criteria, thresholds, evaluator manifests, held-out split, baseline, verification, and portability artifacts are unchanged by this P1 extension.",
+      "Any future evaluator revision requires a new version, preserved criterion lineage, independent validation evidence on unchanged held-out cases and thresholds, and a non-author approval record with previous_version lineage."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:c3b584096d59fe596102ee79c659a5f937bad4cd7ab2eea760af7c5678c751e4"
+}

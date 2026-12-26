@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.quality-assurance.regression-prevention.structured",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.quality-assurance.regression-prevention",
+    "version": "0.1.0",
+    "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; requires qa/regression-evidence.json and Python test files in the P1 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Regression/mutation evidence entries with detected/baseline/mutated outcomes, parsed Python test index with assertion presence, and aggregate judgment; each item includes kind, location, observed, reproduce."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Verifies recorded defect-detection evidence and linked test existence/assertions; does not itself apply mutations or execute target tests.",
+        "Project-provided evidence entries can be stale, fabricated, or unrepresentative; independent reproduction is required for high-assurance use.",
+        "Python test discovery only in the P1 reference implementation; non-Python test suites are reported unavailable/unsupported.",
+        "Brittleness and implementation-coupling of tests are not judged semantically."
+      ],
+      "cannot_evaluate_when": [
+        "qa/regression-evidence.json is missing, unparseable, malformed, or empty without a coverage-only claim.",
+        "An in-scope Python test file cannot be parsed.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.quality-assurance.regression-prevention.structured --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree and approved criterion thresholds; evidence emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.quality-assurance.regression-prevention/0.1.0.json + heldout/p1-quality-assurance (12 cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.quality-assurance/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#33 (derive and validate P1 quality-assurance principles and evaluators)",
+      "#15 (quality assurance requirement)",
+      "#17 (citation and paraphrase-only licensing convention)",
+      "#18 (evaluator-manifest contract)",
+      "#21 (validation harness and labeled/held-out split pattern)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 quality-assurance evaluator approved under #33 after public + held-out validation.",
+    "change_summary": "First approved v0.1.0 evaluator for the quality-assurance dimension."
+  },
+  "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b"
+}

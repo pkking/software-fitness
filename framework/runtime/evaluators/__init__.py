@@ -1,10 +1,12 @@
-"""Candidate evaluator registry (P0 reference implementations)."""
+"""Reference evaluator registry (P0 code-quality + P1 quality-assurance implementations)."""
 
 from .architecture_fitness import (
     DependencyBoundaryEvaluator,
     ScenarioEvidenceEvaluator,
     TradeoffDecisionEvaluator,
 )
+from .boy_scout import BoyScoutImprovementEvaluator
+from .classes_cohesion import ClassesSmallCohesiveEvaluator
 from .context_sensitive import CommentsContextSensitiveEvaluator
 from .do_one_thing import DoOneThingEvaluator
 from .duplication import DuplicationAvoidRepetitionEvaluator
@@ -13,8 +15,12 @@ from .evolvability import (
     ChangePropagationCouplingEvaluator,
     DomainBoundaryIsolationEvaluator,
 )
+from .error_handling import ErrorHandlingExplicitEvaluator
 from .explain_in_code import IntentExplainInCodeEvaluator
+from .feedback_effectiveness import FeedbackEffectivenessEvaluator
 from .naming import NamingIntentionRevealingEvaluator
+from .regression_prevention import RegressionPreventionEvaluator
+from .risk_based_testing import RiskBasedTestingEvaluator
 from .overfitted_candidate import OverfittedSmallFunctionsEvaluator
 from .performance import (
     PerformanceBottleneckEvaluator,
@@ -22,6 +28,11 @@ from .performance import (
     PerformanceUnitResourceCostEvaluator,
 )
 from .small_functions import SmallFunctionsEvaluator
+from .usability import (
+    CognitiveLoadConciseOutputEvaluator,
+    DiscoverabilitySelfExplainingCliEvaluator,
+    TaskValidationUnsupportedEvaluator,
+)
 
 _EVALUATORS = [
     SmallFunctionsEvaluator(),
@@ -33,12 +44,21 @@ _EVALUATORS = [
     ScenarioEvidenceEvaluator(),
     DependencyBoundaryEvaluator(),
     TradeoffDecisionEvaluator(),
+    ErrorHandlingExplicitEvaluator(),
+    ClassesSmallCohesiveEvaluator(),
+    BoyScoutImprovementEvaluator(),
     BehaviorPreservingChangeEvaluator(),
     ChangePropagationCouplingEvaluator(),
     DomainBoundaryIsolationEvaluator(),
     PerformanceReproducibleBaselineEvaluator(),
     PerformanceBottleneckEvaluator(),
     PerformanceUnitResourceCostEvaluator(),
+    RiskBasedTestingEvaluator(),
+    RegressionPreventionEvaluator(),
+    FeedbackEffectivenessEvaluator(),
+    CognitiveLoadConciseOutputEvaluator(),
+    DiscoverabilitySelfExplainingCliEvaluator(),
+    TaskValidationUnsupportedEvaluator(),
 ]
 
 _BY_ID = {evaluator.id: evaluator for evaluator in _EVALUATORS}

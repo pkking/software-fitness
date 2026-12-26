@@ -1,0 +1,105 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.qa-risk",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.quality-assurance.risk-based-testing",
+    "version": "0.1.0",
+    "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #33",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Case snippets were authored fresh for #33 and are not copies of evaluator fixtures or held-out cases.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case for independent review."
+  },
+  "cases": [
+    {
+      "id": "qa-risk.compliant.critical-and-high-mapped",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold.min-tests-per-required-risk=1, threshold.required-risk-severities=[critical,high]",
+      "rationale": "Every critical and high risk links an existing test function that asserts behavior.",
+      "files": {
+        "src/ledger.py": "def apply_discount(total, rate):\n    return total - total * rate\n",
+        "tests/test_ledger.py": "from src.ledger import apply_discount\n\ndef test_discount_bounds():\n    assert apply_discount(100, 0.1) == 90\n    assert apply_discount(0, 0.5) == 0\n\ndef test_negative_total_rejected():\n    assert apply_discount(100, 0.1) >= 0\n",
+        "qa/risk-map.json": "{\n  \"schema_version\": \"1.0\",\n  \"risks\": [\n    {\n      \"id\": \"risk.wrong-discount\",\n      \"severity\": \"critical\",\n      \"behavior\": \"Discount arithmetic produces wrong totals.\",\n      \"tests\": [\n        \"tests/test_ledger.py::test_discount_bounds\"\n      ]\n    },\n    {\n      \"id\": \"risk.negative-total\",\n      \"severity\": \"high\",\n      \"behavior\": \"Discounting can produce negative totals.\",\n      \"tests\": [\n        \"tests/test_ledger.py::test_negative_total_rejected\"\n      ]\n    },\n    {\n      \"id\": \"risk.audit-format\",\n      \"severity\": \"medium\",\n      \"behavior\": \"Audit output formatting is stable.\",\n      \"tests\": []\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-risk.compliant.coverage-diagnostic-with-linked-test",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; evidence.coverage-claims is diagnostic only when a linked test exists",
+      "rationale": "A high risk has a class-method test with an assertion; a coverage percentage is present only as an additional diagnostic, not as a substitute.",
+      "files": {
+        "src/session.py": "def is_expired(ttl, age):\n    return age >= ttl\n",
+        "tests/test_session.py": "from src.session import is_expired\n\nclass TestSession:\n    def test_expires_at_ttl(self):\n        assert is_expired(60, 60) is True\n        assert is_expired(60, 59) is False\n",
+        "qa/risk-map.json": "{\n  \"schema_version\": \"1.0\",\n  \"risks\": [\n    {\n      \"id\": \"risk.stale-session\",\n      \"severity\": \"high\",\n      \"behavior\": \"Expired sessions must not be accepted.\",\n      \"tests\": [\n        \"tests/test_session.py::TestSession::test_expires_at_ttl\"\n      ],\n      \"coverage_percent\": 88\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-risk.violating.high-risk-unmapped",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-unmapped-required-risks=0",
+      "rationale": "A high risk has no linked test; the existing test is unrelated.",
+      "files": {
+        "src/queue.py": "def pop_next(items):\n    return items.pop(0)\n",
+        "tests/test_queue.py": "def test_queue_is_list():\n    assert isinstance([], list)\n",
+        "qa/risk-map.json": "{\n  \"schema_version\": \"1.0\",\n  \"risks\": [\n    {\n      \"id\": \"risk.empty-queue-crash\",\n      \"severity\": \"high\",\n      \"behavior\": \"Popping an empty queue crashes.\",\n      \"tests\": []\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-risk.violating.coverage-only-critical",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; ambiguous_cases[1] (coverage_percent without linked test is not risk mitigation)",
+      "rationale": "A critical risk records a high coverage percentage but no linked test; coverage alone is rejected.",
+      "files": {
+        "src/payments.py": "def charge(amount):\n    return amount > 0\n",
+        "tests/test_payments.py": "def test_charge_positive():\n    assert True\n",
+        "qa/risk-map.json": "{\n  \"schema_version\": \"1.0\",\n  \"risks\": [\n    {\n      \"id\": \"risk.double-charge\",\n      \"severity\": \"critical\",\n      \"behavior\": \"A payment must not be charged twice.\",\n      \"tests\": [],\n      \"coverage_percent\": 100\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-risk.ambiguous.test-parse-error",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; ambiguous_cases[2] (test parse error prevents determining full test set)",
+      "rationale": "A test file cannot be parsed, so the linked test set cannot be fully determined; the evaluator must not guess.",
+      "files": {
+        "src/cache.py": "def get(key):\n    return key\n",
+        "tests/test_cache.py": "def test_get(:\n    pass\n",
+        "qa/risk-map.json": "{\n  \"schema_version\": \"1.0\",\n  \"risks\": [\n    {\n      \"id\": \"risk.stale-cache\",\n      \"severity\": \"high\",\n      \"behavior\": \"Cache returns stale values.\",\n      \"tests\": [\n        \"tests/test_cache.py::test_get\"\n      ]\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-risk.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.does_not_apply_to; criterion.definitions.non_applicability (documentation-only target)",
+      "rationale": "Documentation-only target has no executable Python source/tests and no risk map.",
+      "files": {
+        "docs/guide.md": "# Guide\n\nTesting notes only.\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    }
+  ],
+  "content_hash": "sha256:d8a0c177e6246cbf9542000d26d95cd2020e59cbbbb842aeff14a0769a1afaf1"
+}

@@ -66,7 +66,11 @@ def artifact_paths():
     for d in ARTIFACT_DIRS:
         base = ROOT / d
         if base.exists():
-            paths.extend(sorted(base.rglob("*.json")))
+            for path in sorted(base.rglob("*.json")):
+                # Evaluator fixture trees are target inputs, not framework artifacts.
+                if "fixtures" in path.relative_to(base).parts:
+                    continue
+                paths.append(path)
     return paths
 
 

@@ -1,0 +1,121 @@
+{
+  "kind": "validation-config",
+  "schema_version": "1.0",
+  "id": "validation.config.p1.usability",
+  "version": "0.1.0",
+  "status": "approved",
+  "ticket": "#32",
+  "criteria": [
+    {
+      "ref": "criterion.usability.cognitive-load.concise-cli-output",
+      "version": "0.1.0",
+      "content_hash": "sha256:f51e01c0a1e1bc9afe756ff7325c566af6c89b785fe603d844310aedeac6bb86"
+    },
+    {
+      "ref": "criterion.usability.discoverability.self-explaining-cli",
+      "version": "0.1.0",
+      "content_hash": "sha256:e3b14b2b00bf4741bb926978f72ec0c2bba8a2cbe8f59e18c6c772022b215eb2"
+    },
+    {
+      "ref": "criterion.usability.task-validation.representative-user-task",
+      "version": "0.1.0",
+      "content_hash": "sha256:96cdace9bbb2527e1d9b1a32936489f83c727e9e1848ad079be4ccedd693e7fd"
+    }
+  ],
+  "evaluators": [
+    {
+      "ref": "evaluator.usability.cognitive-load.concise-cli-output.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:a549662429b53315a1b39dff6b2a4e9b40161a5f50c94ea9cc4b9a24f465ad24"
+    },
+    {
+      "ref": "evaluator.usability.discoverability.self-explaining-cli.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:12a567cc282bd3d99ccb34c92aaf360d066ac96597b17eb89c1c8cd5add5247f"
+    },
+    {
+      "ref": "evaluator.usability.task-validation.representative-user-task.unsupported",
+      "version": "0.1.0",
+      "content_hash": "sha256:bf3246721316d09c3d3579bf6c007ca1d6ee4d9cf60e269a4f4645a0a300c705"
+    }
+  ],
+  "splits": {
+    "public": {
+      "path": "framework/validation/cases",
+      "case_count": 24,
+      "case_sets": [
+        {
+          "ref": "cases.public.usability.cognitive-load",
+          "version": "0.1.0",
+          "content_hash": "sha256:32a52a66747c4b51072b29aaf1a8c4623019d8bbf0ad0a99cf3ffdb13bb40560"
+        },
+        {
+          "ref": "cases.public.usability.discoverability",
+          "version": "0.1.0",
+          "content_hash": "sha256:11c86d4acc9cff7f1221b6857de9b25d82497af455faa600acd5943b64dc0be4"
+        },
+        {
+          "ref": "cases.public.usability.task-validation",
+          "version": "0.1.0",
+          "content_hash": "sha256:e04d718c3d0161e64542f7c569b526e17d99942ce4f4542ebaff00a6dfdaa680"
+        }
+      ]
+    },
+    "heldout": {
+      "branch": "heldout/p1-usability",
+      "manifest_path": "framework/validation/heldout/manifest.p1.usability.json",
+      "manifest_filename": "manifest.p1.usability.json",
+      "manifest_id": "heldout.p1.usability",
+      "pinned_manifest_hash": "sha256:15d22f6f7fc66af9d9694568839d2c2d3e2feb90c91c621d507bc129721702ff",
+      "case_count": 12,
+      "required": true,
+      "on_hash_mismatch": "unavailable"
+    }
+  },
+  "thresholds": {
+    "change_control": "approval-required",
+    "basis": "Project-chosen initial acceptance thresholds for the P1 usability dimension, mirroring the P0 baseline thresholds. Neither Don't Make Me Think nor The Design of Everyday Things is cited as authority for any number; maintainer approval is required to change these thresholds.",
+    "public": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "heldout": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "overall": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    }
+  },
+  "protection": {
+    "heldout_storage": "Held-out case sets and manifest live on separate git branch heldout/p1-usability, never merged to main; only the manifest content hash is pinned in framework/validation/config.p1.usability.json on p1/usability.",
+    "on_missing_or_hash_mismatch": "unavailable",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents accidental mainline/optimization feedback but is not access control."
+  },
+  "limitations": [
+    "Public and held-out cases are finite hand-authored Python examples; they cannot cover every CLI framework, language, or user context.",
+    "Labels were authored by the AFK agent from approved criterion definitions, but the agent had repository access including evaluator implementations; strict blind labeling is a residual limitation.",
+    "Held-out protection relies on branch separation plus hash pinning; GitHub collaborators can read all branches, so stronger isolation requires a separate repository or sealed archive outside scope.",
+    "P1 usability reference evaluators support Python source files only; non-Python out-of-scope examples expect unavailable rather than a pass/fail verdict.",
+    "Cognitive-load and discoverability evaluators are static AST proxies for usability; they do not measure comprehension, accessibility, or help-text quality and do not inspect click/typer metadata.",
+    "User-task validation is declared context-required: the evaluator never assigns passed or failed, and the empirical task scenario in this ticket is an agent-scripted proxy with no human participants.",
+    "Thresholds are project-chosen initial proposals and require maintainer approval (change_control: approval-required)."
+  ],
+  "content_hash": "sha256:43396502aa2cfcde00916265ec056181f7fe8ed4b774f909ded35c6798f38c2c"
+}

@@ -1,0 +1,172 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "version": "0.1.0",
+  "status": "approved",
+  "id": "criterion.usability.task-validation.representative-user-task",
+  "title": "Validate usability through representative user-task outcomes",
+  "direction": "usability-task-validation",
+  "source_ref": "Don't Make Me Think, Revisited (3rd ed.), Ch. 9 \"Usability testing on 10 cents a day\" / \"Several True Things About Testing\", page unverified",
+  "source_claim": "Usability should be judged by observing representative users attempt representative tasks and recording what succeeds, what costs time or errors, and what effort is required.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.usability.task-validation",
+    "statement": "Usability claims should be grounded in representative user tasks and observed outcomes such as task success, completion time or steps, errors, and effort, with the participant source stated honestly.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Steve Krug"
+        ],
+        "isbn": "978-0-321-96551-6",
+        "authority_ref": "#14 (P1 usability knowledge source direction) / #32 (bibliographic verification and derivation)"
+      },
+      "edition": "3rd edition, New Riders (Pearson Education), 2014 (copyright 2014)",
+      "section": "Ch. 9 \"Usability testing on 10 cents a day\" / \"Several True Things About Testing\"",
+      "page": null,
+      "page_verification": "unverified",
+      "related_sections": [
+        {
+          "section": "Ch. 9 \"Usability testing on 10 cents a day\" / \"How Many Users Should You Test?\"",
+          "page": null
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "For this project's CLI/tooling, a representative task scenario such as discovering criteria, evaluating a pinned revision, retrieving results, and handling a structured error must be run repeatedly with recorded task success, completion time/steps, errors, and effort. An agent-scripted walkthrough is a labeled proxy, not evidence from intended human users; a human study would add real comprehension, learnability, recovery, accessibility, and satisfaction evidence.",
+    "applicability": {
+      "in_scope": [
+        "CLI/tooling workflows at the pinned revision that make or support usability claims about representative user tasks"
+      ],
+      "out_of_scope": [
+        "projects with no user-facing CLI/task workflow",
+        "GUI visual design, physical affordances, and touch interaction",
+        "generated or vendored code",
+        "test files, fixtures, and snapshots"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.proxy-agent-walkthrough",
+        "condition": "A scripted agent walkthrough may be recorded as a repeatable proxy measurement when it is explicitly labeled as not involving intended human participants and reports its limitations.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "A usability claim for an in-scope CLI/tooling workflow is supported by a documented representative user-task scenario on a pinned revision recording task success, completion time or steps, errors, effort, and whether participants were intended users or a labeled proxy; the automated evaluator never assigns passed or failed from code alone.",
+    "heuristic": {
+      "description": "Project-chosen evidence expectations, not source-stated numbers: at least 1 representative task with explicit success criteria and at least 3 repeat runs for variability when a proxy/scripted harness is used. Changing these expectations is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.min-representative-tasks",
+          "parameter": "min_representative_tasks",
+          "value": 1,
+          "unit": "tasks",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.min-proxy-repeat-runs",
+          "parameter": "min_proxy_repeat_runs",
+          "value": 3,
+          "unit": "runs",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "CLI/tooling workflows with representative user tasks and recorded task-scenario evidence"
+      ],
+      "does_not_apply_to": [
+        "library-only projects with no CLI/user task",
+        "GUI visual design and graphical navigation",
+        "documentation-only or configuration-only changes"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.task-scenario-record",
+        "kind": "context-record",
+        "description": "Representative task definition, intended user or labeled proxy source, pinned revision, and recorded task success, completion time/steps, errors, and effort."
+      },
+      {
+        "id": "evidence.repeat-variability",
+        "kind": "metric",
+        "description": "Repeat-run measurements with min/median/max or spread so timing and step variability are visible."
+      },
+      {
+        "id": "evidence.human-study-note",
+        "kind": "human-judgment",
+        "description": "Explicit statement of whether intended human participants were involved and what a human study would add."
+      }
+    ],
+    "definitions": {
+      "compliance": "An in-scope usability claim is accompanied by representative task-scenario evidence on a pinned revision with task success, completion time/steps, errors, effort, repeat variability where applicable, and honest human-versus-proxy provenance.",
+      "violation": "An in-scope usability claim lacks representative task-scenario evidence, mislabels proxy/agent simulation as observations of intended users, or omits required outcome measurements.",
+      "insufficient_evidence": "Task-scenario evidence or the required participant/context provenance is absent or cannot be verified from the available artifacts; the evaluator reports not-evaluated and never manufactures a pass/fail verdict.",
+      "non_applicability": "The target has no CLI/tooling user task or contains no in-scope source files.",
+      "ambiguous_cases": [
+        {
+          "case": "A scripted agent walkthrough records success and timing but no human participants.",
+          "outcome": "insufficient-evidence",
+          "rationale": "It is valid proxy evidence only when clearly labeled as a proxy; it cannot be treated as observations of intended human users."
+        },
+        {
+          "case": "A CLI tool has a documented representative task scenario with repeated runs and stated limitations.",
+          "outcome": "compliance",
+          "rationale": "The required task outcomes, variability, and provenance are recorded."
+        },
+        {
+          "case": "A project asserts the CLI is easy to use with no task scenario or measurements.",
+          "outcome": "violation",
+          "rationale": "The usability claim lacks representative task evidence."
+        }
+      ]
+    },
+    "limitations": [
+      "Whether a scenario is representative, whether measurements are meaningful, and whether proxy evidence is adequate require human/project judgment; the reference evaluator never auto-passes or auto-fails.",
+      "Agent-scripted walkthroughs measure CLI mechanics and error handling, not human comprehension, learnability, accessibility, or satisfaction.",
+      "Timing measurements are environment-dependent and not comparable across machines without recorded conditions.",
+      "No universal numeric threshold is prescribed by the source; project-chosen expectations are approval-required."
+    ]
+  },
+  "operationalization": {
+    "hint": "context-required",
+    "reliably_operationalizable": false,
+    "rationale": "Judging whether a representative user-task scenario was actually run with appropriate participants, task coverage, and honest proxy labeling requires project and human context that cannot be derived from source code alone.",
+    "required_context": [
+      "representative user tasks and task success criteria for the intended user population",
+      "completion time, step count, errors, and effort measurements",
+      "participant provenance distinguishing intended human users from agent-scripted proxy walkthroughs",
+      "recorded limitations and what a human study would add"
+    ],
+    "why_not_operationalizable": "Code inspection cannot establish that a scenario represents intended users or that measurements were honestly collected; assigning an automated pass/fail verdict would manufacture confidence the evidence does not support."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#32 (P1 usability criteria and evaluators)",
+      "#14 (P1 usability requirement)",
+      "#18 (artifact contracts)",
+      "#21 (independent validation harness)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 usability criterion approved under #32; declared context-required and never auto-judged.",
+    "change_summary": "v0.1.0 approved; source is Don't Make Me Think, Revisited 3rd ed. (paraphrase-only; section page unverified)."
+  },
+  "content_hash": "sha256:96cdace9bbb2527e1d9b1a32936489f83c727e9e1848ad079be4ccedd693e7fd"
+}
