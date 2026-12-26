@@ -59,9 +59,26 @@ with or endorsed by the authors or publishers.
 ## Optional supporting source
 
 - *Code Complete: A Practical Handbook of Software Construction*, Steve
-  McConnell, 2nd edition, Microsoft Press, 2004 — optional supporting source,
-  not required for P0 criteria. Bibliographic details must be verified before
-  any citation is added.
+  McConnell, 2nd edition, Microsoft Press, 2004-06-09, publisher 960 pp.
+  (library records xxxvii + 914 numbered pp.), ISBN-13 978-0-7356-1967-8
+  (ISBN-10 0-7356-1967-0, LCCN 2004049981). Optional supporting source, not
+  required for P0 criteria and not cited in any P1 code-quality v0.1.0
+  criterion. Bibliographic facts verified against Microsoft Press Store and
+  WorldCat records on 2026-12-26; section/page identifiers must be verified
+  before any citation is added.
+
+## P1 code-quality dimension (ticket #29)
+
+The P1 code-quality extension re-verifies and cites the authorized P0 source,
+*Clean Code: A Handbook of Agile Software Craftsmanship*, Robert C. Martin,
+1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009),
+ISBN-13 978-0-13-235088-4. Verified section/page identifiers used in P1
+criteria: Ch. 7 "Error Handling" / "Use Exceptions Rather Than Return Codes",
+p. 104 (related: "Don't Return Null", p. 110; "Don't Pass Null", p. 111);
+Ch. 10 "Classes" / "Classes Should Be Small!", p. 136 (related: "Cohesion",
+p. 140; "Organizing for Change", p. 147); Ch. 1 "Clean Code" / "The Boy Scout
+Rule", p. 14. The same paraphrase-only boundary applies: no body text, code
+listings, figures, tables, or excerpts of any length; no quote field.
 
 ## Authorized P1 evolvability sources (ticket #31)
 
