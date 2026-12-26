@@ -259,3 +259,29 @@ Fixtures live under `framework/evaluators/fixtures/<evaluator-id>/`:
 For the context-sensitive evaluator, both `compliant/` and `violating/` input
 examples deliberately return `not-evaluated` (never auto-pass/fail), and
 `no-comments/` returns `not-applicable`.
+
+
+# P1 performance-efficiency evaluators (ticket #28)
+
+Three v0.1.0 performance evaluators are approved under
+`framework/approvals/approval.p1.performance/0.1.0.json` after independent
+public + held-out validation (`framework/validation/reports/report.p1.performance/0.1.0.json`).
+All three read the language-neutral measurement record
+`performance/measurements.json` from the pinned target tree (contract
+documented in `docs/dimensions/performance.md`):
+
+- `evaluator.performance.measurement.reproducible-baseline.record`
+  (deterministic) — checks baseline/candidate revisions, comparable
+  conditions, repeat counts, sample-consistent variability, spread limit, and
+  measurement-overhead accounting.
+- `evaluator.performance.bottleneck.resource-constraint.rubric` (semantic,
+  deterministic reference rubric) — checks the named bottleneck/resource
+  constraint, quantitative evidence, causal link to the user-visible metric,
+  trade-offs, and passing correctness/reliability checks.
+- `evaluator.performance.efficiency.unit-resource-cost.record` (deterministic)
+  — checks the user-visible primary metric, positive workload units, resource
+  constraint, labeled proxy metrics, and that the claim is not proxy-only.
+
+Missing records yield `not-applicable`; malformed records, missing claim types,
+qualitative-only bottleneck evidence, unknown correctness outcomes, or
+excessive variability yield `not-evaluated`, never a forced verdict.

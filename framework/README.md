@@ -17,6 +17,7 @@ framework/
 │   ├── approval-record.schema.json
 │   └── protection-policy.schema.json
 ├── criteria/<id>/<version>.json     criteria with embedded principle provenance
+│   ├── README.md                    code-quality (P0) and performance (P1) criteria index
 ├── evaluators/<id>/<version>.json   candidate evaluator manifests (introduced in #20)
 │   ├── README.md                    candidate evaluator list, rubrics, contract, SARIF notes
 │   └── fixtures/<evaluator-id>/     compliant/violating/ambiguous demo fixtures
@@ -143,6 +144,15 @@ same canonical hash chain (`content_hash.py`).
   `f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4` with
   `baseline.p0.software-fitness@0.1.0`; comparability and error-case evidence
   are recorded in `portability/portability-report.p0/0.1.0.json`.
+- **Performance dimension (#28):** three approved v0.1.0 criteria and
+  evaluators cover measurement reproducibility, bottleneck/resource-constraint
+  attribution, and user-visible unit-resource efficiency, reading the
+  language-neutral `performance/measurements.json` record. Evidence and
+  empirical baseline/candidate measurements live in
+  `docs/dimensions/performance.md` and `performance/measurements.json`.
+  Validation uses `validation/config.p1.performance.json` with held-out cases
+  on branch `heldout/p1-performance` (never merged; manifest hash pinned);
+  report `validation/reports/report.p1.performance/0.1.0.json`.
 - **Validation (#21):** public labeled cases live under `validation/cases/`
   (52 cases); held-out cases live only on branch `heldout/p0-v1` (24 cases) and
   are verified against the manifest hash pinned in `validation/config.p0.json`

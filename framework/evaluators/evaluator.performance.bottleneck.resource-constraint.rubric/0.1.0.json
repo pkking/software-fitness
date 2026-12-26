@@ -1,0 +1,88 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.performance.bottleneck.resource-constraint.rubric",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "semantic",
+  "criterion": {
+    "ref": "criterion.performance.bottleneck.resource-constraint",
+    "version": "0.1.0",
+    "content_hash": "sha256:66a8f20b934901f1b657f9b39e8224e752e49dd17f15015676010fb75a52f391"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target tree. The evaluator reads performance/measurements.json from that tree; language-neutral JSON evidence, no network."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Reserved for future approved exception records; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Evidence-based deterministic rubric over performance/measurements.json that checks the bottleneck/resource constraint, quantitative evidence, causal link to the user-visible metric, trade-offs, and correctness/reliability checks."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Performance evidence is read from performance/measurements.json at the pinned revision; a missing or malformed record is reported as not-applicable or not-evaluated, never forced to pass/fail.",
+        "The reference rubric is deterministic over structured record fields; an external semantic model or human reviewer could assess richer narrative evidence behind the same result contract.",
+        "Bottleneck attribution from a single measurement record is correlational, not proof of causality; controlled experiments are still needed for strong attribution.",
+        "Qualitative bottleneck statements or unknown correctness-check outcomes route to not-evaluated rather than a forced verdict."
+      ],
+      "cannot_evaluate_when": [
+        "No performance/measurements.json record exists at the pinned revision (reported not-applicable).",
+        "The record makes no improvement claim or declares claim type none/exploratory/regression (reported not-applicable).",
+        "Bottleneck evidence is qualitative only or correctness-check outcomes are unknown (reported not-evaluated).",
+        "The approved criterion does not define the required threshold parameters."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.performance.bottleneck.resource-constraint.rubric --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree's performance/measurements.json and the approved criterion thresholds; evidence is emitted in deterministic order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.performance.bottleneck.resource-constraint/0.1.0.json + heldout/p1-performance",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.performance/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#28 (P1 performance efficiency criteria and evaluators)",
+      "#10 (P1 performance efficiency dimension)",
+      "#18 (evaluator-manifest contract)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial performance-efficiency evaluator submitted for independent public + held-out validation and maintainer approval under #28.",
+    "change_summary": "v0.1.0; criterion lineage pinned to approved performance criterion v0.1.0."
+  },
+  "content_hash": "sha256:780a88dea27ea023033dd42c67afe6283473dfcb956eeaa53f14f99967e335f3"
+}

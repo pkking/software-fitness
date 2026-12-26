@@ -1,0 +1,88 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.performance.efficiency.unit-resource-cost.record",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.performance.efficiency.unit-resource-cost",
+    "version": "0.1.0",
+    "content_hash": "sha256:4e989fc82ac3e63deb9d61cd4981ba3a800a2cef809734a541323d96d18f4d84"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target tree. The evaluator reads performance/measurements.json from that tree; language-neutral JSON evidence, no network."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Reserved for future approved exception records; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Reads performance/measurements.json and checks the primary user-visible metric, positive workload units, resource constraint, labeled proxy metrics, and that the claim is not proxy-only."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Performance evidence is read from performance/measurements.json at the pinned revision; a missing or malformed record is reported as not-applicable or not-evaluated, never forced to pass/fail.",
+        "The record schema is a project convention; external benchmark suites need an adapter to supply equivalent evidence.",
+        "Proxy metrics are useful diagnostics but are not accepted as the sole basis for an efficiency claim.",
+        "Single-process CLI records capture only the metrics recorded by the harness; memory, I/O, and energy cost require additional recorded metrics."
+      ],
+      "cannot_evaluate_when": [
+        "No performance/measurements.json record exists at the pinned revision (reported not-applicable).",
+        "The record is not valid JSON or does not declare a claim type (reported not-evaluated).",
+        "The claim basis is ambiguous because claim.metric is omitted while both user-visible and proxy metrics are present (reported not-evaluated).",
+        "The approved criterion does not define the required threshold parameters."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.performance.efficiency.unit-resource-cost.record --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree's performance/measurements.json and the approved criterion thresholds; evidence is emitted in deterministic order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.performance.efficiency.unit-resource-cost/0.1.0.json + heldout/p1-performance",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.performance/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#28 (P1 performance efficiency criteria and evaluators)",
+      "#10 (P1 performance efficiency dimension)",
+      "#18 (evaluator-manifest contract)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial performance-efficiency evaluator submitted for independent public + held-out validation and maintainer approval under #28.",
+    "change_summary": "v0.1.0; criterion lineage pinned to approved performance criterion v0.1.0."
+  },
+  "content_hash": "sha256:c656bf1f65f5a15058097c52462c9214b6802d179da1c5bd7c034db7392d0f33"
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.performance",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "criterion.performance.bottleneck.resource-constraint",
+      "criterion.performance.efficiency.unit-resource-cost",
+      "criterion.performance.measurement.reproducible-baseline",
+      "evaluator.performance.bottleneck.resource-constraint.rubric",
+      "evaluator.performance.efficiency.unit-resource-cost.record",
+      "evaluator.performance.measurement.reproducible-baseline.record",
+      "cases.public.performance-bottleneck",
+      "cases.public.performance-efficiency",
+      "cases.public.performance-measurement",
+      "validation.config.p1.performance",
+      "report.p1.performance"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "criterion.performance.bottleneck.resource-constraint",
+      "version": "0.1.0",
+      "content_hash": "sha256:66a8f20b934901f1b657f9b39e8224e752e49dd17f15015676010fb75a52f391"
+    },
+    {
+      "ref": "criterion.performance.efficiency.unit-resource-cost",
+      "version": "0.1.0",
+      "content_hash": "sha256:4e989fc82ac3e63deb9d61cd4981ba3a800a2cef809734a541323d96d18f4d84"
+    },
+    {
+      "ref": "criterion.performance.measurement.reproducible-baseline",
+      "version": "0.1.0",
+      "content_hash": "sha256:66b72e975c32fd37268601a8e6e347b3a09e1c69aafa797ef719a5562c8584f4"
+    },
+    {
+      "ref": "evaluator.performance.bottleneck.resource-constraint.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:780a88dea27ea023033dd42c67afe6283473dfcb956eeaa53f14f99967e335f3"
+    },
+    {
+      "ref": "evaluator.performance.efficiency.unit-resource-cost.record",
+      "version": "0.1.0",
+      "content_hash": "sha256:c656bf1f65f5a15058097c52462c9214b6802d179da1c5bd7c034db7392d0f33"
+    },
+    {
+      "ref": "evaluator.performance.measurement.reproducible-baseline.record",
+      "version": "0.1.0",
+      "content_hash": "sha256:954dc500e85300b1f20377dc56049955b44e294348b24fc1b28bd76acd75b5c6"
+    },
+    {
+      "ref": "cases.public.performance-bottleneck",
+      "version": "0.1.0",
+      "content_hash": "sha256:6e708d02e5e90c1311545ef06c7842f33e6f75eb1f656efffa3f434429eb1693"
+    },
+    {
+      "ref": "cases.public.performance-efficiency",
+      "version": "0.1.0",
+      "content_hash": "sha256:47180229f7e21cc96c534fbeb14ff9987484bf349bfd23464f0aa06fdf01dcfe"
+    },
+    {
+      "ref": "cases.public.performance-measurement",
+      "version": "0.1.0",
+      "content_hash": "sha256:a3a6940b2ffc2c4dfb132c46b1afd14609de469cdf94e93257698c5ccf1069b3"
+    },
+    {
+      "ref": "validation.config.p1.performance",
+      "version": "0.1.0",
+      "content_hash": "sha256:2860a148fb7d497b85cb064d8d7822040d510bb99c849dc0761424a48d2bf4b0"
+    },
+    {
+      "ref": "report.p1.performance",
+      "version": "0.1.0",
+      "content_hash": "sha256:24cf045d5980607bbc71156c2224388f7b4400b8191b64c2860778f33f86350b"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#28",
+    "commit": "a635cbe9a19083393af49b12717b857fc8d2c686e125de30d035b0458dc8b7cd",
+    "reviewed_at": "2026-12-26T00:00:00Z",
+    "notes": "P1 performance efficiency criteria, evaluators, validation config/report, and protected non-artifact changes reviewed under ticket #28. Validation evidence: framework/validation/reports/report.p1.performance/0.1.0.json (public 76 + held-out 36 = 112 cases, agreement 1.0, FP 0, FN 0, repeatability 1.0, all_required_passed true); held-out manifest heldout.p1.performance pinned at sha256:91eb4377a04863cbab35d0f1d7707ac8452ea4402d826170092f0f01c256d5a2 on branch heldout/p1-performance (never merged). Empirical evidence: docs/dimensions/performance.md and performance/measurements.json (median CLI wall latency 1379.8 ms -> 694.7 ms, 1.99x, identical output parity) with unmerged candidate branch candidate/p1-performance-duplication-shape at 52a0778d3e08c25943faef4f37cf3ec6a5f960b975bfe1e0af76eb9e9f09e7ed. Protected non-artifact paths changed: framework/criteria/README.md, framework/evaluators/README.md, framework/evaluators/fixtures/evaluator.performance.bottleneck.resource-constraint.rubric/ambiguous/example.py, framework/evaluators/fixtures/evaluator.performance.bottleneck.resource-constraint.rubric/ambiguous/performance/measurements.json, framework/evaluators/fixtures/evaluator.performance.bottleneck.resource-constraint.rubric/compliant/example.py, framework/evaluators/fixtures/evaluator.performance.bottleneck.resource-constraint.rubric/compliant/performance/measurements.json, framework/evaluators/fixtures/evaluator.performance.bottleneck.resource-constraint.rubric/violating/example.py, framework/evaluators/fixtures/evaluator.performance.bottleneck.resource-constraint.rubric/violating/performance/measurements.json, framework/evaluators/fixtures/evaluator.performance.efficiency.unit-resource-cost.record/ambiguous/example.py, framework/evaluators/fixtures/evaluator.performance.efficiency.unit-resource-cost.record/ambiguous/performance/measurements.json, framework/evaluators/fixtures/evaluator.performance.efficiency.unit-resource-cost.record/compliant/example.py, framework/evaluators/fixtures/evaluator.performance.efficiency.unit-resource-cost.record/compliant/performance/measurements.json, framework/evaluators/fixtures/evaluator.performance.efficiency.unit-resource-cost.record/violating/example.py, framework/evaluators/fixtures/evaluator.performance.efficiency.unit-resource-cost.record/violating/performance/measurements.json, framework/evaluators/fixtures/evaluator.performance.measurement.reproducible-baseline.record/ambiguous/example.py, framework/evaluators/fixtures/evaluator.performance.measurement.reproducible-baseline.record/ambiguous/performance/measurements.json, framework/evaluators/fixtures/evaluator.performance.measurement.reproducible-baseline.record/compliant/example.py, framework/evaluators/fixtures/evaluator.performance.measurement.reproducible-baseline.record/compliant/performance/measurements.json, framework/evaluators/fixtures/evaluator.performance.measurement.reproducible-baseline.record/violating/example.py, framework/evaluators/fixtures/evaluator.performance.measurement.reproducible-baseline.record/violating/performance/measurements.json, framework/runtime/evaluators/__init__.py, framework/runtime/evaluators/performance.py, framework/tools/validate.py, framework/validation/README.md"
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the approved P1 performance criteria v0.1.0, evaluators v0.1.0, public/held-out validation evidence, and empirical measurement record under #28. Criteria and evaluators pin the #17 paraphrase-only licensing boundary for Systems Performance 2nd ed. (ISBN 978-0-13-682015-4). Runtime verification compatibility was updated so an older baseline comparison uses its baseline-pinned evaluator set while requiring those evaluators remain active with identical versions/hashes; additional approved P1 evaluators are excluded from that older baseline comparison.",
+    "conditions": [
+      "Performance thresholds (3 repeats per side, max relative spread 0.25, comparability, overhead accounting, quantitative bottleneck evidence, trade-offs, correctness checks, user-visible metric/proxy labeling) remain change_control=approval-required.",
+      "Held-out performance cases remain on branch heldout/p1-performance (never merged) with manifest hash pinned in validation.config.p1.performance@0.1.0; missing or mismatched held-out data yields unavailable, never a pass.",
+      "No verbatim source text may be added to any criterion record; no quote field exists.",
+      "The empirical candidate branch candidate/p1-performance-duplication-shape remains unmerged; adopting it requires separate non-author approval of the protected runtime change and validation evidence.",
+      "Hardware/software microarchitectural interaction (CS:APP supporting source) remains declared unsupported for automated verdict rather than manufactured into a rule.",
+      "Any future evaluator revision requires a new version, preserved criterion lineage, independent validation evidence on unchanged held-out cases and thresholds, and a non-author approval record with previous_version lineage."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:6bf81a6121b9e8da27bb2691ac7eb1a3646ad9c840447ad8ae2dd20e46f4e85b"
+}

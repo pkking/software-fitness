@@ -59,14 +59,18 @@
         "duplication-abstraction",
         "intent",
         "manageable-complexity",
-        "context-sensitive"
+        "context-sensitive",
+        "measurement-driven-analysis",
+        "bottleneck-identification",
+        "resource-efficiency",
+        "hardware-software-interaction"
       ],
-      "description": "Mapping to the initial directions in ticket #2."
+      "description": "Mapping to the initial directions in tickets #2 (code quality) and #10 (performance efficiency)."
     },
     "source_ref": {
       "type": "string",
       "minLength": 10,
-      "description": "Citation per #17 convention: Clean Code (1st ed.), Ch. <n> \"<chapter>\" / \"<section>\", p. <verified page>. Chapter/section titles are bibliographic identifiers only."
+      "description": "Citation per the #17 paraphrase-only convention: <Work> (<edition>), Ch. <n> \"<chapter>\" / \"<section>\", p. <verified page>. Chapter/section titles are bibliographic identifiers only."
     },
     "source_claim": {
       "type": "string",

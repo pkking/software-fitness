@@ -1,0 +1,188 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.performance.efficiency.unit-resource-cost",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Report efficiency as work per unit of constrained resource, not proxies alone",
+  "direction": "resource-efficiency",
+  "source_ref": "Systems Performance (2nd ed.), Ch. 2 \"Methodologies\" / \"2.5.11 Workload Characterization\", p. 54",
+  "source_claim": "Efficiency should be expressed against a characterized workload as work delivered per unit of constrained resource, while diagnostic proxy measurements are kept distinct from the user-visible outcome.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.performance.efficiency.unit-resource-cost",
+    "statement": "Efficiency claims should characterize the workload and report work delivered per unit of constrained resource, using proxy metrics only as labeled diagnostic aids rather than as substitutes for user-visible latency, throughput, or unit cost.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Systems Performance: Enterprise and the Cloud (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Brendan Gregg"
+        ],
+        "isbn": "978-0-13-682015-4",
+        "authority_ref": "#10 (proposed P1 performance source) under #17 (paraphrase-only citation and licensing boundary)"
+      },
+      "edition": "2nd edition, Addison-Wesley (Pearson Education), 2021 (copyright 2021; published December 2020)",
+      "section": "Ch. 2 \"Methodologies\" / \"2.5.11 Workload Characterization\"",
+      "page": 54,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 2 \"Methodologies\" / \"2.3.10 Metrics\"",
+          "page": 32
+        },
+        {
+          "section": "Ch. 2 \"Methodologies\" / \"2.3.11 Utilization\"",
+          "page": 33
+        },
+        {
+          "section": "Ch. 2 \"Methodologies\" / \"2.3.12 Saturation\"",
+          "page": 34
+        },
+        {
+          "section": "Ch. 1 \"Introduction\" / \"1.6 Latency\"",
+          "page": 6
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "Users experience latency, throughput, and cost per operation; instruction counts, profiler samples, AST statement counts, and similar internal measures are proxies that help explain a bottleneck but do not by themselves establish efficiency. A sound record states the workload unit, names a user-visible primary metric, keeps proxy metrics explicitly labeled as proxies, and uses the primary metric for the claim.",
+    "applicability": {
+      "in_scope": [
+        "repositories or CLI workloads at a pinned revision that claim efficiency or performance and provide a machine-readable measurement record at performance/measurements.json"
+      ],
+      "out_of_scope": [
+        "projects with no performance claim or measurement record",
+        "documentation-only or configuration-only revisions",
+        "exploratory profiles that make no efficiency claim"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.no-efficiency-claim",
+        "condition": "The measurement record documents only diagnostic proxy observations and makes no efficiency claim.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "A performance claim reports a primary user-visible metric (latency, throughput, or unit-resource cost) with its workload unit and resource constraint; any proxy metric is labeled as diagnostic and is not the sole basis for the claim.",
+    "heuristic": {
+      "description": "Project-chosen requirements, not source-stated numbers: a user-visible primary metric, positive workload units, every proxy metric labeled as proxy, and zero proxy-only claims. Changing these requirements is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.require-user-visible-metric",
+          "parameter": "require_user_visible_metric",
+          "value": true,
+          "unit": "boolean",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.require-workload-units",
+          "parameter": "require_workload_units",
+          "value": true,
+          "unit": "boolean",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.require-proxy-label",
+          "parameter": "require_proxy_label",
+          "value": true,
+          "unit": "boolean",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-proxy-only-claims",
+          "parameter": "max_proxy_only_claims",
+          "value": 0,
+          "unit": "claims",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "repositories or CLI workloads that claim efficiency or performance and provide performance/measurements.json at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "projects with no performance claim or measurement record",
+        "documentation-only or configuration-only revisions",
+        "exploratory profiles that make no efficiency claim"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.metric-classification",
+        "kind": "metric",
+        "description": "Primary user-visible metric with name, unit, workload units, and resource constraint, separated from labeled proxy metrics.",
+        "collection_hint": "Read subject and proxy_metrics blocks of performance/measurements.json from the pinned target tree."
+      },
+      {
+        "id": "evidence.claim-basis",
+        "kind": "context-record",
+        "description": "Which metric the performance claim is based on and whether any proxy metric is presented as the outcome.",
+        "collection_hint": "Read the claim block of performance/measurements.json."
+      }
+    ],
+    "definitions": {
+      "compliance": "The record names a primary user-visible metric (kind user-visible) with name, unit, and positive workload units; the claim's metric matches that primary metric; samples exist for it; and every listed proxy metric is labeled kind proxy with a diagnostic note.",
+      "violation": "The record claims efficiency from a proxy metric alone, lacks a user-visible primary metric while using proxies, has missing or non-positive workload units, or lists an unlabeled proxy metric.",
+      "insufficient_evidence": "The record contains both a user-visible metric and proxy metrics but omits which metric the claim is based on, or states workload units only qualitatively; the evaluator reports not-evaluated.",
+      "non_applicability": "The pinned revision has no performance measurement record, or the record declares no efficiency claim (for example claim type none or exploratory).",
+      "ambiguous_cases": [
+        {
+          "case": "A record claims a speedup citing only 'fewer AST statements normalized' with no latency or throughput measurement.",
+          "outcome": "violation",
+          "rationale": "A proxy metric alone cannot establish user-visible efficiency."
+        },
+        {
+          "case": "A record includes a user-visible wall-latency metric and a labeled proxy metric, but omits claim.metric so it is unclear which metric supports the claim.",
+          "outcome": "insufficient-evidence",
+          "rationale": "The claim basis is ambiguous; the evaluator must not force a verdict."
+        },
+        {
+          "case": "A record reports wall latency per CLI run with workload units 6 evaluations and a labeled CPU-time proxy.",
+          "outcome": "compliance",
+          "rationale": "The primary metric is user-visible, workload units are positive, and the proxy is explicitly labeled diagnostic."
+        }
+      ]
+    },
+    "limitations": [
+      "Workload units and unit-resource cost definitions are project-specific; cross-project comparison requires equivalent scenarios and constraints.",
+      "Proxy metrics remain useful for diagnosis and bottleneck location but cannot by themselves establish user-visible efficiency.",
+      "Single-process CLI measurements capture wall and CPU cost recorded by the harness; memory, I/O, and energy cost require additional recorded metrics."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Metric kind, workload units, proxy labels, and claim basis are structured fields in the measurement record and can be checked deterministically."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#28 (derive and validate P1 performance efficiency principles and evaluators)",
+      "#10 (P1 performance efficiency dimension and proposed sources)",
+      "#17 (paraphrase-only citation and licensing boundary)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial candidate criterion for P1 performance efficiency unit-resource cost.",
+    "change_summary": "Initial P1 performance efficiency criterion; awaiting maintainer confirmation."
+  },
+  "content_hash": "sha256:4e989fc82ac3e63deb9d61cd4981ba3a800a2cef809734a541323d96d18f4d84"
+}

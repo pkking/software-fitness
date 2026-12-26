@@ -1,0 +1,203 @@
+{
+  "schema": "software-fitness-performance-record/1.0",
+  "subject": {
+    "target": "framework/tools/fitness.py",
+    "workload": {
+      "name": "fitness.py run --all --target /tmp/wf-perf-target/framework --revision main",
+      "units": 6,
+      "unit": "evaluations"
+    },
+    "user_visible_metric": {
+      "name": "wall_latency_ms",
+      "kind": "user-visible",
+      "unit": "ms",
+      "direction": "lower-is-better"
+    },
+    "resource_constraint": "single-core CPU time in duplication evaluator normalized_stmt_shape"
+  },
+  "conditions": {
+    "baseline": {
+      "hardware": "Linux 7.3.9-1-cachyos x86_64 cpu_count=16",
+      "config": "python=3.15.3 stdlib-only; workload=one process at a time; no network",
+      "workload": "fitness.py run --all --target /tmp/wf-perf-target/framework --revision main (6 evaluations)",
+      "warmup_runs": 1
+    },
+    "candidate": {
+      "hardware": "Linux 7.3.9-1-cachyos x86_64 cpu_count=16",
+      "config": "python=3.15.3 stdlib-only; workload=one process at a time; no network",
+      "workload": "fitness.py run --all --target /tmp/wf-perf-target/framework --revision main (6 evaluations)",
+      "warmup_runs": 1
+    }
+  },
+  "measurements": {
+    "baseline": {
+      "wall_latency_ms": [
+        1375.222,
+        1375.604,
+        1387.0,
+        1381.338,
+        1394.368,
+        1379.773,
+        1376.635
+      ],
+      "cpu_time_ms": [
+        1371.207,
+        1371.74,
+        1383.313,
+        1377.65,
+        1390.66,
+        1375.549,
+        1372.748
+      ]
+    },
+    "candidate": {
+      "wall_latency_ms": [
+        708.73,
+        694.657,
+        686.161,
+        691.455,
+        710.347,
+        699.551,
+        689.406
+      ],
+      "cpu_time_ms": [
+        706.395,
+        692.471,
+        683.821,
+        689.492,
+        707.942,
+        697.256,
+        687.395
+      ]
+    }
+  },
+  "variability": {
+    "baseline": {
+      "min": 1375.222,
+      "max": 1394.368,
+      "median": 1379.773,
+      "spread": 19.146,
+      "relative_spread": 0.013876,
+      "cv": 0.004712,
+      "cpu_time_ms": {
+        "min": 1371.207,
+        "max": 1390.66,
+        "median": 1375.549,
+        "spread": 19.453,
+        "relative_spread": 0.014142,
+        "cv": 0.004801
+      }
+    },
+    "candidate": {
+      "min": 686.161,
+      "max": 710.347,
+      "median": 694.657,
+      "spread": 24.186,
+      "relative_spread": 0.034817,
+      "cv": 0.012521,
+      "cpu_time_ms": {
+        "min": 683.821,
+        "max": 707.942,
+        "median": 692.471,
+        "spread": 24.121,
+        "relative_spread": 0.034833,
+        "cv": 0.012425
+      }
+    }
+  },
+  "measurement_overhead": {
+    "method": "per-sample perf_counter + getrusage instrumentation timed directly, plus control subprocess `python3 -c pass` for process-launch baseline",
+    "estimated_overhead_ms": 0.000346,
+    "control_process_startup_ms": 8.915
+  },
+  "proxy_metrics": [
+    {
+      "name": "cprofile_normalized_stmt_shape_cumtime_s_baseline",
+      "kind": "proxy",
+      "unit": "s",
+      "observed": 3.305,
+      "note": "baseline cProfile cumtime on the same fixed target; diagnostic proxy only, not user-visible latency"
+    },
+    {
+      "name": "cprofile_normalized_stmt_shape_cumtime_s_candidate",
+      "kind": "proxy",
+      "unit": "s",
+      "observed": 0.762,
+      "note": "candidate cProfile cumtime on the same fixed target; diagnostic proxy only"
+    },
+    {
+      "name": "cprofile_total_function_calls_baseline",
+      "kind": "proxy",
+      "unit": "calls",
+      "observed": 15288063,
+      "note": "baseline cProfile function call count; diagnostic proxy only"
+    },
+    {
+      "name": "cprofile_total_function_calls_candidate",
+      "kind": "proxy",
+      "unit": "calls",
+      "observed": 6819877,
+      "note": "candidate cProfile function call count; diagnostic proxy only"
+    }
+  ],
+  "derived_metrics": {
+    "throughput_evaluations_per_s": {
+      "baseline": 4.3485,
+      "candidate": 8.6374
+    },
+    "unit_resource_cost_cpu_s_per_evaluation": {
+      "baseline": 0.229258,
+      "candidate": 0.115412
+    },
+    "wall_improvement_ratio": 1.9863,
+    "wall_reduction_percent": 49.65
+  },
+  "bottleneck": {
+    "resource": "single-core CPU time in duplication evaluator normalized_stmt_shape",
+    "evidence": [
+      {
+        "metric": "cprofile_normalized_stmt_shape_cumtime_s",
+        "observed": 3.305,
+        "unit": "s"
+      },
+      {
+        "metric": "normalized_stmt_shape_call_count",
+        "observed": 6602,
+        "unit": "calls"
+      }
+    ],
+    "addressed_by": "cache normalized_stmt_shape per AST statement node inside one duplication evaluation pass",
+    "user_visible_metric": "wall_latency_ms"
+  },
+  "trade_offs": [
+    "one in-memory shape-cache entry per statement node for the duration of one duplication evaluation pass",
+    "small extra helper code and a parameter threaded through duplication window helpers"
+  ],
+  "correctness": {
+    "checks": [
+      {
+        "name": "framework/tests unittest 84 tests OK on candidate",
+        "passed": true
+      },
+      {
+        "name": "validate.py PASS and content_hash.py check consistent on candidate",
+        "passed": true
+      },
+      {
+        "name": "P0 validation harness public 52 + held-out 24 agreement 1.0 on candidate",
+        "passed": true
+      },
+      {
+        "name": "baseline/candidate evaluator output parity",
+        "passed": true
+      }
+    ]
+  },
+  "claim": {
+    "type": "improvement",
+    "baseline_revision": "2d609c4ab7a8a69b0a8aa3ba322b6753cf938c88f07ba69cb8419284d50f474c",
+    "candidate_revision": "52a0778d3e08c25943faef4f37cf3ec6a5f960b975bfe1e0af76eb9e9f09e7ed",
+    "metric": "wall_latency_ms",
+    "summary": "candidate reduces median CLI wall latency from 1379.8 ms to 694.7 ms (1.99x speedup, 49.7% lower) with identical evaluator output"
+  }
+}

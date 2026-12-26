@@ -265,3 +265,16 @@ After editing any validation artifact, re-stamp with
   (`adaptation.p1.small-functions-workflows@0.1.0`) documents preserved
   criterion/evaluator/threshold lineage, scope/exception adaptation for
   `pkking/workflows@24a9c0a0...`, and before/after assessment evidence.
+
+## P1 performance extension (ticket #28)
+
+- `config.p1.performance.json` (`validation.config.p1.performance@0.1.0`,
+  approved) pins all active criteria/evaluators, public cases (existing P0
+  adapted set + 24 new performance cases), and the held-out manifest
+  `heldout.p1.performance@0.1.0` on branch `heldout/p1-performance` (never
+  merged; 36 cases: 24 P0 + 12 performance). Thresholds are unchanged from
+  `config.p0.json` and remain `change_control: approval-required`.
+- `reports/report.p1.performance/0.1.0.json` — public + held-out agreement
+  1.0, FP 0, FN 0, repeatability 1.0, `all_required_passed: true`.
+- Run with:
+  `python3 framework/tools/validate_evaluators.py --config framework/validation/config.p1.performance.json --heldout-dir <heldout-checkout>/framework/validation/heldout --format text`.
