@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "risks": [
+    {
+      "id": "risk.manifest-hash-integrity",
+      "severity": "critical",
+      "behavior": "Evaluator and criterion artifact hashes and references remain verified before use.",
+      "tests": [
+        "framework/tests/test_evaluators.py::ManifestTests::test_manifest_own_hash_mismatch_is_detected",
+        "framework/tests/test_evaluators.py::ManifestTests::test_manifest_criterion_hash_mismatch_is_detected"
+      ]
+    },
+    {
+      "id": "risk.heldout-hash-pin",
+      "severity": "critical",
+      "behavior": "Missing or tampered held-out cases are reported unavailable, never passed.",
+      "tests": [
+        "framework/tests/test_validation_harness.py::HeldoutProtectionTests::test_tampered_manifest_hash_reports_unavailable",
+        "framework/tests/test_validation_harness.py::HeldoutProtectionTests::test_tampered_case_set_hash_reports_unavailable"
+      ]
+    },
+    {
+      "id": "risk.yardstick-protection",
+      "severity": "critical",
+      "behavior": "Protected criteria, thresholds, evaluators, and approvals cannot be changed without a non-author maintainer approval pin.",
+      "tests": [
+        "framework/tests/test_governance.py::ProtectionGuardTests::test_self_approved_change_is_rejected",
+        "framework/tests/test_governance.py::ProtectionGuardTests::test_non_author_approval_pinning_new_hash_is_accepted"
+      ]
+    },
+    {
+      "id": "risk.context-sensitive-no-auto-verdict",
+      "severity": "high",
+      "behavior": "The context-required comments criterion never auto-passes or auto-fails from code alone.",
+      "tests": [
+        "framework/tests/test_evaluators.py::UnsupportedRoutingTests::test_context_sensitive_never_passes_or_fails"
+      ]
+    },
+    {
+      "id": "risk.threshold-change-control",
+      "severity": "high",
+      "behavior": "Changing approval-required thresholds requires a new non-author approval pin.",
+      "tests": [
+        "framework/tests/test_governance.py::ProtectionGuardTests::test_threshold_change_without_approval_is_rejected"
+      ]
+    },
+    {
+      "id": "risk.baseline-reproducibility",
+      "severity": "high",
+      "behavior": "Repeated baseline runs over a pinned revision produce stable findings and schema-valid artifacts.",
+      "tests": [
+        "framework/tests/test_baseline.py::BaselineReproducibilityTests::test_repeat_runs_and_baseline_are_reproducible_and_schema_valid"
+      ]
+    },
+    {
+      "id": "risk.portability-error-contract",
+      "severity": "high",
+      "behavior": "Portable CLI requests with missing evidence return structured JSON errors and non-zero exit codes.",
+      "tests": [
+        "framework/tests/test_portability.py::ErrorHandlingTests::test_missing_evidence_for_unknown_run_and_baseline"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.quality-assurance.risk-based-testing.structured",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.quality-assurance.risk-based-testing",
+    "version": "0.1.0",
+    "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; requires qa/risk-map.json and Python test files in the P1 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Risk-map entries with severity/behavior/linked tests, parsed Python test index with assertion presence, and aggregate judgment; each item includes kind, location, observed, reproduce."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Validates the declared risk map and linked test existence/assertions; does not judge whether the risk list is complete or well prioritized.",
+        "Project-provided risk maps can be stale, incomplete, or strategically under-declared.",
+        "Python test discovery only in the P1 reference implementation; non-Python test suites are reported unavailable/unsupported.",
+        "Tests are inspected statically (existence and assertion presence), not executed."
+      ],
+      "cannot_evaluate_when": [
+        "qa/risk-map.json is missing, unparseable, malformed, or declares zero risks.",
+        "An in-scope Python test file cannot be parsed.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.quality-assurance.risk-based-testing.structured --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree and approved criterion thresholds; evidence emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.quality-assurance.risk-based-testing/0.1.0.json + heldout/p1-quality-assurance (12 cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.quality-assurance/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#33 (derive and validate P1 quality-assurance principles and evaluators)",
+      "#15 (quality assurance requirement)",
+      "#17 (citation and paraphrase-only licensing convention)",
+      "#18 (evaluator-manifest contract)",
+      "#21 (validation harness and labeled/held-out split pattern)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 quality-assurance evaluator approved under #33 after public + held-out validation.",
+    "change_summary": "First approved v0.1.0 evaluator for the quality-assurance dimension."
+  },
+  "content_hash": "sha256:052c06869dadab14f39a1887aefa9001cdbcff399a1826478de8bad4e0fd67a3"
+}

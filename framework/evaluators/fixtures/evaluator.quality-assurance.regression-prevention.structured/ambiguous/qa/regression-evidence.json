@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "id": "mutation.flaky-signal",
+      "kind": "mutation",
+      "target": "src/calc.py",
+      "description": "Detection signal is flaky.",
+      "test": "tests/test_calc.py::test_total_empty",
+      "detected": true,
+      "flaky": true,
+      "baseline_outcome": "passed",
+      "mutated_outcome": "failed"
+    }
+  ]
+}

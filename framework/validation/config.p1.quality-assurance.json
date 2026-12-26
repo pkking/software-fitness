@@ -1,0 +1,119 @@
+{
+  "kind": "validation-config",
+  "schema_version": "1.0",
+  "id": "validation.config.p1.quality-assurance",
+  "version": "0.1.0",
+  "status": "approved",
+  "ticket": "#33",
+  "criteria": [
+    {
+      "ref": "criterion.quality-assurance.risk-based-testing",
+      "version": "0.1.0",
+      "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+    },
+    {
+      "ref": "criterion.quality-assurance.regression-prevention",
+      "version": "0.1.0",
+      "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+    },
+    {
+      "ref": "criterion.quality-assurance.feedback-effectiveness",
+      "version": "0.1.0",
+      "content_hash": "sha256:1e77077f1581141086efe39953d7ec9257f84cb9f910c06a712d17275a24d5e8"
+    }
+  ],
+  "evaluators": [
+    {
+      "ref": "evaluator.quality-assurance.risk-based-testing.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:052c06869dadab14f39a1887aefa9001cdbcff399a1826478de8bad4e0fd67a3"
+    },
+    {
+      "ref": "evaluator.quality-assurance.regression-prevention.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b"
+    },
+    {
+      "ref": "evaluator.quality-assurance.feedback-effectiveness.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:4edb3bfd6793684d42c11199989e105dc0a9ba90f0f63dc4b2f6b0f682d7ad21"
+    }
+  ],
+  "splits": {
+    "public": {
+      "path": "framework/validation/cases",
+      "case_count": 18,
+      "case_sets": [
+        {
+          "ref": "cases.public.qa-risk",
+          "version": "0.1.0",
+          "content_hash": "sha256:d8a0c177e6246cbf9542000d26d95cd2020e59cbbbb842aeff14a0769a1afaf1"
+        },
+        {
+          "ref": "cases.public.qa-regression",
+          "version": "0.1.0",
+          "content_hash": "sha256:916e89551bc9388cdd2897f397256ad2de3ae329035910dbea13a1c8ff734c3f"
+        },
+        {
+          "ref": "cases.public.qa-feedback",
+          "version": "0.1.0",
+          "content_hash": "sha256:799c42193365c12c7f47c313f2f8ce024bac00a07b3dc4b2697a2967a99fc02c"
+        }
+      ]
+    },
+    "heldout": {
+      "branch": "heldout/p1-quality-assurance",
+      "manifest_path": "framework/validation/heldout/manifest.p1.v1.json",
+      "manifest_filename": "manifest.p1.v1.json",
+      "manifest_id": "heldout.p1.v1",
+      "pinned_manifest_hash": "sha256:70e67e76a0d083a39ded28a6789140530dd571d24850e400f5ae29f173e56bed",
+      "case_count": 12,
+      "required": true,
+      "on_hash_mismatch": "unavailable"
+    }
+  },
+  "thresholds": {
+    "change_control": "approval-required",
+    "basis": "Project-chosen initial acceptance thresholds proposed against the P1 quality-assurance baseline validation run on ticket #33. The source books are not cited as authority for any number; maintainer approval is required to change these thresholds.",
+    "public": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "heldout": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "overall": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    }
+  },
+  "protection": {
+    "heldout_storage": "Separate git branch heldout/p1-quality-assurance (never merged into main); manifest content hash pinned in this config and the approval record.",
+    "on_missing_or_hash_mismatch": "unavailable",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents accidental mainline/optimization feedback but is not access control."
+  },
+  "limitations": [
+    "Public and held-out cases are finite hand-authored Python examples; they cannot cover every project, language, or risk profile.",
+    "P1 reference evaluators inspect structured qa/ evidence artifacts and Python test files statically; they do not execute target tests.",
+    "Labels were authored by the AFK agent from criterion definitions, but the agent had repository access including evaluator implementations; strict blind labeling was not possible.",
+    "Held-out protection is branch separation plus hash pinning, not access control.",
+    "Thresholds are project-chosen initial proposals requiring maintainer approval (change_control: approval-required); no source authority is claimed for any number."
+  ],
+  "content_hash": "sha256:b9abf0a1f314cafa97ec7b8656b4850dc22f50cd603cf57282d283950ee45e98"
+}

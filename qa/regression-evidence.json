@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "id": "mutation.statement-count-zero",
+      "kind": "mutation",
+      "target": "framework/runtime/evaluators/common.py",
+      "description": "Seeded defect forces statement_count to return 0; demo outcome test should fail.",
+      "test": "framework/tests/test_evaluators.py::DemoOutcomeTests::test_all_demo_fixtures_match_expected_outcomes",
+      "detected": true,
+      "baseline_outcome": "passed",
+      "mutated_outcome": "failed"
+    },
+    {
+      "id": "negative-case.manifest-own-hash-check",
+      "kind": "negative-case",
+      "target": "framework/runtime/manifests.py",
+      "description": "Disable the manifest own-hash check; negative-case test should fail.",
+      "test": "framework/tests/test_evaluators.py::ManifestTests::test_manifest_own_hash_mismatch_is_detected",
+      "detected": true,
+      "baseline_outcome": "passed",
+      "mutated_outcome": "failed"
+    }
+  ]
+}

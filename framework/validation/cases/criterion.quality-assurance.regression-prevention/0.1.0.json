@@ -1,0 +1,105 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.qa-regression",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.quality-assurance.regression-prevention",
+    "version": "0.1.0",
+    "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #33",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Case snippets were authored fresh for #33 and are not copies of evaluator fixtures or held-out cases.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case for independent review."
+  },
+  "cases": [
+    {
+      "id": "qa-regression.compliant.mutation-detected",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold.min-detected-regressions=1",
+      "rationale": "A seeded mutation is linked to an existing asserting test and shows baseline passed -> mutated failed.",
+      "files": {
+        "src/parser.py": "def parse_flag(value):\n    return value.strip().lower() == \"yes\"\n",
+        "tests/test_parser.py": "from src.parser import parse_flag\n\ndef test_parse_flag_accepts_yes():\n    assert parse_flag(\" Yes \") is True\n",
+        "qa/regression-evidence.json": "{\n  \"schema_version\": \"1.0\",\n  \"entries\": [\n    {\n      \"id\": \"mutation.parse-flag-case\",\n      \"kind\": \"mutation\",\n      \"target\": \"src/parser.py\",\n      \"description\": \"Seeded defect makes parse_flag reject uppercase input.\",\n      \"test\": \"tests/test_parser.py::test_parse_flag_accepts_yes\",\n      \"detected\": true,\n      \"baseline_outcome\": \"passed\",\n      \"mutated_outcome\": \"failed\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-regression.compliant.negative-case-class-method",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; ambiguous_cases[2] (class-method test id resolves with assertion)",
+      "rationale": "A negative-case entry links a class-method test that asserts rejection of invalid input.",
+      "files": {
+        "src/validator.py": "def validate_age(age):\n    if age < 0:\n        raise ValueError(\"negative\")\n    return age\n",
+        "tests/test_validator.py": "import unittest\nfrom src.validator import validate_age\n\nclass TestValidator(unittest.TestCase):\n    def test_negative_age_rejected(self):\n        self.assertRaises(ValueError, validate_age, -1)\n",
+        "qa/regression-evidence.json": "{\n  \"schema_version\": \"1.0\",\n  \"entries\": [\n    {\n      \"id\": \"negative.validator-negative-age\",\n      \"kind\": \"negative-case\",\n      \"target\": \"src/validator.py\",\n      \"description\": \"Negative ages must be rejected rather than accepted.\",\n      \"test\": \"tests/test_validator.py::TestValidator::test_negative_age_rejected\",\n      \"detected\": true,\n      \"baseline_outcome\": \"passed\",\n      \"mutated_outcome\": \"failed\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-regression.violating.undetected-mutation",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-undetected-regressions=0",
+      "rationale": "The recorded mutation was not detected: mutated outcome stayed passed and detected=false.",
+      "files": {
+        "src/formatting.py": "def slug(text):\n    return text.strip().lower().replace(\" \", \"-\")\n",
+        "tests/test_formatting.py": "def test_slug_basic():\n    assert True\n",
+        "qa/regression-evidence.json": "{\n  \"schema_version\": \"1.0\",\n  \"entries\": [\n    {\n      \"id\": \"mutation.slug-uppercase\",\n      \"kind\": \"mutation\",\n      \"target\": \"src/formatting.py\",\n      \"description\": \"Seeded defect stops lowercasing slugs.\",\n      \"test\": \"tests/test_formatting.py::test_slug_basic\",\n      \"detected\": false,\n      \"baseline_outcome\": \"passed\",\n      \"mutated_outcome\": \"passed\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-regression.violating.coverage-only",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; ambiguous_cases[1] (coverage-only claim rejected)",
+      "rationale": "Evidence offers a 95% coverage claim with no defect-detection entries.",
+      "files": {
+        "src/formatting.py": "def slug(text):\n    return text.strip().lower()\n",
+        "tests/test_formatting.py": "def test_slug_basic():\n    assert True\n",
+        "qa/regression-evidence.json": "{\n  \"schema_version\": \"1.0\",\n  \"coverage_percent\": 95,\n  \"entries\": []\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-regression.ambiguous.flaky-entry",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; ambiguous_cases[0] (flaky detection signal is unreliable)",
+      "rationale": "A mutation entry is marked flaky; the detection signal is unreliable so no verdict is produced.",
+      "files": {
+        "src/formatting.py": "def slug(text):\n    return text.strip().lower()\n",
+        "tests/test_formatting.py": "from src.formatting import slug\n\ndef test_slug_basic():\n    assert slug(\" A B \") == \"a-b\"\n",
+        "qa/regression-evidence.json": "{\n  \"schema_version\": \"1.0\",\n  \"entries\": [\n    {\n      \"id\": \"mutation.flaky-slug\",\n      \"kind\": \"mutation\",\n      \"target\": \"src/formatting.py\",\n      \"description\": \"Detection result was flaky across runs.\",\n      \"test\": \"tests/test_formatting.py::test_slug_basic\",\n      \"detected\": true,\n      \"flaky\": true,\n      \"baseline_outcome\": \"passed\",\n      \"mutated_outcome\": \"failed\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    },
+    {
+      "id": "qa-regression.out-of-scope.generated-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.does_not_apply_to; criterion.definitions.non_applicability (generated-only target)",
+      "rationale": "Generated-only target is out of scope and has no regression evidence.",
+      "files": {
+        "generated/parser.py": "# generated file\ndef parse():\n    return 1\n"
+      },
+      "origin": "authored fresh for #33; not taken from evaluator fixtures or held-out cases"
+    }
+  ],
+  "content_hash": "sha256:916e89551bc9388cdd2897f397256ad2de3ae329035910dbea13a1c8ff734c3f"
+}

@@ -1,0 +1,1510 @@
+{
+  "kind": "validation-report",
+  "schema_version": "1.0",
+  "id": "report.p1.quality-assurance",
+  "version": "0.1.0",
+  "status": "completed",
+  "ticket": "#33",
+  "config": {
+    "ref": "validation.config.p1.quality-assurance",
+    "version": "0.1.0",
+    "content_hash": "sha256:b9abf0a1f314cafa97ec7b8656b4850dc22f50cd603cf57282d283950ee45e98"
+  },
+  "criteria": [
+    {
+      "ref": "criterion.quality-assurance.risk-based-testing",
+      "version": "0.1.0",
+      "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+    },
+    {
+      "ref": "criterion.quality-assurance.regression-prevention",
+      "version": "0.1.0",
+      "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+    },
+    {
+      "ref": "criterion.quality-assurance.feedback-effectiveness",
+      "version": "0.1.0",
+      "content_hash": "sha256:1e77077f1581141086efe39953d7ec9257f84cb9f910c06a712d17275a24d5e8"
+    }
+  ],
+  "evaluators": [
+    {
+      "ref": "evaluator.quality-assurance.risk-based-testing.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:052c06869dadab14f39a1887aefa9001cdbcff399a1826478de8bad4e0fd67a3"
+    },
+    {
+      "ref": "evaluator.quality-assurance.regression-prevention.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b"
+    },
+    {
+      "ref": "evaluator.quality-assurance.feedback-effectiveness.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:4edb3bfd6793684d42c11199989e105dc0a9ba90f0f63dc4b2f6b0f682d7ad21"
+    }
+  ],
+  "splits": {
+    "public": {
+      "status": "available",
+      "case_count": 18,
+      "by_evaluator": {
+        "evaluator.quality-assurance.risk-based-testing.structured": {
+          "criterion": {
+            "ref": "criterion.quality-assurance.risk-based-testing",
+            "version": "0.1.0",
+            "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+          },
+          "evaluator": {
+            "ref": "evaluator.quality-assurance.risk-based-testing.structured",
+            "version": "0.1.0",
+            "content_hash": "sha256:052c06869dadab14f39a1887aefa9001cdbcff399a1826478de8bad4e0fd67a3"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 6,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 6,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 6,
+              "repeatable": 6,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Validates the declared risk map and linked test existence/assertions; does not judge whether the risk list is complete or well prioritized.",
+            "Project-provided risk maps can be stale, incomplete, or strategically under-declared.",
+            "Python test discovery only in the P1 reference implementation; non-Python test suites are reported unavailable/unsupported.",
+            "Tests are inspected statically (existence and assertion presence), not executed."
+          ]
+        },
+        "evaluator.quality-assurance.regression-prevention.structured": {
+          "criterion": {
+            "ref": "criterion.quality-assurance.regression-prevention",
+            "version": "0.1.0",
+            "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+          },
+          "evaluator": {
+            "ref": "evaluator.quality-assurance.regression-prevention.structured",
+            "version": "0.1.0",
+            "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 6,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 6,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 6,
+              "repeatable": 6,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Verifies recorded defect-detection evidence and linked test existence/assertions; does not itself apply mutations or execute target tests.",
+            "Project-provided evidence entries can be stale, fabricated, or unrepresentative; independent reproduction is required for high-assurance use.",
+            "Python test discovery only in the P1 reference implementation; non-Python test suites are reported unavailable/unsupported.",
+            "Brittleness and implementation-coupling of tests are not judged semantically."
+          ]
+        },
+        "evaluator.quality-assurance.feedback-effectiveness.structured": {
+          "criterion": {
+            "ref": "criterion.quality-assurance.feedback-effectiveness",
+            "version": "0.1.0",
+            "content_hash": "sha256:1e77077f1581141086efe39953d7ec9257f84cb9f910c06a712d17275a24d5e8"
+          },
+          "evaluator": {
+            "ref": "evaluator.quality-assurance.feedback-effectiveness.structured",
+            "version": "0.1.0",
+            "content_hash": "sha256:4edb3bfd6793684d42c11199989e105dc0a9ba90f0f63dc4b2f6b0f682d7ad21"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 6,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 6,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 6,
+              "repeatable": 6,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Feedback timing is environment-specific; recorded durations are evidence from the stated environment and may vary on other hardware or CI.",
+            "Checks recorded evidence and linked test existence/assertions; does not execute the target test suite or measure wall-clock time itself.",
+            "Project-provided feedback artifacts can be stale or selectively reported; independent re-measurement is required for high-assurance use.",
+            "Python test discovery only in the P1 reference implementation; non-Python suites and production telemetry are unavailable/unsupported.",
+            "Threshold values are project-chosen initial proposals, not source-stated numbers."
+          ]
+        }
+      },
+      "overall": {
+        "total_cases": 18,
+        "category_counts": {
+          "compliant": 6,
+          "violating": 6,
+          "ambiguous": 3,
+          "out-of-scope": 3
+        },
+        "expected_outcome_counts": {
+          "passed": 6,
+          "failed": 6,
+          "not-applicable": 3,
+          "not-evaluated": 3,
+          "unavailable": 0
+        },
+        "actual_outcome_counts": {
+          "passed": 6,
+          "failed": 6,
+          "not-applicable": 3,
+          "not-evaluated": 3,
+          "unavailable": 0
+        },
+        "confusion_matrix": {
+          "passed": {
+            "passed": 6
+          },
+          "failed": {
+            "failed": 6
+          },
+          "not-evaluated": {
+            "not-evaluated": 3
+          },
+          "not-applicable": {
+            "not-applicable": 3
+          }
+        },
+        "matches": 18,
+        "mismatches": 0,
+        "agreement": 1.0,
+        "accuracy": 1.0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "unknown_outcomes": 3,
+        "insufficient_evidence_outcomes": 3,
+        "unavailable_outcomes": 0,
+        "unexpected_unknown_outcomes": 0,
+        "ambiguous_forced_verdicts": 0,
+        "out_of_scope_forced_verdicts": 0,
+        "out_of_scope_mishandled": 0,
+        "repeatability": {
+          "checked": 18,
+          "repeatable": 18,
+          "rate": 1.0
+        },
+        "agreement_by_category": {
+          "compliant": {
+            "total": 6,
+            "matches": 6,
+            "agreement": 1.0,
+            "outcomes": {
+              "passed": 6
+            },
+            "expected_outcomes": {
+              "passed": 6
+            }
+          },
+          "violating": {
+            "total": 6,
+            "matches": 6,
+            "agreement": 1.0,
+            "outcomes": {
+              "failed": 6
+            },
+            "expected_outcomes": {
+              "failed": 6
+            }
+          },
+          "ambiguous": {
+            "total": 3,
+            "matches": 3,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-evaluated": 3
+            },
+            "expected_outcomes": {
+              "not-evaluated": 3
+            }
+          },
+          "out-of-scope": {
+            "total": 3,
+            "matches": 3,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-applicable": 3
+            },
+            "expected_outcomes": {
+              "not-applicable": 3
+            }
+          }
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "qa-risk.compliant.critical-and-high-mapped",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.risk-based-testing.structured"
+        },
+        {
+          "case_id": "qa-risk.compliant.coverage-diagnostic-with-linked-test",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.risk-based-testing.structured"
+        },
+        {
+          "case_id": "qa-risk.violating.high-risk-unmapped",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.risk-based-testing.structured"
+        },
+        {
+          "case_id": "qa-risk.violating.coverage-only-critical",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.risk-based-testing.structured"
+        },
+        {
+          "case_id": "qa-risk.ambiguous.test-parse-error",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.risk-based-testing.structured"
+        },
+        {
+          "case_id": "qa-risk.out-of-scope.docs-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.risk-based-testing.structured"
+        },
+        {
+          "case_id": "qa-regression.compliant.mutation-detected",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.regression-prevention.structured"
+        },
+        {
+          "case_id": "qa-regression.compliant.negative-case-class-method",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.regression-prevention.structured"
+        },
+        {
+          "case_id": "qa-regression.violating.undetected-mutation",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.regression-prevention.structured"
+        },
+        {
+          "case_id": "qa-regression.violating.coverage-only",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.regression-prevention.structured"
+        },
+        {
+          "case_id": "qa-regression.ambiguous.flaky-entry",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.regression-prevention.structured"
+        },
+        {
+          "case_id": "qa-regression.out-of-scope.generated-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.regression-prevention.structured"
+        },
+        {
+          "case_id": "qa-feedback.compliant.fast-reliable",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.feedback-effectiveness.structured"
+        },
+        {
+          "case_id": "qa-feedback.compliant.duration-boundary",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.feedback-effectiveness.structured"
+        },
+        {
+          "case_id": "qa-feedback.violating.slow-feedback",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.feedback-effectiveness.structured"
+        },
+        {
+          "case_id": "qa-feedback.violating.coverage-only-effectiveness",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.feedback-effectiveness.structured"
+        },
+        {
+          "case_id": "qa-feedback.ambiguous.incomplete-run",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.feedback-effectiveness.structured"
+        },
+        {
+          "case_id": "qa-feedback.out-of-scope.docs-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.quality-assurance.feedback-effectiveness.structured"
+        }
+      ]
+    },
+    "heldout": {
+      "status": "available",
+      "case_count": 12,
+      "by_evaluator": {
+        "evaluator.quality-assurance.risk-based-testing.structured": {
+          "criterion": {
+            "ref": "criterion.quality-assurance.risk-based-testing",
+            "version": "0.1.0",
+            "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+          },
+          "evaluator": {
+            "ref": "evaluator.quality-assurance.risk-based-testing.structured",
+            "version": "0.1.0",
+            "content_hash": "sha256:052c06869dadab14f39a1887aefa9001cdbcff399a1826478de8bad4e0fd67a3"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Validates the declared risk map and linked test existence/assertions; does not judge whether the risk list is complete or well prioritized.",
+            "Project-provided risk maps can be stale, incomplete, or strategically under-declared.",
+            "Python test discovery only in the P1 reference implementation; non-Python test suites are reported unavailable/unsupported.",
+            "Tests are inspected statically (existence and assertion presence), not executed."
+          ]
+        },
+        "evaluator.quality-assurance.regression-prevention.structured": {
+          "criterion": {
+            "ref": "criterion.quality-assurance.regression-prevention",
+            "version": "0.1.0",
+            "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+          },
+          "evaluator": {
+            "ref": "evaluator.quality-assurance.regression-prevention.structured",
+            "version": "0.1.0",
+            "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Verifies recorded defect-detection evidence and linked test existence/assertions; does not itself apply mutations or execute target tests.",
+            "Project-provided evidence entries can be stale, fabricated, or unrepresentative; independent reproduction is required for high-assurance use.",
+            "Python test discovery only in the P1 reference implementation; non-Python test suites are reported unavailable/unsupported.",
+            "Brittleness and implementation-coupling of tests are not judged semantically."
+          ]
+        },
+        "evaluator.quality-assurance.feedback-effectiveness.structured": {
+          "criterion": {
+            "ref": "criterion.quality-assurance.feedback-effectiveness",
+            "version": "0.1.0",
+            "content_hash": "sha256:1e77077f1581141086efe39953d7ec9257f84cb9f910c06a712d17275a24d5e8"
+          },
+          "evaluator": {
+            "ref": "evaluator.quality-assurance.feedback-effectiveness.structured",
+            "version": "0.1.0",
+            "content_hash": "sha256:4edb3bfd6793684d42c11199989e105dc0a9ba90f0f63dc4b2f6b0f682d7ad21"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Feedback timing is environment-specific; recorded durations are evidence from the stated environment and may vary on other hardware or CI.",
+            "Checks recorded evidence and linked test existence/assertions; does not execute the target test suite or measure wall-clock time itself.",
+            "Project-provided feedback artifacts can be stale or selectively reported; independent re-measurement is required for high-assurance use.",
+            "Python test discovery only in the P1 reference implementation; non-Python suites and production telemetry are unavailable/unsupported.",
+            "Threshold values are project-chosen initial proposals, not source-stated numbers."
+          ]
+        }
+      },
+      "overall": {
+        "total_cases": 12,
+        "category_counts": {
+          "compliant": 3,
+          "violating": 3,
+          "ambiguous": 3,
+          "out-of-scope": 3
+        },
+        "expected_outcome_counts": {
+          "passed": 3,
+          "failed": 3,
+          "not-applicable": 3,
+          "not-evaluated": 3,
+          "unavailable": 0
+        },
+        "actual_outcome_counts": {
+          "passed": 3,
+          "failed": 3,
+          "not-applicable": 3,
+          "not-evaluated": 3,
+          "unavailable": 0
+        },
+        "confusion_matrix": {
+          "passed": {
+            "passed": 3
+          },
+          "failed": {
+            "failed": 3
+          },
+          "not-evaluated": {
+            "not-evaluated": 3
+          },
+          "not-applicable": {
+            "not-applicable": 3
+          }
+        },
+        "matches": 12,
+        "mismatches": 0,
+        "agreement": 1.0,
+        "accuracy": 1.0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "unknown_outcomes": 3,
+        "insufficient_evidence_outcomes": 3,
+        "unavailable_outcomes": 0,
+        "unexpected_unknown_outcomes": 0,
+        "ambiguous_forced_verdicts": 0,
+        "out_of_scope_forced_verdicts": 0,
+        "out_of_scope_mishandled": 0,
+        "repeatability": {
+          "checked": 12,
+          "repeatable": 12,
+          "rate": 1.0
+        },
+        "agreement_by_category": {
+          "compliant": {
+            "total": 3,
+            "matches": 3,
+            "agreement": 1.0,
+            "outcomes": {
+              "passed": 3
+            },
+            "expected_outcomes": {
+              "passed": 3
+            }
+          },
+          "violating": {
+            "total": 3,
+            "matches": 3,
+            "agreement": 1.0,
+            "outcomes": {
+              "failed": 3
+            },
+            "expected_outcomes": {
+              "failed": 3
+            }
+          },
+          "ambiguous": {
+            "total": 3,
+            "matches": 3,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-evaluated": 3
+            },
+            "expected_outcomes": {
+              "not-evaluated": 3
+            }
+          },
+          "out-of-scope": {
+            "total": 3,
+            "matches": 3,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-applicable": 3
+            },
+            "expected_outcomes": {
+              "not-applicable": 3
+            }
+          }
+        }
+      },
+      "pinned_manifest_hash": "sha256:70e67e76a0d083a39ded28a6789140530dd571d24850e400f5ae29f173e56bed",
+      "manifest_hash_actual": "sha256:70e67e76a0d083a39ded28a6789140530dd571d24850e400f5ae29f173e56bed",
+      "manifest_id": "heldout.p1.v1",
+      "verification": {
+        "manifest_hash": "ok",
+        "case_sets": [
+          {
+            "path": "cases/criterion.quality-assurance.risk-based-testing/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.quality-assurance.regression-prevention/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.quality-assurance.feedback-effectiveness/0.1.0.json",
+            "status": "ok"
+          }
+        ]
+      }
+    }
+  },
+  "overall": {
+    "status": "available",
+    "metrics": {
+      "total_cases": 30,
+      "category_counts": {
+        "compliant": 9,
+        "violating": 9,
+        "ambiguous": 6,
+        "out-of-scope": 6
+      },
+      "expected_outcome_counts": {
+        "passed": 9,
+        "failed": 9,
+        "not-applicable": 6,
+        "not-evaluated": 6,
+        "unavailable": 0
+      },
+      "actual_outcome_counts": {
+        "passed": 9,
+        "failed": 9,
+        "not-applicable": 6,
+        "not-evaluated": 6,
+        "unavailable": 0
+      },
+      "confusion_matrix": {
+        "passed": {
+          "passed": 9
+        },
+        "failed": {
+          "failed": 9
+        },
+        "not-evaluated": {
+          "not-evaluated": 6
+        },
+        "not-applicable": {
+          "not-applicable": 6
+        }
+      },
+      "matches": 30,
+      "mismatches": 0,
+      "agreement": 1.0,
+      "accuracy": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "unknown_outcomes": 6,
+      "insufficient_evidence_outcomes": 6,
+      "unavailable_outcomes": 0,
+      "unexpected_unknown_outcomes": 0,
+      "ambiguous_forced_verdicts": 0,
+      "out_of_scope_forced_verdicts": 0,
+      "out_of_scope_mishandled": 0,
+      "repeatability": {
+        "checked": 30,
+        "repeatable": 30,
+        "rate": 1.0
+      },
+      "agreement_by_category": {
+        "compliant": {
+          "total": 9,
+          "matches": 9,
+          "agreement": 1.0,
+          "outcomes": {
+            "passed": 9
+          },
+          "expected_outcomes": {
+            "passed": 9
+          }
+        },
+        "violating": {
+          "total": 9,
+          "matches": 9,
+          "agreement": 1.0,
+          "outcomes": {
+            "failed": 9
+          },
+          "expected_outcomes": {
+            "failed": 9
+          }
+        },
+        "ambiguous": {
+          "total": 6,
+          "matches": 6,
+          "agreement": 1.0,
+          "outcomes": {
+            "not-evaluated": 6
+          },
+          "expected_outcomes": {
+            "not-evaluated": 6
+          }
+        },
+        "out-of-scope": {
+          "total": 6,
+          "matches": 6,
+          "agreement": 1.0,
+          "outcomes": {
+            "not-applicable": 6
+          },
+          "expected_outcomes": {
+            "not-applicable": 6
+          }
+        }
+      }
+    },
+    "note": "Combined public and held-out metrics."
+  },
+  "threshold_results": {
+    "change_control": "approval-required",
+    "require_heldout": true,
+    "public": {
+      "status": "evaluated",
+      "passed": true,
+      "checks": [
+        {
+          "metric": "agreement",
+          "threshold_name": "min_agreement",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        },
+        {
+          "metric": "false_negatives",
+          "threshold_name": "max_false_negatives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "false_positives",
+          "threshold_name": "max_false_positives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "unexpected_unknown_outcomes",
+          "threshold_name": "max_unexpected_unknown_outcomes",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "ambiguous_forced_verdicts",
+          "threshold_name": "max_ambiguous_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "out_of_scope_forced_verdicts",
+          "threshold_name": "max_out_of_scope_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "repeatability.rate",
+          "threshold_name": "min_repeatability",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    "heldout": {
+      "status": "evaluated",
+      "passed": true,
+      "checks": [
+        {
+          "metric": "agreement",
+          "threshold_name": "min_agreement",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        },
+        {
+          "metric": "false_negatives",
+          "threshold_name": "max_false_negatives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "false_positives",
+          "threshold_name": "max_false_positives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "unexpected_unknown_outcomes",
+          "threshold_name": "max_unexpected_unknown_outcomes",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "ambiguous_forced_verdicts",
+          "threshold_name": "max_ambiguous_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "out_of_scope_forced_verdicts",
+          "threshold_name": "max_out_of_scope_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "repeatability.rate",
+          "threshold_name": "min_repeatability",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    "overall": {
+      "status": "evaluated",
+      "passed": true,
+      "checks": [
+        {
+          "metric": "agreement",
+          "threshold_name": "min_agreement",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        },
+        {
+          "metric": "false_negatives",
+          "threshold_name": "max_false_negatives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "false_positives",
+          "threshold_name": "max_false_positives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "unexpected_unknown_outcomes",
+          "threshold_name": "max_unexpected_unknown_outcomes",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "ambiguous_forced_verdicts",
+          "threshold_name": "max_ambiguous_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "out_of_scope_forced_verdicts",
+          "threshold_name": "max_out_of_scope_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "repeatability.rate",
+          "threshold_name": "min_repeatability",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    "all_required_passed": true
+  },
+  "limitations": [
+    "Public and held-out cases are finite hand-authored Python examples; they cannot cover every code pattern, language, or domain convention.",
+    "P0 reference evaluators support Python only; non-Python targets are expected to yield unavailable rather than a pass/fail verdict.",
+    "Labels were authored by the AFK agent from criterion definitions, but the agent had repository access including evaluator implementations and #20 fixtures; strict blind labeling is a residual limitation.",
+    "Held-out protection is branch separation, not access control: GitHub repository collaborators can read all branches.",
+    "Semantic criteria are approximated by deterministic P0 rubrics; agreement measures rubric-to-label behavior, not human semantic equivalence.",
+    "Acceptance thresholds are project-chosen initial proposals requiring maintainer approval (change_control: approval-required); no source authority is claimed for any number."
+  ],
+  "content_hash": "sha256:348288fcce1c9ec1b7407e9f42b28610fb4681d8bf4cb5ecc01884f9f972088e"
+}

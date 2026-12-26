@@ -9,6 +9,24 @@ published works. It does not redistribute those works.
   1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009),
   ISBN-13 978-0-13-235088-4.
 
+## Authorized P1 quality-assurance sources
+
+- **Software Engineering at Google: Lessons Learned from Programming Over Time**,
+  Titus Winters, Tom Manshreck, and Hyrum Wright (curated), 1st edition,
+  O'Reilly Media, March 2020, ISBN 978-1-492-08279-8 (copyright 2020 Google, LLC)
+  — primary source for the quality-assurance dimension (ticket #33).
+- **How Google Tests Software**, James A. Whittaker, Jason Arbon, and Jeff
+  Carollo, 1st edition, Addison-Wesley Professional (Pearson Education), March
+  2012, ISBN-13 978-0-321-80302-3 / ISBN-10 0-321-80302-7 (copyright 2012
+  Pearson Education) — supporting source for the quality-assurance dimension
+  (ticket #33).
+
+The same paraphrase-only boundary below applies to these sources: only public
+bibliographic facts, chapter/section titles as citation identifiers, and
+original paraphrases/derived criteria are carried; no body text, listings,
+figures, tables, or excerpts are redistributed. The project is not affiliated
+with or endorsed by the authors or publishers.
+
 ## Boundary
 
 - This repository carries only public bibliographic facts, chapter/section

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "suite_runs": [
+    {
+      "id": "run.1",
+      "command": "python3 -m unittest discover -s tests",
+      "duration_seconds": 75.0,
+      "outcome": "passed",
+      "complete": true,
+      "flaky": false,
+      "skipped_tests": 0,
+      "exit_code": 0
+    }
+  ],
+  "reliability": {
+    "repeat_runs": 3,
+    "mismatched_runs": 0,
+    "flaky_tests": []
+  },
+  "effectiveness": {
+    "evidence_type": "coverage-only",
+    "seeded_defects": 0,
+    "detected_defects": 0,
+    "detected_by": [],
+    "coverage_percent": 99
+  }
+}

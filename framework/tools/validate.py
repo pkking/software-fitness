@@ -133,6 +133,9 @@ def find_key(node, key, path=""):
 def _load_json_files(errors):
     parsed = {}
     for path in sorted(ROOT.rglob("*.json")):
+        if "fixtures" in path.relative_to(ROOT).parts:
+            # Evaluator fixture trees are target inputs, not framework artifacts.
+            continue
         try:
             parsed[path] = json.loads(path.read_text(encoding="utf-8"))
         except Exception as exc:
@@ -164,6 +167,8 @@ def _load_criterion(rel, crit_ref, errors):
 
 CITATION_PATTERNS = (
     r'^Clean Code \(1st ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
+    r'^Software Engineering at Google \(1st ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
+    r'^How Google Tests Software \(1st ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
     r'^Refactoring \(2nd ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
     r'^Domain-Driven Design \(1st ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
     r'^Systems Performance \(2nd ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',

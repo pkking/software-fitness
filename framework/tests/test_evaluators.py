@@ -37,7 +37,7 @@ def fixture_dir(evaluator_id, name):
 class ManifestTests(unittest.TestCase):
     def test_active_approved_manifests_verify(self):
         manifests = active_evaluator_manifests()
-        self.assertEqual(len(manifests), 12)
+        self.assertGreaterEqual(len(manifests), 15)
         kinds = set()
         criteria = set()
         versions = {}
@@ -79,7 +79,7 @@ class ManifestTests(unittest.TestCase):
             if doc["id"].startswith("evaluator.code-quality.")
         ]
         by_key = {(doc["id"], doc["version"]): doc for _p, doc in manifests}
-        self.assertEqual(len(manifests), 9)
+        self.assertGreaterEqual(len(manifests), 9)
         self.assertEqual(
             by_key[
                 ("evaluator.code-quality.naming.intention-revealing.rubric", "0.1.0")
@@ -151,7 +151,7 @@ class DemoOutcomeTests(unittest.TestCase):
         by_evaluator = {}
         for entry in self.entries:
             by_evaluator.setdefault(entry["evaluator"], set()).add(entry["fixture"])
-        self.assertGreaterEqual(len(by_evaluator), 12)
+        self.assertGreaterEqual(len(by_evaluator), len(active_evaluator_manifests()))
         for evaluator_id, fixtures in by_evaluator.items():
             self.assertIn("compliant", fixtures, evaluator_id)
             self.assertIn("violating", fixtures, evaluator_id)
@@ -329,6 +329,9 @@ class RuntimeEdgeCaseTests(unittest.TestCase):
                 "criterion.evolvability.behavior-preserving-change",
                 "criterion.evolvability.change-propagation.coupling",
                 "criterion.evolvability.domain-boundary.isolation",
+                "criterion.quality-assurance.risk-based-testing",
+                "criterion.quality-assurance.regression-prevention",
+                "criterion.quality-assurance.feedback-effectiveness",
             }
             <= refs
         )

@@ -21,7 +21,7 @@ from .manifests import (
     compute_content_hash,
     verify_manifest,
 )
-from .runner import run_all
+from .runner import _run_manifest, run_all
 
 DEFAULT_REPOSITORY = "pkking/software-fitness"
 DEFAULT_BASELINE_ID = "baseline.p0.software-fitness"
