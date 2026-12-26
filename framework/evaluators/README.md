@@ -23,12 +23,21 @@ Governance additions from #22:
 - **Active selection:** only `status: approved` manifests are active; where
   multiple approved versions exist, the highest version is selected by default
   (`framework/runtime/manifests.py:active_evaluator_manifests`).
+- **P1 reuse feedback revision (#34):**
+  `evaluator.code-quality.complexity.small-functions.ast` v0.3.0 fixes the
+  confirmed false positive where v0.1.0 ignored qualified exception records
+  (`path::Class.method` / `path::outer.inner`) during cross-project reuse on
+  `pkking/workflows`. v0.1.0 is retained and approved for lineage, rejected
+  overfit candidate v0.2.0 remains `candidate`, and v0.3.0 is the active
+  approved version with `previous_version` lineage in
+  `framework/approvals/approval.p1.small-functions-qualified-exception/0.1.0.json`.
+  Version-gated runtime behavior preserves v0.1.0 semantics.
 
 ## Evaluator list
 
 | Evaluator ID | Kind | Criterion (v0.1.0) | Status | Implementation |
 |---|---|---|---|---|
-| `evaluator.code-quality.complexity.small-functions.ast` | deterministic | `criterion.code-quality.complexity.small-functions` | approved (v0.1.0; rejected overfit v0.2.0 candidate retained) | `framework/runtime/evaluators/small_functions.py` |
+| `evaluator.code-quality.complexity.small-functions.ast` | deterministic | `criterion.code-quality.complexity.small-functions` | approved (v0.3.0 active; v0.1.0 retained; rejected overfit v0.2.0 candidate retained) | `framework/runtime/evaluators/small_functions.py` |
 | `evaluator.code-quality.naming.intention-revealing.rubric` | semantic | `criterion.code-quality.naming.intention-revealing` | approved (v0.1.1 active; v0.1.0 retained) | `framework/runtime/evaluators/naming.py` |
 | `evaluator.code-quality.functions.do-one-thing.rubric` | semantic | `criterion.code-quality.functions.do-one-thing` | approved | `framework/runtime/evaluators/do_one_thing.py` |
 | `evaluator.code-quality.duplication.avoid-repetition.rubric` | semantic | `criterion.code-quality.duplication.avoid-repetition` | approved | `framework/runtime/evaluators/duplication.py` |
@@ -120,8 +129,12 @@ missing thresholds yield `unavailable`). Per function:
 Thresholds are inclusive upper bounds. An optional `--config` file can supply
 approved exception records (`{"exceptions":[{"id":"exception.legacy-approved",
 "function":"path.py::name","justification":"..."}]}`); covered functions are
-reported with the exception in evidence. Parse failure yields `unavailable`
-(all files) or `not-evaluated` (partial).
+reported with the exception in evidence. From manifest v0.3.0, qualified
+records (`path.py::Class.method` or `path.py::outer.inner`) are also matched to
+scope an exception to one same-named method/nested function; unqualified
+`path::name` records remain supported for backward compatibility and v0.1.0
+behavior is version-gated. Parse failure yields `unavailable` (all files) or
+`not-evaluated` (partial).
 
 ### `naming.intention-revealing` (semantic rubric)
 

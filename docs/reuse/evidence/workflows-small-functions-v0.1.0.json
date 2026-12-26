@@ -1,0 +1,2086 @@
+{
+  "contract": "software-fitness-evaluator-result/1.0",
+  "subject": {
+    "target": "/tmp/workflows-scope",
+    "revision": "24a9c0a04e9d056197737f372c2f104f0ec9b4c1",
+    "revision_type": "git-commit",
+    "dirty": false
+  },
+  "criterion": {
+    "ref": "criterion.code-quality.complexity.small-functions",
+    "version": "0.1.0",
+    "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+  },
+  "evaluator": {
+    "ref": "evaluator.code-quality.complexity.small-functions.ast",
+    "version": "0.1.0",
+    "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
+  },
+  "outcome": "failed",
+  "handling": {
+    "criterion_definition": "violation",
+    "unsupported": false,
+    "ambiguous": false,
+    "notes": [
+      "102 of 335 function(s) exceed at least one approved limit."
+    ]
+  },
+  "scope": {
+    "description": "In-scope hand-written Python functions at the pinned revision; statement count counts AST statement nodes excluding nested def/class bodies; line count is def start through end_lineno; nesting depth counts nested control-flow blocks (flat body = 0).",
+    "paths": [
+      "ci-effective-report/ci_analyze.py",
+      "ci-effective-report/gh_ci_report.py",
+      "pm-dashboard/pm_progress.py",
+      "repo-distiller/src/repo_distiller/__init__.py",
+      "repo-distiller/src/repo_distiller/analyzer.py",
+      "repo-distiller/src/repo_distiller/ast_parser.py",
+      "repo-distiller/src/repo_distiller/call_graph_analyzer.py",
+      "repo-distiller/src/repo_distiller/cli.py",
+      "repo-distiller/src/repo_distiller/config_parser.py",
+      "repo-distiller/src/repo_distiller/dependency_parser.py",
+      "repo-distiller/src/repo_distiller/deploy_parser.py",
+      "repo-distiller/src/repo_distiller/git_analyzer.py",
+      "repo-distiller/src/repo_distiller/git_ops.py",
+      "repo-distiller/src/repo_distiller/iac_parser.py",
+      "repo-distiller/src/repo_distiller/infra_analyzer.py",
+      "repo-distiller/src/repo_distiller/orchestrator.py",
+      "repo-distiller/src/repo_distiller/repomix_bridge.py",
+      "repo-distiller/src/repo_distiller/schema_analyzer.py",
+      "repo-distiller/src/repo_distiller/state_machine_analyzer.py",
+      "yt-obsidian/src/yt_obsidian/__init__.py",
+      "yt-obsidian/src/yt_obsidian/agents.py",
+      "yt-obsidian/src/yt_obsidian/cli.py",
+      "yt-obsidian/src/yt_obsidian/config.py",
+      "yt-obsidian/src/yt_obsidian/downloader.py",
+      "yt-obsidian/src/yt_obsidian/models.py",
+      "yt-obsidian/src/yt_obsidian/obsidian_writer.py",
+      "yt-obsidian/src/yt_obsidian/orchestrator.py",
+      "yt-obsidian/src/yt_obsidian/traceability.py",
+      "yt-obsidian/src/yt_obsidian/transcriber.py",
+      "yt-obsidian/src/yt_obsidian/youtube_search.py"
+    ],
+    "excluded": [
+      "test files and snapshots",
+      "generated or vendored code",
+      "configuration and documentation files"
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:55-63",
+      "observed": "function `load_env`: statements=8, lines=9, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:71-77",
+      "observed": "function `__init__`: statements=3, lines=7, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:79-108",
+      "observed": "function `query`: statements=22, lines=30, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:117-121",
+      "observed": "function `__init__`: statements=4, lines=5, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:123-138",
+      "observed": "function `query`: statements=13, lines=16, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:143-148",
+      "observed": "function `get_repo_ids`: statements=3, lines=6, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:151-162",
+      "observed": "function `_workflow_match_clause`: statements=5, lines=12, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:159-160",
+      "observed": "function `esc`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:165-181",
+      "observed": "function `_workflow_file_clause`: statements=5, lines=17, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:174-175",
+      "observed": "function `esc`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:184-203",
+      "observed": "function `_resolve_workflow_names`: statements=11, lines=20, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:191-192",
+      "observed": "function `esc`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:206-222",
+      "observed": "function `parse_repos_yaml`: statements=15, lines=17, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:225-240",
+      "observed": "function `fetch_runs`: statements=5, lines=16, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:243-259",
+      "observed": "function `fetch_jobs`: statements=9, lines=17, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:262-281",
+      "observed": "function `fetch_steps`: statements=14, lines=20, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:284-298",
+      "observed": "function `fetch_pr_metrics`: statements=3, lines=15, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:301-323",
+      "observed": "function `fetch_pr_workflows`: statements=14, lines=23, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:328-339",
+      "observed": "function `percentile`: statements=11, lines=12, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:342-349",
+      "observed": "function `sec_to_min`: statements=6, lines=8, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:352-353",
+      "observed": "function `safe_div`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:356-370",
+      "observed": "function `_card_hours`: statements=13, lines=15, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:373-376",
+      "observed": "function `_is_cpu_job`: statements=3, lines=4, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:379-392",
+      "observed": "function `_cpu_hours`: statements=12, lines=14, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:395-403",
+      "observed": "function `_model_summary`: statements=8, lines=9, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:406-478",
+      "observed": "function `_timing_causes`: statements=49, lines=73, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 49 > max 25; lines 73 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:410-417",
+      "observed": "function `_sec`: statements=7, lines=8, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:481-497",
+      "observed": "function `_calc_queue_min`: statements=11, lines=17, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:510-522",
+      "observed": "function `classify_step`: statements=12, lines=13, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:525-532",
+      "observed": "function `_sp`: statements=6, lines=8, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:535-553",
+      "observed": "function `_infer_resource_type`: statements=18, lines=19, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:556-625",
+      "observed": "function `analyze_workflow_stats`: statements=38, lines=70, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 38 > max 25; lines 70 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:628-664",
+      "observed": "function `analyze_job_stats`: statements=22, lines=37, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:667-699",
+      "observed": "function `analyze_step_stats`: statements=20, lines=33, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:702-710",
+      "observed": "function `_calc_review_min`: statements=7, lines=9, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:713-725",
+      "observed": "function `_calc_pr_e2e_min`: statements=8, lines=13, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:728-750",
+      "observed": "function `analyze_pr_stats`: statements=8, lines=23, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:753-876",
+      "observed": "function `build_pr_details`: statements=35, lines=124, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 35 > max 25; lines 124 > max 40; nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:778-788",
+      "observed": "function `_base`: statements=1, lines=11, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:879-923",
+      "observed": "function `analyze_comparison`: statements=20, lines=45, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 45 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:928-937",
+      "observed": "function `_norm_job_name`: statements=9, lines=10, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:940-1057",
+      "observed": "function `generate_top_issues`: statements=75, lines=118, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 75 > max 25; lines 118 > max 40; nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1060-1152",
+      "observed": "function `write_html_report`: statements=21, lines=93, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 93 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1074-1075",
+      "observed": "function `_fmt`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1101-1111",
+      "observed": "function `_table`: statements=10, lines=11, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1157-1307",
+      "observed": "function `build_drilldown_data`: statements=58, lines=151, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 58 > max 25; lines 151 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1310-1557",
+      "observed": "function `write_drilldown_html`: statements=11, lines=248, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 248 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1562-1580",
+      "observed": "function `build_overview`: statements=7, lines=19, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1583-1634",
+      "observed": "function `write_excel`: statements=40, lines=52, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 40 > max 25; lines 52 > max 40; nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1639-1689",
+      "observed": "function `print_summary`: statements=42, lines=51, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 42 > max 25; lines 51 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1694-1729",
+      "observed": "function `fetch_all_for_repo`: statements=18, lines=36, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1732-1958",
+      "observed": "function `main`: statements=141, lines=227, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 141 > max 25; lines 227 > max 40; nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1773-1792",
+      "observed": "function `_resolve`: statements=16, lines=20, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/ci_analyze.py:1796-1800",
+      "observed": "function `_resolve`: statements=4, lines=5, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:53-57",
+      "observed": "function `gh_token`: statements=4, lines=5, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:60-82",
+      "observed": "function `gh_get`: statements=14, lines=23, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:85-86",
+      "observed": "function `_in_report_range`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:89-107",
+      "observed": "function `refresh_active_runs`: statements=11, lines=19, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:110-119",
+      "observed": "function `_sec`: statements=8, lines=10, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:122-134",
+      "observed": "function `_parse_card_label`: statements=12, lines=13, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:137-139",
+      "observed": "function `card_count_from_labels`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:142-144",
+      "observed": "function `card_model_from_labels`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:147-173",
+      "observed": "function `workflow_card_counts`: statements=23, lines=27, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:176-184",
+      "observed": "function `parse_target`: statements=8, lines=9, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:187-198",
+      "observed": "function `workflow_id_by_name`: statements=11, lines=12, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:201-308",
+      "observed": "function `fetch_repo`: statements=56, lines=108, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 56 > max 25; lines 108 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:227-255",
+      "observed": "function `_jobs`: statements=15, lines=29, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:311-331",
+      "observed": "function `load_targets_from_config`: statements=17, lines=21, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "ci-effective-report/gh_ci_report.py:334-384",
+      "observed": "function `main`: statements=41, lines=51, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 41 > max 25; lines 51 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:39-47",
+      "observed": "function `_api_get`: statements=8, lines=9, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:50-88",
+      "observed": "function `fetch_issues`: statements=25, lines=39, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:94-131",
+      "observed": "function `analyze`: statements=24, lines=38, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:145-146",
+      "observed": "function `_col`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:149-151",
+      "observed": "function `_pad`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:154-175",
+      "observed": "function `_table`: statements=17, lines=22, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:178-272",
+      "observed": "function `print_dashboard`: statements=56, lines=95, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 56 > max 25; lines 95 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:224-225",
+      "observed": "function `_color`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:278-358",
+      "observed": "function `print_action_items`: statements=67, lines=81, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 67 > max 25; lines 81 > max 40; nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:364-378",
+      "observed": "function `_html_issue_rows`: statements=7, lines=15, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:381-571",
+      "observed": "function `generate_html`: statements=29, lines=191, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 29 > max 25; lines 191 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "pm-dashboard/pm_progress.py:577-604",
+      "observed": "function `main`: statements=18, lines=28, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:27-79",
+      "observed": "function `__init__`: statements=33, lines=53, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 33 > max 25; lines 53 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:81-131",
+      "observed": "function `run`: statements=35, lines=51, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 35 > max 25; lines 51 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:133-167",
+      "observed": "function `_analyze_ast`: statements=23, lines=35, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:169-174",
+      "observed": "function `_analyze_git_history`: statements=5, lines=6, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:176-180",
+      "observed": "function `_analyze_iac`: statements=4, lines=5, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:182-186",
+      "observed": "function `_analyze_dependencies`: statements=4, lines=5, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:188-192",
+      "observed": "function `_analyze_configs`: statements=4, lines=5, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:194-202",
+      "observed": "function `_analyze_schema`: statements=7, lines=9, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:204-212",
+      "observed": "function `_analyze_state_machines`: statements=7, lines=9, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:214-223",
+      "observed": "function `_analyze_deployment`: statements=5, lines=10, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:225-231",
+      "observed": "function `_analyze_call_graph`: statements=6, lines=7, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:233-239",
+      "observed": "function `_analyze_infra`: statements=5, lines=7, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:241-249",
+      "observed": "function `_should_skip`: statements=7, lines=9, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:251-277",
+      "observed": "function `_run_repomix_enhancement`: statements=8, lines=27, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:279-292",
+      "observed": "function `_run_repomix_pack`: statements=7, lines=14, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:294-302",
+      "observed": "function `_generate_intermediate_data`: statements=6, lines=9, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/analyzer.py:304-326",
+      "observed": "function `_invoke_pi_agents`: statements=7, lines=23, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:28-36",
+      "observed": "function `__init__`: statements=8, lines=9, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:38-48",
+      "observed": "function `to_dict`: statements=1, lines=11, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:54-56",
+      "observed": "function `__init__`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:58-59",
+      "observed": "function `extract`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:65-72",
+      "observed": "function `extract`: statements=7, lines=8, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:74-92",
+      "observed": "function `_extract_symbols`: statements=12, lines=19, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:94-129",
+      "observed": "function `_extract_apis`: statements=21, lines=36, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:131-135",
+      "observed": "function `_extract_imports`: statements=4, lines=5, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:137-152",
+      "observed": "function `_extract_constants`: statements=10, lines=16, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:154-156",
+      "observed": "function `_get_params`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:162-169",
+      "observed": "function `extract`: statements=7, lines=8, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:171-183",
+      "observed": "function `_extract_symbols`: statements=6, lines=13, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:185-206",
+      "observed": "function `_extract_apis`: statements=14, lines=22, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:208-223",
+      "observed": "function `_extract_route_args`: statements=13, lines=16, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:225-241",
+      "observed": "function `_extract_models`: statements=10, lines=17, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:243-259",
+      "observed": "function `_extract_ts_fields`: statements=11, lines=17, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:261-265",
+      "observed": "function `_extract_imports`: statements=4, lines=5, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:277-294",
+      "observed": "function `extract`: statements=10, lines=18, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:296-310",
+      "observed": "function `_extract_symbols`: statements=9, lines=15, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:312-372",
+      "observed": "function `_extract_apis`: statements=23, lines=61, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 61 > max 40; nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:374-394",
+      "observed": "function `_parse_gin_args`: statements=18, lines=21, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:396-415",
+      "observed": "function `_extract_imports`: statements=11, lines=20, nesting_depth=6 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 6 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:417-427",
+      "observed": "function `_parse_import_spec`: statements=10, lines=11, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:429-443",
+      "observed": "function `_extract_models`: statements=7, lines=15, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:445-466",
+      "observed": "function `_parse_type_spec`: statements=11, lines=22, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:468-484",
+      "observed": "function `_extract_struct_fields`: statements=11, lines=17, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:486-524",
+      "observed": "function `_parse_field_declaration`: statements=26, lines=39, nesting_depth=6 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 26 > max 25; nesting_depth 6 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:526-535",
+      "observed": "function `_parse_tags`: statements=8, lines=10, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:537-548",
+      "observed": "function `_extract_constants`: statements=10, lines=12, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:550-560",
+      "observed": "function `_extract_const_spec`: statements=6, lines=11, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:562-628",
+      "observed": "function `_extract_swagger`: statements=48, lines=67, nesting_depth=11 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 48 > max 25; lines 67 > max 40; nesting_depth 11 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:630-637",
+      "observed": "function `_collect_comments`: statements=7, lines=8, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:639-651",
+      "observed": "function `_attach_swagger_to_apis`: statements=11, lines=13, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:653-655",
+      "observed": "function `_get_receiver`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/ast_parser.py:669-687",
+      "observed": "function `analyze_file`: statements=14, lines=19, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:26-30",
+      "observed": "function `__init__`: statements=4, lines=5, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:32-70",
+      "observed": "function `analyze_repo`: statements=18, lines=39, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:72-149",
+      "observed": "function `_extract_file_info`: statements=50, lines=78, nesting_depth=13 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 50 > max 25; lines 78 > max 40; nesting_depth 13 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:151-175",
+      "observed": "function `_extract_imports_from_decl`: statements=24, lines=25, nesting_depth=8 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 8 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:177-202",
+      "observed": "function `_merge_file_info`: statements=10, lines=26, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:204-213",
+      "observed": "function `_extract_calls`: statements=8, lines=10, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:215-238",
+      "observed": "function `_extract_calls_recursive`: statements=12, lines=24, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:240-278",
+      "observed": "function `_parse_call_text`: statements=20, lines=39, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:280-335",
+      "observed": "function `_resolve_calls`: statements=44, lines=56, nesting_depth=8 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 44 > max 25; lines 56 > max 40; nesting_depth 8 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:344-383",
+      "observed": "function `analyze_repo`: statements=19, lines=40, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:385-411",
+      "observed": "function `_extract_error_creations`: statements=12, lines=27, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:413-427",
+      "observed": "function `_extract_error_propagations`: statements=7, lines=15, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:429-451",
+      "observed": "function `_extract_error_consumptions`: statements=13, lines=23, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:453-491",
+      "observed": "function `_extract_error_patterns`: statements=28, lines=39, nesting_depth=7 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 28 > max 25; nesting_depth 7 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:493-506",
+      "observed": "function `_classify_error_handler`: statements=13, lines=14, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/call_graph_analyzer.py:508-543",
+      "observed": "function `_build_error_chains`: statements=21, lines=36, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/cli.py:14-40",
+      "observed": "function `_clean_intermediate`: statements=16, lines=27, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/cli.py:45-47",
+      "observed": "function `main`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/cli.py:50-58",
+      "observed": "function `_needs_infra_analysis`: statements=7, lines=9, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/cli.py:61-81",
+      "observed": "function `_ensure_github_token`: statements=17, lines=21, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/cli.py:118-172",
+      "observed": "function `analyze`: statements=32, lines=55, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 32 > max 25; lines 55 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:53-109",
+      "observed": "function `analyze`: statements=24, lines=57, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 57 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:111-127",
+      "observed": "function `_find_files`: statements=14, lines=17, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:129-139",
+      "observed": "function `_parse_yaml`: statements=9, lines=11, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:141-150",
+      "observed": "function `_parse_json`: statements=8, lines=10, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:152-167",
+      "observed": "function `_parse_env`: statements=14, lines=16, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:169-199",
+      "observed": "function `_extract_connections`: statements=9, lines=31, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:173-190",
+      "observed": "function `scan`: statements=17, lines=18, nesting_depth=7 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 7 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:201-212",
+      "observed": "function `_check_connection`: statements=5, lines=12, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:214-248",
+      "observed": "function `_detect_sensitive`: statements=7, lines=35, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:218-241",
+      "observed": "function `scan`: statements=14, lines=24, nesting_depth=7 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 7 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:250-298",
+      "observed": "function `_extract_flags`: statements=5, lines=49, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 49 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:254-293",
+      "observed": "function `scan`: statements=18, lines=40, nesting_depth=7 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 7 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:301-305",
+      "observed": "function `_mask_sensitive`: statements=4, lines=5, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/config_parser.py:308-316",
+      "observed": "function `_is_placeholder`: statements=4, lines=9, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:95-170",
+      "observed": "function `analyze`: statements=42, lines=76, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 42 > max 25; lines 76 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:172-261",
+      "observed": "function `_parse_go_mod`: statements=55, lines=90, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 55 > max 25; lines 90 > max 40; nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:263-275",
+      "observed": "function `_parse_package_json`: statements=5, lines=13, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:277-297",
+      "observed": "function `_parse_requirements_txt`: statements=13, lines=21, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:299-328",
+      "observed": "function `_parse_pyproject_toml`: statements=24, lines=30, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:330-387",
+      "observed": "function `_identify_services`: statements=35, lines=58, nesting_depth=6 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 35 > max 25; lines 58 > max 40; nesting_depth 6 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:335-348",
+      "observed": "function `scan_deps`: statements=8, lines=14, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:389-437",
+      "observed": "function `_detect_conflicts`: statements=31, lines=49, nesting_depth=6 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 31 > max 25; lines 49 > max 40; nesting_depth 6 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:394-398",
+      "observed": "function `collect`: statements=4, lines=5, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:439-470",
+      "observed": "function `_collect_all_deps`: statements=24, lines=32, nesting_depth=6 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 6 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:443-445",
+      "observed": "function `add`: statements=2, lines=3, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/dependency_parser.py:472-480",
+      "observed": "function `_detect_languages`: statements=8, lines=9, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/deploy_parser.py:18-30",
+      "observed": "function `analyze`: statements=2, lines=13, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/deploy_parser.py:32-41",
+      "observed": "function `_parse_dockerfiles`: statements=9, lines=10, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/deploy_parser.py:43-164",
+      "observed": "function `_parse_single_dockerfile`: statements=72, lines=122, nesting_depth=13 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 72 > max 25; lines 122 > max 40; nesting_depth 13 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/deploy_parser.py:166-181",
+      "observed": "function `_find_entry_points`: statements=10, lines=16, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/deploy_parser.py:183-248",
+      "observed": "function `_parse_main_go`: statements=35, lines=66, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 35 > max 25; lines 66 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/deploy_parser.py:250-269",
+      "observed": "function `_parse_ci_workflows`: statements=10, lines=20, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/deploy_parser.py:271-303",
+      "observed": "function `_build_topology`: statements=16, lines=33, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/git_analyzer.py:24-26",
+      "observed": "function `_should_ignore`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/git_analyzer.py:31-33",
+      "observed": "function `__init__`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/git_analyzer.py:35-115",
+      "observed": "function `analyze`: statements=46, lines=81, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 46 > max 25; lines 81 > max 40; nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/git_ops.py:17-21",
+      "observed": "function `__init__`: statements=4, lines=5, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/git_ops.py:23-76",
+      "observed": "function `clone_all`: statements=40, lines=54, nesting_depth=7 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 40 > max 25; lines 54 > max 40; nesting_depth 7 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/iac_parser.py:9-27",
+      "observed": "function `analyze`: statements=11, lines=19, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/iac_parser.py:29-47",
+      "observed": "function `_parse_helm`: statements=9, lines=19, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/iac_parser.py:49-57",
+      "observed": "function `_parse_kustomize`: statements=2, lines=9, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/iac_parser.py:59-68",
+      "observed": "function `_parse_argocd`: statements=3, lines=10, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/iac_parser.py:70-78",
+      "observed": "function `_flatten_dict`: statements=7, lines=9, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:43-46",
+      "observed": "function `__init__`: statements=3, lines=4, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:48-54",
+      "observed": "function `discover_infra_repos`: statements=6, lines=7, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:56-83",
+      "observed": "function `_clone_with_gh`: statements=14, lines=28, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:85-104",
+      "observed": "function `_clone_with_token`: statements=11, lines=20, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:106-152",
+      "observed": "function `clone_infra_repos`: statements=21, lines=47, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 47 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:154-198",
+      "observed": "function `analyze`: statements=13, lines=45, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 45 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:200-243",
+      "observed": "function `_find_deployments`: statements=28, lines=44, nesting_depth=6 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 28 > max 25; lines 44 > max 40; nesting_depth 6 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:245-271",
+      "observed": "function `_generate_patterns`: statements=16, lines=27, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:250-253",
+      "observed": "function `add`: statements=3, lines=4, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:273-283",
+      "observed": "function `_has_k8s_files`: statements=10, lines=11, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:285-297",
+      "observed": "function `_infer_environment`: statements=11, lines=13, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:299-320",
+      "observed": "function `_extract_environment`: statements=12, lines=22, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:322-370",
+      "observed": "function `_extract_component`: statements=33, lines=49, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 33 > max 25; lines 49 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:372-439",
+      "observed": "function `_parse_k8s_deployment`: statements=43, lines=68, nesting_depth=7 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 43 > max 25; lines 68 > max 40; nesting_depth 7 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:441-476",
+      "observed": "function `_parse_k8s_configmap`: statements=24, lines=36, nesting_depth=6 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 6 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:478-499",
+      "observed": "function `_parse_k8s_service`: statements=15, lines=22, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:501-534",
+      "observed": "function `_parse_k8s_ingress`: statements=24, lines=34, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/infra_analyzer.py:536-551",
+      "observed": "function `_parse_kustomization`: statements=9, lines=16, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:48-196",
+      "observed": "function `_project_context`: statements=103, lines=149, nesting_depth=8 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 103 > max 25; lines 149 > max 40; nesting_depth 8 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:199-212",
+      "observed": "function `_collect_apis`: statements=9, lines=14, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:215-221",
+      "observed": "function `_collect_swagger`: statements=6, lines=7, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:224-230",
+      "observed": "function `_collect_models`: statements=6, lines=7, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:233-239",
+      "observed": "function `_collect_constants`: statements=6, lines=7, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:242-247",
+      "observed": "function `_collect_symbols`: statements=5, lines=6, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:250-255",
+      "observed": "function `_summarize_symbols`: statements=5, lines=6, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:258-266",
+      "observed": "function `_top_imports`: statements=7, lines=9, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:269-277",
+      "observed": "function `_filter_imports`: statements=8, lines=9, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:280-285",
+      "observed": "function `_summarize_iac`: statements=1, lines=6, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:288-292",
+      "observed": "function `_fix_ratio`: statements=4, lines=5, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:295-305",
+      "observed": "function `_top_callers`: statements=10, lines=11, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:308-312",
+      "observed": "function `_unhandled_errors`: statements=4, lines=5, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:315-331",
+      "observed": "function `_summarize_call_graph`: statements=2, lines=17, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:334-340",
+      "observed": "function `_summarize_error_flow`: statements=2, lines=7, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:343-345",
+      "observed": "function `_cap_dict`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:348-354",
+      "observed": "function `_summarize_dependencies`: statements=2, lines=7, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:357-363",
+      "observed": "function `_summarize_deployment`: statements=2, lines=7, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:366-371",
+      "observed": "function `_summarize_infra`: statements=2, lines=6, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:374-396",
+      "observed": "function `_summarize_schema`: statements=12, lines=23, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:410-429",
+      "observed": "function `__init__`: statements=13, lines=20, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:431-452",
+      "observed": "function `_sync_models_json`: statements=12, lines=22, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:454-531",
+      "observed": "function `_write_model_registration_extension`: statements=53, lines=78, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 53 > max 25; lines 78 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:533-582",
+      "observed": "function `_ensure_extensions`: statements=31, lines=50, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 31 > max 25; lines 50 > max 40; nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:584-595",
+      "observed": "function `_find_repo_root`: statements=10, lines=12, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:597-669",
+      "observed": "function `_preflight_check`: statements=40, lines=73, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 40 > max 25; lines 73 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:671-687",
+      "observed": "function `_create_project_agents`: statements=13, lines=17, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:689-766",
+      "observed": "function `_generate_subagent_prompt`: statements=35, lines=78, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 35 > max 25; lines 78 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:768-832",
+      "observed": "function `_run_pi_orchestrator`: statements=40, lines=65, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 40 > max 25; lines 65 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:834-872",
+      "observed": "function `_load_agent_def`: statements=22, lines=39, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:874-916",
+      "observed": "function `_build_agent_prompt`: statements=26, lines=43, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 26 > max 25; lines 43 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:918-976",
+      "observed": "function `_run_pi_single`: statements=37, lines=59, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 37 > max 25; lines 59 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:978-981",
+      "observed": "function `_invoke_agent`: statements=3, lines=4, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:983-1090",
+      "observed": "function `run`: statements=63, lines=108, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 63 > max 25; lines 108 > max 40; nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:1094-1175",
+      "observed": "function `_write_docs_output`: statements=40, lines=82, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 40 > max 25; lines 82 > max 40; nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:1178-1208",
+      "observed": "function `_split_report_sections`: statements=19, lines=31, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:1210-1242",
+      "observed": "function `_generate_metadata_json`: statements=3, lines=33, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:1244-1328",
+      "observed": "function `_generate_agents_md`: statements=6, lines=85, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 85 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/orchestrator.py:1331-1402",
+      "observed": "function `_generate_root_agents_md`: statements=2, lines=72, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 72 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:26-28",
+      "observed": "function `check_repomix_available`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:31-42",
+      "observed": "function `check_repomix_version`: statements=7, lines=12, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:76-142",
+      "observed": "function `discover_files`: statements=29, lines=67, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 29 > max 25; lines 67 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:145-181",
+      "observed": "function `_parse_json_result`: statements=19, lines=37, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:184-205",
+      "observed": "function `_extract_secrets_from_output`: statements=9, lines=22, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:210-260",
+      "observed": "function `scan_secrets`: statements=18, lines=51, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 51 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:263-281",
+      "observed": "function `_parse_secret_warnings`: statements=8, lines=19, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:284-308",
+      "observed": "function `_parse_secrets_from_content`: statements=10, lines=25, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:313-366",
+      "observed": "function `compress_code`: statements=19, lines=54, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 54 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:383-438",
+      "observed": "function `fallback_discover_files`: statements=24, lines=56, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 56 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:441-459",
+      "observed": "function `_fallback_rglob`: statements=13, lines=19, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:464-519",
+      "observed": "function `pack_repo`: statements=22, lines=56, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 56 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/repomix_bridge.py:524-597",
+      "observed": "function `run_repomix_enhancement`: statements=30, lines=74, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 30 > max 25; lines 74 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:34-46",
+      "observed": "function `analyze`: statements=2, lines=13, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:50-138",
+      "observed": "function `_build_er_diagram`: statements=38, lines=89, nesting_depth=6 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 38 > max 25; lines 89 > max 40; nesting_depth 6 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:142-174",
+      "observed": "function `_build_api_schemas`: statements=23, lines=33, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:176-187",
+      "observed": "function `_parse_swagger_param`: statements=5, lines=12, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:191-282",
+      "observed": "function `_extract_mongodb_schemas`: statements=30, lines=92, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 30 > max 25; lines 92 > max 40; nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:245-273",
+      "observed": "function `process_struct`: statements=17, lines=29, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:284-298",
+      "observed": "function `_find_collection_name`: statements=9, lines=15, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:300-349",
+      "observed": "function `_extract_field_info`: statements=27, lines=50, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 27 > max 25; lines 50 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:351-366",
+      "observed": "function `_extract_nested_schema`: statements=10, lines=16, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:368-386",
+      "observed": "function `_go_type_to_db_type`: statements=4, lines=19, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:388-398",
+      "observed": "function `_generate_mongodb_ddl`: statements=10, lines=11, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:400-418",
+      "observed": "function `_format_fields_recursive`: statements=15, lines=19, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:422-457",
+      "observed": "function `_extract_postgresql_schemas`: statements=17, lines=36, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:459-489",
+      "observed": "function `_extract_table_schema`: statements=16, lines=31, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:491-531",
+      "observed": "function `_parse_gorm_tag`: statements=22, lines=41, nesting_depth=8 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 41 > max 40; nesting_depth 8 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:533-554",
+      "observed": "function `_go_type_to_sql_type`: statements=4, lines=22, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:556-567",
+      "observed": "function `_infer_table_name`: statements=6, lines=12, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:569-604",
+      "observed": "function `_generate_postgresql_ddl`: statements=28, lines=36, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 28 > max 25",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/schema_analyzer.py:606-628",
+      "observed": "function `_generate_full_schema_report`: statements=17, lines=23, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/state_machine_analyzer.py:39-48",
+      "observed": "function `analyze`: statements=2, lines=10, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/state_machine_analyzer.py:50-158",
+      "observed": "function `_detect_state_machines`: statements=61, lines=109, nesting_depth=6 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 61 > max 25; lines 109 > max 40; nesting_depth 6 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/state_machine_analyzer.py:160-163",
+      "observed": "function `analyze_from_source`: statements=3, lines=4, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/state_machine_analyzer.py:165-191",
+      "observed": "function `_scan_source_for_state_machines`: statements=12, lines=27, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/state_machine_analyzer.py:193-227",
+      "observed": "function `_extract_state_constants`: statements=18, lines=35, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/state_machine_analyzer.py:229-248",
+      "observed": "function `_extract_state_checks`: statements=9, lines=20, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "repo-distiller/src/repo_distiller/state_machine_analyzer.py:250-278",
+      "observed": "function `_extract_transitions`: statements=16, lines=29, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/agents.py:72-91",
+      "observed": "function `_build_prompt`: statements=10, lines=20, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/agents.py:94-126",
+      "observed": "function `invoke_agent`: statements=9, lines=33, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/cli.py:23-25",
+      "observed": "function `main`: statements=2, lines=3, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/cli.py:40-154",
+      "observed": "function `analyze`: statements=50, lines=115, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 50 > max 25; lines 115 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/config.py:20-52",
+      "observed": "function `load_config`: statements=13, lines=33, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/config.py:55-60",
+      "observed": "function `detect_whisper_available`: statements=4, lines=6, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/downloader.py:16-32",
+      "observed": "function `download_video`: statements=5, lines=17, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/downloader.py:35-85",
+      "observed": "function `_try_extract_subtitles`: statements=23, lines=51, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: lines 51 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/downloader.py:88-98",
+      "observed": "function `_find_available_lang`: statements=8, lines=11, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/downloader.py:101-134",
+      "observed": "function `_download_audio`: statements=12, lines=34, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/downloader.py:137-161",
+      "observed": "function `get_video_info`: statements=8, lines=25, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/models.py:20-42",
+      "observed": "function `compute_score`: statements=9, lines=23, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/obsidian_writer.py:10-32",
+      "observed": "function `write_note`: statements=17, lines=23, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/obsidian_writer.py:35-53",
+      "observed": "function `_build_frontmatter`: statements=3, lines=19, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/obsidian_writer.py:56-67",
+      "observed": "function `_format_concepts`: statements=11, lines=12, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/obsidian_writer.py:70-86",
+      "observed": "function `_format_methodologies`: statements=16, lines=17, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/obsidian_writer.py:89-94",
+      "observed": "function `_generate_slug`: statements=5, lines=6, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/obsidian_writer.py:97-108",
+      "observed": "function `_build_main_note`: statements=9, lines=12, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/obsidian_writer.py:111-128",
+      "observed": "function `_build_concept_note`: statements=7, lines=18, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/obsidian_writer.py:131-157",
+      "observed": "function `_build_methodology_note`: statements=9, lines=27, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/orchestrator.py:11-15",
+      "observed": "function `__init__`: statements=4, lines=5, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/orchestrator.py:17-165",
+      "observed": "function `run`: statements=32, lines=149, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 32 > max 25; lines 149 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/orchestrator.py:168-169",
+      "observed": "function `_has_challenges`: statements=1, lines=2, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/orchestrator.py:171-191",
+      "observed": "function `_parse_concept_note`: statements=6, lines=21, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/orchestrator.py:194-199",
+      "observed": "function `_generate_slug`: statements=5, lines=6, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/orchestrator.py:202-206",
+      "observed": "function `_extract_title`: statements=4, lines=5, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/orchestrator.py:209-258",
+      "observed": "function `_extract_section`: statements=35, lines=50, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 35 > max 25; lines 50 > max 40; nesting_depth 5 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/orchestrator.py:261-269",
+      "observed": "function `_generate_tags`: statements=8, lines=9, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/traceability.py:10-35",
+      "observed": "function `get_tool_version`: statements=16, lines=26, nesting_depth=4 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: nesting_depth 4 > max 3",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/traceability.py:39-45",
+      "observed": "function `__init__`: statements=6, lines=7, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/traceability.py:47-68",
+      "observed": "function `record`: statements=1, lines=22, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/traceability.py:70-88",
+      "observed": "function `save_json`: statements=4, lines=19, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/traceability.py:90-145",
+      "observed": "function `save_markdown_trace`: statements=43, lines=56, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 43 > max 25; lines 56 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/transcriber.py:7-40",
+      "observed": "function `transcribe`: statements=18, lines=34, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/transcriber.py:43-58",
+      "observed": "function `_convert_subtitle_to_text`: statements=13, lines=16, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/transcriber.py:61-89",
+      "observed": "function `_whisper_api_transcribe`: statements=9, lines=29, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/transcriber.py:92-119",
+      "observed": "function `_whisper_local_transcribe`: statements=9, lines=28, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/transcriber.py:122-127",
+      "observed": "function `check_whisper_available`: statements=4, lines=6, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/youtube_search.py:9-56",
+      "observed": "function `search_topic`: statements=27, lines=48, nesting_depth=3 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 27 > max 25; lines 48 > max 40",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/youtube_search.py:59-85",
+      "observed": "function `_get_statistics`: statements=14, lines=27, nesting_depth=2 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/youtube_search.py:88-100",
+      "observed": "function `_parse_video_item`: statements=2, lines=13, nesting_depth=0 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    },
+    {
+      "kind": "metric",
+      "location": "yt-obsidian/src/yt_obsidian/youtube_search.py:103-112",
+      "observed": "function `_parse_duration`: statements=8, lines=10, nesting_depth=1 (limits: statements<=25, lines<=40, nesting_depth<=3); within all limits",
+      "reproduce": "python3 framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target /tmp/workflows-scope --revision <pinned-revision>"
+    }
+  ],
+  "limitations": [
+    "Statement, line, and nesting metrics are proxies for comprehensibility; a short function can still be hard to understand.",
+    "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+    "Statement count excludes nested def/class bodies; line count spans def start through end_lineno; nesting depth counts nested control-flow blocks (flat body = 0). These normalizations are project conventions.",
+    "Exception records must be supplied via --config; an exception not supplied is treated as absent."
+  ]
+}

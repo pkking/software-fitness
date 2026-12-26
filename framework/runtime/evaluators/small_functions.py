@@ -3,7 +3,14 @@
 Computes per-function statement count, source line count, and maximum nesting
 depth from the Python AST and compares them with the thresholds recorded in
 the approved criterion artifact (never hardcoded here).
+
+Manifest versions >= 0.3.0 additionally honor approved exception records
+scoped to qualified function names (``path::Class.method`` or
+``path::outer.inner``); unqualified ``path::name`` records remain supported
+for backward compatibility with earlier approved versions.
 """
+
+import ast
 
 from ..contract import evidence_item
 from .base import Evaluator
@@ -25,14 +32,50 @@ def _threshold(criterion, parameter):
     return None
 
 
-def _exception_for(config, rel_path, func_name):
+def _supports_qualified_exceptions(manifest):
+    version = str(manifest.get("version", "0.1.0"))
+    try:
+        parts = tuple(int(part) for part in version.split("."))
+    except ValueError:
+        return False
+    return parts >= (0, 3, 0)
+
+
+def _qualified_function_names(tree):
+    """Map (lineno, col_offset, name) to class/nesting-qualified function name."""
+    names = {}
+
+    def visit(node, stack):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, ast.ClassDef):
+                visit(child, stack + [child.name])
+            elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                qualified = ".".join(stack + [child.name])
+                names[(child.lineno, child.col_offset, child.name)] = qualified
+                visit(child, stack + [child.name])
+            else:
+                visit(child, stack)
+
+    visit(tree, [])
+    return names
+
+
+def _exception_for(config, rel_path, func_name, qualified_name=None, allow_qualified=False):
     if not isinstance(config, dict):
         return None
+    candidates = {
+        f"{rel_path}::{func_name}",
+        f"{rel_path}:{func_name}",
+    }
+    if allow_qualified and qualified_name and qualified_name != func_name:
+        candidates.update(
+            {
+                f"{rel_path}::{qualified_name}",
+                f"{rel_path}:{qualified_name}",
+            }
+        )
     for record in config.get("exceptions", []):
-        if record.get("function") in (
-            f"{rel_path}::{func_name}",
-            f"{rel_path}:{func_name}",
-        ):
+        if record.get("function") in candidates:
             return record
     return None
 
@@ -52,6 +95,7 @@ class SmallFunctionsEvaluator(Evaluator):
         max_nesting = _threshold(criterion, "max_nesting_depth_per_function")
         reproduce = reproduce_command(manifest, target.target)
         limitations = self._limitations(criterion, manifest)
+        allow_qualified = _supports_qualified_exceptions(manifest)
 
         if None in (max_statements, max_lines, max_nesting):
             evidence = [
@@ -91,8 +135,14 @@ class SmallFunctionsEvaluator(Evaluator):
                     )
                 )
                 continue
+            qualified_names = (
+                _qualified_function_names(tree) if allow_qualified else {}
+            )
             for func in iter_functions(tree):
                 checked += 1
+                qualified_name = qualified_names.get(
+                    (func.lineno, func.col_offset, func.name), func.name
+                )
                 statements = statement_count(func.body)
                 end_lineno = getattr(func, "end_lineno", None) or func.lineno
                 lines = end_lineno - func.lineno + 1
@@ -111,13 +161,21 @@ class SmallFunctionsEvaluator(Evaluator):
                     f"lines<={max_lines}, nesting_depth<={max_nesting})"
                 )
                 if exceeded:
-                    exception = _exception_for(config, rel_path, func.name)
+                    exception = _exception_for(
+                        config,
+                        rel_path,
+                        func.name,
+                        qualified_name=qualified_name,
+                        allow_qualified=allow_qualified,
+                    )
                     if exception:
                         observed += (
                             f"; exceeds [{'; '.join(exceeded)}] but covered by approved "
-                            f"exception `{exception.get('id')}`: "
-                            f"{exception.get('justification', '')}"
+                            f"exception `{exception.get('id')}`"
                         )
+                        if allow_qualified and qualified_name != func.name:
+                            observed += f" for `{qualified_name}`"
+                        observed += f": {exception.get('justification', '')}"
                         evidence.append(
                             evidence_item("metric", loc, observed, reproduce)
                         )

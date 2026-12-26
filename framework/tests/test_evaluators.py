@@ -69,13 +69,13 @@ class ManifestTests(unittest.TestCase):
         )
         self.assertEqual(
             versions["evaluator.code-quality.complexity.small-functions.ast"],
-            "0.1.0",
+            "0.3.0",
         )
 
     def test_all_manifests_retain_prior_and_rejected_versions(self):
         manifests = list_evaluator_manifests()
         by_key = {(doc["id"], doc["version"]): doc for _p, doc in manifests}
-        self.assertEqual(len(manifests), 8)
+        self.assertEqual(len(manifests), 9)
         self.assertEqual(
             by_key[
                 ("evaluator.code-quality.naming.intention-revealing.rubric", "0.1.0")
@@ -85,6 +85,18 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(
             by_key[
                 ("evaluator.code-quality.naming.intention-revealing.rubric", "0.1.1")
+            ]["status"],
+            "approved",
+        )
+        self.assertEqual(
+            by_key[
+                ("evaluator.code-quality.complexity.small-functions.ast", "0.1.0")
+            ]["status"],
+            "approved",
+        )
+        self.assertEqual(
+            by_key[
+                ("evaluator.code-quality.complexity.small-functions.ast", "0.3.0")
             ]["status"],
             "approved",
         )
@@ -365,13 +377,13 @@ class CliTests(unittest.TestCase):
     def test_cli_verify_and_list(self):
         verify = self._run_cli("verify")
         self.assertEqual(verify.returncode, 0, verify.stderr)
-        self.assertIn("All 8 evaluator manifest(s) verified", verify.stdout)
+        self.assertIn("All 9 evaluator manifest(s) verified", verify.stdout)
         listing = self._run_cli("list", "--format", "json")
         self.assertEqual(listing.returncode, 0, listing.stderr)
         docs = json.loads(listing.stdout)
-        self.assertEqual(len(docs), 8)
+        self.assertEqual(len(docs), 9)
         statuses = [d["status"] for d in docs]
-        self.assertEqual(statuses.count("approved"), 7)
+        self.assertEqual(statuses.count("approved"), 8)
         self.assertEqual(statuses.count("candidate"), 1)
         candidate = next(d for d in docs if d["status"] == "candidate")
         self.assertEqual(candidate["version"], "0.2.0")

@@ -1,0 +1,142 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.small-functions.workflows",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.code-quality.complexity.small-functions",
+    "version": "0.1.0",
+    "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #34",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact criterion.code-quality.complexity.small-functions@0.1.0 (compliance, violation, insufficient_evidence, non_applicability, thresholds <=25 statements / <=40 lines / nesting <=3, and exception.legacy-approved) plus the P1 adaptation record for pkking/workflows; frozen before running the evaluator versions under comparison.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations and the P0 held-out branch; strict blind labeling was not possible. Criterion clauses and rationale are recorded per case for independent review."
+  },
+  "cases": [
+    {
+      "id": "small-functions-workflows.compliant.small-helper",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; thresholds <=25 statements, <=40 lines, nesting <=3",
+      "rationale": "Small helper function with one loop and one guard is within all approved limits.",
+      "files": {
+        "src/helpers.py": "def compute_total(values):\n    total = 0\n    for value in values:\n        if value > 0:\n            total += value\n    return total\n"
+      },
+      "origin": "authored fresh for #34 adaptation validation; not taken from pkking/workflows source"
+    },
+    {
+      "id": "small-functions-workflows.compliant.qualified-method-exception",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.legacy-approved; adaptation exception record scoped to path::Class.method",
+      "rationale": "PythonExtractor._extract_apis exceeds the statement limit but is covered by an approved legacy exception record scoped to the qualified method name; TypeScriptExtractor._extract_apis is within limits.",
+      "files": {
+        "repo-distiller/src/repo_distiller/ast_parser.py": "class PythonExtractor:\n    def _extract_apis(self, source):\n        py_api_01 = source\n        py_api_02 = py_api_01\n        py_api_03 = py_api_02\n        py_api_04 = py_api_03\n        py_api_05 = py_api_04\n        py_api_06 = py_api_05\n        py_api_07 = py_api_06\n        py_api_08 = py_api_07\n        py_api_09 = py_api_08\n        py_api_10 = py_api_09\n        py_api_11 = py_api_10\n        py_api_12 = py_api_11\n        py_api_13 = py_api_12\n        py_api_14 = py_api_13\n        py_api_15 = py_api_14\n        py_api_16 = py_api_15\n        py_api_17 = py_api_16\n        py_api_18 = py_api_17\n        py_api_19 = py_api_18\n        py_api_20 = py_api_19\n        py_api_21 = py_api_20\n        py_api_22 = py_api_21\n        py_api_23 = py_api_22\n        py_api_24 = py_api_23\n        py_api_25 = py_api_24\n        py_api_26 = py_api_25\n        return py_api_26\n\n\nclass TypeScriptExtractor:\n    def _extract_apis(self, source):\n        return source\n"
+      },
+      "origin": "regression case authored for #34 finding.small-functions-exception-scope; models the pkking/workflows ast_parser.py same-method-name pattern without copying repo code",
+      "evaluator_config": {
+        "exceptions": [
+          {
+            "id": "exception.legacy-approved",
+            "function": "repo-distiller/src/repo_distiller/ast_parser.py::PythonExtractor._extract_apis",
+            "owner": "workflows-maintainer",
+            "review_date": "2026-12-26",
+            "justification": "Legacy Python API extractor approved as a recorded project exception during P1 reuse adaptation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "small-functions-workflows.violating.sibling-method-not-exempt",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-statements = 25; exception.legacy-approved applies only to the recorded qualified function",
+      "rationale": "Both same-named methods exceed the statement limit; the approved exception covers only PythonExtractor._extract_apis, so TypeScriptExtractor._extract_apis remains a violation.",
+      "files": {
+        "repo-distiller/src/repo_distiller/ast_parser.py": "class PythonExtractor:\n    def _extract_apis(self, source):\n        py_api_01 = source\n        py_api_02 = py_api_01\n        py_api_03 = py_api_02\n        py_api_04 = py_api_03\n        py_api_05 = py_api_04\n        py_api_06 = py_api_05\n        py_api_07 = py_api_06\n        py_api_08 = py_api_07\n        py_api_09 = py_api_08\n        py_api_10 = py_api_09\n        py_api_11 = py_api_10\n        py_api_12 = py_api_11\n        py_api_13 = py_api_12\n        py_api_14 = py_api_13\n        py_api_15 = py_api_14\n        py_api_16 = py_api_15\n        py_api_17 = py_api_16\n        py_api_18 = py_api_17\n        py_api_19 = py_api_18\n        py_api_20 = py_api_19\n        py_api_21 = py_api_20\n        py_api_22 = py_api_21\n        py_api_23 = py_api_22\n        py_api_24 = py_api_23\n        py_api_25 = py_api_24\n        py_api_26 = py_api_25\n        return py_api_26\n\n\nclass TypeScriptExtractor:\n    def _extract_apis(self, source):\n        ts_api_01 = source\n        ts_api_02 = ts_api_01\n        ts_api_03 = ts_api_02\n        ts_api_04 = ts_api_03\n        ts_api_05 = ts_api_04\n        ts_api_06 = ts_api_05\n        ts_api_07 = ts_api_06\n        ts_api_08 = ts_api_07\n        ts_api_09 = ts_api_08\n        ts_api_10 = ts_api_09\n        ts_api_11 = ts_api_10\n        ts_api_12 = ts_api_11\n        ts_api_13 = ts_api_12\n        ts_api_14 = ts_api_13\n        ts_api_15 = ts_api_14\n        ts_api_16 = ts_api_15\n        ts_api_17 = ts_api_16\n        ts_api_18 = ts_api_17\n        ts_api_19 = ts_api_18\n        ts_api_20 = ts_api_19\n        ts_api_21 = ts_api_20\n        ts_api_22 = ts_api_21\n        ts_api_23 = ts_api_22\n        ts_api_24 = ts_api_23\n        ts_api_25 = ts_api_24\n        ts_api_26 = ts_api_25\n        return ts_api_26\n"
+      },
+      "origin": "authored fresh for #34 adaptation validation; tests qualified exception scope does not over-exempt sibling methods",
+      "evaluator_config": {
+        "exceptions": [
+          {
+            "id": "exception.legacy-approved",
+            "function": "repo-distiller/src/repo_distiller/ast_parser.py::PythonExtractor._extract_apis",
+            "owner": "workflows-maintainer",
+            "review_date": "2026-12-26",
+            "justification": "Legacy Python API extractor approved as a recorded project exception during P1 reuse adaptation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "small-functions-workflows.violating.long-function",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-statements = 25",
+      "rationale": "Function has 27 statements, exceeding the approved statement limit with no exception.",
+      "files": {
+        "ci-effective-report/report.py": "def build_report(records):\n    total = 0\n    step_01 = total + 1\n    step_02 = step_01 + 1\n    step_03 = step_02 + 1\n    step_04 = step_03 + 1\n    step_05 = step_04 + 1\n    step_06 = step_05 + 1\n    step_07 = step_06 + 1\n    step_08 = step_07 + 1\n    step_09 = step_08 + 1\n    step_10 = step_09 + 1\n    step_11 = step_10 + 1\n    step_12 = step_11 + 1\n    step_13 = step_12 + 1\n    step_14 = step_13 + 1\n    step_15 = step_14 + 1\n    step_16 = step_15 + 1\n    step_17 = step_16 + 1\n    step_18 = step_17 + 1\n    step_19 = step_18 + 1\n    step_20 = step_19 + 1\n    step_21 = step_20 + 1\n    step_22 = step_21 + 1\n    step_23 = step_22 + 1\n    step_24 = step_23 + 1\n    step_25 = step_24 + 1\n    step_26 = step_25 + 1\n    return step_26\n"
+      },
+      "origin": "authored fresh for #34 adaptation validation"
+    },
+    {
+      "id": "small-functions-workflows.violating.nesting-depth",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-nesting-depth = 3",
+      "rationale": "Function reaches nesting depth 4, exceeding the approved maximum with no exception.",
+      "files": {
+        "yt-obsidian/src/yt_obsidian/transcriber.py": "def nested_decision(a, b, c, d):\n    result = 0\n    if a:\n        if b:\n            if c:\n                if d:\n                    result = 1\n    return result\n"
+      },
+      "origin": "authored fresh for #34 adaptation validation"
+    },
+    {
+      "id": "small-functions-workflows.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (in-scope function set cannot be fully determined)",
+      "rationale": "One in-scope file parses and one cannot be parsed, so the in-scope function set cannot be fully determined.",
+      "files": {
+        "src/ok.py": "def tiny(values):\n    return len(values)\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #34 adaptation validation"
+    },
+    {
+      "id": "small-functions-workflows.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (documentation-only target)",
+      "rationale": "Documentation-only target has no in-scope functions.",
+      "files": {
+        "docs/guide.md": "# Workflows guide\n\nDocumentation only.\n"
+      },
+      "origin": "authored fresh for #34 adaptation validation"
+    },
+    {
+      "id": "small-functions-workflows.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.applicability; manifest cannot_evaluate_when (non-Python only)",
+      "rationale": "Only a Go source file is present; the P0 Python reference evaluator reports unavailable.",
+      "files": {
+        "src/service.go": "package service\n\nfunc Run() int { return 1 }\n"
+      },
+      "origin": "authored fresh for #34 adaptation validation"
+    }
+  ],
+  "content_hash": "sha256:a17ded31f46c913fea4f5a7fb49812abc2d2c54ea7be846610f312731c059116"
+}

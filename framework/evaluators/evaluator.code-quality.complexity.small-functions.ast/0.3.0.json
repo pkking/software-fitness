@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.code-quality.complexity.small-functions.ast",
+  "version": "0.3.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.code-quality.complexity.small-functions",
+    "version": "0.1.0",
+    "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the P0 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records keyed by path::function (unqualified, backward compatible) or path::Class.method / path::outer.inner (qualified scope supported from v0.3.0); thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One metric evidence item per in-scope function with path:line range, statements, lines, nesting_depth, approved limits, and exception status, plus parse-error evidence when applicable. Qualified exception matches report the matched qualified function scope."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Statement, line, and nesting metrics are proxies for comprehensibility; a short function can still be hard to understand.",
+        "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "Statement count excludes nested def/class bodies; line count spans def start through end_lineno; nesting depth counts nested control-flow blocks (flat body = 0). These normalizations are project conventions.",
+        "Exception records must be supplied via --config; an exception not supplied is treated as absent.",
+        "Unqualified path::name exception records remain matched by simple function name for backward compatibility with v0.1.0; use path::Class.method or path::outer.inner to scope an exception to one same-named method/nested function."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed.",
+        "The approved criterion does not define all three thresholds.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree, the approved criterion thresholds, and optional exception config; evidence is emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.code-quality.complexity.small-functions.workflows/0.1.0.json + heldout/p1-reuse (adapted public + held-out cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.feedback/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#20 (reference evaluator runtime and candidate evaluators)",
+      "#19 (approved P0 code-quality criteria v0.1.0)",
+      "#18 (evaluator-manifest contract)",
+      "#34 confirmed defect finding.small-functions-exception-scope (v0.1.0 ignored qualified method/nested exception records during cross-project reuse on pkking/workflows)"
+    ],
+    "supersedes": "evaluator.code-quality.complexity.small-functions.ast@0.1.0",
+    "revision_reason": "Authorized revision fixing confirmed false positive: v0.1.0 matched exception records only by path::simple-name, so an approved exception scoped to one of several same-named methods/nested functions (path::Class.method) was ignored. v0.3.0 preserves v0.1.0 behavior and adds version-gated qualified scope matching.",
+    "change_summary": "Version-gated qualified exception matching (path::Class.method, path::outer.inner) while preserving unqualified path::name matching and criterion ref/version/hash; v0.1.0 retained for lineage; rejected overfit candidate v0.2.0 remains candidate and is not active."
+  },
+  "content_hash": "sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881"
+}

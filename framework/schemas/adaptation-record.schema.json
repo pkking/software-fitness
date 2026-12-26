@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/framework/schemas/adaptation-record.schema.json",
+  "title": "cross-project reuse adaptation record",
+  "description": "Records explicit project adaptation of an approved criterion and evaluator in another repository or stack while preserving source/criterion/evaluator lineage and pinned hashes (P1 #34, R7/R8/R9, AT10/AT11).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "version",
+    "status",
+    "ticket",
+    "subject",
+    "preserved",
+    "adaptations",
+    "lineage",
+    "validation",
+    "assessment",
+    "limitations",
+    "protected_data_handling",
+    "prior_version_retention",
+    "content_hash"
+  ],
+  "properties": {
+    "kind": { "const": "adaptation-record" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^adaptation\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "status": { "enum": ["approved", "superseded", "retired"] },
+    "ticket": { "type": "string" },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "revision_type",
+        "license",
+        "authorization"
+      ],
+      "properties": {
+        "repository": { "type": "string" },
+        "revision": { "type": "string" },
+        "revision_type": { "enum": ["git-commit", "tree-hash", "archive-hash"] },
+        "license": { "type": "string" },
+        "authorization": { "type": "string" }
+      }
+    },
+    "preserved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criterion",
+        "evaluator",
+        "thresholds",
+        "definitions_preserved",
+        "outcome_enum_preserved"
+      ],
+      "properties": {
+        "criterion": { "$ref": "#/$defs/artifact_ref" },
+        "evaluator": { "$ref": "#/$defs/artifact_ref" },
+        "thresholds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "parameter", "value", "unit", "changed"],
+            "properties": {
+              "id": { "type": "string" },
+              "parameter": { "type": "string" },
+              "value": { "type": "number" },
+              "unit": { "type": "string" },
+              "changed": { "const": false }
+            }
+          }
+        },
+        "definitions_preserved": { "const": true },
+        "outcome_enum_preserved": { "const": true }
+      }
+    },
+    "adaptations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "exceptions", "stack", "threshold_changes"],
+      "properties": {
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["in_scope", "excluded", "rationale", "operationalization"],
+          "properties": {
+            "in_scope": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "excluded": { "type": "array", "items": { "type": "string" } },
+            "rationale": { "type": "string" },
+            "operationalization": { "type": "string" }
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "function",
+              "owner",
+              "review_date",
+              "justification",
+              "approval_basis"
+            ],
+            "properties": {
+              "id": { "type": "string" },
+              "function": { "type": "string" },
+              "owner": { "type": "string" },
+              "review_date": { "type": "string" },
+              "justification": { "type": "string" },
+              "approval_basis": { "type": "string" }
+            }
+          }
+        },
+        "stack": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["language", "runtime", "adapted"],
+          "properties": {
+            "language": { "type": "string" },
+            "runtime": { "type": "string" },
+            "adapted": { "type": "boolean" },
+            "notes": { "type": "string" }
+          }
+        },
+        "threshold_changes": { "type": "array", "maxItems": 0 }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adaptation_of", "derived_from", "supersedes"],
+      "properties": {
+        "adaptation_of": { "type": "string" },
+        "derived_from": { "type": "array", "items": { "type": "string" } },
+        "supersedes": { "type": ["string", "null"] }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public_case_set",
+        "heldout",
+        "adaptation_config",
+        "adaptation_report",
+        "feedback_config",
+        "feedback_report"
+      ],
+      "properties": {
+        "public_case_set": { "$ref": "#/$defs/artifact_ref" },
+        "heldout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["branch", "manifest_id", "pinned_manifest_hash", "case_count"],
+          "properties": {
+            "branch": { "type": "string" },
+            "manifest_id": { "type": "string" },
+            "pinned_manifest_hash": { "$ref": "#/$defs/hash" },
+            "case_count": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "adaptation_config": { "$ref": "#/$defs/artifact_ref" },
+        "adaptation_report": { "$ref": "#/$defs/artifact_ref" },
+        "feedback_config": { "$ref": "#/$defs/artifact_ref" },
+        "feedback_report": { "$ref": "#/$defs/artifact_ref" }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["before", "after", "mandatory_gates"],
+      "properties": {
+        "before": { "$ref": "#/$defs/assessment_run" },
+        "after": { "$ref": "#/$defs/assessment_run" },
+        "mandatory_gates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "thresholds_unchanged",
+            "heldout_required_and_pinned",
+            "context_sensitive_no_verdict",
+            "no_aggregate_score"
+          ],
+          "properties": {
+            "thresholds_unchanged": { "type": "boolean" },
+            "heldout_required_and_pinned": { "type": "boolean" },
+            "context_sensitive_no_verdict": { "type": "boolean" },
+            "no_aggregate_score": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "protected_data_handling": { "type": "string" },
+    "prior_version_retention": { "type": "string" },
+    "content_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "version", "content_hash"],
+      "properties": {
+        "ref": { "type": "string" },
+        "version": { "type": "string" },
+        "content_hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "assessment_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluator_version",
+        "evaluator_content_hash",
+        "outcome",
+        "functions_checked",
+        "violating_functions",
+        "exception_covered_functions",
+        "evidence_items",
+        "evidence_path"
+      ],
+      "properties": {
+        "evaluator_version": { "type": "string" },
+        "evaluator_content_hash": { "$ref": "#/$defs/hash" },
+        "outcome": { "type": "string" },
+        "functions_checked": { "type": "integer", "minimum": 0 },
+        "violating_functions": { "type": "integer", "minimum": 0 },
+        "exception_covered_functions": { "type": "integer", "minimum": 0 },
+        "evidence_items": { "type": "integer", "minimum": 0 },
+        "evidence_path": { "type": "string" },
+        "violating_locations": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

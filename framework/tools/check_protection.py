@@ -37,6 +37,7 @@ ARTIFACT_KINDS = {
     "validation-report",
     "verification-report",
     "heldout-manifest",
+    "adaptation-record",
 }
 
 

@@ -41,6 +41,7 @@ KIND_ORDER = [
     "baseline-manifest",
     "verification-report",
     "portability-report",
+    "adaptation-record",
     "approval-record",
     "protection-policy",
     "heldout-manifest",

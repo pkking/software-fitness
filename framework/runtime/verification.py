@@ -34,8 +34,8 @@ from .baseline import (
 )
 from .manifests import (
     ManifestError,
-    active_evaluator_manifests,
     compute_content_hash,
+    load_evaluator_manifest,
     verify_manifest,
 )
 
@@ -105,16 +105,30 @@ def load_baseline(
     return baseline_doc, _load_run_doc(run_ids[0])
 
 
-def evaluator_parity(baseline_doc):
-    """Verify the active approved evaluator set matches the baseline exactly."""
-    manifests = sorted(
-        (doc for _path, doc in active_evaluator_manifests()),
-        key=lambda doc: doc["id"],
-    )
-    for manifest in manifests:
+def baseline_evaluator_manifests(baseline_doc):
+    """Load the exact approved evaluator versions pinned by the baseline.
+
+    Verification compares a candidate against a fixed baseline, so it must use
+    the evaluator versions/hashes pinned by that baseline rather than whatever
+    newer approved versions later become active (P1 #34 continuous learning).
+    """
+    manifests = []
+    for entry in baseline_doc.get("evaluator_set") or []:
+        manifest = load_evaluator_manifest(entry["ref"], entry["version"])
         errors = verify_manifest(manifest)
         if errors:
             raise ManifestError("; ".join(errors))
+        if manifest.get("content_hash") != entry.get("content_hash"):
+            raise ManifestError(
+                f"baseline-pinned evaluator hash mismatch for {entry['ref']}@{entry['version']}"
+            )
+        manifests.append(manifest)
+    return sorted(manifests, key=lambda doc: doc["id"])
+
+
+def evaluator_parity(baseline_doc):
+    """Verify the comparison evaluator set matches the baseline exactly."""
+    manifests = baseline_evaluator_manifests(baseline_doc)
     active = [artifact_ref(doc) for doc in manifests]
     expected = list(baseline_doc.get("evaluator_set") or [])
     same = sorted(active, key=lambda r: r["ref"]) == sorted(
@@ -150,10 +164,7 @@ def build_candidate_runs(
     """Run the approved evaluators on the candidate revision with repeats."""
     if repeats < 1:
         raise ValueError("repeats must be >= 1")
-    manifests = sorted(
-        (doc for _path, doc in active_evaluator_manifests()),
-        key=lambda doc: doc["id"],
-    )
+    manifests = baseline_evaluator_manifests(baseline_doc)
     manifest_by_id = {doc["id"]: doc for doc in manifests}
     sha = resolve_commit(repo, revision)
     base_env = dict(baseline_doc["evaluation_conditions"]["environment"])
@@ -859,9 +870,9 @@ def _evaluator_parity_check(parity):
             "and criteria pinned by the baseline"
         ),
         "status": "passed" if same else "failed",
-        "command": "framework.runtime.manifests.active_evaluator_manifests() vs baseline evaluator_set",
+        "command": "framework.runtime.verification.baseline_evaluator_manifests(baseline_doc) vs baseline evaluator_set",
         "observed": (
-            f"{len(parity['evaluators'])} active approved evaluator manifests match "
+            f"{len(parity['evaluators'])} baseline-pinned approved evaluator manifests match "
             f"the baseline evaluator_set exactly ({len(parity['criteria'])} criteria)"
             if same
             else "active approved evaluator set differs from the baseline evaluator_set"

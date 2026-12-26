@@ -238,3 +238,30 @@ After editing any validation artifact, re-stamp with
 - P0 evaluators support Python only; non-Python targets are `unavailable`.
 - Thresholds are initial project-chosen proposals pending maintainer approval
   and calibration as more cases are added.
+
+## P1 cross-project reuse and feedback loop (#34)
+
+- Adapted public case set: `cases.public.small-functions.workflows` v0.1.0
+  (`cases/criterion.code-quality.complexity.small-functions.workflows/0.1.0.json`)
+  reuses the approved `criterion.code-quality.complexity.small-functions@0.1.0`
+  and evaluates `pkking/workflows`-style patterns, including a qualified
+  `exception.legacy-approved` method record.
+- Held-out split: branch `heldout/p1-reuse` (never merged), manifest
+  `manifest.p1.reuse.json` (`heldout.p1.reuse@0.1.0`) with pinned hash
+  `sha256:72b743bb78b47c5a5e785554e99420c375c1c8a0edaeb1309d84f9c24cf12b8f`;
+  24 cases = 5 unchanged P0 held-out criteria case sets + adapted
+  `cases.heldout.small-functions.workflows` v0.1.0.
+- Configs: `config.p1-reuse.v0.1.json` (`validation.config.p1-reuse@0.1.0`,
+  small-functions v0.1.0) and `config.p1-reuse.v0.2.json`
+  (`validation.config.p1-reuse@0.2.0`, small-functions v0.3.0); thresholds,
+  public case sets, held-out pin, and all other evaluators are identical.
+- Reports: `reports/report.p1.adaptation/0.1.0.json` (before: failed, public
+  agreement 0.980769 / FP 1; held-out 0.958333 / FP 1; overall 0.973684 / FP 2)
+  and `reports/report.p1.feedback/0.1.0.json` (after: completed, public +
+  held-out + overall agreement 1.0, FP 0, FN 0, repeatability 1.0,
+  `all_required_passed: true`).
+- Adaptation record:
+  `adaptations/adaptation.p1.small-functions-workflows/0.1.0.json`
+  (`adaptation.p1.small-functions-workflows@0.1.0`) documents preserved
+  criterion/evaluator/threshold lineage, scope/exception adaptation for
+  `pkking/workflows@24a9c0a0...`, and before/after assessment evidence.

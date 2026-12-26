@@ -1,0 +1,11 @@
+{
+  "exceptions": [
+    {
+      "id": "exception.legacy-approved",
+      "function": "repo-distiller/src/repo_distiller/ast_parser.py::PythonExtractor._extract_apis",
+      "owner": "workflows-maintainer",
+      "review_date": "2026-12-26",
+      "justification": "Legacy Python API extractor approved as a recorded project exception during P1 reuse adaptation on pkking/workflows."
+    }
+  ]
+}

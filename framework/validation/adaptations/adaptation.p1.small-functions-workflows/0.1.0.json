@@ -1,0 +1,177 @@
+{
+  "kind": "adaptation-record",
+  "schema_version": "1.0",
+  "id": "adaptation.p1.small-functions-workflows",
+  "version": "0.1.0",
+  "status": "approved",
+  "ticket": "#34",
+  "subject": {
+    "repository": "pkking/workflows",
+    "revision": "24a9c0a04e9d056197737f372c2f104f0ec9b4c1",
+    "revision_type": "git-commit",
+    "license": "MIT (pkking/workflows LICENSE)",
+    "authorization": "Public repository owned by pkking (maintainer of pkking/software-fitness); MIT license permits read-only assessment at the pinned commit. No repository source is copied into pkking/software-fitness; only derived metrics and file:line evidence are recorded."
+  },
+  "preserved": {
+    "criterion": {
+      "ref": "criterion.code-quality.complexity.small-functions",
+      "version": "0.1.0",
+      "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+    },
+    "evaluator": {
+      "ref": "evaluator.code-quality.complexity.small-functions.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
+    },
+    "thresholds": [
+      {
+        "id": "threshold.max-statements",
+        "parameter": "max_statements_per_function",
+        "value": 25,
+        "unit": "statements",
+        "changed": false
+      },
+      {
+        "id": "threshold.max-lines",
+        "parameter": "max_lines_per_function",
+        "value": 40,
+        "unit": "lines",
+        "changed": false
+      },
+      {
+        "id": "threshold.max-nesting-depth",
+        "parameter": "max_nesting_depth_per_function",
+        "value": 3,
+        "unit": "levels",
+        "changed": false
+      }
+    ],
+    "definitions_preserved": true,
+    "outcome_enum_preserved": true
+  },
+  "adaptations": {
+    "scope": {
+      "in_scope": [
+        "yt-obsidian/src/**/*.py",
+        "repo-distiller/src/**/*.py",
+        "ci-effective-report/*.py",
+        "pm-dashboard/*.py"
+      ],
+      "excluded": [
+        ".agents/**",
+        "ci-effective-report/.agents/**",
+        "**/tests/**",
+        "**/test_*.py",
+        "**/fixtures/**",
+        "docs/**",
+        "**/*.md",
+        "**/*.json",
+        "**/*.yaml",
+        "**/*.yml",
+        "**/*.toml"
+      ],
+      "rationale": "pkking/workflows contains hand-written application/library Python plus duplicated skill-script copies under hidden .agents directories and test suites. The approved criterion excludes generated/vendored code, tests, fixtures, and documentation; this adaptation makes that scope explicit for the workflows repository by selecting the four in-scope Python source roots and excluding hidden copied skill scripts and test/doc/config files.",
+      "operationalization": "The pinned git commit is extracted with git archive and projected to the in-scope paths in a temporary directory before invoking the unchanged approved evaluator with --revision 24a9c0a04e9d056197737f372c2f104f0ec9b4c1; no source is modified."
+    },
+    "exceptions": [
+      {
+        "id": "exception.legacy-approved",
+        "function": "repo-distiller/src/repo_distiller/ast_parser.py::PythonExtractor._extract_apis",
+        "owner": "workflows-maintainer",
+        "review_date": "2026-12-26",
+        "justification": "Legacy Python API extractor approved as a recorded project exception during P1 reuse adaptation on pkking/workflows.",
+        "approval_basis": "criterion.code-quality.complexity.small-functions principle.exceptions exception.legacy-approved requires_record=true; recorded in docs/reuse/workflows-exception-config.json and reviewed under pkking/software-fitness#34."
+      }
+    ],
+    "stack": {
+      "language": "Python",
+      "runtime": "python3-stdlib",
+      "adapted": false,
+      "notes": "Target repository is Python, so the P0 criterion thresholds and Python AST evaluator implementation are reused unchanged; only scope and project exception records are adapted."
+    },
+    "threshold_changes": []
+  },
+  "lineage": {
+    "adaptation_of": "criterion.code-quality.complexity.small-functions@0.1.0 + evaluator.code-quality.complexity.small-functions.ast@0.1.0",
+    "derived_from": [
+      "#34 cross-project reuse and maintainer-feedback improvement loop",
+      "#19 approved P0 code-quality criteria v0.1.0",
+      "#22 approved P0 evaluator manifests and governance",
+      "pkking/workflows@24a9c0a04e9d056197737f372c2f104f0ec9b4c1"
+    ],
+    "supersedes": null
+  },
+  "validation": {
+    "public_case_set": {
+      "ref": "cases.public.small-functions.workflows",
+      "version": "0.1.0",
+      "content_hash": "sha256:a17ded31f46c913fea4f5a7fb49812abc2d2c54ea7be846610f312731c059116"
+    },
+    "heldout": {
+      "branch": "heldout/p1-reuse",
+      "manifest_id": "heldout.p1.reuse",
+      "pinned_manifest_hash": "sha256:72b743bb78b47c5a5e785554e99420c375c1c8a0edaeb1309d84f9c24cf12b8f",
+      "case_count": 24
+    },
+    "adaptation_config": {
+      "ref": "validation.config.p1-reuse",
+      "version": "0.1.0",
+      "content_hash": "sha256:1db76c69cccbfb5ba0e2e90140770511fba9e0fb5fcb9e17a5456888c83e8d1f"
+    },
+    "adaptation_report": {
+      "ref": "report.p1.adaptation",
+      "version": "0.1.0",
+      "content_hash": "sha256:fc37c9a2e775aa1027f52cd6f38a545085faa433339a54cca5c91191385f0b51"
+    },
+    "feedback_config": {
+      "ref": "validation.config.p1-reuse",
+      "version": "0.2.0",
+      "content_hash": "sha256:81bae760d05470083e273e8f4389171a1749586b9c521bb43c09f36bb458bb89"
+    },
+    "feedback_report": {
+      "ref": "report.p1.feedback",
+      "version": "0.1.0",
+      "content_hash": "sha256:83c9d840d1e71a62fd83448900f729d9a7bb2c9ee1cffb2a9eaa4ccf0e953cd8"
+    }
+  },
+  "assessment": {
+    "before": {
+      "evaluator_version": "0.1.0",
+      "evaluator_content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6",
+      "outcome": "failed",
+      "functions_checked": 335,
+      "violating_functions": 102,
+      "exception_covered_functions": 0,
+      "evidence_items": 335,
+      "evidence_path": "docs/reuse/evidence/workflows-small-functions-v0.1.0.json"
+    },
+    "after": {
+      "evaluator_version": "0.3.0",
+      "evaluator_content_hash": "sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881",
+      "outcome": "failed",
+      "functions_checked": 335,
+      "violating_functions": 101,
+      "exception_covered_functions": 1,
+      "evidence_items": 335,
+      "evidence_path": "docs/reuse/evidence/workflows-small-functions-v0.3.0.json"
+    },
+    "mandatory_gates": {
+      "thresholds_unchanged": true,
+      "heldout_required_and_pinned": true,
+      "context_sensitive_no_verdict": true,
+      "no_aggregate_score": true
+    }
+  },
+  "limitations": [
+    "Only one approved P0 criterion/evaluator (complexity.small-functions deterministic AST) is adapted; other criteria and non-Python stacks are not demonstrated here.",
+    "Adapted validation cases are finite hand-authored Python snippets modeled on the workflows same-method-name pattern, not full repository snapshots.",
+    "The AFK labeler had repository access including evaluator implementations and the held-out branch; strict blind labeling was not possible.",
+    "Held-out protection is branch separation plus manifest hash pinning, not access control: GitHub repository collaborators can read all branches.",
+    "Scope projection for pkking/workflows is an explicit documented adaptation outside the evaluator runtime; the evaluator itself still excludes only its built-in test/generated/vendored path segments.",
+    "Unqualified path::name exception records remain matched by simple function name for backward compatibility; qualified names must be used to scope one same-named method/nested function.",
+    "The workflows assessment remains failed because the repository has many pre-existing oversized/nested functions; the approved improvement removes one confirmed false positive (102 -> 101 violating functions) without suppressing the other 101 violations."
+  ],
+  "protected_data_handling": "Held-out adapted cases exist only on branch heldout/p1-reuse (never merged to main); main pins only the manifest content hash. No private repository data, credentials, or copyrighted book text are stored. The second repository is public MIT-licensed pkking/workflows and only derived metrics plus file:line evidence are recorded.",
+  "prior_version_retention": "Approved small-functions evaluator v0.1.0 remains in framework/evaluators/evaluator.code-quality.complexity.small-functions.ast/0.1.0.json with its original manifest/criterion lineage; rejected overfit candidate v0.2.0 remains status=candidate; v0.3.0 is the active approved revision and version-gated runtime behavior preserves v0.1.0 semantics. Prior validation configs/reports (config.p0*, config.p1-reuse v0.1.0, report.p1.adaptation) remain retained for comparison.",
+  "content_hash": "sha256:3602c393fbc14d3bbc85c3bb27ca29552f4d90911dadd89bc7b1c3e32a4040ac"
+}

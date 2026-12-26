@@ -137,7 +137,7 @@ class FlawedCandidateRejectionTests(unittest.TestCase):
 
         active = {(doc["id"], doc["version"]) for _p, doc in active_evaluator_manifests()}
         self.assertNotIn((flawed["id"], "0.2.0"), active)
-        self.assertIn((flawed["id"], "0.1.0"), active)
+        self.assertIn((flawed["id"], "0.3.0"), active)
         for path in sorted(VALIDATION.glob("config*.json")):
             config = load_json(path)
             refs = {(e["ref"], e["version"]) for e in config["evaluators"]}
