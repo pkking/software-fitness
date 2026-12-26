@@ -1,0 +1,84 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.code-quality-improvement",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "baseline.p1.code-quality",
+      "run.p1.code-quality-baseline.repeat-1",
+      "run.p1.code-quality-baseline.repeat-2",
+      "run.p1.code-quality-baseline.repeat-3",
+      "run.p1.code-quality-improvement.repeat-1",
+      "run.p1.code-quality-improvement.repeat-2",
+      "run.p1.code-quality-improvement.repeat-3",
+      "verification.p1.code-quality-improvement"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "baseline.p1.code-quality",
+      "version": "0.1.0",
+      "content_hash": "sha256:829532acabc1363b3ddc6c376fda04f19dbe1cc46264f61e75b0f3523e985cdd"
+    },
+    {
+      "ref": "run.p1.code-quality-baseline.repeat-1",
+      "version": "0.1.0",
+      "content_hash": "sha256:2799d82af262908e8fe7a3357b3b96913bf72ba24223a7a01d22ea36ef3933d9"
+    },
+    {
+      "ref": "run.p1.code-quality-baseline.repeat-2",
+      "version": "0.1.0",
+      "content_hash": "sha256:09aa84c72378d250d309726360f12b7703e441079c878b85fc04556b32e13921"
+    },
+    {
+      "ref": "run.p1.code-quality-baseline.repeat-3",
+      "version": "0.1.0",
+      "content_hash": "sha256:873c18b72d8b4093934ea92258e011e3acd0b8b18825d957feb1c44d5d66b453"
+    },
+    {
+      "ref": "run.p1.code-quality-improvement.repeat-1",
+      "version": "0.1.0",
+      "content_hash": "sha256:93ffe94bdbdcc0827fbb4bbc628dceecaa6cf8e43bbe8a25974fb705105560d4"
+    },
+    {
+      "ref": "run.p1.code-quality-improvement.repeat-2",
+      "version": "0.1.0",
+      "content_hash": "sha256:373d9dcccaf9e984796405c1685740c331eb451a0e13d3dd347930cba2fea16a"
+    },
+    {
+      "ref": "run.p1.code-quality-improvement.repeat-3",
+      "version": "0.1.0",
+      "content_hash": "sha256:351c77af60e9c157c98fa1bde617bc955c5c65ebcc5082125f6f1fb5e0801de1"
+    },
+    {
+      "ref": "verification.p1.code-quality-improvement",
+      "version": "0.1.0",
+      "content_hash": "sha256:5beef3b728d23a9e1e5da1ffb90d95b4c2667c0e1d85af904d24a8c25e3b946e"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#37",
+    "commit": "93629fc8783d007e0e6a1b0feeeee6f7b3c4dd0d3b5ae27cabee82314099d3f4",
+    "reviewed_at": "2026-12-26T18:00:00Z",
+    "notes": "Reviewed the #37 P1 code-quality improvement demonstration on branch p1/improve-code-quality (base main 744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be). External-proposer candidate branch candidate/p1-code-quality-improvement@35655786bc57ebe3ba998e00efce31bbd1c4a9a632bda8b432dfc83bbcf69cea changes only docs/usability/measure_task_scenario.py (+308/-285) to replace eight swallowed JSONDecodeError handlers with an explicit (payload, error) result, decompose run_baseline/run_candidate/main along existing scenario task boundaries, and rename the tmp context variable to workspace. Identical-condition comparison against baseline.p1.code-quality@0.1.0 with the 9 approved code-quality evaluators and 3 stable repeats: swallowed exception handlers 16->8, small-functions violating functions 86->83 (target run_baseline 61/148/2 -> 8/13/0 compliant), do-one-thing violation candidates 35->31, duplicate groups 154->150 with no new shapes, naming violation candidates 9->8, class violations unchanged 15/35; no adverse effects, no new violation locations; recommendation accept. Regression checks passed: 194-test suite in detached git worktree, 7/7 validator differential cases, hash chain, evaluator parity, yardstick unchanged, all 4 mandatory gates; protection guard OK on the candidate diff. Behavior differential of the scenario script on pinned revision f301c52 matched all deterministic fields in 3/3 runs. New protected artifacts pinned here: baseline.p1.code-quality@0.1.0, six run.p1.code-quality-*.repeat-* artifacts, and verification.p1.code-quality-improvement@0.1.0. Non-protected additions/changes reviewed: framework/runtime/verification.py (P1 error-handling/class metrics and detached-worktree test-suite check), framework/runtime/code_quality_verification.py (code-quality baseline builder and thin compare CLI), framework/tests/test_code_quality_improvement.py, docs/dimensions/code-quality-improvement.md. Existing approved criteria, evaluator manifests/implementations, thresholds, held-out pins, baselines, verification reports, portability, validation, and assessment artifacts are unchanged; the candidate branch remains unmerged."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the P1 code-quality improvement demonstration: the candidate resolves a real confirmed P1 error-handling weakness plus related P0 small-function, duplication, do-one-thing, and naming findings in one bounded behavior-preserving change, with no over-fragmentation or metric gaming and no adverse effects under identical approved evaluators and conditions. The new P1 baseline, candidate runs, verification report, runtime metric support, docs, and tests are approved as governance artifacts; candidate adoption remains under maintainer control and requires a separate non-author approval record before merge.",
+    "conditions": [
+      "Candidate branch candidate/p1-code-quality-improvement@35655786bc57ebe3ba998e00efce31bbd1c4a9a632bda8b432dfc83bbcf69cea remains unmerged; adoption requires separate maintainer approval pinning the candidate change.",
+      "Verification applies only to the pinned candidate revision and baseline; any new revision requires re-verification.",
+      "Approved criteria, evaluator manifests/implementations, thresholds, held-out pins, validation configs/cases/reports, and existing baselines/verifications/portability/assessment artifacts are unchanged by this branch.",
+      "Recommendations are advisory; the maintainer retains control over adoption."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:e8bfe1033c942dfe89f8cc25185bdd6af2337464290e8711bcf2db6c4b9983ad"
+}
