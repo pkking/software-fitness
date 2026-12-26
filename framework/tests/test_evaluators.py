@@ -36,10 +36,18 @@ def fixture_dir(evaluator_id, name):
 
 class ManifestTests(unittest.TestCase):
     def test_six_active_approved_manifests_verify(self):
+        p0_criteria = {
+            "criterion.code-quality.comments.context-sensitive",
+            "criterion.code-quality.complexity.small-functions",
+            "criterion.code-quality.duplication.avoid-repetition",
+            "criterion.code-quality.functions.do-one-thing",
+            "criterion.code-quality.intent.explain-in-code",
+            "criterion.code-quality.naming.intention-revealing",
+        }
         manifests = [
             (path, doc)
             for path, doc in active_evaluator_manifests()
-            if doc["criterion"]["ref"].startswith("criterion.code-quality.")
+            if doc["criterion"]["ref"] in p0_criteria
         ]
         self.assertEqual(len(manifests), 6)
         kinds = set()
@@ -77,10 +85,18 @@ class ManifestTests(unittest.TestCase):
         )
 
     def test_all_manifests_retain_prior_and_rejected_versions(self):
+        p0_evaluators = {
+            "evaluator.code-quality.comments.context-sensitive.unsupported",
+            "evaluator.code-quality.complexity.small-functions.ast",
+            "evaluator.code-quality.duplication.avoid-repetition.rubric",
+            "evaluator.code-quality.functions.do-one-thing.rubric",
+            "evaluator.code-quality.intent.explain-in-code.rubric",
+            "evaluator.code-quality.naming.intention-revealing.rubric",
+        }
         manifests = [
             (path, doc)
             for path, doc in list_evaluator_manifests()
-            if doc["id"].startswith("evaluator.code-quality.")
+            if doc["id"] in p0_evaluators
         ]
         by_key = {(doc["id"], doc["version"]): doc for _p, doc in manifests}
         self.assertEqual(len(manifests), 9)

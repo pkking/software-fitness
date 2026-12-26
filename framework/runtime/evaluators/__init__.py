@@ -1,5 +1,7 @@
 """Candidate evaluator registry (P0 reference implementations)."""
 
+from .boy_scout import BoyScoutImprovementEvaluator
+from .classes_cohesion import ClassesSmallCohesiveEvaluator
 from .context_sensitive import CommentsContextSensitiveEvaluator
 from .do_one_thing import DoOneThingEvaluator
 from .duplication import DuplicationAvoidRepetitionEvaluator
@@ -8,6 +10,7 @@ from .evolvability import (
     ChangePropagationCouplingEvaluator,
     DomainBoundaryIsolationEvaluator,
 )
+from .error_handling import ErrorHandlingExplicitEvaluator
 from .explain_in_code import IntentExplainInCodeEvaluator
 from .naming import NamingIntentionRevealingEvaluator
 from .overfitted_candidate import OverfittedSmallFunctionsEvaluator
@@ -20,6 +23,9 @@ _EVALUATORS = [
     DuplicationAvoidRepetitionEvaluator(),
     IntentExplainInCodeEvaluator(),
     CommentsContextSensitiveEvaluator(),
+    ErrorHandlingExplicitEvaluator(),
+    ClassesSmallCohesiveEvaluator(),
+    BoyScoutImprovementEvaluator(),
     BehaviorPreservingChangeEvaluator(),
     ChangePropagationCouplingEvaluator(),
     DomainBoundaryIsolationEvaluator(),

@@ -62,9 +62,10 @@
         "context-sensitive",
         "behavior-preserving-change",
         "modification-cost",
-        "domain-boundary"
+        "domain-boundary",
+        "error-handling"
       ],
-      "description": "Mapping to the initial directions in ticket #2 (P0) and #13 (P1 evolvability)."
+      "description": "Mapping to the initial directions in ticket #2 (P0), #13 (P1 evolvability), and #29 (P1 code-quality error handling)."
     },
     "source_ref": {
       "type": "string",

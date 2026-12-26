@@ -1,0 +1,131 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.code-quality.boy-scout",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.code-quality.boy-scout.improvement",
+    "version": "0.1.0",
+    "content_hash": "sha256:db855e38b1552052e8ff052a78ee02c70925efdb83d0a154441fa988cff520dc"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #29",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved P1 criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #29 and are not copies of the P0 evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "boy-scout.compliant.cleanup-rename",
+      "category": "compliant",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; operationalization.required_context",
+      "rationale": "A cleanup rename example would need a base revision and reviewer context; the evaluator must not auto-pass it.",
+      "files": {
+        "src/names.py": "def normalized_name(raw):\n    return raw.strip().lower()\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "boy-scout.compliant.small-fix",
+      "category": "compliant",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; operationalization.required_context",
+      "rationale": "A small fix example would need base-revision comparison; the evaluator must not auto-pass it.",
+      "files": {
+        "src/fix.py": "def clamp(value, low, high):\n    return max(low, min(value, high))\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "boy-scout.violating.unrelated-churn",
+      "category": "violating",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; operationalization.required_context",
+      "rationale": "Whether a change added unrelated churn requires the diff and review scope; the evaluator must not auto-fail it.",
+      "files": {
+        "src/churn.py": "def compute_total(items):\n    return sum(item.amount for item in items)\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "boy-scout.violating.added-mess",
+      "category": "violating",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; operationalization.required_context",
+      "rationale": "Whether touched code became messier requires base-revision and reviewer context; no auto-fail.",
+      "files": {
+        "src/messy.py": "def handle(data):\n    tmp = data\n    return tmp\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "boy-scout.ambiguous.no-base-revision",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.ambiguous_cases[0] (no base revision supplied)",
+      "rationale": "No base revision is supplied, so improvement relative to the prior state cannot be determined.",
+      "files": {
+        "src/plain.py": "def identity(value):\n    return value\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "boy-scout.ambiguous.disputed-scope",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; operationalization.required_context",
+      "rationale": "Disputed cleanup scope requires reviewer judgment; the evaluator routes to not-evaluated.",
+      "files": {
+        "src/scope.py": "def parse(value):\n    return value.split(\",\")\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "boy-scout.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (documentation-only target)",
+      "rationale": "Documentation-only target has no in-scope source files.",
+      "files": {
+        "docs/guide.md": "# Guide\n\nThis repository contains documentation only.\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "boy-scout.out-of-scope.generated-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.does_not_apply_to; criterion.definitions.non_applicability (generated-only target)",
+      "rationale": "Only a generated source file is present; generated code is out of scope and no in-scope files exist.",
+      "files": {
+        "generated/parser.py": "def generated_parser(records):\n    return records\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "boy-scout.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; manifest limitations (non-Python source unsupported)",
+      "rationale": "Only non-Python source is present; the P1 Python reference evaluator reports unavailable rather than a verdict.",
+      "files": {
+        "src/app.js": "export function run() { return 1; }\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    }
+  ],
+  "content_hash": "sha256:33bdb3ed19ab06b4b7efdcbedc517dbd4503b4c52c6a9f5b2e5fba192f675a77"
+}

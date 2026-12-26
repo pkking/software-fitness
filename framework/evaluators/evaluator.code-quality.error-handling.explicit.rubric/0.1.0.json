@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.code-quality.error-handling.explicit.rubric",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "semantic",
+  "criterion": {
+    "ref": "criterion.code-quality.error-handling.explicit",
+    "version": "0.1.0",
+    "content_hash": "sha256:a88807a856367c648b10d2f7a93de620bb463af3224bf152b10c3ebb7ea4bdd9"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the P1 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records keyed by path::function, path::function::line, or path::line; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One source-location evidence item per exception handler and sentinel return candidate, plus aggregate scan evidence and parse-error evidence when applicable."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Exception-handling adequacy depends on the caller's contract and operational context; the deterministic P1 rubric flags clearly swallowed handlers and ambiguous sentinel returns but cannot prove a handler's handling is sufficient.",
+        "Python AST only in the P1 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "Returns inside exception handlers are covered by the handler rule and are not double-counted as sentinel return candidates.",
+        "Approved exception records must be supplied via --config; an exception not supplied is treated as absent."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed.",
+        "An unannotated None return may be a documented absence or an error sentinel, so the contract cannot be settled from code alone.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.code-quality.error-handling.explicit.rubric --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "P1 reference implementation is a deterministic evidence-based rubric over Python AST with no network or model provider; repeated runs on the same pinned tree and criterion produce identical results."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.code-quality.error-handling.explicit/0.1.0.json + heldout/p1-code-quality (12 cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.code-quality/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#29 (P1 code-quality criteria and evaluators)",
+      "#11 (code-quality dimension requirement)",
+      "#17 (authorized source and citation convention)",
+      "#18 (evaluator-manifest contract)",
+      "#20 (P0 reference evaluator runtime reused)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 evaluator for criterion.code-quality.error-handling.explicit@0.1.0, approved after independent public + held-out validation (report.p1.code-quality@0.1.0).",
+    "change_summary": "v0.1.0 approved; criterion lineage pinned to approved criterion v0.1.0."
+  },
+  "content_hash": "sha256:781897cbb325eb6a8afc5dfc23e14aba243726534e55b0754377227e120733a5"
+}

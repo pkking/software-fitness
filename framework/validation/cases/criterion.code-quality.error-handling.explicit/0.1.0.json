@@ -1,0 +1,153 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.code-quality.error-handling",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.code-quality.error-handling.explicit",
+    "version": "0.1.0",
+    "content_hash": "sha256:a88807a856367c648b10d2f7a93de620bb463af3224bf152b10c3ebb7ea4bdd9"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #29",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved P1 criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the candidate evaluators in this session. Source snippets were authored fresh for #29 and are not copies of the P0 evaluator fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the harness, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "error-handling.compliant.explicit-log-reraise",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.boundary-translation",
+      "rationale": "Handler catches a specific error, logs context, and re-raises, keeping the failure observable.",
+      "files": {
+        "src/io.py": "def read_config(path):\n    try:\n        return path.read_text(encoding=\"utf-8\")\n    except OSError as exc:\n        log_error(f\"failed to read config: {exc}\")\n        raise\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "error-handling.compliant.documented-optional",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; criterion.definitions.ambiguous_cases[3] (documented Optional return)",
+      "rationale": "Function annotated Optional[str] returns None when no record matches; absence is part of the documented contract.",
+      "files": {
+        "src/users.py": "from typing import Optional\n\ndef find_user(users, user_id) -> Optional[str]:\n    for user in users:\n        if user.id == user_id:\n            return user.name\n    return None\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "error-handling.compliant.approved-boundary-exception",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.boundary-translation",
+      "rationale": "Handler returns None at an API boundary but an approved exception record covers the translation.",
+      "files": {
+        "src/api.py": "def parse_request(payload):\n    try:\n        return decode(payload)\n    except ValueError:\n        return None\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures",
+      "evaluator_config": {
+        "exceptions": [
+          {
+            "id": "exception.boundary-translation",
+            "function": "src/api.py::parse_request",
+            "justification": "API boundary translates decode failures to an empty response."
+          }
+        ]
+      }
+    },
+    {
+      "id": "error-handling.violating.swallowed-bare-except",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (silently swallowed exception handler)",
+      "rationale": "Bare except with pass silently discards a persistence failure with no handling action or exception record.",
+      "files": {
+        "src/store.py": "def save_record(record, path):\n    try:\n        path.write_text(record, encoding=\"utf-8\")\n    except:\n        pass\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "error-handling.violating.sentinel-minus-one",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (ambiguous sentinel error return -1)",
+      "rationale": "Function returns literal -1 on an error branch, forcing callers to remember an out-of-band error convention.",
+      "files": {
+        "src/counts.py": "def parse_count(text):\n    if not text:\n        return -1\n    return int(text)\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "error-handling.violating.none-contradicts-annotation",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (None return contradicts non-optional annotation)",
+      "rationale": "Function annotated -> str returns None when no item matches, an ambiguous sentinel error return.",
+      "files": {
+        "src/items.py": "def locate_item(items, key) -> str:\n    for item in items:\n        if item.key == key:\n            return item.value\n    return None\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "error-handling.ambiguous.unannotated-none",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; criterion.definitions.ambiguous_cases[2] (unannotated None return)",
+      "rationale": "Unannotated None return may be a documented absence or an error sentinel; code alone cannot settle the contract.",
+      "files": {
+        "src/lookup.py": "def find_item(items, key):\n    for item in items:\n        if item.key == key:\n            return item\n    return None\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "error-handling.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (in-scope constructs cannot be fully determined)",
+      "rationale": "One in-scope file parses and one cannot be parsed, so the in-scope error-handling construct set is incomplete.",
+      "files": {
+        "src/ok.py": "def tiny(value):\n    return value\n",
+        "src/broken.py": "def broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "error-handling.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (documentation-only target)",
+      "rationale": "Documentation-only target has no in-scope executable code.",
+      "files": {
+        "docs/guide.md": "# Guide\n\nThis repository contains documentation only.\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    },
+    {
+      "id": "error-handling.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; manifest limitations (non-Python source unsupported)",
+      "rationale": "Only non-Python source is present; the P1 Python reference evaluator reports unavailable rather than a verdict.",
+      "files": {
+        "src/app.js": "export function run() { return 1; }\n"
+      },
+      "origin": "authored fresh for #29; not taken from P0 fixtures"
+    }
+  ],
+  "content_hash": "sha256:947ae88e33dd76bdedcad0fa7120de8bfab0a6f8e93aa72b7faef04cafee433b"
+}
