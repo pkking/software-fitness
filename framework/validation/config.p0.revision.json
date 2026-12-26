@@ -1,0 +1,166 @@
+{
+  "kind": "validation-config",
+  "schema_version": "1.0",
+  "id": "validation.config.p0",
+  "version": "0.2.0",
+  "status": "approved",
+  "ticket": "#22",
+  "criteria": [
+    {
+      "ref": "criterion.code-quality.comments.context-sensitive",
+      "version": "0.1.0",
+      "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+    },
+    {
+      "ref": "criterion.code-quality.complexity.small-functions",
+      "version": "0.1.0",
+      "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+    },
+    {
+      "ref": "criterion.code-quality.duplication.avoid-repetition",
+      "version": "0.1.0",
+      "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+    },
+    {
+      "ref": "criterion.code-quality.functions.do-one-thing",
+      "version": "0.1.0",
+      "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+    },
+    {
+      "ref": "criterion.code-quality.intent.explain-in-code",
+      "version": "0.1.0",
+      "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+    },
+    {
+      "ref": "criterion.code-quality.naming.intention-revealing",
+      "version": "0.1.0",
+      "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+    }
+  ],
+  "evaluators": [
+    {
+      "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+      "version": "0.1.0",
+      "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+    },
+    {
+      "ref": "evaluator.code-quality.complexity.small-functions.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
+    },
+    {
+      "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+    },
+    {
+      "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+    },
+    {
+      "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+    },
+    {
+      "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+      "version": "0.1.1",
+      "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+    }
+  ],
+  "splits": {
+    "public": {
+      "path": "framework/validation/cases",
+      "case_count": 53,
+      "case_sets": [
+        {
+          "ref": "cases.public.small-functions",
+          "version": "0.1.0",
+          "content_hash": "sha256:612f189834eeced7175768838cfe3d4512f5555d10134c3b37d56f07c58247ba"
+        },
+        {
+          "ref": "cases.public.naming",
+          "version": "0.2.0",
+          "content_hash": "sha256:951e46cd5f3b4c0c35df9376a4fa4e889ba0f1ce8d26ca11ff38c8cfbd595e77"
+        },
+        {
+          "ref": "cases.public.do-one-thing",
+          "version": "0.1.0",
+          "content_hash": "sha256:ce722d83805c6dd68f0a02a6123935101f77224cf4f41f5e791fd36cb0b958ba"
+        },
+        {
+          "ref": "cases.public.duplication",
+          "version": "0.1.0",
+          "content_hash": "sha256:247ba92ec0463a9e9e11997afd5a18d89050117c543dc1ba1329bbb6ca01b908"
+        },
+        {
+          "ref": "cases.public.intent",
+          "version": "0.1.0",
+          "content_hash": "sha256:137558229397e1800180676cf4a9b7144b97bb329555de641929b2fb582a7750"
+        },
+        {
+          "ref": "cases.public.context",
+          "version": "0.1.0",
+          "content_hash": "sha256:d7b6aa16426bda9dcc0afa6f4718136dcb613e0a03c8478051eef16700f364bf"
+        }
+      ]
+    },
+    "heldout": {
+      "branch": "heldout/p0-v1",
+      "manifest_path": "framework/validation/heldout/manifest.p0.v1.json",
+      "manifest_filename": "manifest.p0.v1.json",
+      "manifest_id": "heldout.p0.v1",
+      "pinned_manifest_hash": "sha256:48d1a9f138c1b1c5cb068de4dec1548e1a7cf1a0fd4c6e5e58246745ae600a20",
+      "case_count": 24,
+      "required": true,
+      "on_hash_mismatch": "unavailable"
+    }
+  },
+  "thresholds": {
+    "change_control": "approval-required",
+    "basis": "Project-chosen initial acceptance thresholds proposed against the P0 baseline validation run on ticket #21. The source book is not cited as authority for any number; maintainer approval is required to change these thresholds.",
+    "public": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "heldout": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "overall": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    }
+  },
+  "protection": {
+    "heldout_storage": "Held-out case sets and manifest live on separate git branch heldout/p0-v1, never merged to main; only the manifest content hash is pinned on validation/p0.",
+    "on_missing_or_hash_mismatch": "unavailable",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents mainline/optimization feedback but is not access control."
+  },
+  "limitations": [
+    "Public and held-out cases are finite hand-authored Python examples; they cannot cover every code pattern, language, or domain convention.",
+    "Labels were authored by the AFK agent from approved criterion definitions, but the agent had repository access including evaluator implementations and #20 fixtures; strict blind labeling is a residual limitation.",
+    "Held-out protection relies on branch separation plus hash pinning; GitHub collaborators can read all branches, so stronger isolation requires a separate repository or sealed archive outside P0 scope.",
+    "P0 reference evaluators support Python only; non-Python out-of-scope examples expect unavailable rather than a pass/fail verdict.",
+    "Semantic criteria are approximated by deterministic P0 rubrics; agreement measures rubric-to-label behavior, not human semantic equivalence.",
+    "Thresholds are project-chosen initial proposals and require maintainer approval (change_control: approval-required).",
+    "Revision config v0.2.0 (#22) adds the naming exception-config regression case to the public split (53 cases) while holding the held-out manifest pin and all acceptance thresholds unchanged."
+  ],
+  "content_hash": "sha256:b83a17dedfe92abeef7ff22b52eba2823a5ac33b4177806043ad3162a2851d25"
+}

@@ -5,6 +5,7 @@ from .do_one_thing import DoOneThingEvaluator
 from .duplication import DuplicationAvoidRepetitionEvaluator
 from .explain_in_code import IntentExplainInCodeEvaluator
 from .naming import NamingIntentionRevealingEvaluator
+from .overfitted_candidate import OverfittedSmallFunctionsEvaluator
 from .small_functions import SmallFunctionsEvaluator
 
 _EVALUATORS = [
@@ -17,13 +18,23 @@ _EVALUATORS = [
 ]
 
 _BY_ID = {evaluator.id: evaluator for evaluator in _EVALUATORS}
+_VERSION_OVERRIDES = {
+    (
+        "evaluator.code-quality.complexity.small-functions.ast",
+        "0.2.0",
+    ): OverfittedSmallFunctionsEvaluator(),
+}
 
 
 def all_evaluators():
     return list(_EVALUATORS)
 
 
-def get_evaluator(evaluator_id):
+def get_evaluator(evaluator_id, version=None):
+    if version is not None:
+        override = _VERSION_OVERRIDES.get((evaluator_id, str(version)))
+        if override is not None:
+            return override
     return _BY_ID.get(evaluator_id)
 
 

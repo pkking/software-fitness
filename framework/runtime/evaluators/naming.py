@@ -73,17 +73,29 @@ class _DeclarationCollector(ast.NodeVisitor):
     def __init__(self, rel_path):
         self.rel_path = rel_path
         self.records = []
+        self.function_stack = []
+
+    def _current_function(self):
+        return self.function_stack[-1] if self.function_stack else None
 
     def _add(self, kind, name, node, extra=None):
-        record = {"kind": kind, "name": name, "node": node, "rel_path": self.rel_path}
+        record = {
+            "kind": kind,
+            "name": name,
+            "node": node,
+            "rel_path": self.rel_path,
+            "function": self._current_function(),
+        }
         if extra:
             record.update(extra)
         self.records.append(record)
 
     def visit_FunctionDef(self, node):
-        self._add("function", node.name, node)
+        self._add("function", node.name, node, {"function": node.name})
+        self.function_stack.append(node.name)
         self._collect_args(node.args)
         self.generic_visit(node)
+        self.function_stack.pop()
 
     def visit_AsyncFunctionDef(self, node):
         self.visit_FunctionDef(node)
@@ -189,6 +201,42 @@ def _has_vowel(text):
     return any(ch in "aeiouyAEIOUY" for ch in text)
 
 
+def _supports_config_exceptions(manifest):
+    version = str(manifest.get("version", "0.1.0"))
+    try:
+        parts = tuple(int(part) for part in version.split("."))
+    except ValueError:
+        return False
+    return parts >= (0, 1, 1)
+
+
+def _exception_for_identifier(config, rel_path, record, name):
+    """Match an approved exception record scoped to file/function + identifier."""
+    if not isinstance(config, dict):
+        return None
+    function = record.get("function")
+    for item in config.get("exceptions", []):
+        if not isinstance(item, dict):
+            continue
+        if item.get("identifier") != name:
+            continue
+        scoped = False
+        target_function = item.get("function")
+        if target_function:
+            if target_function in (
+                f"{rel_path}::{function}",
+                f"{rel_path}:{function}",
+                function,
+            ):
+                scoped = True
+        target_path = item.get("file") or item.get("path")
+        if target_path and target_path == rel_path:
+            scoped = True
+        if scoped:
+            return item
+    return None
+
+
 class NamingIntentionRevealingEvaluator(Evaluator):
     id = "evaluator.code-quality.naming.intention-revealing.rubric"
     kind = "semantic"
@@ -201,6 +249,7 @@ class NamingIntentionRevealingEvaluator(Evaluator):
 
         reproduce = reproduce_command(manifest, target.target)
         limitations = self._limitations(criterion, manifest)
+        use_config_exceptions = _supports_config_exceptions(manifest)
         parse_errors = []
         evidence = []
         violations = []
@@ -244,8 +293,33 @@ class NamingIntentionRevealingEvaluator(Evaluator):
                     and record.get("scope_lines", SHORT_SCOPE_LINES + 1)
                     <= SHORT_SCOPE_LINES
                 )
+                if use_config_exceptions:
+                    approved_exception = _exception_for_identifier(
+                        config, rel_path, record, name
+                    )
+                    if approved_exception is not None:
+                        exceptions.append(
+                            (
+                                loc,
+                                name,
+                                kind,
+                                approved_exception.get(
+                                    "id", "exception.external-interface-name"
+                                ),
+                                "approved exception record supplied via evaluator_config",
+                            )
+                        )
+                        continue
                 if single_letter and short_scope_loop:
-                    exceptions.append((loc, name, kind))
+                    exceptions.append(
+                        (
+                            loc,
+                            name,
+                            kind,
+                            "exception.loop-index-single-letter",
+                            "declared short-scope loop/comprehension exception",
+                        )
+                    )
                     continue
                 if single_letter:
                     ambiguous.append(
@@ -298,13 +372,13 @@ class NamingIntentionRevealingEvaluator(Evaluator):
             evidence.append(evidence_item("source-location", loc, observed, reproduce))
         for loc, observed in ambiguous:
             evidence.append(evidence_item("source-location", loc, observed, reproduce))
-        for loc, name, kind in exceptions:
+        for loc, name, kind, exception_id, exception_note in exceptions:
             evidence.append(
                 evidence_item(
                     "judgment",
                     loc,
-                    f"{kind} `{name}` is covered by the declared short-scope "
-                    f"loop/comprehension exception (<= {SHORT_SCOPE_LINES} lines).",
+                    f"{kind} `{name}` is covered by {exception_note} "
+                    f"(`{exception_id}`).",
                     reproduce,
                 )
             )

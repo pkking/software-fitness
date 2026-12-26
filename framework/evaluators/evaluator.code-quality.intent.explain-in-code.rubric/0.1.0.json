@@ -3,7 +3,7 @@
   "schema_version": "1.0",
   "id": "evaluator.code-quality.intent.explain-in-code.rubric",
   "version": "0.1.0",
-  "status": "candidate",
+  "status": "approved",
   "evaluator_kind": "semantic",
   "criterion": {
     "ref": "criterion.code-quality.intent.explain-in-code",
@@ -67,8 +67,11 @@
     "repeatability_note": "P0 reference implementation is a deterministic evidence-based rubric over Python tokenize/AST with no network or model provider; repeated runs on the same pinned tree and criterion produce identical results."
   },
   "validation": {
-    "case_set_ref": "framework/evaluators/fixtures/evaluator.code-quality.intent.explain-in-code.rubric (demo fixtures only; independent labeled validation pending #21)",
-    "evidence_ref": "pending #21 validation harness (labeled case set, agreement and repeatability evidence)"
+    "case_set_ref": "framework/validation/cases/criterion.code-quality.intent.explain-in-code/0.1.0.json + heldout/p0-v1 (24 cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p0.baseline/0.1.0.json"
   },
   "lineage": {
     "derived_from": [
@@ -78,8 +81,8 @@
       "#27 (reusable evaluator research)"
     ],
     "supersedes": null,
-    "revision_reason": "Initial candidate evaluator for the P0 code-quality criteria set; not yet independently validated or approved.",
-    "change_summary": "First candidate implementation; validation pending #21."
+    "revision_reason": "Initial candidate evaluator approved under #22 after independent public + held-out validation (report.p0.baseline@0.1.0).",
+    "change_summary": "v0.1.0 approved; criterion lineage unchanged from approved criterion v0.1.0."
   },
-  "content_hash": "sha256:4682d4fb324937177207a83450c2360337b6497870957aca15b54330583e45f1"
+  "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
 }

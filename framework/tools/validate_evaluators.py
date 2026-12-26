@@ -35,9 +35,11 @@ if str(REPO_ROOT) not in sys.path:
 
 from framework.runtime.manifests import (  # noqa: E402
     ManifestError,
+    active_evaluator_manifests,
     compute_content_hash,
     list_evaluator_manifests,
     load_criterion,
+    load_evaluator_manifest,
 )
 from framework.runtime.runner import run_evaluator  # noqa: E402
 
@@ -122,17 +124,23 @@ def load_public_case_sets(cases_dir, config):
     pinned = {}
     public_cfg = config.get("splits", {}).get("public", {}) if isinstance(config, dict) else {}
     for ref in public_cfg.get("case_sets", []):
-        pinned[ref.get("ref")] = ref
-    by_id = {doc["id"]: doc for doc in sets}
-    for ref_id, ref in pinned.items():
-        doc = by_id.get(ref_id)
-        if doc is None:
-            errors.append(f"public case set pinned in config is missing: {ref_id}")
-            continue
-        if doc.get("version") != ref.get("version"):
-            errors.append(f"{ref_id}: version mismatch with config")
-        if doc.get("content_hash") != ref.get("content_hash"):
-            errors.append(f"{ref_id}: content_hash mismatch with config pin")
+        pinned[(ref.get("ref"), ref.get("version"))] = ref
+    by_key = {(doc["id"], doc.get("version")): doc for doc in sets}
+    selected = []
+    if pinned:
+        for (ref_id, ref_version), ref in pinned.items():
+            doc = by_key.get((ref_id, ref_version))
+            if doc is None:
+                errors.append(
+                    f"public case set pinned in config is missing: {ref_id}@{ref_version}"
+                )
+                continue
+            if doc.get("version") != ref.get("version"):
+                errors.append(f"{ref_id}: version mismatch with config")
+            if doc.get("content_hash") != ref.get("content_hash"):
+                errors.append(f"{ref_id}: content_hash mismatch with config pin")
+            selected.append(doc)
+        sets = selected
     return sets, errors
 
 
@@ -562,8 +570,24 @@ def evaluate_thresholds(metrics, threshold_set, status="available", reason=None)
     return {"status": "evaluated", "passed": passed, "checks": checks}
 
 
-def run_validation(config, cases_dir, heldout_dir, report_id="report.p0.baseline", report_version="0.1.0"):
-    manifests = list_evaluator_manifests()
+def run_validation(
+    config,
+    cases_dir,
+    heldout_dir,
+    report_id="report.p0.baseline",
+    report_version="0.1.0",
+    manifests=None,
+    ticket="#21",
+):
+    if manifests is None:
+        manifests = active_evaluator_manifests()
+    seen_ids = set()
+    for _path, manifest in manifests:
+        if manifest["id"] in seen_ids:
+            raise ValueError(
+                f"duplicate evaluator id in selected manifest set: {manifest['id']}"
+            )
+        seen_ids.add(manifest["id"])
     public_sets, public_errors = load_public_case_sets(cases_dir, config)
     public_split, public_records = evaluate_split(
         "public", public_sets, manifests, include_case_details=True
@@ -638,13 +662,17 @@ def run_validation(config, cases_dir, heldout_dir, report_id="report.p0.baseline
         and config.get("content_hash", "").startswith("sha256:")
         else compute_content_hash(config),
     }
+    if overall_status == "available":
+        report_status = "completed" if all_required_passed else "failed"
+    else:
+        report_status = "partial"
     report = {
         "kind": "validation-report",
         "schema_version": "1.0",
         "id": report_id,
         "version": report_version,
-        "status": "completed" if overall_status == "available" else "partial",
-        "ticket": "#21",
+        "status": report_status,
+        "ticket": ticket,
         "config": config_ref,
         "criteria": [
             {
@@ -797,6 +825,17 @@ def build_parser():
     parser.add_argument(
         "--report-version", default="0.1.0", help="report artifact version"
     )
+    parser.add_argument(
+        "--ticket", default="#21", help="ticket reference recorded in the report"
+    )
+    parser.add_argument(
+        "--evaluators",
+        default=None,
+        help=(
+            "comma-separated evaluator id@version selection; defaults to active "
+            "approved evaluators (highest approved version per id)"
+        ),
+    )
     parser.add_argument("--format", choices=["json", "text"], default="json")
     return parser
 
@@ -811,12 +850,31 @@ def main(argv=None):
         print(f"error: config not found: {config_path}", file=sys.stderr)
         return 1
     config = load_json(config_path)
+    manifests = None
+    if args.evaluators:
+        manifests = []
+        for spec in args.evaluators.split(","):
+            spec = spec.strip()
+            if not spec:
+                continue
+            if "@" not in spec:
+                print(f"error: evaluator selection must be id@version: {spec}", file=sys.stderr)
+                return 2
+            evaluator_id, version = spec.split("@", 1)
+            try:
+                doc = load_evaluator_manifest(evaluator_id, version)
+            except ManifestError as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                return 2
+            manifests.append((None, doc))
     report = run_validation(
         config,
         cases_dir,
         heldout_dir,
         report_id=args.report_id,
         report_version=args.report_version,
+        manifests=manifests,
+        ticket=args.ticket,
     )
     if args.report_out:
         out_path = Path(args.report_out)

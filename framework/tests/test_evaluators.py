@@ -14,6 +14,7 @@ if str(REPO_ROOT) not in sys.path:
 from framework.runtime.contract import to_sarif, to_sarif_many  # noqa: E402
 from framework.runtime.manifests import (  # noqa: E402
     ManifestError,
+    active_evaluator_manifests,
     compute_content_hash,
     list_evaluator_manifests,
     verify_manifest,
@@ -34,15 +35,16 @@ def fixture_dir(evaluator_id, name):
 
 
 class ManifestTests(unittest.TestCase):
-    def test_six_candidate_manifests_verify(self):
-        manifests = list_evaluator_manifests()
+    def test_six_active_approved_manifests_verify(self):
+        manifests = active_evaluator_manifests()
         self.assertEqual(len(manifests), 6)
         kinds = set()
         criteria = set()
+        versions = {}
         for _path, doc in manifests:
-            self.assertEqual(doc["status"], "candidate")
-            self.assertEqual(doc["version"], "0.1.0")
+            self.assertEqual(doc["status"], "approved")
             self.assertEqual(verify_manifest(doc), [])
+            versions[doc["id"]] = doc["version"]
             kinds.add(doc["evaluator_kind"])
             criteria.add(doc["criterion"]["ref"])
             self.assertEqual(
@@ -61,9 +63,39 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(doc["implementation"]["runtime"], "python3-stdlib")
         self.assertEqual(kinds, {"deterministic", "semantic"})
         self.assertEqual(len(criteria), 6)
+        self.assertEqual(
+            versions["evaluator.code-quality.naming.intention-revealing.rubric"],
+            "0.1.1",
+        )
+        self.assertEqual(
+            versions["evaluator.code-quality.complexity.small-functions.ast"],
+            "0.1.0",
+        )
+
+    def test_all_manifests_retain_prior_and_rejected_versions(self):
+        manifests = list_evaluator_manifests()
+        by_key = {(doc["id"], doc["version"]): doc for _p, doc in manifests}
+        self.assertEqual(len(manifests), 8)
+        self.assertEqual(
+            by_key[
+                ("evaluator.code-quality.naming.intention-revealing.rubric", "0.1.0")
+            ]["status"],
+            "approved",
+        )
+        self.assertEqual(
+            by_key[
+                ("evaluator.code-quality.naming.intention-revealing.rubric", "0.1.1")
+            ]["status"],
+            "approved",
+        )
+        flawed = by_key[
+            ("evaluator.code-quality.complexity.small-functions.ast", "0.2.0")
+        ]
+        self.assertEqual(flawed["status"], "candidate")
+        self.assertIn("FLAWED", flawed["lineage"]["revision_reason"])
 
     def test_manifest_criterion_hash_mismatch_is_detected(self):
-        _path, doc = list_evaluator_manifests()[0]
+        _path, doc = active_evaluator_manifests()[0]
         tampered = json.loads(json.dumps(doc))
         tampered["criterion"]["content_hash"] = "sha256:" + "0" * 64
         tampered["content_hash"] = compute_content_hash(tampered)
@@ -78,7 +110,7 @@ class ManifestTests(unittest.TestCase):
             )
 
     def test_manifest_own_hash_mismatch_is_detected(self):
-        _path, doc = list_evaluator_manifests()[0]
+        _path, doc = active_evaluator_manifests()[0]
         tampered = json.loads(json.dumps(doc))
         tampered["content_hash"] = "sha256:" + "f" * 64
         errors = verify_manifest(tampered)

@@ -94,7 +94,11 @@ def stamp():
         for r in refs:
             r["content_hash"] = "sha256:" + "0" * 64
         docs[path]["content_hash"] = content_hash(docs[path])
-    by_id = {d["id"]: d for d in docs.values() if "id" in d}
+    by_id = {
+        (d["id"], d.get("version")): d
+        for d in docs.values()
+        if "id" in d
+    }
     for _ in range(len(paths) + 2):
         changed = False
         for path in paths:
@@ -102,7 +106,7 @@ def stamp():
             refs = []
             walk_refs(doc, refs)
             for r in refs:
-                target = by_id.get(r["ref"])
+                target = by_id.get((r["ref"], r.get("version")))
                 if target and r["content_hash"] != target["content_hash"]:
                     r["content_hash"] = target["content_hash"]
                     changed = True
@@ -122,7 +126,11 @@ def stamp():
 
 def check():
     docs = load_all()
-    by_id = {d["id"]: d for d in docs.values() if "id" in d}
+    by_id = {
+        (d["id"], d.get("version")): d
+        for d in docs.values()
+        if "id" in d
+    }
     ok = True
     for path in sorted(docs, key=sort_key):
         doc = docs[path]
@@ -136,10 +144,10 @@ def check():
         refs = []
         walk_refs(doc, refs)
         for r in refs:
-            target = by_id.get(r["ref"])
+            target = by_id.get((r["ref"], r.get("version")))
             if target is None:
                 ok = False
-                print(f"        [BAD] ref {r['ref']} (no matching artifact)")
+                print(f"        [BAD] ref {r['ref']}@{r.get('version')} (no matching artifact)")
                 continue
             match = (
                 target["content_hash"] == r["content_hash"]

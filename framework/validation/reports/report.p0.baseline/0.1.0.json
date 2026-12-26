@@ -8,7 +8,7 @@
   "config": {
     "ref": "validation.config.p0",
     "version": "0.1.0",
-    "content_hash": "sha256:b1246d97fe9c33f704138c167327fe0acfa0d022f168d46889ad08879e6c7ad0"
+    "content_hash": "sha256:262973c9b9b03d09f6ff2326d3f6676eeba463c42c877a504a7cc74301bcf23a"
   },
   "criteria": [
     {
@@ -46,32 +46,32 @@
     {
       "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
       "version": "0.1.0",
-      "content_hash": "sha256:413be1f025b3c16349b656e7781960f3e717723a961b710b9b069cdecc40a072"
+      "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
     },
     {
       "ref": "evaluator.code-quality.complexity.small-functions.ast",
       "version": "0.1.0",
-      "content_hash": "sha256:bf9587668415275eed07b7aef246fcd09eb4ae3d51f8193eacc03a289906df7a"
+      "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
     },
     {
       "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
       "version": "0.1.0",
-      "content_hash": "sha256:4902bf4642b11971e38f9a8e647ad45f7c7c28b8aef1350b3529dd39db2db374"
+      "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
     },
     {
       "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
       "version": "0.1.0",
-      "content_hash": "sha256:8fad382b95a1db942fe79737edbffdb8e153a19d6d5b837ba1084221f71972fa"
+      "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
     },
     {
       "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
       "version": "0.1.0",
-      "content_hash": "sha256:4682d4fb324937177207a83450c2360337b6497870957aca15b54330583e45f1"
+      "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
     },
     {
       "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
       "version": "0.1.0",
-      "content_hash": "sha256:7f5117f98056cfc6c949fe026d2d0c9e3bde9974cfdd29e976ae248a4565bc27"
+      "content_hash": "sha256:87e212cbd22f17ed09cd77d82ddccacbb6090abd56948e8e6a53ec8cc37821f8"
     }
   ],
   "splits": {
@@ -88,7 +88,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
             "version": "0.1.0",
-            "content_hash": "sha256:413be1f025b3c16349b656e7781960f3e717723a961b710b9b069cdecc40a072"
+            "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
           },
           "status": "evaluated",
           "metrics": {
@@ -207,7 +207,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.complexity.small-functions.ast",
             "version": "0.1.0",
-            "content_hash": "sha256:bf9587668415275eed07b7aef246fcd09eb4ae3d51f8193eacc03a289906df7a"
+            "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
           },
           "status": "evaluated",
           "metrics": {
@@ -332,7 +332,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
             "version": "0.1.0",
-            "content_hash": "sha256:4902bf4642b11971e38f9a8e647ad45f7c7c28b8aef1350b3529dd39db2db374"
+            "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
           },
           "status": "evaluated",
           "metrics": {
@@ -458,7 +458,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
             "version": "0.1.0",
-            "content_hash": "sha256:8fad382b95a1db942fe79737edbffdb8e153a19d6d5b837ba1084221f71972fa"
+            "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
           },
           "status": "evaluated",
           "metrics": {
@@ -583,7 +583,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
             "version": "0.1.0",
-            "content_hash": "sha256:4682d4fb324937177207a83450c2360337b6497870957aca15b54330583e45f1"
+            "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
           },
           "status": "evaluated",
           "metrics": {
@@ -708,7 +708,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
             "version": "0.1.0",
-            "content_hash": "sha256:7f5117f98056cfc6c949fe026d2d0c9e3bde9974cfdd29e976ae248a4565bc27"
+            "content_hash": "sha256:87e212cbd22f17ed09cd77d82ddccacbb6090abd56948e8e6a53ec8cc37821f8"
           },
           "status": "evaluated",
           "metrics": {
@@ -1525,7 +1525,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
             "version": "0.1.0",
-            "content_hash": "sha256:413be1f025b3c16349b656e7781960f3e717723a961b710b9b069cdecc40a072"
+            "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
           },
           "status": "evaluated",
           "metrics": {
@@ -1639,7 +1639,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.complexity.small-functions.ast",
             "version": "0.1.0",
-            "content_hash": "sha256:bf9587668415275eed07b7aef246fcd09eb4ae3d51f8193eacc03a289906df7a"
+            "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
           },
           "status": "evaluated",
           "metrics": {
@@ -1759,7 +1759,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
             "version": "0.1.0",
-            "content_hash": "sha256:4902bf4642b11971e38f9a8e647ad45f7c7c28b8aef1350b3529dd39db2db374"
+            "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
           },
           "status": "evaluated",
           "metrics": {
@@ -1880,7 +1880,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
             "version": "0.1.0",
-            "content_hash": "sha256:8fad382b95a1db942fe79737edbffdb8e153a19d6d5b837ba1084221f71972fa"
+            "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
           },
           "status": "evaluated",
           "metrics": {
@@ -2000,7 +2000,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
             "version": "0.1.0",
-            "content_hash": "sha256:4682d4fb324937177207a83450c2360337b6497870957aca15b54330583e45f1"
+            "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
           },
           "status": "evaluated",
           "metrics": {
@@ -2120,7 +2120,7 @@
           "evaluator": {
             "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
             "version": "0.1.0",
-            "content_hash": "sha256:7f5117f98056cfc6c949fe026d2d0c9e3bde9974cfdd29e976ae248a4565bc27"
+            "content_hash": "sha256:87e212cbd22f17ed09cd77d82ddccacbb6090abd56948e8e6a53ec8cc37821f8"
           },
           "status": "evaluated",
           "metrics": {
@@ -2691,5 +2691,5 @@
     "Semantic criteria are approximated by deterministic P0 rubrics; agreement measures rubric-to-label behavior, not human semantic equivalence.",
     "Acceptance thresholds are project-chosen initial proposals requiring maintainer approval (change_control: approval-required); no source authority is claimed for any number."
   ],
-  "content_hash": "sha256:f5d29a84954db10e82b3ee383772189411b2c111c65ab9341170314f95526c60"
+  "content_hash": "sha256:240a776cfc3a1ccb6dfef2d6d2f9100302c1178aad112b048ee4ebb33b364cb7"
 }

@@ -51,6 +51,35 @@ def list_evaluator_manifests():
     return manifests
 
 
+def _version_key(version):
+    parts = []
+    for part in str(version).split("."):
+        try:
+            parts.append(int(part))
+        except ValueError:
+            parts.append(-1)
+    return tuple(parts)
+
+
+def active_evaluator_manifests():
+    """Return the active approved manifest per evaluator id (highest version).
+
+    Only status == "approved" manifests are active. Candidate, retired, and
+    superseded versions are retained for lineage/rejection evidence but are not
+    selected as active evaluators.
+    """
+    by_id = {}
+    for _path, doc in list_evaluator_manifests():
+        if doc.get("status") != "approved":
+            continue
+        current = by_id.get(doc.get("id"))
+        if current is None or _version_key(doc.get("version")) > _version_key(
+            current.get("version")
+        ):
+            by_id[doc.get("id")] = doc
+    return [(EVALUATORS_DIR / doc["id"] / f"{doc['version']}.json", doc) for doc in by_id.values()]
+
+
 def load_evaluator_manifest(evaluator_id, version=None):
     if version is None:
         candidates = sorted((EVALUATORS_DIR / evaluator_id).glob("*.json"))
@@ -58,12 +87,25 @@ def load_evaluator_manifest(evaluator_id, version=None):
             raise ManifestError(
                 f"no evaluator manifest found for {evaluator_id} under {EVALUATORS_DIR}"
             )
-        if len(candidates) > 1:
-            versions = ", ".join(p.stem for p in candidates)
+        docs = []
+        for path in candidates:
+            doc = load_json(path)
+            if doc.get("kind") == "evaluator-manifest":
+                docs.append((path, doc))
+        if not docs:
+            raise ManifestError(
+                f"no evaluator manifest found for {evaluator_id} under {EVALUATORS_DIR}"
+            )
+        approved = [
+            (path, doc) for path, doc in docs if doc.get("status") == "approved"
+        ]
+        pool = approved or docs
+        if len(pool) > 1:
+            versions = ", ".join(doc.get("version", path.stem) for path, doc in pool)
             raise ManifestError(
                 f"multiple versions for {evaluator_id} ({versions}); specify --version"
             )
-        path = candidates[0]
+        path = pool[0][0]
     else:
         path = EVALUATORS_DIR / evaluator_id / f"{version}.json"
     if not path.is_file():

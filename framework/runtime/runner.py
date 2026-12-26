@@ -6,6 +6,7 @@ from pathlib import Path
 from .evaluators import all_evaluators, get_evaluator
 from .manifests import (
     ManifestError,
+    active_evaluator_manifests,
     list_evaluator_manifests,
     load_criterion,
     load_evaluator_manifest,
@@ -24,7 +25,7 @@ def _run_manifest(manifest, target, revision=None, config=None):
     errors = verify_manifest(manifest)
     if errors:
         raise ManifestError("; ".join(errors))
-    evaluator = get_evaluator(manifest["id"])
+    evaluator = get_evaluator(manifest["id"], manifest.get("version"))
     if evaluator is None:
         raise ManifestError(
             f"no runtime implementation registered for evaluator {manifest['id']}"
@@ -49,7 +50,7 @@ def run_evaluator(evaluator_id, target, version=None, revision=None, config=None
 
 def run_all(target, revision=None, config=None):
     results = []
-    for _path, manifest in list_evaluator_manifests():
+    for _path, manifest in active_evaluator_manifests():
         results.append(_run_manifest(manifest, target, revision=revision, config=config))
     return results
 
@@ -70,7 +71,7 @@ def fixture_expectation(evaluator_id, fixture_name):
 def run_demo(fixtures_dir, evaluator_filter=None, revision=None):
     fixtures_dir = Path(fixtures_dir)
     entries = []
-    for path, manifest in list_evaluator_manifests():
+    for path, manifest in active_evaluator_manifests():
         evaluator_id = manifest["id"]
         if evaluator_filter and evaluator_id != evaluator_filter:
             continue

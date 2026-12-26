@@ -1,24 +1,39 @@
 # Candidate evaluators (P0 reference runtime)
 
-All six evaluators below are **candidates** (`status: candidate`, version
-`0.1.0`). They target the approved v0.1.0 code-quality criteria and are **not
-approved**: independent validation is pending ticket #21. Each evaluator has a
-manifest at `framework/evaluators/<id>/0.1.0.json` following
-`framework/schemas/evaluator-manifest.schema.json` and pins the criterion
-reference, version, and content hash. The schema's `status` enum was extended
-additively with `candidate` to match the criterion schema and the candidate
-lifecycle.
+All six v0.1.0 evaluators are **approved** under #22 (approval record
+`framework/approvals/approval.p0.evaluators/0.1.0.json`) after independent
+public + held-out validation (`framework/validation/reports/report.p0.baseline/0.1.0.json`).
+Each evaluator has a manifest at `framework/evaluators/<id>/<version>.json`
+following `framework/schemas/evaluator-manifest.schema.json` and pins the
+criterion reference, version, and content hash.
+
+Governance additions from #22:
+
+- **Authorized revision:** `evaluator.code-quality.naming.intention-revealing.rubric`
+  v0.1.1 fixes the confirmed false positive where v0.1.0 ignored approved
+  exception records; v0.1.0 is retained, and v0.1.1 is approved with
+  `previous_version` lineage in
+  `framework/approvals/approval.p0.evaluator-revision-naming/0.1.0.json`.
+- **Rejected flawed candidate:**
+  `evaluator.code-quality.complexity.small-functions.ast` v0.2.0 is a
+  deliberately overfitted candidate (`status: candidate`) that hardcodes public
+  case fingerprints and fails held-out cases; it is rejected by
+  `framework/approvals/approval.p0.rejected-small-functions-overfit/0.1.0.json`
+  and is not active. See `docs/governance/finding.naming-exception-config.md`.
+- **Active selection:** only `status: approved` manifests are active; where
+  multiple approved versions exist, the highest version is selected by default
+  (`framework/runtime/manifests.py:active_evaluator_manifests`).
 
 ## Evaluator list
 
 | Evaluator ID | Kind | Criterion (v0.1.0) | Status | Implementation |
 |---|---|---|---|---|
-| `evaluator.code-quality.complexity.small-functions.ast` | deterministic | `criterion.code-quality.complexity.small-functions` | candidate | `framework/runtime/evaluators/small_functions.py` |
-| `evaluator.code-quality.naming.intention-revealing.rubric` | semantic | `criterion.code-quality.naming.intention-revealing` | candidate | `framework/runtime/evaluators/naming.py` |
-| `evaluator.code-quality.functions.do-one-thing.rubric` | semantic | `criterion.code-quality.functions.do-one-thing` | candidate | `framework/runtime/evaluators/do_one_thing.py` |
-| `evaluator.code-quality.duplication.avoid-repetition.rubric` | semantic | `criterion.code-quality.duplication.avoid-repetition` | candidate | `framework/runtime/evaluators/duplication.py` |
-| `evaluator.code-quality.intent.explain-in-code.rubric` | semantic | `criterion.code-quality.intent.explain-in-code` | candidate | `framework/runtime/evaluators/explain_in_code.py` |
-| `evaluator.code-quality.comments.context-sensitive.unsupported` | deterministic (locator + unsupported routing) | `criterion.code-quality.comments.context-sensitive` | candidate | `framework/runtime/evaluators/context_sensitive.py` |
+| `evaluator.code-quality.complexity.small-functions.ast` | deterministic | `criterion.code-quality.complexity.small-functions` | approved (v0.1.0; rejected overfit v0.2.0 candidate retained) | `framework/runtime/evaluators/small_functions.py` |
+| `evaluator.code-quality.naming.intention-revealing.rubric` | semantic | `criterion.code-quality.naming.intention-revealing` | approved (v0.1.1 active; v0.1.0 retained) | `framework/runtime/evaluators/naming.py` |
+| `evaluator.code-quality.functions.do-one-thing.rubric` | semantic | `criterion.code-quality.functions.do-one-thing` | approved | `framework/runtime/evaluators/do_one_thing.py` |
+| `evaluator.code-quality.duplication.avoid-repetition.rubric` | semantic | `criterion.code-quality.duplication.avoid-repetition` | approved | `framework/runtime/evaluators/duplication.py` |
+| `evaluator.code-quality.intent.explain-in-code.rubric` | semantic | `criterion.code-quality.intent.explain-in-code` | approved | `framework/runtime/evaluators/explain_in_code.py` |
+| `evaluator.code-quality.comments.context-sensitive.unsupported` | deterministic (locator + unsupported routing) | `criterion.code-quality.comments.context-sensitive` | approved | `framework/runtime/evaluators/context_sensitive.py` |
 
 ## Reference runtime (Python 3 stdlib only)
 

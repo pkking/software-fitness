@@ -1,0 +1,89 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.code-quality.naming.intention-revealing.rubric",
+  "version": "0.1.1",
+  "status": "approved",
+  "evaluator_kind": "semantic",
+  "criterion": {
+    "ref": "criterion.code-quality.naming.intention-revealing",
+    "version": "0.1.0",
+    "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the P0 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records keyed by path::function; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One source-location evidence item per flagged declaration (violation or insufficient-evidence candidate), plus exception and aggregate summary evidence."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Name quality is context-dependent; the deterministic P0 rubric flags explicit placeholders/type-encoded names as violations and single-letter/consonant abbreviations as insufficient evidence, but cannot prove a name is optimal.",
+        "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "External-interface names fixed by an API or framework are exempted only when an approved exception record is supplied via --config and scoped by identifier plus path/function; unscoped or unapproved names are still flagged.",
+        "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed.",
+        "A single-letter or abbreviated name depends on undocumented domain conventions.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.code-quality.naming.intention-revealing.rubric --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "P0 reference implementation is a deterministic evidence-based rubric over Python AST/source with no network or model provider; repeated runs on the same pinned tree and criterion produce identical results."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.code-quality.naming.intention-revealing/0.2.0.json + heldout/p0-v1 (24 cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p0.revision/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#20 (reference evaluator runtime and candidate evaluators)",
+      "#19 (approved P0 code-quality criteria v0.1.0)",
+      "#18 (evaluator-manifest contract)",
+      "#27 (reusable evaluator research)",
+      "#22 confirmed finding finding.naming-exception-config (approved external-interface-name exception ignored by v0.1.0)"
+    ],
+    "supersedes": "evaluator.code-quality.naming.intention-revealing.rubric@0.1.0",
+    "revision_reason": "Authorized revision fixing confirmed false positive: v0.1.0 ignored approved exception records supplied via evaluator_config, returning failed for an identifier covered by exception.external-interface-name.",
+    "change_summary": "Honor approved exception records scoped by path::function (or path) + identifier name; preserve criterion ref/version/hash; v0.1.0 retained for lineage."
+  },
+  "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+}

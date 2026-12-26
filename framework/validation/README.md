@@ -1,9 +1,34 @@
 # Independent evaluator validation (P0, ticket #21)
 
-This directory holds the independent validation harness inputs and baseline
-evidence for the six candidate P0 evaluators (v0.1.0) against the six approved
-code-quality criteria (v0.1.0). Ticket #21 builds the validation harness and
-labeled case split; approval/revision governance is #22.
+This directory holds the independent validation harness inputs and evidence for
+the six P0 evaluators against the six approved code-quality criteria (v0.1.0).
+Ticket #21 built the validation harness and labeled case split; ticket #22
+added governance approval, a rejected overfitted candidate report, and an
+authorized revision report with a public regression case.
+
+## #22 governance reports and configs
+
+- `config.p0.json` (v0.1.0, approved) pins the baseline 52 public + 24 held-out
+  splits and unchanged acceptance thresholds; baseline report:
+  `reports/report.p0.baseline/0.1.0.json`.
+- `config.p0.revision.json` (v0.2.0, approved) is identical to baseline except
+  the naming public case set moves to v0.2.0 (53 public cases: original nine
+  unchanged + regression case `naming.compliant.external-interface-exception`)
+  and the active naming evaluator is v0.1.1; held-out manifest pin and all
+  thresholds are unchanged. Revision report:
+  `reports/report.p0.revision/0.1.0.json` (public 53 + held-out 24 = 77,
+  agreement 1.0, all thresholds passed).
+- `reports/report.p0.flawed-candidate/0.1.0.json` evaluates deliberately
+  overfitted small-functions candidate v0.2.0: public 9/9 agreement 1.0 but
+  held-out agreement 0.5 with 1 FN and 1 out-of-scope forced verdict; report
+  status `failed`, rejected by
+  `framework/approvals/approval.p0.rejected-small-functions-overfit/0.1.0.json`.
+- Public case-set files for the same criterion may be versioned side by side
+  (`0.1.0.json`, `0.2.0.json`); the harness loads only the case-set
+  `(id, version)` pinned by the selected config.
+- `validate_evaluators.py --evaluators id@version,...` selects an explicit
+  evaluator set; by default it uses active approved evaluators (highest
+  approved version per id).
 
 ## Layout
 

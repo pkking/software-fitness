@@ -3,7 +3,7 @@
   "schema_version": "1.0",
   "id": "evaluator.code-quality.comments.context-sensitive.unsupported",
   "version": "0.1.0",
-  "status": "candidate",
+  "status": "approved",
   "evaluator_kind": "deterministic",
   "criterion": {
     "ref": "criterion.code-quality.comments.context-sensitive",
@@ -67,8 +67,11 @@
     "repeatability_note": "Pure function of the pinned tree and criterion; only comment locations are extracted, never a pass/fail verdict."
   },
   "validation": {
-    "case_set_ref": "framework/evaluators/fixtures/evaluator.code-quality.comments.context-sensitive.unsupported (demo fixtures only; independent labeled validation pending #21)",
-    "evidence_ref": "pending #21 validation harness (labeled case set, agreement and repeatability evidence)"
+    "case_set_ref": "framework/validation/cases/criterion.code-quality.comments.context-sensitive/0.1.0.json + heldout/p0-v1 (24 cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p0.baseline/0.1.0.json"
   },
   "lineage": {
     "derived_from": [
@@ -78,8 +81,8 @@
       "#27 (reusable evaluator research)"
     ],
     "supersedes": null,
-    "revision_reason": "Initial candidate evaluator for the P0 code-quality criteria set; not yet independently validated or approved.",
-    "change_summary": "First candidate implementation; validation pending #21."
+    "revision_reason": "Initial candidate evaluator approved under #22 after independent public + held-out validation (report.p0.baseline@0.1.0).",
+    "change_summary": "v0.1.0 approved; criterion lineage unchanged from approved criterion v0.1.0."
   },
-  "content_hash": "sha256:413be1f025b3c16349b656e7781960f3e717723a961b710b9b069cdecc40a072"
+  "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
 }

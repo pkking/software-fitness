@@ -1,0 +1,87 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.code-quality.complexity.small-functions.ast",
+  "version": "0.2.0",
+  "status": "candidate",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.code-quality.complexity.small-functions",
+    "version": "0.1.0",
+    "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the P0 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records keyed by path::function; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One metric evidence item per in-scope function with path:line range, statements, lines, nesting_depth, approved limits, and exception status, plus parse-error evidence when applicable."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "DELIBERATELY FLAWED/OVERFITTED candidate for governance demonstration #22; hardcodes public validation case fingerprints and defaults unknown inputs to passed.",
+        "Statement, line, and nesting metrics are proxies for comprehensibility; a short function can still be hard to understand.",
+        "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "Statement count excludes nested def/class bodies; line count spans def start through end_lineno; nesting depth counts nested control-flow blocks (flat body = 0). These normalizations are project conventions.",
+        "Exception records must be supplied via --config; an exception not supplied is treated as absent."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed.",
+        "The approved criterion does not define all three thresholds.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree, the approved criterion thresholds, and optional exception config; evidence is emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.code-quality.complexity.small-functions/0.1.0.json + heldout/p0-v1 (24 cases)",
+    "evidence_ref": "framework/validation/reports/report.p0.flawed-candidate/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#20 (reference evaluator runtime and candidate evaluators)",
+      "#19 (approved P0 code-quality criteria v0.1.0)",
+      "#18 (evaluator-manifest contract)",
+      "#27 (reusable evaluator research)",
+      "#22 deliberately flawed/overfitted candidate rejection demonstration"
+    ],
+    "supersedes": "evaluator.code-quality.complexity.small-functions.ast@0.1.0",
+    "revision_reason": "DELIBERATELY FLAWED/OVERFITTED candidate for #22 rejection demonstration; hardcodes the nine public small-functions case tree hashes and defaults unknown targets to passed. Must be rejected and never approved or active.",
+    "change_summary": "Overfitted candidate passes all public small-functions cases by fixture fingerprint lookup and fails independent held-out violating/ambiguous/out-of-scope cases; rejected by approval.p0.rejected-small-functions-overfit."
+  },
+  "content_hash": "sha256:e45963c7ff07fcf0bba591d2009ab8a5c6ab0085081e2eb4151f067d363a1717"
+}

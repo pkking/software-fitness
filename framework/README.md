@@ -87,14 +87,30 @@ check.
 - **Status:** the six P0 criteria in `criteria/` are `approved` (v0.1.0) under
   `approvals/approval.p0.criteria/0.1.0.json`, which pins their content hashes.
   Thresholds remain approval-required pending #21 calibration.
-- **Candidate evaluators:** the six evaluator manifests under `evaluators/`
-  are `status: candidate` (v0.1.0), one per approved criterion (deterministic
-  and evidence-based semantic kinds). They are not approved; independent
-  validation evidence now exists under `validation/` (baseline report
-  `report.p0.baseline@0.1.0`), with approval/revision governance still pending
-  #22. The evaluator-manifest schema `status` enum includes `candidate`
-  additively, matching the criterion schema. See `evaluators/README.md` for
-  rubrics, runtime contract, unsupported routing, and demo/test commands.
+- **Approved evaluators (#22):** the six v0.1.0 evaluator manifests are
+  `status: approved` under
+  `approvals/approval.p0.evaluators/0.1.0.json`, which pins their content
+  hashes, criterion refs, validation config, and baseline evidence report
+  (`validation/reports/report.p0.baseline/0.1.0.json`, 52 public + 24 held-out
+  cases, agreement 1.0). The protection policy is
+  `approvals/policy.software-fitness.p0.json` (`status: approved`), enforced by
+  `tools/check_protection.py` and `.github/workflows/protect-yardstick.yml`.
+- **Governance demonstrations (#22):**
+  - Deliberately overfitted candidate
+    `evaluators/evaluator.code-quality.complexity.small-functions.ast/0.2.0.json`
+    (`status: candidate`, passes public 9/9, fails held-out agreement 0.5 with
+    1 FN and 1 out-of-scope forced verdict) is rejected by
+    `approvals/approval.p0.rejected-small-functions-overfit/0.1.0.json` and is
+    not active.
+  - Authorized revision
+    `evaluators/evaluator.code-quality.naming.intention-revealing.rubric/0.1.1.json`
+    fixes the confirmed finding in `docs/governance/finding.naming-exception-config.md`
+    (v0.1.0 ignored approved exception records), preserves criterion lineage,
+    adds public regression case `naming.compliant.external-interface-exception`
+    (naming public case set v0.2.0, 53 public cases), retains v0.1.0, and is
+    approved by `approvals/approval.p0.evaluator-revision-naming/0.1.0.json`
+    with evidence `validation/reports/report.p0.revision/0.1.0.json` (77 cases,
+    agreement 1.0, held-out and thresholds unchanged).
 - **Validation (#21):** public labeled cases live under `validation/cases/`
   (52 cases); held-out cases live only on branch `heldout/p0-v1` (24 cases) and
   are verified against the manifest hash pinned in `validation/config.p0.json`

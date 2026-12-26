@@ -2,7 +2,7 @@
   "kind": "protection-policy",
   "schema_version": "1.0",
   "id": "policy.software-fitness.p0",
-  "status": "candidate",
+  "status": "approved",
   "protected_paths": [
     {
       "glob": "framework/criteria/**",
@@ -10,7 +10,15 @@
     },
     {
       "glob": "framework/evaluators/**",
-      "reason": "evaluator manifests and implementations"
+      "reason": "evaluator manifests and evaluator documentation"
+    },
+    {
+      "glob": "framework/runtime/evaluators/**",
+      "reason": "evaluator implementations"
+    },
+    {
+      "glob": "framework/validation/**",
+      "reason": "validation config thresholds, public labeled case sets, and validation reports"
     },
     {
       "glob": "framework/runs/**",
@@ -31,6 +39,14 @@
     {
       "glob": "framework/approvals/**",
       "reason": "approval records and protection policy"
+    },
+    {
+      "glob": "framework/tools/**",
+      "reason": "validation/governance tooling that enforces the yardstick"
+    },
+    {
+      "glob": ".github/workflows/protect-yardstick.yml",
+      "reason": "CI protection guard workflow"
     }
   ],
   "proposing_actor": {
@@ -43,22 +59,25 @@
     "may_read_heldout": false
   },
   "heldout": {
-    "location": "separate git ref or sealed archive pinned by the approval record; exact storage deferred to #21",
-    "pinned_by": "approval-record",
+    "location": "Separate git branch heldout/p0-v1 (never merged into main); manifest content hash pinned in framework/validation/config.p0.json and approval records",
+    "pinned_by": "approval-record + validation-config pin",
     "on_hash_mismatch": "report unavailable, never passed"
   },
   "guard": {
-    "enforcement": "CI required status check on pull requests (implementation deferred)",
+    "enforcement": "framework/tools/check_protection.py run by CI workflow .github/workflows/protect-yardstick.yml on pull requests; maintainer git review plus approval-record pinning new content hashes",
     "reject_when": [
-      "diff touches a protected path and approver == PR author",
-      "diff lowers a threshold or removes a mandatory gate without a new approval-record",
-      "diff changes an evaluator version without validation evidence"
+      "diff touches a protected path and the only approval record is self-approved (approver == author)",
+      "diff touches a protected path without a non-author maintainer approval-record pinning the new content hash",
+      "diff lowers a threshold or removes a mandatory gate without a new non-author approval-record pinning the new hash",
+      "diff changes an evaluator version to approved without a passing validation report for that exact evaluator hash",
+      "diff adds a rejected/candidate evaluator that is referenced as active in a validation config"
     ],
     "requires": [
       "maintainer approval by a non-author",
-      "approval-record pinning the new content hashes"
+      "approval-record pinning the new content hashes",
+      "passing validation report (public + held-out available) for approved evaluator revisions"
     ]
   },
   "self_approval": "rejected",
-  "content_hash": "sha256:36f83437cf818c951994c6db7ec59ef500e4b177c453d31047aafabf85ebda90"
+  "content_hash": "sha256:ca3dd403ecd23776e77895fb82221f37eff8466391cea6bc6df6db13d65e86b7"
 }
