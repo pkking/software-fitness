@@ -256,8 +256,11 @@ Run on branch `p1/six-dimension` (worktree `/tmp/wf-ticket-35`):
 - `python3 framework/tools/validate.py` — PASS (all framework JSON artifacts
   valid; hash chain consistent).
 - `python3 framework/tools/content_hash.py check` — chain consistent.
-- `python3 -m unittest discover -s framework/tests` — PASS (count recorded in
-  ticket resolution after adding `framework/tests/test_six_dimension.py`).
+- `python3 -m unittest discover -s framework/tests` — PASS (194 tests OK,
+  including 15 new tests in `framework/tests/test_six_dimension.py`).
+- `python3 framework/tools/fitness.py verify` — all 27 evaluator manifests
+  verified against approved criteria; `fitness.py demo --format text` — 71/71
+  fixture entries matched expected outcomes.
 - `python3 framework/tools/check_protection.py --base main --head HEAD` —
   `YARDSTICK PROTECTION: OK` with `approval.p1.six-dimension@0.1.0` pinning the
   two new evaluation runs and mentioning the changed protected tooling files
