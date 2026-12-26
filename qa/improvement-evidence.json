@@ -1,0 +1,918 @@
+{
+  "schema_version": "1.0",
+  "ticket": "#39",
+  "requirement": "#15 bullet 5",
+  "dimension": "quality-assurance",
+  "risk_ref": "risk.yardstick-protection",
+  "measurement_script": "docs/dimensions/measure_quality_assurance_improvement.py",
+  "command": "python3 docs/dimensions/measure_quality_assurance_improvement.py --baseline-rev 744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be --candidate-rev 452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19",
+  "revisions": {
+    "baseline": {
+      "label": "main",
+      "branch": "main",
+      "revision": "744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be"
+    },
+    "candidate": {
+      "label": "candidate/p1-qa-improvement",
+      "branch": "candidate/p1-qa-improvement",
+      "revision": "452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19",
+      "proposer": {
+        "identity": "External Proposer",
+        "role": "external-proposer"
+      }
+    }
+  },
+  "conditions": {
+    "extraction_method": "local shared clone of the repository checked out at each pinned commit in a temporary directory; working tree never read",
+    "environment": {
+      "python": "3.15.3",
+      "platform": "linux",
+      "network": "disabled"
+    },
+    "feedback_runs": 3,
+    "mutation_repeats": 3,
+    "feedback_limit_seconds": 60
+  },
+  "baseline": {
+    "revision": "744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be",
+    "feedback": {
+      "command": "python3 -m unittest discover -s framework/tests",
+      "test_count": 194,
+      "runs": [
+        {
+          "id": "run.1",
+          "command": "python3 -m unittest discover -s framework/tests",
+          "duration_seconds": 9.3327,
+          "outcome": "passed",
+          "complete": true,
+          "flaky": false,
+          "skipped_tests": 0,
+          "exit_code": 0,
+          "test_count": 194
+        },
+        {
+          "id": "run.2",
+          "command": "python3 -m unittest discover -s framework/tests",
+          "duration_seconds": 9.1919,
+          "outcome": "passed",
+          "complete": true,
+          "flaky": false,
+          "skipped_tests": 0,
+          "exit_code": 0,
+          "test_count": 194
+        },
+        {
+          "id": "run.3",
+          "command": "python3 -m unittest discover -s framework/tests",
+          "duration_seconds": 9.2801,
+          "outcome": "passed",
+          "complete": true,
+          "flaky": false,
+          "skipped_tests": 0,
+          "exit_code": 0,
+          "test_count": 194
+        }
+      ],
+      "outcomes": [
+        "passed"
+      ],
+      "mismatched_runs": 0,
+      "all_passed": true,
+      "durations_seconds": [
+        9.3327,
+        9.1919,
+        9.2801
+      ],
+      "median_seconds": 9.2801,
+      "min_seconds": 9.1919,
+      "max_seconds": 9.3327,
+      "spread_seconds": 0.1408
+    },
+    "mutations": [
+      {
+        "id": "mutation.statement-count-zero",
+        "origin": "existing-baseline-evidence",
+        "target": "framework/runtime/evaluators/common.py",
+        "description": "Force statement_count to return 0; demo outcome test should fail.",
+        "test": "framework/tests/test_evaluators.py::DemoOutcomeTests::test_all_demo_fixtures_match_expected_outcomes",
+        "detected": true,
+        "baseline_outcome": "passed",
+        "mutated_outcome": "failed",
+        "repeatable": true,
+        "detector_scope": "targeted-test",
+        "baseline_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.1654,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.052s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.113,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.050s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.1136,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.050s",
+              "",
+              "OK"
+            ]
+          }
+        ],
+        "mutated_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.116,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.051s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.1127,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.049s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.1127,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.049s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "negative-case.manifest-own-hash-check",
+        "origin": "existing-baseline-evidence",
+        "target": "framework/runtime/manifests.py",
+        "description": "Disable the manifest own-hash check; negative-case test should fail.",
+        "test": "framework/tests/test_evaluators.py::ManifestTests::test_manifest_own_hash_mismatch_is_detected",
+        "detected": true,
+        "baseline_outcome": "passed",
+        "mutated_outcome": "failed",
+        "repeatable": true,
+        "detector_scope": "targeted-test",
+        "baseline_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.1017,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.0652,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.0646,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "OK"
+            ]
+          }
+        ],
+        "mutated_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0648,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0657,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0645,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mutation.yardstick-role-authorization-disabled",
+        "origin": "new-gap-probe",
+        "target": "framework/tools/check_protection.py",
+        "description": "Disable the approver role authorization check in evaluate_change; baseline suite still passes, candidate targeted test fails.",
+        "test": "framework/tests/test_governance.py::ProtectionGuardTests::test_unauthorized_approver_role_is_rejected",
+        "detected": false,
+        "baseline_outcome": "passed",
+        "mutated_outcome": "passed",
+        "repeatable": true,
+        "detector_scope": "full-suite-fallback",
+        "baseline_runs": [
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.4443,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.279s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.3309,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.251s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.2812,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.204s",
+              "",
+              "OK"
+            ]
+          }
+        ],
+        "mutated_runs": [
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.3792,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.301s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.2936,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.216s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.1923,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.115s",
+              "",
+              "OK"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mutation.yardstick-status-outcome-consistency-disabled",
+        "origin": "new-gap-probe",
+        "target": "framework/tools/check_protection.py",
+        "description": "Disable the approval status/outcome consistency check in evaluate_change; baseline suite still passes, candidate targeted test fails.",
+        "test": "framework/tests/test_governance.py::ProtectionGuardTests::test_approval_status_outcome_inconsistency_is_rejected",
+        "detected": false,
+        "baseline_outcome": "passed",
+        "mutated_outcome": "passed",
+        "repeatable": true,
+        "detector_scope": "full-suite-fallback",
+        "baseline_runs": [
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.4137,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.245s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.2884,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.212s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.3077,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.232s",
+              "",
+              "OK"
+            ]
+          }
+        ],
+        "mutated_runs": [
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.3122,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.230s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.2423,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.164s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "full-suite-fallback",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 9.2254,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 194 tests in 9.149s",
+              "",
+              "OK"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "revision": "452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19",
+    "feedback": {
+      "command": "python3 -m unittest discover -s framework/tests",
+      "test_count": 196,
+      "runs": [
+        {
+          "id": "run.1",
+          "command": "python3 -m unittest discover -s framework/tests",
+          "duration_seconds": 9.4404,
+          "outcome": "passed",
+          "complete": true,
+          "flaky": false,
+          "skipped_tests": 0,
+          "exit_code": 0,
+          "test_count": 196
+        },
+        {
+          "id": "run.2",
+          "command": "python3 -m unittest discover -s framework/tests",
+          "duration_seconds": 9.2825,
+          "outcome": "passed",
+          "complete": true,
+          "flaky": false,
+          "skipped_tests": 0,
+          "exit_code": 0,
+          "test_count": 196
+        },
+        {
+          "id": "run.3",
+          "command": "python3 -m unittest discover -s framework/tests",
+          "duration_seconds": 9.3936,
+          "outcome": "passed",
+          "complete": true,
+          "flaky": false,
+          "skipped_tests": 0,
+          "exit_code": 0,
+          "test_count": 196
+        }
+      ],
+      "outcomes": [
+        "passed"
+      ],
+      "mismatched_runs": 0,
+      "all_passed": true,
+      "durations_seconds": [
+        9.4404,
+        9.2825,
+        9.3936
+      ],
+      "median_seconds": 9.3936,
+      "min_seconds": 9.2825,
+      "max_seconds": 9.4404,
+      "spread_seconds": 0.1579
+    },
+    "mutations": [
+      {
+        "id": "mutation.statement-count-zero",
+        "origin": "existing-baseline-evidence",
+        "target": "framework/runtime/evaluators/common.py",
+        "description": "Force statement_count to return 0; demo outcome test should fail.",
+        "test": "framework/tests/test_evaluators.py::DemoOutcomeTests::test_all_demo_fixtures_match_expected_outcomes",
+        "detected": true,
+        "baseline_outcome": "passed",
+        "mutated_outcome": "failed",
+        "repeatable": true,
+        "detector_scope": "targeted-test",
+        "baseline_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.1539,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.051s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.1166,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.050s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.118,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.052s",
+              "",
+              "OK"
+            ]
+          }
+        ],
+        "mutated_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.1188,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.050s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.12,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.053s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.118,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.051s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "negative-case.manifest-own-hash-check",
+        "origin": "existing-baseline-evidence",
+        "target": "framework/runtime/manifests.py",
+        "description": "Disable the manifest own-hash check; negative-case test should fail.",
+        "test": "framework/tests/test_evaluators.py::ManifestTests::test_manifest_own_hash_mismatch_is_detected",
+        "detected": true,
+        "baseline_outcome": "passed",
+        "mutated_outcome": "failed",
+        "repeatable": true,
+        "detector_scope": "targeted-test",
+        "baseline_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.105,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.0672,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.0667,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "OK"
+            ]
+          }
+        ],
+        "mutated_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0722,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0665,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0683,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.002s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mutation.yardstick-role-authorization-disabled",
+        "origin": "new-gap-probe",
+        "target": "framework/tools/check_protection.py",
+        "description": "Disable the approver role authorization check in evaluate_change; baseline suite still passes, candidate targeted test fails.",
+        "test": "framework/tests/test_governance.py::ProtectionGuardTests::test_unauthorized_approver_role_is_rejected",
+        "detected": true,
+        "baseline_outcome": "passed",
+        "mutated_outcome": "failed",
+        "repeatable": true,
+        "detector_scope": "targeted-test",
+        "baseline_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.1095,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.000s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.068,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.000s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.0657,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.000s",
+              "",
+              "OK"
+            ]
+          }
+        ],
+        "mutated_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0683,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.001s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0665,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.001s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.066,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.001s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mutation.yardstick-status-outcome-consistency-disabled",
+        "origin": "new-gap-probe",
+        "target": "framework/tools/check_protection.py",
+        "description": "Disable the approval status/outcome consistency check in evaluate_change; baseline suite still passes, candidate targeted test fails.",
+        "test": "framework/tests/test_governance.py::ProtectionGuardTests::test_approval_status_outcome_inconsistency_is_rejected",
+        "detected": true,
+        "baseline_outcome": "passed",
+        "mutated_outcome": "failed",
+        "repeatable": true,
+        "detector_scope": "targeted-test",
+        "baseline_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.1065,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.000s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.0651,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.000s",
+              "",
+              "OK"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 0,
+            "outcome": "passed",
+            "duration_seconds": 0.0669,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.000s",
+              "",
+              "OK"
+            ]
+          }
+        ],
+        "mutated_runs": [
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0701,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.001s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.067,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.001s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          },
+          {
+            "scope": "targeted-test",
+            "exit_code": 1,
+            "outcome": "failed",
+            "duration_seconds": 0.0666,
+            "tail": [
+              "----------------------------------------------------------------------",
+              "Ran 1 test in 0.001s",
+              "",
+              "FAILED (failures=1)"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "detection": {
+    "baseline": {
+      "seeded_defects": 4,
+      "detected_defects": 2,
+      "detection_rate": 0.5,
+      "new_seeded_defects": 2,
+      "new_detected_defects": 0,
+      "new_detection_rate": 0.0,
+      "detected_by": [
+        "framework/tests/test_evaluators.py::DemoOutcomeTests::test_all_demo_fixtures_match_expected_outcomes",
+        "framework/tests/test_evaluators.py::ManifestTests::test_manifest_own_hash_mismatch_is_detected"
+      ],
+      "undetected_ids": [
+        "mutation.yardstick-role-authorization-disabled",
+        "mutation.yardstick-status-outcome-consistency-disabled"
+      ],
+      "all_detection_runs_repeatable": true
+    },
+    "candidate": {
+      "seeded_defects": 4,
+      "detected_defects": 4,
+      "detection_rate": 1.0,
+      "new_seeded_defects": 2,
+      "new_detected_defects": 2,
+      "new_detection_rate": 1.0,
+      "detected_by": [
+        "framework/tests/test_evaluators.py::DemoOutcomeTests::test_all_demo_fixtures_match_expected_outcomes",
+        "framework/tests/test_evaluators.py::ManifestTests::test_manifest_own_hash_mismatch_is_detected",
+        "framework/tests/test_governance.py::ProtectionGuardTests::test_unauthorized_approver_role_is_rejected",
+        "framework/tests/test_governance.py::ProtectionGuardTests::test_approval_status_outcome_inconsistency_is_rejected"
+      ],
+      "undetected_ids": [],
+      "all_detection_runs_repeatable": true
+    }
+  },
+  "feedback": {
+    "baseline": {
+      "test_count": 194,
+      "median_seconds": 9.2801,
+      "min_seconds": 9.1919,
+      "max_seconds": 9.3327,
+      "spread_seconds": 0.1408,
+      "mismatched_runs": 0,
+      "all_passed": true
+    },
+    "candidate": {
+      "test_count": 196,
+      "median_seconds": 9.3936,
+      "min_seconds": 9.2825,
+      "max_seconds": 9.4404,
+      "spread_seconds": 0.1579,
+      "mismatched_runs": 0,
+      "all_passed": true
+    }
+  },
+  "limitations": [
+    "Four seeded defects are a small, deliberately targeted sample; detection rate is not a general mutation score.",
+    "The two new seeded defects target two specific checks inside framework/tools/check_protection.py::evaluate_change; other guard branches may still be undetected.",
+    "The candidate adds tests only (46 lines in framework/tests/test_governance.py); it does not modify the protection guard or approved yardstick artifacts.",
+    "Feedback timing varies with machine load; three repeats per revision are reported with min/max/spread rather than a single number.",
+    "The candidate branch is unmerged; measurements compare pinned commits extracted with git archive, not a merged tree."
+  ]
+}

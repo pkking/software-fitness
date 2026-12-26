@@ -1,0 +1,307 @@
+{
+  "kind": "verification-report",
+  "schema_version": "1.0",
+  "id": "verification.p1.qa-improvement",
+  "version": "0.1.0",
+  "status": "completed",
+  "baseline_ref": {
+    "ref": "baseline.p0.software-fitness",
+    "version": "0.1.0",
+    "content_hash": "sha256:079d3aa5142ae039399406a8261c54ff24f9d62842e1ebbda74bddb12189b820"
+  },
+  "candidate": {
+    "branch": "candidate/p1-qa-improvement",
+    "revision": "452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19",
+    "revision_type": "git-commit",
+    "base_revision": "744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be",
+    "proposer": {
+      "identity": "External Proposer",
+      "role": "external-proposer"
+    },
+    "commit_subject": "candidate: external proposer — add targeted yardstick guard tests for approver role and status/outcome consistency",
+    "changed_files": [
+      "framework/tests/test_governance.py"
+    ]
+  },
+  "evaluator_parity": {
+    "identical_to_baseline": true,
+    "evaluators": [
+      {
+        "ref": "evaluator.quality-assurance.risk-based-testing.structured",
+        "version": "0.1.0",
+        "content_hash": "sha256:052c06869dadab14f39a1887aefa9001cdbcff399a1826478de8bad4e0fd67a3"
+      },
+      {
+        "ref": "evaluator.quality-assurance.regression-prevention.structured",
+        "version": "0.1.0",
+        "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b"
+      },
+      {
+        "ref": "evaluator.quality-assurance.feedback-effectiveness.structured",
+        "version": "0.1.0",
+        "content_hash": "sha256:4edb3bfd6793684d42c11199989e105dc0a9ba90f0f63dc4b2f6b0f682d7ad21"
+      }
+    ],
+    "criteria": [
+      {
+        "ref": "criterion.quality-assurance.risk-based-testing",
+        "version": "0.1.0",
+        "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+      },
+      {
+        "ref": "criterion.quality-assurance.regression-prevention",
+        "version": "0.1.0",
+        "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+      },
+      {
+        "ref": "criterion.quality-assurance.feedback-effectiveness",
+        "version": "0.1.0",
+        "content_hash": "sha256:1e77077f1581141086efe39953d7ec9257f84cb9f910c06a712d17275a24d5e8"
+      }
+    ],
+    "comparison_method": "Identical approved P1 quality-assurance evaluators and criteria (same versions and content hashes) and unchanged approval-required thresholds are used for baseline and candidate QA evidence; the candidate changes tests only, not evaluators, criteria, or thresholds."
+  },
+  "conditions": {
+    "extraction_method": "local shared clone of the repository checked out at each pinned commit in a temporary directory; working tree never read",
+    "environment": {
+      "target_repository": "pkking/software-fitness",
+      "baseline_revision": "744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be",
+      "candidate_revision": "452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19",
+      "revision_type": "git-commit",
+      "python_version": "3.15.3",
+      "platform": "Linux-7.3.9-1-cachyos-x86_64-with-glibc2.44",
+      "repeat_count": "3",
+      "network": "disabled",
+      "command": "python3 docs/dimensions/measure_quality_assurance_improvement.py --baseline-rev 744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be --candidate-rev 452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19 --out qa/improvement-evidence.json"
+    },
+    "budget": {
+      "wall_clock_seconds": 300.0,
+      "max_cost": null,
+      "max_tokens": null,
+      "notes": "Per-run wall-clock cap; local stdlib-only CPU evaluation with no network, external model provider, or monetary cost."
+    },
+    "repeat_runs": 3,
+    "variability": {
+      "metric": "seeded_defect_detection_repeatability_and_suite_duration_spread",
+      "observed": {
+        "detection_outcome_mismatches": 0.0,
+        "baseline_duration_spread_seconds": 0.1408,
+        "candidate_duration_spread_seconds": 0.1579,
+        "baseline_relative_spread": 0.015172,
+        "candidate_relative_spread": 0.016805
+      },
+      "threshold_for_stability": "every repeat run produces identical detection outcomes (0 mismatches) and suite duration relative spread <= 0.25",
+      "stable": true
+    }
+  },
+  "regression_checks": [
+    {
+      "id": "check.baseline-test-suite",
+      "description": "Baseline main unittest suite passes unchanged across 3 repeats",
+      "status": "passed",
+      "command": "python3 -m unittest discover -s framework/tests",
+      "observed": "Ran 194 tests ... OK; 3/3 runs passed; median 9.2801 s (min 9.1919 s, max 9.3327 s); mismatched_runs=0"
+    },
+    {
+      "id": "check.candidate-test-suite",
+      "description": "Candidate revision's stdlib unittest suite passes across 3 repeats with existing tests retained",
+      "status": "passed",
+      "command": "python3 -m unittest discover -s framework/tests",
+      "observed": "Ran 196 tests ... OK; 3/3 runs passed; median 9.3936 s (min 9.2825 s, max 9.4404 s); mismatched_runs=0"
+    },
+    {
+      "id": "check.existing-detection-retained",
+      "description": "Existing seeded-defect detection evidence remains detected by the candidate suite",
+      "status": "passed",
+      "command": "mutation probes mutation.statement-count-zero and negative-case.manifest-own-hash-check",
+      "observed": "both existing seeded defects detected 3/3 repeats on baseline and candidate (2/2 retained)"
+    },
+    {
+      "id": "check.validator-behavior",
+      "description": "Framework structural/schema validation and hash chain remain valid on candidate and evidence branches",
+      "status": "passed",
+      "command": "python3 framework/tools/validate.py && python3 framework/tools/content_hash.py check",
+      "observed": "exit 0; All framework JSON artifacts valid; hash chain consistent; chain: consistent"
+    },
+    {
+      "id": "check.yardstick-unchanged",
+      "description": "Candidate changes only non-protected test file; approved criteria, evaluators, thresholds, held-out pins, baselines, validation, and assessment artifacts are unchanged",
+      "status": "passed",
+      "command": "python3 framework/tools/check_protection.py --base main --head HEAD (on candidate branch)",
+      "observed": "exit 0; YARDSTICK PROTECTION: OK (no unprotected protected-path changes); changed_files=[framework/tests/test_governance.py]"
+    },
+    {
+      "id": "check.qa-evaluators-and-heldout",
+      "description": "Approved P1 quality-assurance evaluators and held-out validation harness pass with unchanged thresholds",
+      "status": "passed",
+      "command": "python3 framework/tools/validate_evaluators.py --config framework/validation/config.p1.quality-assurance.json --heldout-dir <heldout/p1-quality-assurance checkout> --format text",
+      "observed": "public 18 + held-out 12 = 30 cases; agreement 1.0; FP 0; FN 0; repeatability 1.0; all_required_passed=True; thresholds unchanged"
+    },
+    {
+      "id": "check.evidence-branch-guard",
+      "description": "Evidence branch p1/improve-quality-assurance passes protection guard with non-author approval pin for the new verification report",
+      "status": "passed",
+      "command": "python3 framework/tools/check_protection.py --base main --head HEAD (on evidence branch)",
+      "observed": "exit 0; YARDSTICK PROTECTION: OK (no unprotected protected-path changes); new verification report pinned by approval.p1.qa-improvement@0.1.0"
+    }
+  ],
+  "benefit": {
+    "verified": true,
+    "summary": "verified improvement; target framework/tests/test_governance.py::ProtectionGuardTests: two seeded defects in the critical yardstick-protection guard (unauthorized approver role; approved-status/rejected-outcome inconsistency) were undetected by the 194-test baseline suite (0/2) and are detected by the candidate suite (2/2), raising seeded-defect detection from 2/4 to 4/4 with 3/3 repeatable outcomes and retaining existing detection; suite median duration 9.2801 -> 9.3936 s (within 60 s limit)",
+    "target": {
+      "criterion_ref": "criterion.quality-assurance.regression-prevention",
+      "location": "framework/tests/test_governance.py",
+      "function": "ProtectionGuardTests",
+      "baseline_observed": "baseline 194-test suite passed when framework/tools/check_protection.py::evaluate_change approver-role authorization check or status/outcome consistency check was disabled; new gap-probe seeded defects detected 0/2; overall 2/4 seeded defects detected",
+      "candidate_observed": "candidate 196-test suite fails under each seeded defect; new gap-probe seeded defects detected 2/2; overall 4/4 seeded defects detected; existing 2/2 retained",
+      "compliant_after": true
+    },
+    "metrics": [
+      {
+        "id": "metric.regression-prevention.seeded-defects-detected",
+        "criterion_ref": "criterion.quality-assurance.regression-prevention",
+        "baseline": 2,
+        "candidate": 4,
+        "delta": 2,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.regression-prevention.new-gap-defects-detected",
+        "criterion_ref": "criterion.quality-assurance.regression-prevention",
+        "baseline": 0,
+        "candidate": 2,
+        "delta": 2,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.regression-prevention.detection-rate",
+        "criterion_ref": "criterion.quality-assurance.regression-prevention",
+        "baseline": 0.5,
+        "candidate": 1.0,
+        "delta": 0.5,
+        "direction": "improved"
+      },
+      {
+        "id": "metric.feedback-effectiveness.suite-median-seconds",
+        "criterion_ref": "criterion.quality-assurance.feedback-effectiveness",
+        "baseline": 9.2801,
+        "candidate": 9.3936,
+        "delta": 0.1135,
+        "direction": "worsened"
+      },
+      {
+        "id": "metric.feedback-effectiveness.reliability-mismatched-runs",
+        "criterion_ref": "criterion.quality-assurance.feedback-effectiveness",
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0,
+        "direction": "unchanged"
+      }
+    ],
+    "status_transitions": [
+      {
+        "criterion_ref": "criterion.quality-assurance.risk-based-testing",
+        "baseline_status": "passed",
+        "candidate_status": "passed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.quality-assurance.regression-prevention",
+        "baseline_status": "passed",
+        "candidate_status": "passed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.quality-assurance.feedback-effectiveness",
+        "baseline_status": "passed",
+        "candidate_status": "passed",
+        "direction": "unchanged"
+      }
+    ]
+  },
+  "adverse_effects": [
+    {
+      "severity": "low",
+      "criterion_ref": "criterion.quality-assurance.feedback-effectiveness",
+      "description": "Suite median duration increased slightly and test count increased by 2 (reported for cost context only; test count is not treated as an effectiveness metric).",
+      "observed": "median 9.2801 -> 9.3936 s (+0.1135 s, ~1.2%); test_count 194 -> 196; still far below 60 s feedback limit"
+    },
+    {
+      "severity": "low",
+      "criterion_ref": "criterion.quality-assurance.regression-prevention",
+      "description": "New tests assert two specific guard violation message phrases; future message rewording would require updating the tests.",
+      "observed": "assertions check \"approver role 'contributor' is not authorized\" and \"status approved but decision outcome 'rejected'\""
+    }
+  ],
+  "cost": {
+    "wall_clock_seconds": {
+      "baseline": 9.2801,
+      "candidate": 9.3936
+    },
+    "changed_files": 1,
+    "added_lines": 46,
+    "removed_lines": 0,
+    "notes": "Observed median full-suite wall clock over 3 repeats per revision; candidate change is 1 non-protected test file, +46/-0 lines. Measurement script and evidence artifacts live on the separate p1/improve-quality-assurance evidence branch."
+  },
+  "uncertainty": {
+    "level": "medium",
+    "sources": [
+      "Four seeded defects are a small targeted sample; detection rate is not a general mutation score.",
+      "The two new seeded defects target two specific checks inside framework/tools/check_protection.py::evaluate_change; other guard branches may still be undetected.",
+      "Feedback timing varies with machine load; three repeats per revision are reported with min/max/spread.",
+      "The candidate branch is unmerged; measurements compare pinned commits extracted into temporary local shared clones.",
+      "Candidate tests assert current guard violation message phrases rather than a versioned message contract."
+    ],
+    "mitigations": [
+      "Same pinned revisions, extraction method, environment, feedback command, and seeded mutations were used for baseline and candidate.",
+      "Each mutation condition was repeated 3 times; all outcomes were identical (0 mismatches).",
+      "Existing approved QA evaluators, thresholds, held-out validation, and yardstick protection guard were re-run unchanged.",
+      "Recommendation is advisory; adoption requires maintainer review and approval."
+    ]
+  },
+  "yardstick_protection": {
+    "guard_command": "python3 framework/tools/check_protection.py --base main --head 452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19 --json",
+    "guard_result": "ok",
+    "yardstick_modified": false,
+    "violations": [],
+    "notes": "Candidate changes only framework/tests/test_governance.py (non-protected); approved criteria, evaluator manifests/runtime implementations, thresholds, held-out pins, baselines, validation, portability, assessment, and verification artifacts are unchanged."
+  },
+  "recommendation": {
+    "outcome": "accept",
+    "rationale": "Verified bounded improvement: two previously undetected seeded defects in a critical yardstick-protection behavior are now detected (new-defect detection 0/2 -> 2/2; overall 2/4 -> 4/4), existing detection is retained, repeat runs are stable, all tests and gates pass, and no approved yardstick artifact or threshold changed. Suite runtime increases by ~0.11 s median (~1.2%), still far below the 60 s feedback limit. Adoption remains under maintainer control.",
+    "conditions": [
+      "Applies only to pinned candidate revision 452ffebbd2d1a8fbb0efacd2efb4ff05fe9366944bfab0b4eed8ccf2cbb30e19 based on main 744e8d9f00bbf7b06bbe41c301e40968f9ccdaf4d22a10fef06b184c199a45be; any new revision requires re-verification.",
+      "Adoption remains under maintainer control; the verification actor does not merge candidate branches.",
+      "Evidence branch p1/improve-quality-assurance carries the QA evidence, verification report, approval record, docs, and tests; candidate branch stays separate until adopted."
+    ],
+    "adoption_requires": [
+      "Maintainer review of the candidate commit and the verification evidence.",
+      "If adopted, merge the candidate tests (or equivalent) and re-run validate.py, content_hash.py check, the unittest suite, protection guard, and the QA validation harness."
+    ],
+    "maintainer_control": true
+  },
+  "evidence": [
+    {
+      "kind": "baseline-manifest",
+      "ref": "baseline.p0.software-fitness",
+      "version": "0.1.0",
+      "content_hash": "sha256:079d3aa5142ae039399406a8261c54ff24f9d62842e1ebbda74bddb12189b820",
+      "note": "approved baseline manifest used as the fixed comparison reference"
+    },
+    {
+      "kind": "validation-report",
+      "ref": "report.p1.quality-assurance",
+      "version": "0.1.0",
+      "content_hash": "sha256:348288fcce1c9ec1b7407e9f42b28610fb4681d8bf4cb5ecc01884f9f972088e",
+      "note": "approved P1 quality-assurance validation report (public 18 + held-out 12, agreement 1.0, all_required_passed true) unchanged by this improvement"
+    },
+    {
+      "kind": "evaluator-manifest",
+      "ref": "evaluator.quality-assurance.regression-prevention.structured",
+      "version": "0.1.0",
+      "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b",
+      "note": "approved regression-prevention evaluator unchanged; repository evidence file qa/improvement-evidence.json records the measured before/after detection data"
+    }
+  ],
+  "content_hash": "sha256:a071714351e4383ae510446ddb0031600ccecdb7d9557542dafef488ca2a1d75"
+}
