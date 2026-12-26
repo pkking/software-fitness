@@ -23,6 +23,21 @@ published works. It does not redistribute those works.
   the source work.
 - This project is not affiliated with or endorsed by the author or publisher.
 
+## Authorized P1 performance sources
+
+- **Systems Performance: Enterprise and the Cloud**, Brendan Gregg, 2nd
+  edition, Addison-Wesley (Pearson Education), 2021 (copyright 2021; published
+  December 2020), ISBN-13 978-0-13-682015-4, ISBN-10 0-13-682015-8. Primary
+  source for P1 performance criteria under #10 and the #17 paraphrase-only
+  boundary. Edition, section headings, and page numbers verified against the
+  publisher sample table of contents.
+- **Computer Systems: A Programmer's Perspective**, Randal E. Bryant and David
+  R. O'Hallaron, 3rd edition, Pearson, published 2015 (copyright 2016),
+  ISBN-13 978-0-13-409266-9, ISBN-10 0-13-409266-X. Supporting source for
+  hardware/software interaction context; verified against the CMU CS:APP 3e
+  author site and publisher/catalog records. No automated criterion claims are
+  derived from it in P1 (microarchitectural locality is declared unsupported).
+
 ## Optional supporting source
 
 - *Code Complete: A Practical Handbook of Software Construction*, Steve

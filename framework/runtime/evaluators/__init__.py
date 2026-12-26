@@ -11,6 +11,11 @@ from .evolvability import (
 from .explain_in_code import IntentExplainInCodeEvaluator
 from .naming import NamingIntentionRevealingEvaluator
 from .overfitted_candidate import OverfittedSmallFunctionsEvaluator
+from .performance import (
+    PerformanceBottleneckEvaluator,
+    PerformanceReproducibleBaselineEvaluator,
+    PerformanceUnitResourceCostEvaluator,
+)
 from .small_functions import SmallFunctionsEvaluator
 
 _EVALUATORS = [
@@ -23,6 +28,9 @@ _EVALUATORS = [
     BehaviorPreservingChangeEvaluator(),
     ChangePropagationCouplingEvaluator(),
     DomainBoundaryIsolationEvaluator(),
+    PerformanceReproducibleBaselineEvaluator(),
+    PerformanceBottleneckEvaluator(),
+    PerformanceUnitResourceCostEvaluator(),
 ]
 
 _BY_ID = {evaluator.id: evaluator for evaluator in _EVALUATORS}

@@ -1,0 +1,195 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.performance.measurement.reproducible-baseline",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Establish performance claims with reproducible baseline comparisons",
+  "direction": "measurement-driven-analysis",
+  "source_ref": "Systems Performance (2nd ed.), Ch. 2 \"Methodologies\" / \"2.5.6 Scientific Method\", p. 44",
+  "source_claim": "Performance conclusions should come from controlled experiments that compare against a baseline, repeat measurements, and report variability so an observed change can be separated from noise.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.performance.measurement.reproducible-baseline",
+    "statement": "Performance claims should be grounded in controlled measurement against a baseline, with repeated runs and reported variability so the effect of a change can be distinguished from noise.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Systems Performance: Enterprise and the Cloud (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Brendan Gregg"
+        ],
+        "isbn": "978-0-13-682015-4",
+        "authority_ref": "#10 (proposed P1 performance source) under #17 (paraphrase-only citation and licensing boundary)"
+      },
+      "edition": "2nd edition, Addison-Wesley (Pearson Education), 2021 (copyright 2021; published December 2020)",
+      "section": "Ch. 2 \"Methodologies\" / \"2.5.6 Scientific Method\"",
+      "page": 44,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 2 \"Methodologies\" / \"2.5.16 Baseline Statistics\"",
+          "page": 59
+        },
+        {
+          "section": "Ch. 2 \"Methodologies\" / \"2.8.1 Quantifying Performance Gains\"",
+          "page": 73
+        },
+        {
+          "section": "Ch. 12 \"Benchmarking\" / \"12.3.9 Statistical Analysis\"",
+          "page": 665
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "A performance claim is only as strong as the comparison behind it: the baseline and candidate must be measured under equivalent hardware, configuration, workload, and warm-up conditions; repeated samples and their spread show whether an observed difference is distinguishable from run-to-run noise; measurement overhead must be acknowledged so instrumentation is not mistaken for the workload's cost.",
+    "applicability": {
+      "in_scope": [
+        "repositories or CLI workloads at a pinned revision that make a performance claim and provide a machine-readable measurement record at performance/measurements.json"
+      ],
+      "out_of_scope": [
+        "projects with no performance claim or measurement record",
+        "documentation-only or configuration-only revisions",
+        "exploratory profiles that make no comparative claim"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.exploratory-no-claim",
+        "condition": "An exploratory profile or single measurement is used only to locate questions and makes no improvement, regression, or comparison claim.",
+        "requires_record": true
+      },
+      {
+        "id": "exception.baseline-unavailable",
+        "condition": "The baseline revision cannot be executed under comparable conditions (for example unavailable hardware or dependency), the reason is recorded, and no comparative claim is made.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "A performance claim at the pinned revision is supported by a measurement record that names baseline and candidate revisions, states comparable hardware, configuration, workload, and warm-up conditions, reports at least the approved minimum repeat runs per side with variability, and accounts for measurement overhead; otherwise the claim is not established.",
+    "heuristic": {
+      "description": "Project-chosen limits, not source-stated numbers: at least 3 repeat runs per side, relative spread (max-min)/median at most 0.25, equal comparability fields, and recorded measurement-overhead accounting. Changing these limits is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.min-repeat-runs-per-side",
+          "parameter": "min_repeat_runs_per_side",
+          "value": 3,
+          "unit": "runs",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-relative-spread",
+          "parameter": "max_relative_spread",
+          "value": 0.25,
+          "unit": "ratio",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.require-comparable-conditions",
+          "parameter": "require_comparable_conditions",
+          "value": true,
+          "unit": "boolean",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.require-measurement-overhead",
+          "parameter": "require_measurement_overhead",
+          "value": true,
+          "unit": "boolean",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "repositories or CLI workloads that make a performance comparison or improvement claim and provide performance/measurements.json at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "projects with no performance claim or measurement record",
+        "documentation-only or configuration-only revisions",
+        "exploratory profiles that make no comparative claim"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.measurement-record",
+        "kind": "metric",
+        "description": "Machine-readable record with baseline and candidate revisions, conditions, raw repeated samples, computed variability, and measurement-overhead accounting.",
+        "collection_hint": "Read performance/measurements.json from the pinned target tree; no network access."
+      },
+      {
+        "id": "evidence.comparability-context",
+        "kind": "context-record",
+        "description": "Hardware, OS/runtime, configuration, workload, and warm-up conditions recorded for both baseline and candidate.",
+        "collection_hint": "Compare baseline and candidate condition fields in the measurement record."
+      }
+    ],
+    "definitions": {
+      "compliance": "The record makes an improvement, regression, or comparison claim with distinct baseline and candidate revisions; hardware, configuration, workload, and warm-up conditions match; each side has at least the approved minimum repeat runs of numeric samples; reported variability is consistent with the samples and within the approved relative-spread limit; and measurement overhead is recorded with its estimation method.",
+      "violation": "The record makes a comparative claim but omits baseline or candidate measurements, uses non-comparable hardware/configuration/workload/warm-up conditions, has fewer than the approved minimum repeat runs, omits or misreports variability, or omits measurement-overhead accounting.",
+      "insufficient_evidence": "The record is present but malformed, omits a claim type, or reports variability above the approved spread limit so no conclusion can be drawn; the evaluator reports not-evaluated and does not force a pass or fail verdict.",
+      "non_applicability": "The pinned revision has no performance measurement record, or the record declares no comparative claim (for example claim type none or exploratory).",
+      "ambiguous_cases": [
+        {
+          "case": "A record reports three repeats per side and raw samples but omits the measurement-overhead estimate while stating overhead was ignored.",
+          "outcome": "violation",
+          "rationale": "Measurement-overhead accounting is required by the derived rule and the project threshold require_measurement_overhead is true."
+        },
+        {
+          "case": "A record compares baseline and candidate revisions but records different hardware identifiers for the two sides.",
+          "outcome": "violation",
+          "rationale": "Comparability requires equal hardware, configuration, workload, and warm-up conditions."
+        },
+        {
+          "case": "A record includes three samples per side whose relative spread exceeds the approved 0.25 limit, with no other defect.",
+          "outcome": "insufficient-evidence",
+          "rationale": "The measurement is too noisy to establish a claim; the evaluator must not force a verdict."
+        },
+        {
+          "case": "A single-run exploratory profile declares claim type exploratory and makes no comparison.",
+          "outcome": "non-applicability",
+          "rationale": "The criterion applies to comparative performance claims; exploratory profiles are declared out of scope by exception.exploratory-no-claim."
+        }
+      ]
+    },
+    "limitations": [
+      "A reproducible measurement does not by itself prove that the candidate change caused the improvement; causal attribution is covered by criterion.performance.bottleneck.resource-constraint.",
+      "The repeat-run and relative-spread limits are project-chosen governance parameters, not source-stated numbers.",
+      "The measurement-record schema is a project convention; external benchmark suites require an adapter to supply equivalent evidence.",
+      "Records can omit environmental factors not represented in the schema, so reproducibility is only as strong as the recorded conditions."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Baseline/candidate presence, comparability fields, repeat counts, sample-derived variability, and overhead accounting are directly checkable from the structured measurement record."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#28 (derive and validate P1 performance efficiency principles and evaluators)",
+      "#10 (P1 performance efficiency dimension and proposed sources)",
+      "#17 (paraphrase-only citation and licensing boundary)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial candidate criterion for P1 performance efficiency measurement-driven analysis.",
+    "change_summary": "Initial P1 performance efficiency criterion; awaiting maintainer confirmation."
+  },
+  "content_hash": "sha256:66b72e975c32fd37268601a8e6e347b3a09e1c69aafa797ef719a5562c8584f4"
+}

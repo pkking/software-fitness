@@ -26,6 +26,7 @@ from .baseline import (
     DEFAULT_BUDGET_SECONDS,
     DEFAULT_RUN_VERSION,
     _build_run_doc,
+    _normalize_result_target,
     _variability,
     artifact_ref,
     extract_pinned_revision,
@@ -38,6 +39,7 @@ from .manifests import (
     load_evaluator_manifest,
     verify_manifest,
 )
+from .runner import _run_manifest
 
 FRAMEWORK_ROOT = Path(__file__).resolve().parent.parent
 

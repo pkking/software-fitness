@@ -1,0 +1,87 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.performance.measurement.reproducible-baseline.record",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.performance.measurement.reproducible-baseline",
+    "version": "0.1.0",
+    "content_hash": "sha256:66b72e975c32fd37268601a8e6e347b3a09e1c69aafa797ef719a5562c8584f4"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target tree. The evaluator reads performance/measurements.json from that tree; language-neutral JSON evidence, no network."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Reserved for future approved exception records; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Reads performance/measurements.json and checks baseline/candidate revisions, comparable conditions, repeat counts, sample-consistent variability, spread limit, and measurement-overhead accounting."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Performance evidence is read from performance/measurements.json at the pinned revision; a missing or malformed record is reported as not-applicable or not-evaluated, never forced to pass/fail.",
+        "Comparability is checked on recorded hardware, config, workload, and warmup_runs fields; unrecorded environmental differences cannot be detected.",
+        "The repeat-run minimum and relative-spread limit are project-chosen thresholds read from the approved criterion, not source-stated numbers.",
+        "Reproducible measurement does not prove causality; causal attribution belongs to criterion.performance.bottleneck.resource-constraint."
+      ],
+      "cannot_evaluate_when": [
+        "No performance/measurements.json record exists at the pinned revision (reported not-applicable).",
+        "The record is not valid JSON or does not declare a claim type (reported not-evaluated).",
+        "The approved criterion does not define the required threshold parameters."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.performance.measurement.reproducible-baseline.record --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree's performance/measurements.json and the approved criterion thresholds; evidence is emitted in deterministic order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.performance.measurement.reproducible-baseline/0.1.0.json + heldout/p1-performance",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.performance/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#28 (P1 performance efficiency criteria and evaluators)",
+      "#10 (P1 performance efficiency dimension)",
+      "#18 (evaluator-manifest contract)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial performance-efficiency evaluator submitted for independent public + held-out validation and maintainer approval under #28.",
+    "change_summary": "v0.1.0; criterion lineage pinned to approved performance criterion v0.1.0."
+  },
+  "content_hash": "sha256:954dc500e85300b1f20377dc56049955b44e294348b24fc1b28bd76acd75b5c6"
+}

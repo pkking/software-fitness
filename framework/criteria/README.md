@@ -53,3 +53,24 @@ and gather context, but without the required context the outcome must be
 - Each criterion defines compliance, violation, insufficient evidence,
   non-applicability, and representative ambiguous cases.
 - Verify with `python3 framework/tools/validate.py` from the repo root.
+
+
+# Performance-efficiency criteria index (P1, ticket #28)
+
+Three performance-efficiency criteria are `status: approved`, version `0.1.0`,
+derived from *Systems Performance: Enterprise and the Cloud* (Brendan Gregg,
+2nd edition, Addison-Wesley/Pearson, 2021, ISBN-13 978-0-13-682015-4) under
+the #17 paraphrase-only boundary. Edition, chapter/section headings, and page
+numbers were verified against the publisher table of contents; every
+`source_claim` is an original paraphrase with no `quote` field.
+
+| ID | Version | Direction | Title | Operationalization | Source location |
+|---|---|---|---|---|---|
+| `criterion.performance.measurement.reproducible-baseline` | 0.1.0 | measurement-driven-analysis | Establish performance claims with reproducible baseline comparisons | deterministic | Ch. 2 "Methodologies" / "2.5.6 Scientific Method", p. 44 |
+| `criterion.performance.bottleneck.resource-constraint` | 0.1.0 | bottleneck-identification | Anchor improvements in an identified bottleneck or resource constraint | semantic | Ch. 2 "Methodologies" / "2.5.9 The USE Method", p. 47 |
+| `criterion.performance.efficiency.unit-resource-cost` | 0.1.0 | resource-efficiency | Report efficiency as work per unit of constrained resource, not proxies alone | deterministic | Ch. 2 "Methodologies" / "2.5.11 Workload Characterization", p. 54 |
+
+Hardware/software microarchitectural locality (the CS:APP supporting source)
+is declared unsupported for automated verdict in P1 rather than manufactured
+into a rule. See `docs/dimensions/performance.md` for empirical evidence,
+measurements, limitations, and unsupported items.

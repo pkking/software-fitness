@@ -62,14 +62,18 @@
         "context-sensitive",
         "behavior-preserving-change",
         "modification-cost",
-        "domain-boundary"
+        "domain-boundary",
+        "measurement-driven-analysis",
+        "bottleneck-identification",
+        "resource-efficiency",
+        "hardware-software-interaction"
       ],
-      "description": "Mapping to the initial directions in ticket #2 (P0) and #13 (P1 evolvability)."
+      "description": "Mapping to the initial directions in tickets #2 (code quality), #10 (performance efficiency), and #13 (evolvability)."
     },
     "source_ref": {
       "type": "string",
       "minLength": 10,
-      "description": "Citation per #17/#31 convention: <Work> (<edition>), Ch. <n> \"<chapter>\" / \"<section>\", p. <verified page>. Chapter/section titles are bibliographic identifiers only."
+      "description": "Citation per the #17 paraphrase-only convention: <Work> (<edition>), Ch. <n> \"<chapter>\" / \"<section>\", p. <verified page>. Chapter/section titles are bibliographic identifiers only."
     },
     "source_claim": {
       "type": "string",

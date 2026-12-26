@@ -166,6 +166,8 @@ CITATION_PATTERNS = (
     r'^Clean Code \(1st ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
     r'^Refactoring \(2nd ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
     r'^Domain-Driven Design \(1st ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
+    r'^Systems Performance \(2nd ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
+    r'^Computer Systems: A Programmer\'s Perspective \(3rd ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
 )
 
 
@@ -173,7 +175,7 @@ def _check_citation(rel, doc, errors):
     source_ref = doc.get("source_ref", "")
     if not any(re.match(pattern, source_ref) for pattern in CITATION_PATTERNS):
         errors.append(
-            f"{rel}: source_ref does not follow authorized #17/#31 citation convention"
+            f"{rel}: source_ref does not follow the #17 authorized citation convention"
         )
 
 
@@ -556,6 +558,9 @@ def _resolve_schema_name(rel, doc, schemas, errors):
 
 def _check_artifact(path, doc, schemas, errors):
     if path.parent == SCHEMAS:
+        return False
+    rel_parts = path.relative_to(ROOT).parts
+    if "fixtures" in rel_parts:
         return False
     rel = path.relative_to(ROOT)
     kind, schema_name = _resolve_schema_name(rel, doc, schemas, errors)

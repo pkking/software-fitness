@@ -35,13 +35,9 @@ def fixture_dir(evaluator_id, name):
 
 
 class ManifestTests(unittest.TestCase):
-    def test_six_active_approved_manifests_verify(self):
-        manifests = [
-            (path, doc)
-            for path, doc in active_evaluator_manifests()
-            if doc["criterion"]["ref"].startswith("criterion.code-quality.")
-        ]
-        self.assertEqual(len(manifests), 6)
+    def test_active_approved_manifests_verify(self):
+        manifests = active_evaluator_manifests()
+        self.assertEqual(len(manifests), 12)
         kinds = set()
         criteria = set()
         versions = {}
@@ -66,7 +62,7 @@ class ManifestTests(unittest.TestCase):
             self.assertTrue(doc["outputs"]["limitations"]["must_report"])
             self.assertEqual(doc["implementation"]["runtime"], "python3-stdlib")
         self.assertEqual(kinds, {"deterministic", "semantic"})
-        self.assertEqual(len(criteria), 6)
+        self.assertEqual(len(criteria), 12)
         self.assertEqual(
             versions["evaluator.code-quality.naming.intention-revealing.rubric"],
             "0.1.1",
@@ -155,7 +151,7 @@ class DemoOutcomeTests(unittest.TestCase):
         by_evaluator = {}
         for entry in self.entries:
             by_evaluator.setdefault(entry["evaluator"], set()).add(entry["fixture"])
-        self.assertGreaterEqual(len(by_evaluator), 6)
+        self.assertGreaterEqual(len(by_evaluator), 12)
         for evaluator_id, fixtures in by_evaluator.items():
             self.assertIn("compliant", fixtures, evaluator_id)
             self.assertIn("violating", fixtures, evaluator_id)
@@ -210,6 +206,9 @@ class DemoOutcomeTests(unittest.TestCase):
             "evaluator.code-quality.naming.intention-revealing.rubric",
             "evaluator.code-quality.functions.do-one-thing.rubric",
             "evaluator.code-quality.intent.explain-in-code.rubric",
+            "evaluator.performance.measurement.reproducible-baseline.record",
+            "evaluator.performance.bottleneck.resource-constraint.rubric",
+            "evaluator.performance.efficiency.unit-resource-cost.record",
         }
         for evaluator_id in ambiguous:
             result = run_evaluator(
@@ -309,7 +308,7 @@ class RuntimeEdgeCaseTests(unittest.TestCase):
         self.assertEqual(first["revision_type"], "tree-hash")
         self.assertRegex(first["revision"], r"^sha256:[0-9a-f]{64}$")
 
-    def test_run_all_covers_six_evaluators(self):
+    def test_run_all_covers_active_evaluators(self):
         target = fixture_dir(
             "evaluator.code-quality.complexity.small-functions.ast", "compliant"
         )
@@ -324,6 +323,12 @@ class RuntimeEdgeCaseTests(unittest.TestCase):
                 "criterion.code-quality.functions.do-one-thing",
                 "criterion.code-quality.intent.explain-in-code",
                 "criterion.code-quality.naming.intention-revealing",
+                "criterion.performance.measurement.reproducible-baseline",
+                "criterion.performance.bottleneck.resource-constraint",
+                "criterion.performance.efficiency.unit-resource-cost",
+                "criterion.evolvability.behavior-preserving-change",
+                "criterion.evolvability.change-propagation.coupling",
+                "criterion.evolvability.domain-boundary.isolation",
             }
             <= refs
         )
@@ -420,7 +425,9 @@ class CliTests(unittest.TestCase):
         self.assertEqual(demo.returncode, 0, demo.stderr)
         payload = json.loads(demo.stdout)
         self.assertTrue(payload["all_matched"])
-        self.assertGreaterEqual(len(payload["entries"]), 16)
+        self.assertGreaterEqual(
+            len(payload["entries"]), 2 * len(active_evaluator_manifests())
+        )
 
 
 if __name__ == "__main__":

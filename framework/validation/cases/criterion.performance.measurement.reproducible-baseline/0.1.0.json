@@ -1,0 +1,126 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.performance-measurement",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.performance.measurement.reproducible-baseline",
+    "version": "0.1.0",
+    "content_hash": "sha256:66b72e975c32fd37268601a8e6e347b3a09e1c69aafa797ef719a5562c8584f4"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #28",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact definitions, thresholds, exceptions, and ambiguous_cases before running the new performance evaluators. Case records and snippets were authored fresh for #28.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the cases, so strict blind labeling was not possible; criterion clauses and rationales are recorded for independent review."
+  },
+  "cases": [
+    {
+      "id": "perf-measurement.compliant.full-record",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; thresholds min_repeat_runs_per_side=3, max_relative_spread=0.25",
+      "rationale": "Record compares baseline and candidate revisions under equal conditions with three repeats per side, consistent variability within spread limit, and measurement-overhead accounting.",
+      "files": {
+        "src/example.py": "def workload(x):\n    return x + 1\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"example_cli\",\n    \"workload\": {\n      \"name\": \"cli run\",\n      \"units\": 6,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"wall_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    },\n    \"candidate\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"wall_latency_ms\": [\n        100.0,\n        101.0,\n        99.0\n      ],\n      \"cpu_time_ms\": [\n        95.0,\n        96.0,\n        94.0\n      ]\n    },\n    \"candidate\": {\n      \"wall_latency_ms\": [\n        60.0,\n        61.0,\n        59.0\n      ],\n      \"cpu_time_ms\": [\n        55.0,\n        56.0,\n        54.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 99.0,\n      \"max\": 101.0,\n      \"median\": 100.0\n    },\n    \"candidate\": {\n      \"min\": 59.0,\n      \"max\": 61.0,\n      \"median\": 60.0\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"control subprocess timing\",\n    \"estimated_overhead_ms\": 0.05\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"normalized_statement_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 100,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in normalization loop\",\n    \"evidence\": [\n      {\n        \"metric\": \"normalized_stmt_shape_cumtime\",\n        \"observed\": 0.75,\n        \"unit\": \"s\"\n      }\n    ],\n    \"addressed_by\": \"cache normalized shape per statement\",\n    \"user_visible_metric\": \"wall_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"additional per-evaluation cache dictionary memory\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"unit tests\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"improvement\",\n    \"baseline_revision\": \"base-sha\",\n    \"candidate_revision\": \"cand-sha\",\n    \"metric\": \"wall_latency_ms\",\n    \"summary\": \"candidate reduces wall latency by about 40%\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28; not taken from #20 fixtures or held-out cases"
+    },
+    {
+      "id": "perf-measurement.compliant.regression-comparison",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; claim type comparison",
+      "rationale": "A comparative regression record with equal conditions, three repeats per side, consistent variability, and overhead accounting is still a supported comparison.",
+      "files": {
+        "src/example.py": "def workload(x):\n    return x + 1\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"example_cli\",\n    \"workload\": {\n      \"name\": \"cli run\",\n      \"units\": 6,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"wall_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    },\n    \"candidate\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"wall_latency_ms\": [\n        100.0,\n        101.0,\n        99.0\n      ],\n      \"cpu_time_ms\": [\n        95.0,\n        96.0,\n        94.0\n      ]\n    },\n    \"candidate\": {\n      \"wall_latency_ms\": [\n        120.0,\n        121.0,\n        119.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 99.0,\n      \"max\": 101.0,\n      \"median\": 100.0\n    },\n    \"candidate\": {\n      \"min\": 119.0,\n      \"max\": 121.0,\n      \"median\": 120.0\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"control subprocess timing\",\n    \"estimated_overhead_ms\": 0.05\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"normalized_statement_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 100,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in normalization loop\",\n    \"evidence\": [\n      {\n        \"metric\": \"normalized_stmt_shape_cumtime\",\n        \"observed\": 0.75,\n        \"unit\": \"s\"\n      }\n    ],\n    \"addressed_by\": \"cache normalized shape per statement\",\n    \"user_visible_metric\": \"wall_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"additional per-evaluation cache dictionary memory\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"unit tests\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"comparison\",\n    \"baseline_revision\": \"base-sha\",\n    \"candidate_revision\": \"cand-sha\",\n    \"metric\": \"wall_latency_ms\",\n    \"summary\": \"candidate reduces wall latency by about 40%\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28; not taken from #20 fixtures or held-out cases"
+    },
+    {
+      "id": "perf-measurement.violating.mismatched-hardware",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; comparability fields hardware/config/workload/warmup_runs",
+      "rationale": "Candidate hardware differs from baseline hardware, so the comparison is not controlled.",
+      "files": {
+        "src/example.py": "def workload(x):\n    return x + 1\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"example_cli\",\n    \"workload\": {\n      \"name\": \"cli run\",\n      \"units\": 6,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"wall_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    },\n    \"candidate\": {\n      \"hardware\": \"bench-box-b\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"wall_latency_ms\": [\n        100.0,\n        101.0,\n        99.0\n      ],\n      \"cpu_time_ms\": [\n        95.0,\n        96.0,\n        94.0\n      ]\n    },\n    \"candidate\": {\n      \"wall_latency_ms\": [\n        60.0,\n        61.0,\n        59.0\n      ],\n      \"cpu_time_ms\": [\n        55.0,\n        56.0,\n        54.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 99.0,\n      \"max\": 101.0,\n      \"median\": 100.0\n    },\n    \"candidate\": {\n      \"min\": 59.0,\n      \"max\": 61.0,\n      \"median\": 60.0\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"control subprocess timing\",\n    \"estimated_overhead_ms\": 0.05\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"normalized_statement_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 100,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in normalization loop\",\n    \"evidence\": [\n      {\n        \"metric\": \"normalized_stmt_shape_cumtime\",\n        \"observed\": 0.75,\n        \"unit\": \"s\"\n      }\n    ],\n    \"addressed_by\": \"cache normalized shape per statement\",\n    \"user_visible_metric\": \"wall_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"additional per-evaluation cache dictionary memory\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"unit tests\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"improvement\",\n    \"baseline_revision\": \"base-sha\",\n    \"candidate_revision\": \"cand-sha\",\n    \"metric\": \"wall_latency_ms\",\n    \"summary\": \"candidate reduces wall latency by about 40%\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28; not taken from #20 fixtures or held-out cases"
+    },
+    {
+      "id": "perf-measurement.violating.missing-repeats",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold min_repeat_runs_per_side=3",
+      "rationale": "Baseline side has only two repeats, below the approved minimum of three.",
+      "files": {
+        "src/example.py": "def workload(x):\n    return x + 1\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"example_cli\",\n    \"workload\": {\n      \"name\": \"cli run\",\n      \"units\": 6,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"wall_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    },\n    \"candidate\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"wall_latency_ms\": [\n        100.0,\n        101.0\n      ]\n    },\n    \"candidate\": {\n      \"wall_latency_ms\": [\n        60.0,\n        61.0,\n        59.0\n      ],\n      \"cpu_time_ms\": [\n        55.0,\n        56.0,\n        54.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 100.0,\n      \"max\": 101.0,\n      \"median\": 100.5\n    },\n    \"candidate\": {\n      \"min\": 59.0,\n      \"max\": 61.0,\n      \"median\": 60.0\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"control subprocess timing\",\n    \"estimated_overhead_ms\": 0.05\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"normalized_statement_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 100,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in normalization loop\",\n    \"evidence\": [\n      {\n        \"metric\": \"normalized_stmt_shape_cumtime\",\n        \"observed\": 0.75,\n        \"unit\": \"s\"\n      }\n    ],\n    \"addressed_by\": \"cache normalized shape per statement\",\n    \"user_visible_metric\": \"wall_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"additional per-evaluation cache dictionary memory\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"unit tests\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"improvement\",\n    \"baseline_revision\": \"base-sha\",\n    \"candidate_revision\": \"cand-sha\",\n    \"metric\": \"wall_latency_ms\",\n    \"summary\": \"candidate reduces wall latency by about 40%\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28; not taken from #20 fixtures or held-out cases"
+    },
+    {
+      "id": "perf-measurement.ambiguous.high-variability",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; threshold max_relative_spread=0.25",
+      "rationale": "Baseline samples have relative spread 0.40 above the approved limit, so the comparison is too noisy to establish a claim.",
+      "files": {
+        "src/example.py": "def workload(x):\n    return x + 1\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"example_cli\",\n    \"workload\": {\n      \"name\": \"cli run\",\n      \"units\": 6,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"wall_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    },\n    \"candidate\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"wall_latency_ms\": [\n        80.0,\n        100.0,\n        120.0\n      ]\n    },\n    \"candidate\": {\n      \"wall_latency_ms\": [\n        60.0,\n        61.0,\n        59.0\n      ],\n      \"cpu_time_ms\": [\n        55.0,\n        56.0,\n        54.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 80.0,\n      \"max\": 120.0,\n      \"median\": 100.0\n    },\n    \"candidate\": {\n      \"min\": 59.0,\n      \"max\": 61.0,\n      \"median\": 60.0\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"control subprocess timing\",\n    \"estimated_overhead_ms\": 0.05\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"normalized_statement_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 100,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in normalization loop\",\n    \"evidence\": [\n      {\n        \"metric\": \"normalized_stmt_shape_cumtime\",\n        \"observed\": 0.75,\n        \"unit\": \"s\"\n      }\n    ],\n    \"addressed_by\": \"cache normalized shape per statement\",\n    \"user_visible_metric\": \"wall_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"additional per-evaluation cache dictionary memory\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"unit tests\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"improvement\",\n    \"baseline_revision\": \"base-sha\",\n    \"candidate_revision\": \"cand-sha\",\n    \"metric\": \"wall_latency_ms\",\n    \"summary\": \"candidate reduces wall latency by about 40%\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28; not taken from #20 fixtures or held-out cases"
+    },
+    {
+      "id": "perf-measurement.ambiguous.missing-claim-type",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; claim type absent",
+      "rationale": "The record has measurements but no claim type, so no comparative claim can be confirmed or rejected.",
+      "files": {
+        "src/example.py": "def workload(x):\n    return x + 1\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"example_cli\",\n    \"workload\": {\n      \"name\": \"cli run\",\n      \"units\": 6,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"wall_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    },\n    \"candidate\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"wall_latency_ms\": [\n        100.0,\n        101.0,\n        99.0\n      ],\n      \"cpu_time_ms\": [\n        95.0,\n        96.0,\n        94.0\n      ]\n    },\n    \"candidate\": {\n      \"wall_latency_ms\": [\n        60.0,\n        61.0,\n        59.0\n      ],\n      \"cpu_time_ms\": [\n        55.0,\n        56.0,\n        54.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 99.0,\n      \"max\": 101.0,\n      \"median\": 100.0\n    },\n    \"candidate\": {\n      \"min\": 59.0,\n      \"max\": 61.0,\n      \"median\": 60.0\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"control subprocess timing\",\n    \"estimated_overhead_ms\": 0.05\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"normalized_statement_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 100,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in normalization loop\",\n    \"evidence\": [\n      {\n        \"metric\": \"normalized_stmt_shape_cumtime\",\n        \"observed\": 0.75,\n        \"unit\": \"s\"\n      }\n    ],\n    \"addressed_by\": \"cache normalized shape per statement\",\n    \"user_visible_metric\": \"wall_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"additional per-evaluation cache dictionary memory\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"unit tests\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"baseline_revision\": \"base-sha\",\n    \"candidate_revision\": \"cand-sha\",\n    \"metric\": \"wall_latency_ms\",\n    \"summary\": \"candidate reduces wall latency by about 40%\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28; not taken from #20 fixtures or held-out cases"
+    },
+    {
+      "id": "perf-measurement.out-of-scope.no-record",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; no performance measurement record",
+      "rationale": "Documentation-only target has no performance claim or measurement record.",
+      "files": {
+        "README.md": "# docs only\n"
+      },
+      "origin": "authored fresh for #28; not taken from #20 fixtures or held-out cases"
+    },
+    {
+      "id": "perf-measurement.out-of-scope.exploratory",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; principle.exceptions exception.exploratory-no-claim",
+      "rationale": "Record declares claim type exploratory and makes no comparative claim, so the criterion does not apply.",
+      "files": {
+        "src/example.py": "def workload(x):\n    return x + 1\n",
+        "performance/measurements.json": "{\n  \"schema\": \"software-fitness-performance-record/1.0\",\n  \"subject\": {\n    \"target\": \"example_cli\",\n    \"workload\": {\n      \"name\": \"cli run\",\n      \"units\": 6,\n      \"unit\": \"evaluations\"\n    },\n    \"user_visible_metric\": {\n      \"name\": \"wall_latency_ms\",\n      \"kind\": \"user-visible\",\n      \"unit\": \"ms\",\n      \"direction\": \"lower-is-better\"\n    },\n    \"resource_constraint\": \"single-core CPU time\"\n  },\n  \"conditions\": {\n    \"baseline\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    },\n    \"candidate\": {\n      \"hardware\": \"bench-box-a\",\n      \"config\": \"default\",\n      \"workload\": \"cli run x6\",\n      \"warmup_runs\": 1\n    }\n  },\n  \"measurements\": {\n    \"baseline\": {\n      \"wall_latency_ms\": [\n        100.0,\n        101.0,\n        99.0\n      ],\n      \"cpu_time_ms\": [\n        95.0,\n        96.0,\n        94.0\n      ]\n    },\n    \"candidate\": {\n      \"wall_latency_ms\": [\n        60.0,\n        61.0,\n        59.0\n      ],\n      \"cpu_time_ms\": [\n        55.0,\n        56.0,\n        54.0\n      ]\n    }\n  },\n  \"variability\": {\n    \"baseline\": {\n      \"min\": 99.0,\n      \"max\": 101.0,\n      \"median\": 100.0\n    },\n    \"candidate\": {\n      \"min\": 59.0,\n      \"max\": 61.0,\n      \"median\": 60.0\n    }\n  },\n  \"measurement_overhead\": {\n    \"method\": \"control subprocess timing\",\n    \"estimated_overhead_ms\": 0.05\n  },\n  \"proxy_metrics\": [\n    {\n      \"name\": \"normalized_statement_calls\",\n      \"kind\": \"proxy\",\n      \"unit\": \"calls\",\n      \"observed\": 100,\n      \"note\": \"diagnostic only\"\n    }\n  ],\n  \"bottleneck\": {\n    \"resource\": \"single-core CPU time in normalization loop\",\n    \"evidence\": [\n      {\n        \"metric\": \"normalized_stmt_shape_cumtime\",\n        \"observed\": 0.75,\n        \"unit\": \"s\"\n      }\n    ],\n    \"addressed_by\": \"cache normalized shape per statement\",\n    \"user_visible_metric\": \"wall_latency_ms\"\n  },\n  \"trade_offs\": [\n    \"additional per-evaluation cache dictionary memory\"\n  ],\n  \"correctness\": {\n    \"checks\": [\n      {\n        \"name\": \"unit tests\",\n        \"passed\": true\n      }\n    ]\n  },\n  \"claim\": {\n    \"type\": \"exploratory\",\n    \"baseline_revision\": \"base-sha\",\n    \"candidate_revision\": \"cand-sha\",\n    \"metric\": \"wall_latency_ms\",\n    \"summary\": \"candidate reduces wall latency by about 40%\"\n  }\n}\n"
+      },
+      "origin": "authored fresh for #28; not taken from #20 fixtures or held-out cases"
+    }
+  ],
+  "content_hash": "sha256:a3a6940b2ffc2c4dfb132c46b1afd14609de469cdf94e93257698c5ccf1069b3"
+}

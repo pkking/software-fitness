@@ -1,0 +1,114 @@
+{
+  "schema": "software-fitness-performance-record/1.0",
+  "subject": {
+    "target": "example_cli",
+    "workload": {
+      "name": "cli run",
+      "units": 6,
+      "unit": "evaluations"
+    },
+    "user_visible_metric": {
+      "name": "wall_latency_ms",
+      "kind": "user-visible",
+      "unit": "ms",
+      "direction": "lower-is-better"
+    },
+    "resource_constraint": "single-core CPU time"
+  },
+  "conditions": {
+    "baseline": {
+      "hardware": "test-box",
+      "config": "default",
+      "workload": "cli run x6",
+      "warmup_runs": 1
+    },
+    "candidate": {
+      "hardware": "test-box",
+      "config": "default",
+      "workload": "cli run x6",
+      "warmup_runs": 1
+    }
+  },
+  "measurements": {
+    "baseline": {
+      "wall_latency_ms": [
+        100.0,
+        101.0,
+        99.0
+      ],
+      "cpu_time_ms": [
+        95.0,
+        96.0,
+        94.0
+      ]
+    },
+    "candidate": {
+      "wall_latency_ms": [
+        60.0,
+        61.0,
+        59.0
+      ],
+      "cpu_time_ms": [
+        55.0,
+        56.0,
+        54.0
+      ]
+    }
+  },
+  "variability": {
+    "baseline": {
+      "min": 99.0,
+      "max": 101.0,
+      "median": 100.0
+    },
+    "candidate": {
+      "min": 59.0,
+      "max": 61.0,
+      "median": 60.0
+    }
+  },
+  "measurement_overhead": {
+    "method": "control subprocess timing",
+    "estimated_overhead_ms": 0.05
+  },
+  "proxy_metrics": [
+    {
+      "name": "normalized_statement_calls",
+      "kind": "proxy",
+      "unit": "calls",
+      "observed": 100,
+      "note": "diagnostic only"
+    }
+  ],
+  "bottleneck": {
+    "resource": "single-core CPU time in normalization loop",
+    "evidence": [
+      {
+        "metric": "normalized_stmt_shape_cumtime",
+        "observed": 0.75,
+        "unit": "s"
+      }
+    ],
+    "addressed_by": "cache normalized shape per statement",
+    "user_visible_metric": "wall_latency_ms"
+  },
+  "trade_offs": [
+    "additional per-evaluation cache dictionary memory"
+  ],
+  "correctness": {
+    "checks": [
+      {
+        "name": "unit tests",
+        "passed": false
+      }
+    ]
+  },
+  "claim": {
+    "type": "improvement",
+    "baseline_revision": "base-sha",
+    "candidate_revision": "cand-sha",
+    "metric": "wall_latency_ms",
+    "summary": "candidate reduces wall latency by about 40%"
+  },
+  "content_hash": "sha256:a070dd6fe464511a09349cd0733b3e338dd69654c18b9e533c14988a474302a9"
+}

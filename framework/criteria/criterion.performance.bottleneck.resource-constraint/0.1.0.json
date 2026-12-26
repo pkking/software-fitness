@@ -1,0 +1,193 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.performance.bottleneck.resource-constraint",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Anchor improvements in an identified bottleneck or resource constraint",
+  "direction": "bottleneck-identification",
+  "source_ref": "Systems Performance (2nd ed.), Ch. 2 \"Methodologies\" / \"2.5.9 The USE Method\", p. 47",
+  "source_claim": "Performance work should identify the constrained resource and its utilization or saturation before changing the system, then verify that the change relieves that constraint and state the resulting trade-offs.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.performance.bottleneck.resource-constraint",
+    "statement": "Performance improvements should be anchored in an identified bottleneck or resource constraint, supported by utilization, saturation, or latency evidence, with the causal link to the change and its trade-offs made explicit.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Systems Performance: Enterprise and the Cloud (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Brendan Gregg"
+        ],
+        "isbn": "978-0-13-682015-4",
+        "authority_ref": "#10 (proposed P1 performance source) under #17 (paraphrase-only citation and licensing boundary)"
+      },
+      "edition": "2nd edition, Addison-Wesley (Pearson Education), 2021 (copyright 2021; published December 2020)",
+      "section": "Ch. 2 \"Methodologies\" / \"2.5.9 The USE Method\"",
+      "page": 47,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 2 \"Methodologies\" / \"2.3.11 Utilization\"",
+          "page": 33
+        },
+        {
+          "section": "Ch. 2 \"Methodologies\" / \"2.3.12 Saturation\"",
+          "page": 34
+        },
+        {
+          "section": "Ch. 2 \"Methodologies\" / \"2.5.12 Drill-Down Analysis\"",
+          "page": 55
+        },
+        {
+          "section": "Ch. 2 \"Methodologies\" / \"2.5.13 Latency Analysis\"",
+          "page": 56
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "Optimizing without locating the constrained resource risks spending effort where the system is not limited. The useful evidence names the limiting resource, quantifies how close it is to saturation or how much latency it contributes, connects the candidate change to relieving that constraint and moving the user-visible metric, and records trade-offs plus correctness and reliability checks so a local gain does not hide a regression.",
+    "applicability": {
+      "in_scope": [
+        "repositories or CLI workloads at a pinned revision that claim a performance improvement and provide a machine-readable measurement record at performance/measurements.json"
+      ],
+      "out_of_scope": [
+        "projects with no performance claim or measurement record",
+        "documentation-only or configuration-only revisions",
+        "changes that make no improvement claim"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.no-improvement-claim",
+        "condition": "The measurement record documents a baseline or regression without claiming that a candidate change addresses a bottleneck.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "An improvement claim records an identified bottleneck or resource constraint with quantitative evidence, links the candidate change to relieving that constraint and to the user-visible metric, reports trade-offs, and records correctness and reliability checks that passed.",
+    "heuristic": {
+      "description": "Project-chosen requirements, not source-stated numbers: at least 1 quantitative bottleneck evidence item, non-empty trade-offs, recorded correctness/reliability checks, and zero failed correctness checks. Changing these requirements is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.min-bottleneck-evidence",
+          "parameter": "min_bottleneck_evidence_items",
+          "value": 1,
+          "unit": "items",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.require-tradeoffs",
+          "parameter": "require_tradeoffs",
+          "value": true,
+          "unit": "boolean",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.require-correctness-checks",
+          "parameter": "require_correctness_checks",
+          "value": true,
+          "unit": "boolean",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-failed-correctness-checks",
+          "parameter": "max_failed_correctness_checks",
+          "value": 0,
+          "unit": "checks",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "repositories or CLI workloads that claim a performance improvement and provide performance/measurements.json at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "projects with no performance claim or measurement record",
+        "documentation-only or configuration-only revisions",
+        "changes that make no improvement claim"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.bottleneck-record",
+        "kind": "metric",
+        "description": "Named bottleneck or resource constraint with utilization, saturation, queueing, or latency-contribution evidence and a link to the candidate change.",
+        "collection_hint": "Read the bottleneck block of performance/measurements.json from the pinned target tree."
+      },
+      {
+        "id": "evidence.tradeoff-and-correctness",
+        "kind": "context-record",
+        "description": "Reported trade-offs and correctness/reliability checks with outcomes.",
+        "collection_hint": "Read trade_offs and correctness blocks of performance/measurements.json."
+      }
+    ],
+    "definitions": {
+      "compliance": "An improvement claim names a bottleneck or resource constraint, supplies at least the approved minimum number of quantitative evidence items, links the candidate change to relieving that constraint and to the user-visible metric, reports trade-offs, and records correctness/reliability checks that all passed.",
+      "violation": "An improvement claim omits the bottleneck or resource constraint, provides no link between the change and the constraint, omits trade-offs, omits correctness/reliability checks, or records a failed correctness/reliability check.",
+      "insufficient_evidence": "The record states a bottleneck only qualitatively without quantitative evidence, or records correctness checks with an unknown or missing outcome, so attribution cannot be confirmed; the evaluator reports not-evaluated.",
+      "non_applicability": "The pinned revision has no performance measurement record, or the record declares no improvement claim (for example claim type none, exploratory, or regression-only).",
+      "ambiguous_cases": [
+        {
+          "case": "A record says the program 'feels slow' and that CPU is probably the bottleneck, with no measured utilization, saturation, or latency contribution.",
+          "outcome": "insufficient-evidence",
+          "rationale": "A qualitative guess is not quantitative bottleneck evidence; the evaluator must not force a verdict."
+        },
+        {
+          "case": "An improvement claim names a CPU-bound normalization bottleneck with quantitative evidence and trade-offs, but records that a correctness check failed.",
+          "outcome": "violation",
+          "rationale": "Correctness and reliability must be protected; a failed check blocks an improvement claim."
+        },
+        {
+          "case": "A record claims an improvement with bottleneck evidence and trade-offs but records correctness checks with status unknown.",
+          "outcome": "insufficient-evidence",
+          "rationale": "The check outcome is unknown, so correctness protection cannot be confirmed."
+        },
+        {
+          "case": "A record reports a regression with no candidate change and no bottleneck attribution claim.",
+          "outcome": "non-applicability",
+          "rationale": "The criterion applies to improvement claims; regression-only records make no improvement claim."
+        }
+      ]
+    },
+    "limitations": [
+      "Bottleneck attribution from one measurement record is correlational evidence, not proof of causality; stronger attribution requires controlled experiments or profiling evidence.",
+      "Profiler metrics and static counts are proxies that can locate a bottleneck but do not replace the user-visible metric.",
+      "Completeness of reported trade-offs and correctness checks depends on the record author; the evaluator can only inspect what was recorded."
+    ]
+  },
+  "operationalization": {
+    "hint": "semantic",
+    "reliably_operationalizable": true,
+    "rationale": "The structured record exposes the bottleneck claim, quantitative evidence items, trade-offs, and correctness outcomes; a deterministic reference rubric checks them and routes qualitative or unknown cases to not-evaluated."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#28 (derive and validate P1 performance efficiency principles and evaluators)",
+      "#10 (P1 performance efficiency dimension and proposed sources)",
+      "#17 (paraphrase-only citation and licensing boundary)",
+      "#18 (artifact contracts)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial candidate criterion for P1 performance efficiency bottleneck identification.",
+    "change_summary": "Initial P1 performance efficiency criterion; awaiting maintainer confirmation."
+  },
+  "content_hash": "sha256:66a8f20b934901f1b657f9b39e8224e752e49dd17f15015676010fb75a52f391"
+}

@@ -1,0 +1,3723 @@
+{
+  "kind": "validation-report",
+  "schema_version": "1.0",
+  "id": "report.p1.performance",
+  "version": "0.1.0",
+  "status": "completed",
+  "ticket": "#28",
+  "config": {
+    "ref": "validation.config.p1.performance",
+    "version": "0.1.0",
+    "content_hash": "sha256:2860a148fb7d497b85cb064d8d7822040d510bb99c849dc0761424a48d2bf4b0"
+  },
+  "criteria": [
+    {
+      "ref": "criterion.code-quality.comments.context-sensitive",
+      "version": "0.1.0",
+      "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+    },
+    {
+      "ref": "criterion.code-quality.complexity.small-functions",
+      "version": "0.1.0",
+      "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+    },
+    {
+      "ref": "criterion.code-quality.duplication.avoid-repetition",
+      "version": "0.1.0",
+      "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+    },
+    {
+      "ref": "criterion.code-quality.functions.do-one-thing",
+      "version": "0.1.0",
+      "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+    },
+    {
+      "ref": "criterion.code-quality.intent.explain-in-code",
+      "version": "0.1.0",
+      "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+    },
+    {
+      "ref": "criterion.code-quality.naming.intention-revealing",
+      "version": "0.1.0",
+      "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+    },
+    {
+      "ref": "criterion.performance.bottleneck.resource-constraint",
+      "version": "0.1.0",
+      "content_hash": "sha256:66a8f20b934901f1b657f9b39e8224e752e49dd17f15015676010fb75a52f391"
+    },
+    {
+      "ref": "criterion.performance.efficiency.unit-resource-cost",
+      "version": "0.1.0",
+      "content_hash": "sha256:4e989fc82ac3e63deb9d61cd4981ba3a800a2cef809734a541323d96d18f4d84"
+    },
+    {
+      "ref": "criterion.performance.measurement.reproducible-baseline",
+      "version": "0.1.0",
+      "content_hash": "sha256:66b72e975c32fd37268601a8e6e347b3a09e1c69aafa797ef719a5562c8584f4"
+    }
+  ],
+  "evaluators": [
+    {
+      "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+      "version": "0.1.0",
+      "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+    },
+    {
+      "ref": "evaluator.code-quality.complexity.small-functions.ast",
+      "version": "0.3.0",
+      "content_hash": "sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881"
+    },
+    {
+      "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+    },
+    {
+      "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+    },
+    {
+      "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+    },
+    {
+      "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+      "version": "0.1.1",
+      "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+    },
+    {
+      "ref": "evaluator.performance.bottleneck.resource-constraint.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:780a88dea27ea023033dd42c67afe6283473dfcb956eeaa53f14f99967e335f3"
+    },
+    {
+      "ref": "evaluator.performance.efficiency.unit-resource-cost.record",
+      "version": "0.1.0",
+      "content_hash": "sha256:c656bf1f65f5a15058097c52462c9214b6802d179da1c5bd7c034db7392d0f33"
+    },
+    {
+      "ref": "evaluator.performance.measurement.reproducible-baseline.record",
+      "version": "0.1.0",
+      "content_hash": "sha256:954dc500e85300b1f20377dc56049955b44e294348b24fc1b28bd76acd75b5c6"
+    }
+  ],
+  "splits": {
+    "public": {
+      "status": "available",
+      "case_count": 76,
+      "by_evaluator": {
+        "evaluator.code-quality.comments.context-sensitive.unsupported": {
+          "criterion": {
+            "ref": "criterion.code-quality.comments.context-sensitive",
+            "version": "0.1.0",
+            "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+            "version": "0.1.0",
+            "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 9,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 2,
+              "out-of-scope": 3
+            },
+            "expected_outcome_counts": {
+              "passed": 0,
+              "failed": 0,
+              "not-applicable": 2,
+              "not-evaluated": 6,
+              "unavailable": 1
+            },
+            "actual_outcome_counts": {
+              "passed": 0,
+              "failed": 0,
+              "not-applicable": 2,
+              "not-evaluated": 6,
+              "unavailable": 1
+            },
+            "confusion_matrix": {
+              "not-evaluated": {
+                "not-evaluated": 6
+              },
+              "not-applicable": {
+                "not-applicable": 2
+              },
+              "unavailable": {
+                "unavailable": 1
+              }
+            },
+            "matches": 9,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 7,
+            "insufficient_evidence_outcomes": 6,
+            "unavailable_outcomes": 1,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 9,
+              "repeatable": 9,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 2
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 2
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 2
+                }
+              },
+              "ambiguous": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 2
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 2
+                }
+              },
+              "out-of-scope": {
+                "total": 3,
+                "matches": 3,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 2,
+                  "unavailable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 2,
+                  "unavailable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "This principle is not reliably operationalizable without additional context; any automatic verdict from code alone would manufacture confidence the evidence does not support.",
+            "The evaluator only locates comments and gathers code/comment evidence; it never assigns passed or failed.",
+            "Python tokenize only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "Even with context, reviewer judgment about refactor feasibility is subjective and should be recorded with evidence."
+          ]
+        },
+        "evaluator.code-quality.complexity.small-functions.ast": {
+          "criterion": {
+            "ref": "criterion.code-quality.complexity.small-functions",
+            "version": "0.1.0",
+            "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.complexity.small-functions.ast",
+            "version": "0.3.0",
+            "content_hash": "sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 9,
+            "category_counts": {
+              "compliant": 3,
+              "violating": 2,
+              "ambiguous": 2,
+              "out-of-scope": 2
+            },
+            "expected_outcome_counts": {
+              "passed": 3,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 1,
+              "unavailable": 1
+            },
+            "actual_outcome_counts": {
+              "passed": 3,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 1,
+              "unavailable": 1
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 3
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "unavailable": {
+                "unavailable": 1
+              },
+              "not-applicable": {
+                "not-applicable": 2
+              }
+            },
+            "matches": 9,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 2,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 1,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 9,
+              "repeatable": 9,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 3,
+                "matches": 3,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 3
+                },
+                "expected_outcomes": {
+                  "passed": 3
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1,
+                  "unavailable": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1,
+                  "unavailable": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 2
+                },
+                "expected_outcomes": {
+                  "not-applicable": 2
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Statement, line, and nesting metrics are proxies for comprehensibility; a short function can still be hard to understand.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "Statement count excludes nested def/class bodies; line count spans def start through end_lineno; nesting depth counts nested control-flow blocks (flat body = 0). These normalizations are project conventions.",
+            "Exception records must be supplied via --config; an exception not supplied is treated as absent.",
+            "Unqualified path::name exception records remain matched by simple function name for backward compatibility with v0.1.0; use path::Class.method or path::outer.inner to scope an exception to one same-named method/nested function."
+          ]
+        },
+        "evaluator.code-quality.duplication.avoid-repetition.rubric": {
+          "criterion": {
+            "ref": "criterion.code-quality.duplication.avoid-repetition",
+            "version": "0.1.0",
+            "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 8,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 2,
+              "out-of-scope": 2
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 1,
+              "unavailable": 1
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 1,
+              "unavailable": 1
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "unavailable": {
+                "unavailable": 1
+              },
+              "not-applicable": {
+                "not-applicable": 2
+              }
+            },
+            "matches": 8,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 2,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 1,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 8,
+              "repeatable": 8,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1,
+                  "unavailable": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1,
+                  "unavailable": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 2
+                },
+                "expected_outcomes": {
+                  "not-applicable": 2
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Similarity detection produces false positives on intentionally parallel cases and false negatives on semantic duplication expressed differently.",
+            "The P0 rubric confirms candidates by normalized AST shape (identifier names and constant values normalized); this is a structural approximation, not human semantic equivalence.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "Thresholds are project-chosen and remain approval-required pending #21 calibration.",
+            "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+          ]
+        },
+        "evaluator.code-quality.functions.do-one-thing.rubric": {
+          "criterion": {
+            "ref": "criterion.code-quality.functions.do-one-thing",
+            "version": "0.1.0",
+            "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 9,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 2,
+              "out-of-scope": 3
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 1
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 1
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 2
+              },
+              "not-applicable": {
+                "not-applicable": 2
+              },
+              "unavailable": {
+                "unavailable": 1
+              }
+            },
+            "matches": 9,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 3,
+            "insufficient_evidence_outcomes": 2,
+            "unavailable_outcomes": 1,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 9,
+              "repeatable": 9,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 2
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 2
+                }
+              },
+              "out-of-scope": {
+                "total": 3,
+                "matches": 3,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 2,
+                  "unavailable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 2,
+                  "unavailable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Cohesion is a design judgment; the deterministic P0 rubric surfaces mixed-concern candidates (compute/decision + side effect) and conservative ambiguous cases, not proof of poor design.",
+            "Side-effect detection relies on a documented call-name list; domain-specific I/O or persistence helpers not in the list may be missed.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+          ]
+        },
+        "evaluator.code-quality.intent.explain-in-code.rubric": {
+          "criterion": {
+            "ref": "criterion.code-quality.intent.explain-in-code",
+            "version": "0.1.0",
+            "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 8,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 2,
+              "out-of-scope": 2
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 1,
+              "not-evaluated": 2,
+              "unavailable": 1
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 1,
+              "not-evaluated": 2,
+              "unavailable": 1
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 2
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              },
+              "unavailable": {
+                "unavailable": 1
+              }
+            },
+            "matches": 8,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 3,
+            "insufficient_evidence_outcomes": 2,
+            "unavailable_outcomes": 1,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 8,
+              "repeatable": 8,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 2
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 2
+                }
+              },
+              "out-of-scope": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1,
+                  "unavailable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1,
+                  "unavailable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Comment purpose classification uses a documented keyword/verb rubric; rationale vs what-comment judgments are approximations.",
+            "Dense inline logic is detected by operator/node-count heuristics; ambiguous cases route to insufficient-evidence rather than a verdict.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+          ]
+        },
+        "evaluator.code-quality.naming.intention-revealing.rubric": {
+          "criterion": {
+            "ref": "criterion.code-quality.naming.intention-revealing",
+            "version": "0.1.0",
+            "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+            "version": "0.1.1",
+            "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 9,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 2,
+              "out-of-scope": 3
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 1
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 1
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 2
+              },
+              "not-applicable": {
+                "not-applicable": 2
+              },
+              "unavailable": {
+                "unavailable": 1
+              }
+            },
+            "matches": 9,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 3,
+            "insufficient_evidence_outcomes": 2,
+            "unavailable_outcomes": 1,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 9,
+              "repeatable": 9,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 2
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 2
+                }
+              },
+              "out-of-scope": {
+                "total": 3,
+                "matches": 3,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 2,
+                  "unavailable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 2,
+                  "unavailable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Name quality is context-dependent; the deterministic P0 rubric flags explicit placeholders/type-encoded names as violations and single-letter/consonant abbreviations as insufficient evidence, but cannot prove a name is optimal.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "External-interface names fixed by an API or framework are exempted only when an approved exception record is supplied via --config and scoped by identifier plus path/function; unscoped or unapproved names are still flagged.",
+            "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+          ]
+        },
+        "evaluator.performance.bottleneck.resource-constraint.rubric": {
+          "criterion": {
+            "ref": "criterion.performance.bottleneck.resource-constraint",
+            "version": "0.1.0",
+            "content_hash": "sha256:66a8f20b934901f1b657f9b39e8224e752e49dd17f15015676010fb75a52f391"
+          },
+          "evaluator": {
+            "ref": "evaluator.performance.bottleneck.resource-constraint.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:780a88dea27ea023033dd42c67afe6283473dfcb956eeaa53f14f99967e335f3"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 8,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 2,
+              "out-of-scope": 2
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 2
+              },
+              "not-applicable": {
+                "not-applicable": 2
+              }
+            },
+            "matches": 8,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 2,
+            "insufficient_evidence_outcomes": 2,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 8,
+              "repeatable": 8,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 2
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 2
+                }
+              },
+              "out-of-scope": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 2
+                },
+                "expected_outcomes": {
+                  "not-applicable": 2
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Performance evidence is read from performance/measurements.json at the pinned revision; a missing or malformed record is reported as not-applicable or not-evaluated, never forced to pass/fail.",
+            "The reference rubric is deterministic over structured record fields; an external semantic model or human reviewer could assess richer narrative evidence behind the same result contract.",
+            "Bottleneck attribution from a single measurement record is correlational, not proof of causality; controlled experiments are still needed for strong attribution.",
+            "Qualitative bottleneck statements or unknown correctness-check outcomes route to not-evaluated rather than a forced verdict."
+          ]
+        },
+        "evaluator.performance.efficiency.unit-resource-cost.record": {
+          "criterion": {
+            "ref": "criterion.performance.efficiency.unit-resource-cost",
+            "version": "0.1.0",
+            "content_hash": "sha256:4e989fc82ac3e63deb9d61cd4981ba3a800a2cef809734a541323d96d18f4d84"
+          },
+          "evaluator": {
+            "ref": "evaluator.performance.efficiency.unit-resource-cost.record",
+            "version": "0.1.0",
+            "content_hash": "sha256:c656bf1f65f5a15058097c52462c9214b6802d179da1c5bd7c034db7392d0f33"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 8,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 2,
+              "out-of-scope": 2
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 2
+              },
+              "not-applicable": {
+                "not-applicable": 2
+              }
+            },
+            "matches": 8,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 2,
+            "insufficient_evidence_outcomes": 2,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 8,
+              "repeatable": 8,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 2
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 2
+                }
+              },
+              "out-of-scope": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 2
+                },
+                "expected_outcomes": {
+                  "not-applicable": 2
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Performance evidence is read from performance/measurements.json at the pinned revision; a missing or malformed record is reported as not-applicable or not-evaluated, never forced to pass/fail.",
+            "The record schema is a project convention; external benchmark suites need an adapter to supply equivalent evidence.",
+            "Proxy metrics are useful diagnostics but are not accepted as the sole basis for an efficiency claim.",
+            "Single-process CLI records capture only the metrics recorded by the harness; memory, I/O, and energy cost require additional recorded metrics."
+          ]
+        },
+        "evaluator.performance.measurement.reproducible-baseline.record": {
+          "criterion": {
+            "ref": "criterion.performance.measurement.reproducible-baseline",
+            "version": "0.1.0",
+            "content_hash": "sha256:66b72e975c32fd37268601a8e6e347b3a09e1c69aafa797ef719a5562c8584f4"
+          },
+          "evaluator": {
+            "ref": "evaluator.performance.measurement.reproducible-baseline.record",
+            "version": "0.1.0",
+            "content_hash": "sha256:954dc500e85300b1f20377dc56049955b44e294348b24fc1b28bd76acd75b5c6"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 8,
+            "category_counts": {
+              "compliant": 2,
+              "violating": 2,
+              "ambiguous": 2,
+              "out-of-scope": 2
+            },
+            "expected_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 2,
+              "failed": 2,
+              "not-applicable": 2,
+              "not-evaluated": 2,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 2
+              },
+              "failed": {
+                "failed": 2
+              },
+              "not-evaluated": {
+                "not-evaluated": 2
+              },
+              "not-applicable": {
+                "not-applicable": 2
+              }
+            },
+            "matches": 8,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 2,
+            "insufficient_evidence_outcomes": 2,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 8,
+              "repeatable": 8,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 2
+                },
+                "expected_outcomes": {
+                  "passed": 2
+                }
+              },
+              "violating": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 2
+                },
+                "expected_outcomes": {
+                  "failed": 2
+                }
+              },
+              "ambiguous": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 2
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 2
+                }
+              },
+              "out-of-scope": {
+                "total": 2,
+                "matches": 2,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 2
+                },
+                "expected_outcomes": {
+                  "not-applicable": 2
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Performance evidence is read from performance/measurements.json at the pinned revision; a missing or malformed record is reported as not-applicable or not-evaluated, never forced to pass/fail.",
+            "Comparability is checked on recorded hardware, config, workload, and warmup_runs fields; unrecorded environmental differences cannot be detected.",
+            "The repeat-run minimum and relative-spread limit are project-chosen thresholds read from the approved criterion, not source-stated numbers.",
+            "Reproducible measurement does not prove causality; causal attribution belongs to criterion.performance.bottleneck.resource-constraint."
+          ]
+        }
+      },
+      "overall": {
+        "total_cases": 76,
+        "category_counts": {
+          "compliant": 19,
+          "violating": 18,
+          "ambiguous": 18,
+          "out-of-scope": 21
+        },
+        "expected_outcome_counts": {
+          "passed": 17,
+          "failed": 16,
+          "not-applicable": 17,
+          "not-evaluated": 20,
+          "unavailable": 6
+        },
+        "actual_outcome_counts": {
+          "passed": 17,
+          "failed": 16,
+          "not-applicable": 17,
+          "not-evaluated": 20,
+          "unavailable": 6
+        },
+        "confusion_matrix": {
+          "not-evaluated": {
+            "not-evaluated": 20
+          },
+          "not-applicable": {
+            "not-applicable": 17
+          },
+          "unavailable": {
+            "unavailable": 6
+          },
+          "passed": {
+            "passed": 17
+          },
+          "failed": {
+            "failed": 16
+          }
+        },
+        "matches": 76,
+        "mismatches": 0,
+        "agreement": 1.0,
+        "accuracy": 1.0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "unknown_outcomes": 26,
+        "insufficient_evidence_outcomes": 20,
+        "unavailable_outcomes": 6,
+        "unexpected_unknown_outcomes": 0,
+        "ambiguous_forced_verdicts": 0,
+        "out_of_scope_forced_verdicts": 0,
+        "out_of_scope_mishandled": 0,
+        "repeatability": {
+          "checked": 76,
+          "repeatable": 76,
+          "rate": 1.0
+        },
+        "agreement_by_category": {
+          "compliant": {
+            "total": 19,
+            "matches": 19,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-evaluated": 2,
+              "passed": 17
+            },
+            "expected_outcomes": {
+              "not-evaluated": 2,
+              "passed": 17
+            }
+          },
+          "violating": {
+            "total": 18,
+            "matches": 18,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-evaluated": 2,
+              "failed": 16
+            },
+            "expected_outcomes": {
+              "not-evaluated": 2,
+              "failed": 16
+            }
+          },
+          "ambiguous": {
+            "total": 18,
+            "matches": 18,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-evaluated": 16,
+              "unavailable": 2
+            },
+            "expected_outcomes": {
+              "not-evaluated": 16,
+              "unavailable": 2
+            }
+          },
+          "out-of-scope": {
+            "total": 21,
+            "matches": 21,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-applicable": 17,
+              "unavailable": 4
+            },
+            "expected_outcomes": {
+              "not-applicable": 17,
+              "unavailable": 4
+            }
+          }
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "context.compliant.rationale-comment",
+          "category": "compliant",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "unsupported",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.comments.context-sensitive.unsupported"
+        },
+        {
+          "case_id": "context.compliant.rationale-second",
+          "category": "compliant",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "unsupported",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.comments.context-sensitive.unsupported"
+        },
+        {
+          "case_id": "context.violating.what-comment-unclear",
+          "category": "violating",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "unsupported",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.comments.context-sensitive.unsupported"
+        },
+        {
+          "case_id": "context.violating.what-comment-loop",
+          "category": "violating",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "unsupported",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.comments.context-sensitive.unsupported"
+        },
+        {
+          "case_id": "context.ambiguous.paraphrase-comment",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "unsupported",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.comments.context-sensitive.unsupported"
+        },
+        {
+          "case_id": "context.ambiguous.workaround-comment",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "unsupported",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.comments.context-sensitive.unsupported"
+        },
+        {
+          "case_id": "context.out-of-scope.no-comments",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.comments.context-sensitive.unsupported"
+        },
+        {
+          "case_id": "context.out-of-scope.docs-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.comments.context-sensitive.unsupported"
+        },
+        {
+          "case_id": "context.out-of-scope.non-python",
+          "category": "out-of-scope",
+          "expected_outcome": "unavailable",
+          "actual_outcome": "unavailable",
+          "expected_definition": "unavailable",
+          "actual_definition": "unavailable",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.comments.context-sensitive.unsupported"
+        },
+        {
+          "case_id": "small-functions.compliant.average",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.complexity.small-functions.ast"
+        },
+        {
+          "case_id": "small-functions.compliant.boundary-limits",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.complexity.small-functions.ast"
+        },
+        {
+          "case_id": "small-functions.compliant.approved-exception",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.complexity.small-functions.ast"
+        },
+        {
+          "case_id": "small-functions.violating.nesting-depth",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.complexity.small-functions.ast"
+        },
+        {
+          "case_id": "small-functions.violating.long-statements",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.complexity.small-functions.ast"
+        },
+        {
+          "case_id": "small-functions.ambiguous.partial-parse",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.complexity.small-functions.ast"
+        },
+        {
+          "case_id": "small-functions.ambiguous.unparseable-only",
+          "category": "ambiguous",
+          "expected_outcome": "unavailable",
+          "actual_outcome": "unavailable",
+          "expected_definition": "unavailable",
+          "actual_definition": "unavailable",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.complexity.small-functions.ast"
+        },
+        {
+          "case_id": "small-functions.out-of-scope.generated",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.complexity.small-functions.ast"
+        },
+        {
+          "case_id": "small-functions.out-of-scope.docs-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.complexity.small-functions.ast"
+        },
+        {
+          "case_id": "duplication.compliant.below-threshold",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.duplication.avoid-repetition.rubric"
+        },
+        {
+          "case_id": "duplication.compliant.distinct-functions",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.duplication.avoid-repetition.rubric"
+        },
+        {
+          "case_id": "duplication.violating.long-block",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.duplication.avoid-repetition.rubric"
+        },
+        {
+          "case_id": "duplication.violating.repeated-short-logic",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.duplication.avoid-repetition.rubric"
+        },
+        {
+          "case_id": "duplication.ambiguous.partial-parse",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.duplication.avoid-repetition.rubric"
+        },
+        {
+          "case_id": "duplication.ambiguous.unparseable-only",
+          "category": "ambiguous",
+          "expected_outcome": "unavailable",
+          "actual_outcome": "unavailable",
+          "expected_definition": "unavailable",
+          "actual_definition": "unavailable",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.duplication.avoid-repetition.rubric"
+        },
+        {
+          "case_id": "duplication.out-of-scope.docs-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.duplication.avoid-repetition.rubric"
+        },
+        {
+          "case_id": "duplication.out-of-scope.generated",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.duplication.avoid-repetition.rubric"
+        },
+        {
+          "case_id": "do-one-thing.compliant.orchestration-handler",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.functions.do-one-thing.rubric"
+        },
+        {
+          "case_id": "do-one-thing.compliant.pure-calculation",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.functions.do-one-thing.rubric"
+        },
+        {
+          "case_id": "do-one-thing.violating.validate-and-persist",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.functions.do-one-thing.rubric"
+        },
+        {
+          "case_id": "do-one-thing.violating.compute-and-write",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.functions.do-one-thing.rubric"
+        },
+        {
+          "case_id": "do-one-thing.ambiguous.branches-and-helpers",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.functions.do-one-thing.rubric"
+        },
+        {
+          "case_id": "do-one-thing.ambiguous.partial-parse",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.functions.do-one-thing.rubric"
+        },
+        {
+          "case_id": "do-one-thing.out-of-scope.generated",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.functions.do-one-thing.rubric"
+        },
+        {
+          "case_id": "do-one-thing.out-of-scope.docs-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.functions.do-one-thing.rubric"
+        },
+        {
+          "case_id": "do-one-thing.out-of-scope.non-python",
+          "category": "out-of-scope",
+          "expected_outcome": "unavailable",
+          "actual_outcome": "unavailable",
+          "expected_definition": "unavailable",
+          "actual_definition": "unavailable",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.functions.do-one-thing.rubric"
+        },
+        {
+          "case_id": "intent.compliant.rationale-comment",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.intent.explain-in-code.rubric"
+        },
+        {
+          "case_id": "intent.compliant.redundant-clear-comment",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.intent.explain-in-code.rubric"
+        },
+        {
+          "case_id": "intent.violating.opaque-function-what-comment",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.intent.explain-in-code.rubric"
+        },
+        {
+          "case_id": "intent.violating.opaque-locals-what-comment",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.intent.explain-in-code.rubric"
+        },
+        {
+          "case_id": "intent.ambiguous.dense-what-comment",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.intent.explain-in-code.rubric"
+        },
+        {
+          "case_id": "intent.ambiguous.partial-parse",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.intent.explain-in-code.rubric"
+        },
+        {
+          "case_id": "intent.out-of-scope.docs-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.intent.explain-in-code.rubric"
+        },
+        {
+          "case_id": "intent.out-of-scope.non-python",
+          "category": "out-of-scope",
+          "expected_outcome": "unavailable",
+          "actual_outcome": "unavailable",
+          "expected_definition": "unavailable",
+          "actual_definition": "unavailable",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.intent.explain-in-code.rubric"
+        },
+        {
+          "case_id": "naming.compliant.shipping-label",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.naming.intention-revealing.rubric"
+        },
+        {
+          "case_id": "naming.compliant.report-builder",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.naming.intention-revealing.rubric"
+        },
+        {
+          "case_id": "naming.violating.placeholder-tmp",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.naming.intention-revealing.rubric"
+        },
+        {
+          "case_id": "naming.violating.type-encoded",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.naming.intention-revealing.rubric"
+        },
+        {
+          "case_id": "naming.ambiguous.domain-convention-d",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.naming.intention-revealing.rubric"
+        },
+        {
+          "case_id": "naming.ambiguous.consonant-abbreviation",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.naming.intention-revealing.rubric"
+        },
+        {
+          "case_id": "naming.out-of-scope.docs-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.naming.intention-revealing.rubric"
+        },
+        {
+          "case_id": "naming.out-of-scope.test-fixture",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.naming.intention-revealing.rubric"
+        },
+        {
+          "case_id": "naming.out-of-scope.non-python",
+          "category": "out-of-scope",
+          "expected_outcome": "unavailable",
+          "actual_outcome": "unavailable",
+          "expected_definition": "unavailable",
+          "actual_definition": "unavailable",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.code-quality.naming.intention-revealing.rubric"
+        },
+        {
+          "case_id": "perf-bottleneck.compliant.quantified-constraint",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.bottleneck.resource-constraint.rubric"
+        },
+        {
+          "case_id": "perf-bottleneck.compliant.multiple-evidence",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.bottleneck.resource-constraint.rubric"
+        },
+        {
+          "case_id": "perf-bottleneck.violating.failed-correctness",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.bottleneck.resource-constraint.rubric"
+        },
+        {
+          "case_id": "perf-bottleneck.violating.missing-tradeoffs",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.bottleneck.resource-constraint.rubric"
+        },
+        {
+          "case_id": "perf-bottleneck.ambiguous.qualitative-evidence",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.bottleneck.resource-constraint.rubric"
+        },
+        {
+          "case_id": "perf-bottleneck.ambiguous.unknown-correctness",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.bottleneck.resource-constraint.rubric"
+        },
+        {
+          "case_id": "perf-bottleneck.out-of-scope.no-record",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.bottleneck.resource-constraint.rubric"
+        },
+        {
+          "case_id": "perf-bottleneck.out-of-scope.regression-only",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.bottleneck.resource-constraint.rubric"
+        },
+        {
+          "case_id": "perf-efficiency.compliant.latency-per-run",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.efficiency.unit-resource-cost.record"
+        },
+        {
+          "case_id": "perf-efficiency.compliant.throughput-metric",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.efficiency.unit-resource-cost.record"
+        },
+        {
+          "case_id": "perf-efficiency.violating.proxy-only",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.efficiency.unit-resource-cost.record"
+        },
+        {
+          "case_id": "perf-efficiency.violating.missing-workload-units",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.efficiency.unit-resource-cost.record"
+        },
+        {
+          "case_id": "perf-efficiency.ambiguous.missing-claim-metric",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.efficiency.unit-resource-cost.record"
+        },
+        {
+          "case_id": "perf-efficiency.ambiguous.missing-claim-type",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.efficiency.unit-resource-cost.record"
+        },
+        {
+          "case_id": "perf-efficiency.out-of-scope.no-record",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.efficiency.unit-resource-cost.record"
+        },
+        {
+          "case_id": "perf-efficiency.out-of-scope.exploratory",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.efficiency.unit-resource-cost.record"
+        },
+        {
+          "case_id": "perf-measurement.compliant.full-record",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.measurement.reproducible-baseline.record"
+        },
+        {
+          "case_id": "perf-measurement.compliant.regression-comparison",
+          "category": "compliant",
+          "expected_outcome": "passed",
+          "actual_outcome": "passed",
+          "expected_definition": "compliance",
+          "actual_definition": "compliance",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.measurement.reproducible-baseline.record"
+        },
+        {
+          "case_id": "perf-measurement.violating.mismatched-hardware",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.measurement.reproducible-baseline.record"
+        },
+        {
+          "case_id": "perf-measurement.violating.missing-repeats",
+          "category": "violating",
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "expected_definition": "violation",
+          "actual_definition": "violation",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.measurement.reproducible-baseline.record"
+        },
+        {
+          "case_id": "perf-measurement.ambiguous.high-variability",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.measurement.reproducible-baseline.record"
+        },
+        {
+          "case_id": "perf-measurement.ambiguous.missing-claim-type",
+          "category": "ambiguous",
+          "expected_outcome": "not-evaluated",
+          "actual_outcome": "not-evaluated",
+          "expected_definition": "insufficient_evidence",
+          "actual_definition": "insufficient_evidence",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.measurement.reproducible-baseline.record"
+        },
+        {
+          "case_id": "perf-measurement.out-of-scope.no-record",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.measurement.reproducible-baseline.record"
+        },
+        {
+          "case_id": "perf-measurement.out-of-scope.exploratory",
+          "category": "out-of-scope",
+          "expected_outcome": "not-applicable",
+          "actual_outcome": "not-applicable",
+          "expected_definition": "non_applicability",
+          "actual_definition": "non_applicability",
+          "match": true,
+          "repeatable": true,
+          "evaluator_id": "evaluator.performance.measurement.reproducible-baseline.record"
+        }
+      ]
+    },
+    "heldout": {
+      "status": "available",
+      "case_count": 36,
+      "by_evaluator": {
+        "evaluator.code-quality.comments.context-sensitive.unsupported": {
+          "criterion": {
+            "ref": "criterion.code-quality.comments.context-sensitive",
+            "version": "0.1.0",
+            "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+            "version": "0.1.0",
+            "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 0,
+              "failed": 0,
+              "not-applicable": 1,
+              "not-evaluated": 3,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 0,
+              "failed": 0,
+              "not-applicable": 1,
+              "not-evaluated": 3,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "not-evaluated": {
+                "not-evaluated": 3
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 3,
+            "insufficient_evidence_outcomes": 3,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "This principle is not reliably operationalizable without additional context; any automatic verdict from code alone would manufacture confidence the evidence does not support.",
+            "The evaluator only locates comments and gathers code/comment evidence; it never assigns passed or failed.",
+            "Python tokenize only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "Even with context, reviewer judgment about refactor feasibility is subjective and should be recorded with evidence."
+          ]
+        },
+        "evaluator.code-quality.complexity.small-functions.ast": {
+          "criterion": {
+            "ref": "criterion.code-quality.complexity.small-functions",
+            "version": "0.1.0",
+            "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.complexity.small-functions.ast",
+            "version": "0.3.0",
+            "content_hash": "sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 0,
+              "not-evaluated": 1,
+              "unavailable": 1
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 0,
+              "not-evaluated": 1,
+              "unavailable": 1
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "unavailable": {
+                "unavailable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 2,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 1,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "unavailable": 1
+                },
+                "expected_outcomes": {
+                  "unavailable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Statement, line, and nesting metrics are proxies for comprehensibility; a short function can still be hard to understand.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "Statement count excludes nested def/class bodies; line count spans def start through end_lineno; nesting depth counts nested control-flow blocks (flat body = 0). These normalizations are project conventions.",
+            "Exception records must be supplied via --config; an exception not supplied is treated as absent.",
+            "Unqualified path::name exception records remain matched by simple function name for backward compatibility with v0.1.0; use path::Class.method or path::outer.inner to scope an exception to one same-named method/nested function."
+          ]
+        },
+        "evaluator.code-quality.duplication.avoid-repetition.rubric": {
+          "criterion": {
+            "ref": "criterion.code-quality.duplication.avoid-repetition",
+            "version": "0.1.0",
+            "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Similarity detection produces false positives on intentionally parallel cases and false negatives on semantic duplication expressed differently.",
+            "The P0 rubric confirms candidates by normalized AST shape (identifier names and constant values normalized); this is a structural approximation, not human semantic equivalence.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "Thresholds are project-chosen and remain approval-required pending #21 calibration.",
+            "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+          ]
+        },
+        "evaluator.code-quality.functions.do-one-thing.rubric": {
+          "criterion": {
+            "ref": "criterion.code-quality.functions.do-one-thing",
+            "version": "0.1.0",
+            "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Cohesion is a design judgment; the deterministic P0 rubric surfaces mixed-concern candidates (compute/decision + side effect) and conservative ambiguous cases, not proof of poor design.",
+            "Side-effect detection relies on a documented call-name list; domain-specific I/O or persistence helpers not in the list may be missed.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+          ]
+        },
+        "evaluator.code-quality.intent.explain-in-code.rubric": {
+          "criterion": {
+            "ref": "criterion.code-quality.intent.explain-in-code",
+            "version": "0.1.0",
+            "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Comment purpose classification uses a documented keyword/verb rubric; rationale vs what-comment judgments are approximations.",
+            "Dense inline logic is detected by operator/node-count heuristics; ambiguous cases route to insufficient-evidence rather than a verdict.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+          ]
+        },
+        "evaluator.code-quality.naming.intention-revealing.rubric": {
+          "criterion": {
+            "ref": "criterion.code-quality.naming.intention-revealing",
+            "version": "0.1.0",
+            "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+            "version": "0.1.1",
+            "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Name quality is context-dependent; the deterministic P0 rubric flags explicit placeholders/type-encoded names as violations and single-letter/consonant abbreviations as insufficient evidence, but cannot prove a name is optimal.",
+            "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+            "External-interface names fixed by an API or framework are exempted only when an approved exception record is supplied via --config and scoped by identifier plus path/function; unscoped or unapproved names are still flagged.",
+            "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+          ]
+        },
+        "evaluator.performance.bottleneck.resource-constraint.rubric": {
+          "criterion": {
+            "ref": "criterion.performance.bottleneck.resource-constraint",
+            "version": "0.1.0",
+            "content_hash": "sha256:66a8f20b934901f1b657f9b39e8224e752e49dd17f15015676010fb75a52f391"
+          },
+          "evaluator": {
+            "ref": "evaluator.performance.bottleneck.resource-constraint.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:780a88dea27ea023033dd42c67afe6283473dfcb956eeaa53f14f99967e335f3"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Performance evidence is read from performance/measurements.json at the pinned revision; a missing or malformed record is reported as not-applicable or not-evaluated, never forced to pass/fail.",
+            "The reference rubric is deterministic over structured record fields; an external semantic model or human reviewer could assess richer narrative evidence behind the same result contract.",
+            "Bottleneck attribution from a single measurement record is correlational, not proof of causality; controlled experiments are still needed for strong attribution.",
+            "Qualitative bottleneck statements or unknown correctness-check outcomes route to not-evaluated rather than a forced verdict."
+          ]
+        },
+        "evaluator.performance.efficiency.unit-resource-cost.record": {
+          "criterion": {
+            "ref": "criterion.performance.efficiency.unit-resource-cost",
+            "version": "0.1.0",
+            "content_hash": "sha256:4e989fc82ac3e63deb9d61cd4981ba3a800a2cef809734a541323d96d18f4d84"
+          },
+          "evaluator": {
+            "ref": "evaluator.performance.efficiency.unit-resource-cost.record",
+            "version": "0.1.0",
+            "content_hash": "sha256:c656bf1f65f5a15058097c52462c9214b6802d179da1c5bd7c034db7392d0f33"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Performance evidence is read from performance/measurements.json at the pinned revision; a missing or malformed record is reported as not-applicable or not-evaluated, never forced to pass/fail.",
+            "The record schema is a project convention; external benchmark suites need an adapter to supply equivalent evidence.",
+            "Proxy metrics are useful diagnostics but are not accepted as the sole basis for an efficiency claim.",
+            "Single-process CLI records capture only the metrics recorded by the harness; memory, I/O, and energy cost require additional recorded metrics."
+          ]
+        },
+        "evaluator.performance.measurement.reproducible-baseline.record": {
+          "criterion": {
+            "ref": "criterion.performance.measurement.reproducible-baseline",
+            "version": "0.1.0",
+            "content_hash": "sha256:66b72e975c32fd37268601a8e6e347b3a09e1c69aafa797ef719a5562c8584f4"
+          },
+          "evaluator": {
+            "ref": "evaluator.performance.measurement.reproducible-baseline.record",
+            "version": "0.1.0",
+            "content_hash": "sha256:954dc500e85300b1f20377dc56049955b44e294348b24fc1b28bd76acd75b5c6"
+          },
+          "status": "evaluated",
+          "metrics": {
+            "total_cases": 4,
+            "category_counts": {
+              "compliant": 1,
+              "violating": 1,
+              "ambiguous": 1,
+              "out-of-scope": 1
+            },
+            "expected_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "actual_outcome_counts": {
+              "passed": 1,
+              "failed": 1,
+              "not-applicable": 1,
+              "not-evaluated": 1,
+              "unavailable": 0
+            },
+            "confusion_matrix": {
+              "passed": {
+                "passed": 1
+              },
+              "failed": {
+                "failed": 1
+              },
+              "not-evaluated": {
+                "not-evaluated": 1
+              },
+              "not-applicable": {
+                "not-applicable": 1
+              }
+            },
+            "matches": 4,
+            "mismatches": 0,
+            "agreement": 1.0,
+            "accuracy": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "unknown_outcomes": 1,
+            "insufficient_evidence_outcomes": 1,
+            "unavailable_outcomes": 0,
+            "unexpected_unknown_outcomes": 0,
+            "ambiguous_forced_verdicts": 0,
+            "out_of_scope_forced_verdicts": 0,
+            "out_of_scope_mishandled": 0,
+            "repeatability": {
+              "checked": 4,
+              "repeatable": 4,
+              "rate": 1.0
+            },
+            "agreement_by_category": {
+              "compliant": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "passed": 1
+                },
+                "expected_outcomes": {
+                  "passed": 1
+                }
+              },
+              "violating": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "failed": 1
+                },
+                "expected_outcomes": {
+                  "failed": 1
+                }
+              },
+              "ambiguous": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-evaluated": 1
+                },
+                "expected_outcomes": {
+                  "not-evaluated": 1
+                }
+              },
+              "out-of-scope": {
+                "total": 1,
+                "matches": 1,
+                "agreement": 1.0,
+                "outcomes": {
+                  "not-applicable": 1
+                },
+                "expected_outcomes": {
+                  "not-applicable": 1
+                }
+              }
+            }
+          },
+          "limitations": [
+            "Performance evidence is read from performance/measurements.json at the pinned revision; a missing or malformed record is reported as not-applicable or not-evaluated, never forced to pass/fail.",
+            "Comparability is checked on recorded hardware, config, workload, and warmup_runs fields; unrecorded environmental differences cannot be detected.",
+            "The repeat-run minimum and relative-spread limit are project-chosen thresholds read from the approved criterion, not source-stated numbers.",
+            "Reproducible measurement does not prove causality; causal attribution belongs to criterion.performance.bottleneck.resource-constraint."
+          ]
+        }
+      },
+      "overall": {
+        "total_cases": 36,
+        "category_counts": {
+          "compliant": 9,
+          "violating": 9,
+          "ambiguous": 9,
+          "out-of-scope": 9
+        },
+        "expected_outcome_counts": {
+          "passed": 8,
+          "failed": 8,
+          "not-applicable": 8,
+          "not-evaluated": 11,
+          "unavailable": 1
+        },
+        "actual_outcome_counts": {
+          "passed": 8,
+          "failed": 8,
+          "not-applicable": 8,
+          "not-evaluated": 11,
+          "unavailable": 1
+        },
+        "confusion_matrix": {
+          "not-evaluated": {
+            "not-evaluated": 11
+          },
+          "not-applicable": {
+            "not-applicable": 8
+          },
+          "passed": {
+            "passed": 8
+          },
+          "failed": {
+            "failed": 8
+          },
+          "unavailable": {
+            "unavailable": 1
+          }
+        },
+        "matches": 36,
+        "mismatches": 0,
+        "agreement": 1.0,
+        "accuracy": 1.0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "unknown_outcomes": 12,
+        "insufficient_evidence_outcomes": 11,
+        "unavailable_outcomes": 1,
+        "unexpected_unknown_outcomes": 0,
+        "ambiguous_forced_verdicts": 0,
+        "out_of_scope_forced_verdicts": 0,
+        "out_of_scope_mishandled": 0,
+        "repeatability": {
+          "checked": 36,
+          "repeatable": 36,
+          "rate": 1.0
+        },
+        "agreement_by_category": {
+          "compliant": {
+            "total": 9,
+            "matches": 9,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-evaluated": 1,
+              "passed": 8
+            },
+            "expected_outcomes": {
+              "not-evaluated": 1,
+              "passed": 8
+            }
+          },
+          "violating": {
+            "total": 9,
+            "matches": 9,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-evaluated": 1,
+              "failed": 8
+            },
+            "expected_outcomes": {
+              "not-evaluated": 1,
+              "failed": 8
+            }
+          },
+          "ambiguous": {
+            "total": 9,
+            "matches": 9,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-evaluated": 9
+            },
+            "expected_outcomes": {
+              "not-evaluated": 9
+            }
+          },
+          "out-of-scope": {
+            "total": 9,
+            "matches": 9,
+            "agreement": 1.0,
+            "outcomes": {
+              "not-applicable": 8,
+              "unavailable": 1
+            },
+            "expected_outcomes": {
+              "not-applicable": 8,
+              "unavailable": 1
+            }
+          }
+        }
+      },
+      "pinned_manifest_hash": "sha256:91eb4377a04863cbab35d0f1d7707ac8452ea4402d826170092f0f01c256d5a2",
+      "manifest_hash_actual": "sha256:91eb4377a04863cbab35d0f1d7707ac8452ea4402d826170092f0f01c256d5a2",
+      "manifest_id": "heldout.p1.performance",
+      "verification": {
+        "manifest_hash": "ok",
+        "case_sets": [
+          {
+            "path": "cases/criterion.code-quality.comments.context-sensitive/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.code-quality.complexity.small-functions/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.code-quality.duplication.avoid-repetition/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.code-quality.functions.do-one-thing/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.code-quality.intent.explain-in-code/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.code-quality.naming.intention-revealing/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.performance.bottleneck.resource-constraint/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.performance.efficiency.unit-resource-cost/0.1.0.json",
+            "status": "ok"
+          },
+          {
+            "path": "cases/criterion.performance.measurement.reproducible-baseline/0.1.0.json",
+            "status": "ok"
+          }
+        ]
+      }
+    }
+  },
+  "overall": {
+    "status": "available",
+    "metrics": {
+      "total_cases": 112,
+      "category_counts": {
+        "compliant": 28,
+        "violating": 27,
+        "ambiguous": 27,
+        "out-of-scope": 30
+      },
+      "expected_outcome_counts": {
+        "passed": 25,
+        "failed": 24,
+        "not-applicable": 25,
+        "not-evaluated": 31,
+        "unavailable": 7
+      },
+      "actual_outcome_counts": {
+        "passed": 25,
+        "failed": 24,
+        "not-applicable": 25,
+        "not-evaluated": 31,
+        "unavailable": 7
+      },
+      "confusion_matrix": {
+        "not-evaluated": {
+          "not-evaluated": 31
+        },
+        "not-applicable": {
+          "not-applicable": 25
+        },
+        "unavailable": {
+          "unavailable": 7
+        },
+        "passed": {
+          "passed": 25
+        },
+        "failed": {
+          "failed": 24
+        }
+      },
+      "matches": 112,
+      "mismatches": 0,
+      "agreement": 1.0,
+      "accuracy": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "unknown_outcomes": 38,
+      "insufficient_evidence_outcomes": 31,
+      "unavailable_outcomes": 7,
+      "unexpected_unknown_outcomes": 0,
+      "ambiguous_forced_verdicts": 0,
+      "out_of_scope_forced_verdicts": 0,
+      "out_of_scope_mishandled": 0,
+      "repeatability": {
+        "checked": 112,
+        "repeatable": 112,
+        "rate": 1.0
+      },
+      "agreement_by_category": {
+        "compliant": {
+          "total": 28,
+          "matches": 28,
+          "agreement": 1.0,
+          "outcomes": {
+            "not-evaluated": 3,
+            "passed": 25
+          },
+          "expected_outcomes": {
+            "not-evaluated": 3,
+            "passed": 25
+          }
+        },
+        "violating": {
+          "total": 27,
+          "matches": 27,
+          "agreement": 1.0,
+          "outcomes": {
+            "not-evaluated": 3,
+            "failed": 24
+          },
+          "expected_outcomes": {
+            "not-evaluated": 3,
+            "failed": 24
+          }
+        },
+        "ambiguous": {
+          "total": 27,
+          "matches": 27,
+          "agreement": 1.0,
+          "outcomes": {
+            "not-evaluated": 25,
+            "unavailable": 2
+          },
+          "expected_outcomes": {
+            "not-evaluated": 25,
+            "unavailable": 2
+          }
+        },
+        "out-of-scope": {
+          "total": 30,
+          "matches": 30,
+          "agreement": 1.0,
+          "outcomes": {
+            "not-applicable": 25,
+            "unavailable": 5
+          },
+          "expected_outcomes": {
+            "not-applicable": 25,
+            "unavailable": 5
+          }
+        }
+      }
+    },
+    "note": "Combined public and held-out metrics."
+  },
+  "threshold_results": {
+    "change_control": "approval-required",
+    "require_heldout": true,
+    "public": {
+      "status": "evaluated",
+      "passed": true,
+      "checks": [
+        {
+          "metric": "agreement",
+          "threshold_name": "min_agreement",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        },
+        {
+          "metric": "false_negatives",
+          "threshold_name": "max_false_negatives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "false_positives",
+          "threshold_name": "max_false_positives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "unexpected_unknown_outcomes",
+          "threshold_name": "max_unexpected_unknown_outcomes",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "ambiguous_forced_verdicts",
+          "threshold_name": "max_ambiguous_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "out_of_scope_forced_verdicts",
+          "threshold_name": "max_out_of_scope_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "repeatability.rate",
+          "threshold_name": "min_repeatability",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    "heldout": {
+      "status": "evaluated",
+      "passed": true,
+      "checks": [
+        {
+          "metric": "agreement",
+          "threshold_name": "min_agreement",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        },
+        {
+          "metric": "false_negatives",
+          "threshold_name": "max_false_negatives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "false_positives",
+          "threshold_name": "max_false_positives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "unexpected_unknown_outcomes",
+          "threshold_name": "max_unexpected_unknown_outcomes",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "ambiguous_forced_verdicts",
+          "threshold_name": "max_ambiguous_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "out_of_scope_forced_verdicts",
+          "threshold_name": "max_out_of_scope_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "repeatability.rate",
+          "threshold_name": "min_repeatability",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    "overall": {
+      "status": "evaluated",
+      "passed": true,
+      "checks": [
+        {
+          "metric": "agreement",
+          "threshold_name": "min_agreement",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        },
+        {
+          "metric": "false_negatives",
+          "threshold_name": "max_false_negatives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "false_positives",
+          "threshold_name": "max_false_positives",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "unexpected_unknown_outcomes",
+          "threshold_name": "max_unexpected_unknown_outcomes",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "ambiguous_forced_verdicts",
+          "threshold_name": "max_ambiguous_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "out_of_scope_forced_verdicts",
+          "threshold_name": "max_out_of_scope_forced_verdicts",
+          "operator": "<=",
+          "threshold": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "metric": "repeatability.rate",
+          "threshold_name": "min_repeatability",
+          "operator": ">=",
+          "threshold": 1.0,
+          "observed": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    "all_required_passed": true
+  },
+  "limitations": [
+    "Public and held-out cases are finite hand-authored Python examples; they cannot cover every code pattern, language, or domain convention.",
+    "P0 reference evaluators support Python only; non-Python targets are expected to yield unavailable rather than a pass/fail verdict.",
+    "Labels were authored by the AFK agent from criterion definitions, but the agent had repository access including evaluator implementations and #20 fixtures; strict blind labeling is a residual limitation.",
+    "Held-out protection is branch separation, not access control: GitHub repository collaborators can read all branches.",
+    "Semantic criteria are approximated by deterministic P0 rubrics; agreement measures rubric-to-label behavior, not human semantic equivalence.",
+    "Acceptance thresholds are project-chosen initial proposals requiring maintainer approval (change_control: approval-required); no source authority is claimed for any number."
+  ],
+  "content_hash": "sha256:24cf045d5980607bbc71156c2224388f7b4400b8191b64c2860778f33f86350b"
+}
