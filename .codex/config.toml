@@ -1,0 +1,8 @@
+# OpenAI Codex project configuration for Software Fitness.
+# Read AGENTS.md for full project instructions.
+
+[mcp_servers.software_fitness]
+command = "python3"
+args = ["scripts/fitness_mcp_server.py"]
+startup_timeout_sec = 20
+tool_timeout_sec = 120

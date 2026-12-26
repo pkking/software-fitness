@@ -1,0 +1,48 @@
+---
+name: software-fitness
+description: Assess software fitness with traceable criteria and approved evaluators, validate evaluator candidates on labeled and held-out cases, and verify candidate improvements against an accepted baseline without changing the yardstick.
+---
+
+# Software Fitness skill
+
+Use this skill to assess a repository's technical fitness, inspect approved criteria/evaluators, validate an evaluator change, or independently verify a candidate software improvement.
+
+## Ground rules
+
+- Contracts are JSON Schema (draft 2020-12) + JSON artifacts with canonical SHA-256 hashes; reference runtime is Python 3 stdlib only.
+- Outcomes are five-valued: `passed`, `failed`, `not-applicable`, `not-evaluated`, `unavailable`. Never invent an aggregate score.
+- Protected paths (approved criteria, evaluator manifests/implementations, thresholds, validation cases/reports, baselines, verification/assessment/portability artifacts, governance tooling) require a new version + independent validation evidence + a non-author maintainer approval record pinning new hashes.
+- Never include verbatim copyrighted text; only original paraphrases and bibliographic/chapter identifiers, no `quote` field.
+- Held-out cases live on `heldout/*` branches, never merged; missing/tampered data → `unavailable`, never a pass.
+
+## Workflow
+
+1. Discover applicable criteria and approved evaluators:
+   `python3 framework/tools/portable.py discover --baseline-id baseline.p0.software-fitness --baseline-version 0.1.0 --output /tmp/discover.json`
+2. Evaluate a pinned revision:
+   `python3 framework/tools/portable.py evaluate --repo . --revision <pinned-sha> --baseline-id baseline.p0.software-fitness --baseline-version 0.1.0 --output /tmp/evaluate.json`
+3. Retrieve traceable results and provenance:
+   `python3 framework/tools/portable.py retrieve --input /tmp/evaluate.json`
+4. Report findings with criterion/evaluator refs and hashes, concrete evidence, scope, impact, uncertainty, coverage gaps, and explicit statuses.
+5. Verify improvements with identical approved evaluators/conditions, regression checks, and the yardstick guard; recommend accept/reject/inconclusive.
+6. Validate evaluator candidates with `framework/tools/validate_evaluators.py` on public + held-out cases.
+
+## Useful commands
+
+```bash
+python3 framework/tools/validate.py
+python3 framework/tools/content_hash.py check
+python3 -m unittest discover -s framework/tests
+python3 framework/tools/check_protection.py --base main --head HEAD
+python3 framework/tools/fitness.py list --format json
+python3 framework/tools/fitness.py verify
+python3 framework/tools/fitness.py demo --format text
+python3 framework/tools/fitness.py run --evaluator <id> --target <dir> --format json
+```
+
+## References
+
+- `AGENTS.md`, `framework/README.md`, `docs/governance/README.md`
+- Acceptance evidence: `docs/acceptance/`
+- Dimension reports: `docs/dimensions/`
+- Attribution/licensing: `docs/ATTRIBUTION.md`

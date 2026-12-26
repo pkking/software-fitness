@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "editFiles|createFile|applyPatch",
+        "command": "python3 scripts/agent_post_edit_check.py",
+        "timeout": 60
+      }
+    ]
+  }
+}

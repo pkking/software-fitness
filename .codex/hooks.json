@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "command": "python3 scripts/agent_post_edit_check.py",
+        "timeout": 60
+      }
+    ]
+  }
+}
