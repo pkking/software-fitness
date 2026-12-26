@@ -1,0 +1,608 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/framework/schemas/verification-report.schema.json",
+  "title": "candidate verification comparison report",
+  "description": "Independent comparison of an externally proposed candidate revision against the approved baseline using identical approved evaluator versions and comparable conditions, with regression checks, benefit/adverse/cost/uncertainty, and a reviewable accept/reject/inconclusive recommendation. Adoption remains under maintainer control.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "version",
+    "status",
+    "baseline_ref",
+    "candidate",
+    "evaluator_parity",
+    "conditions",
+    "regression_checks",
+    "benefit",
+    "adverse_effects",
+    "cost",
+    "uncertainty",
+    "yardstick_protection",
+    "recommendation",
+    "evidence",
+    "content_hash"
+  ],
+  "properties": {
+    "kind": {
+      "const": "verification-report"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^verification\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "inconclusive"
+      ]
+    },
+    "baseline_ref": {
+      "$ref": "#/$defs/artifact_ref"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "branch",
+        "revision",
+        "revision_type",
+        "base_revision",
+        "proposer",
+        "commit_subject",
+        "changed_files"
+      ],
+      "properties": {
+        "branch": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "revision_type": {
+          "enum": [
+            "git-commit",
+            "tree-hash",
+            "archive-hash"
+          ]
+        },
+        "base_revision": {
+          "type": "string"
+        },
+        "proposer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "identity",
+            "role"
+          ],
+          "properties": {
+            "identity": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            }
+          }
+        },
+        "commit_subject": {
+          "type": "string"
+        },
+        "changed_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evaluator_parity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identical_to_baseline",
+        "evaluators",
+        "criteria",
+        "comparison_method"
+      ],
+      "properties": {
+        "identical_to_baseline": {
+          "type": "boolean"
+        },
+        "evaluators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        },
+        "comparison_method": {
+          "type": "string"
+        }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extraction_method",
+        "environment",
+        "budget",
+        "repeat_runs",
+        "variability"
+      ],
+      "properties": {
+        "extraction_method": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wall_clock_seconds",
+            "max_cost",
+            "max_tokens"
+          ],
+          "properties": {
+            "wall_clock_seconds": {
+              "type": "number"
+            },
+            "max_cost": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_tokens": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "repeat_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "variability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "metric",
+            "stable"
+          ],
+          "properties": {
+            "metric": {
+              "type": "string"
+            },
+            "stable": {
+              "type": "boolean"
+            },
+            "observed": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "threshold_for_stability": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "regression_checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description",
+          "status",
+          "observed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "not-run"
+            ]
+          },
+          "command": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "benefit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified",
+        "summary",
+        "target",
+        "metrics",
+        "status_transitions"
+      ],
+      "properties": {
+        "verified": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "criterion_ref",
+            "location",
+            "function",
+            "baseline_observed",
+            "candidate_observed",
+            "compliant_after"
+          ],
+          "properties": {
+            "criterion_ref": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            },
+            "function": {
+              "type": "string"
+            },
+            "baseline_observed": {
+              "type": "string"
+            },
+            "candidate_observed": {
+              "type": "string"
+            },
+            "compliant_after": {
+              "type": "boolean"
+            }
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "criterion_ref",
+              "baseline",
+              "candidate",
+              "delta",
+              "direction"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "criterion_ref": {
+                "type": "string"
+              },
+              "baseline": {
+                "type": "number"
+              },
+              "candidate": {
+                "type": "number"
+              },
+              "delta": {
+                "type": "number"
+              },
+              "direction": {
+                "enum": [
+                  "improved",
+                  "worsened",
+                  "unchanged",
+                  "changed"
+                ]
+              }
+            }
+          }
+        },
+        "status_transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "criterion_ref",
+              "baseline_status",
+              "candidate_status",
+              "direction"
+            ],
+            "properties": {
+              "criterion_ref": {
+                "type": "string"
+              },
+              "baseline_status": {
+                "type": "string"
+              },
+              "candidate_status": {
+                "type": "string"
+              },
+              "direction": {
+                "enum": [
+                  "improved",
+                  "worsened",
+                  "unchanged",
+                  "changed"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "adverse_effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "description"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "criterion_ref": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_clock_seconds",
+        "changed_files",
+        "added_lines",
+        "removed_lines"
+      ],
+      "properties": {
+        "wall_clock_seconds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "baseline",
+            "candidate"
+          ],
+          "properties": {
+            "baseline": {
+              "type": "number"
+            },
+            "candidate": {
+              "type": "number"
+            }
+          }
+        },
+        "changed_files": {
+          "type": "integer"
+        },
+        "added_lines": {
+          "type": "integer"
+        },
+        "removed_lines": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "sources",
+        "mitigations"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mitigations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "yardstick_protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "guard_command",
+        "guard_result",
+        "yardstick_modified",
+        "violations"
+      ],
+      "properties": {
+        "guard_command": {
+          "type": "string"
+        },
+        "guard_result": {
+          "enum": [
+            "ok",
+            "rejected"
+          ]
+        },
+        "yardstick_modified": {
+          "type": "boolean"
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "rationale",
+        "conditions",
+        "adoption_requires",
+        "maintainer_control"
+      ],
+      "properties": {
+        "outcome": {
+          "enum": [
+            "accept",
+            "reject",
+            "inconclusive"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "adoption_requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maintainer_control": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "ref",
+          "version",
+          "content_hash"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "content_hash": {
+            "$ref": "#/$defs/hash"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "content_hash": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "version",
+        "content_hash"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    }
+  }
+}

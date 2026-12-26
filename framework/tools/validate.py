@@ -38,6 +38,7 @@ KIND_TO_SCHEMA = {
     "validation-case-set": "validation-case-set.schema.json",
     "validation-config": "validation-config.schema.json",
     "validation-report": "validation-report.schema.json",
+    "verification-report": "verification-report.schema.json",
     "heldout-manifest": "heldout-manifest.schema.json",
 }
 

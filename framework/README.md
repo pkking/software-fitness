@@ -13,6 +13,7 @@ framework/
 │   ├── evaluator-manifest.schema.json
 │   ├── evaluation-run.schema.json
 │   ├── baseline-manifest.schema.json
+│   ├── verification-report.schema.json
 │   ├── approval-record.schema.json
 │   └── protection-policy.schema.json
 ├── criteria/<id>/<version>.json     criteria with embedded principle provenance
@@ -25,6 +26,7 @@ framework/
 │   ├── target.py                    pinned target tree discovery/revision identity
 │   ├── runner.py                    evaluation/demo runner
 │   ├── baseline.py                  pinned-revision repeat-run baseline assessment
+│   ├── verification.py              candidate comparison, regression checks, reports
 │   └── evaluators/                  evaluator contract base + candidate evaluators
 ├── validation/                      #21 independent evaluator validation
 │   ├── README.md                    split, protection limits, metrics, thresholds
@@ -34,12 +36,14 @@ framework/
 ├── tests/                           stdlib unittest tests for runtime/evaluators/validation
 ├── runs/<id>/<version>.json         evaluation runs and findings (#23 baseline)
 ├── baselines/<id>/<version>.json    baseline manifests (#23 baseline)
-├── approvals/<id>/<version>.json    approval records (introduced later)
+├── verifications/<id>/<version>.json  candidate verification reports (#24)
+├── approvals/<id>/<version>.json    approval records
 │   └── policy.software-fitness.p0.json   protection-policy sketch
 └── tools/
     ├── content_hash.py        canonical-JSON SHA-256 stamp/check + hash chain
     ├── validate.py            stdlib structural + schema-subset validator
     ├── fitness.py             reference evaluator runtime CLI (list/verify/run/demo/baseline)
+    ├── verify_candidate.py    #24 candidate verification CLI (compare/regression/report)
     └── validate_evaluators.py #21 validation harness (public + held-out metrics/report)
 ```
 
@@ -68,7 +72,8 @@ python3 framework/tools/validate.py
 `validate.py` parses every JSON file under `framework/`, validates artifacts
 against their schema with a stdlib JSON-Schema subset, checks criterion
 citation/context rules, rejects any `quote` field, and runs the hash-chain
-check.
+check. Verification reports live under `framework/verifications/` and join the
+same canonical hash chain (`content_hash.py`).
 
 ## Governance notes (from #17 and #18)
 
@@ -76,8 +81,10 @@ check.
   artifact pinning `(ref, version, content_hash)` for approved artifacts.
   Self-approval is rejected; protected paths are guarded in CI.
 - **Protected paths** include `framework/criteria/**`, `framework/evaluators/**`,
-  `framework/runs/**`, `framework/baselines/**`, `framework/heldout/**`,
-  `framework/gates/**`, and `framework/approvals/**`.
+  `framework/runs/**`, `framework/baselines/**`, `framework/verifications/**`,
+  `framework/heldout/**`, `framework/gates/**`, `framework/tools/**`, and
+  `framework/approvals/**`. Existing approval records cannot be modified
+  without a non-author approval mention (re-stamping pins is rejected).
 - **Thresholds** are project-chosen and carry `change_control:
   approval-required`. The source is never cited as authority for a number it
   does not state.
@@ -112,6 +119,18 @@ check.
     approved by `approvals/approval.p0.evaluator-revision-naming/0.1.0.json`
     with evidence `validation/reports/report.p0.revision/0.1.0.json` (77 cases,
     agreement 1.0, held-out and thresholds unchanged).
+- **Candidate verification (#24):** `tools/verify_candidate.py` /
+  `runtime/verification.py` compare an external proposer's candidate revision
+  against `baseline.p0.software-fitness@0.1.0` using the identical approved
+  evaluator set, comparable conditions, repeat runs, and regression checks
+  (test suite, validator behavioral differential, hash chain, evaluator parity,
+  yardstick immutability, mandatory gates). Reports live under
+  `verifications/`: `verification.p0.candidate-validate-split` (accept),
+  `verification.p0.candidate-validate-split-regression` (reject, disabled
+  validation checks), and `verification.p0.candidate-yardstick-lower-thresholds`
+  (reject, guard rejected unauthorized threshold lowering + self-approval).
+  Candidate branches stay unmerged; adoption remains under maintainer control.
+  See `docs/verification/p0-verification.md`.
 - **Validation (#21):** public labeled cases live under `validation/cases/`
   (52 cases); held-out cases live only on branch `heldout/p0-v1` (24 cases) and
   are verified against the manifest hash pinned in `validation/config.p0.json`

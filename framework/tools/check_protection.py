@@ -35,6 +35,7 @@ ARTIFACT_KINDS = {
     "validation-case-set",
     "validation-config",
     "validation-report",
+    "verification-report",
     "heldout-manifest",
 }
 
@@ -214,6 +215,11 @@ def evaluate_change(
 
         # Approval record files themselves: self-approval/role checks above.
         if path.startswith("framework/approvals/") and isinstance(head_doc, dict) and head_doc.get("kind") == "approval-record":
+            if isinstance(base_doc, dict) and base_doc.get("kind") == "approval-record":
+                if not path_mentioned(path):
+                    violations.append(
+                        f"existing approval record modified without non-author approval mention: {path}"
+                    )
             continue
 
         if head_doc is None and path not in (head_docs or {}):
@@ -300,7 +306,7 @@ def evaluate_change(
                 )
                 continue
 
-        if kind == "validation-report":
+        if kind in ("validation-report", "verification-report"):
             if approved_pin(ref, version, content_hash_value) is None and rejected_pin(
                 ref, version, content_hash_value
             ) is None:

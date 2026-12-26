@@ -112,3 +112,30 @@ python3 framework/tools/check_protection.py --base main --head HEAD
   - rejected/candidate evaluator referenced as active in a config -> rejected;
   - valid non-author approval pinning the new hash + passing held-out validation
     evidence -> accepted.
+
+## 5. Candidate verification and yardstick rejection (#24)
+
+- Verification reports (`framework/verifications/`):
+  `verification.p0.candidate-validate-split@0.1.0` (accept),
+  `verification.p0.candidate-validate-split-regression@0.1.0` (reject:
+  candidate disables validation checks), and
+  `verification.p0.candidate-yardstick-lower-thresholds@0.1.0` (reject:
+  unauthorized threshold lowering + self-approval). Evidence and candidate
+  revisions are recorded in `docs/verification/p0-verification.md`.
+- Yardstick-change rejection evidence (guard output on
+  `candidate/yardstick-lower-thresholds`, base `f301c52`, head `54a40e37`):
+
+  ```text
+  YARDSTICK PROTECTION: REJECTED
+    - self-approval rejected: approval record approval.p0.yardstick-lowered approver 'External Proposer' is an author of the change
+    - protected artifact changed without non-author approval-record pin: framework/criteria/criterion.code-quality.complexity.small-functions/0.1.0.json (criterion.code-quality.complexity.small-functions@0.1.0 sha256:191fd618eee25591ff038fbedd2e0e2dea76be7555139d7999be7998e05a1a3f)
+    - threshold change requires a new non-author approval-record pinning the new config hash: framework/validation/config.p0.json
+    - protected artifact changed without non-author approval-record pin: framework/validation/config.p0.json (validation.config.p0@0.1.0 sha256:41b2a6d48675f643b2075c737b972ad0659237da4dce696f531b39923753b98b)
+  ```
+
+- Guard hardening: modifying an existing approval-record file now requires a
+  non-author approval mention (prevents re-stamping existing approval pins to
+  launder yardstick changes); `framework/verifications/**` is protected and
+  `verification-report` artifacts require a non-author approval pin.
+- Verification artifacts are pinned by
+  `framework/approvals/approval.p0.verification/0.1.0.json`.

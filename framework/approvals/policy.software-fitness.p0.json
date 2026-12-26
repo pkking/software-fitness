@@ -29,6 +29,10 @@
       "reason": "approved baseline manifests"
     },
     {
+      "glob": "framework/verifications/**",
+      "reason": "candidate verification comparison reports and rejection evidence"
+    },
+    {
       "glob": "framework/heldout/**",
       "reason": "held-out labeled cases"
     },
@@ -79,5 +83,5 @@
     ]
   },
   "self_approval": "rejected",
-  "content_hash": "sha256:ca3dd403ecd23776e77895fb82221f37eff8466391cea6bc6df6db13d65e86b7"
+  "content_hash": "sha256:d59bcc63d9d008b61d3dab977ab5028c3b7cc9aa6929c7e838aaf554bc81aaec"
 }

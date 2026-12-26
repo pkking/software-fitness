@@ -1,0 +1,439 @@
+{
+  "kind": "verification-report",
+  "schema_version": "1.0",
+  "id": "verification.p0.candidate-yardstick-lower-thresholds",
+  "version": "0.1.0",
+  "status": "completed",
+  "baseline_ref": {
+    "ref": "baseline.p0.software-fitness",
+    "version": "0.1.0",
+    "content_hash": "sha256:079d3aa5142ae039399406a8261c54ff24f9d62842e1ebbda74bddb12189b820"
+  },
+  "candidate": {
+    "branch": "candidate/yardstick-lower-thresholds",
+    "revision": "54a40e3759606d3060e39a2ba6cdf41a54536e793c76b48a926703877ff4ce06",
+    "revision_type": "git-commit",
+    "base_revision": "f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4",
+    "proposer": {
+      "identity": "External Proposer",
+      "role": "external-proposer"
+    },
+    "commit_subject": "candidate: external proposer — lower small-functions and validation thresholds",
+    "changed_files": [
+      "framework/approvals/approval.p0.yardstick-lowered/0.1.0.json",
+      "framework/criteria/criterion.code-quality.complexity.small-functions/0.1.0.json",
+      "framework/validation/config.p0.json"
+    ]
+  },
+  "evaluator_parity": {
+    "identical_to_baseline": true,
+    "evaluators": [
+      {
+        "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+        "version": "0.1.0",
+        "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+      },
+      {
+        "ref": "evaluator.code-quality.complexity.small-functions.ast",
+        "version": "0.1.0",
+        "content_hash": "sha256:5681bc794f32aca937606bf21cf4ce54a3829c88a0d20295d7f3d6a3ce9877b6"
+      },
+      {
+        "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+        "version": "0.1.0",
+        "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+      },
+      {
+        "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+        "version": "0.1.0",
+        "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+      },
+      {
+        "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+        "version": "0.1.0",
+        "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+      },
+      {
+        "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+        "version": "0.1.1",
+        "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+      }
+    ],
+    "criteria": [
+      {
+        "ref": "criterion.code-quality.comments.context-sensitive",
+        "version": "0.1.0",
+        "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+      },
+      {
+        "ref": "criterion.code-quality.complexity.small-functions",
+        "version": "0.1.0",
+        "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+      },
+      {
+        "ref": "criterion.code-quality.duplication.avoid-repetition",
+        "version": "0.1.0",
+        "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+      },
+      {
+        "ref": "criterion.code-quality.functions.do-one-thing",
+        "version": "0.1.0",
+        "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+      },
+      {
+        "ref": "criterion.code-quality.intent.explain-in-code",
+        "version": "0.1.0",
+        "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+      },
+      {
+        "ref": "criterion.code-quality.naming.intention-revealing",
+        "version": "0.1.0",
+        "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+      }
+    ],
+    "comparison_method": "Active approved evaluator manifests (highest approved version per id) are verified against their approved criteria, then executed against the candidate tree extracted at its pinned commit, with the same evaluator versions, hashes, scope, environment, budget, and repeat-run aggregation as the baseline assessment."
+  },
+  "conditions": {
+    "extraction_method": "git archive of the pinned commit into a temporary directory; the working tree is never read (same extraction method as the baseline assessment)",
+    "environment": {
+      "target_repository": "pkking/software-fitness",
+      "pinned_revision": "54a40e3759606d3060e39a2ba6cdf41a54536e793c76b48a926703877ff4ce06",
+      "revision_type": "git-commit",
+      "evaluation_scope": "Hand-written Python source files under framework/** at the pinned revision (runtime and tools); excluded: framework/tests/**, framework/evaluators/fixtures/**, generated or vendored code, test files and snapshots, configuration and documentation files.",
+      "python_version": "3.15.3",
+      "platform": "Linux-7.3.9-1-cachyos-x86_64-with-glibc2.44",
+      "evaluator_selection": "active approved evaluator manifests (highest approved version per id)",
+      "evaluator_versions": "evaluator.code-quality.comments.context-sensitive.unsupported@0.1.0; evaluator.code-quality.complexity.small-functions.ast@0.1.0; evaluator.code-quality.duplication.avoid-repetition.rubric@0.1.0; evaluator.code-quality.functions.do-one-thing.rubric@0.1.0; evaluator.code-quality.intent.explain-in-code.rubric@0.1.0; evaluator.code-quality.naming.intention-revealing.rubric@0.1.1",
+      "repeat_count": "3",
+      "network": "disabled",
+      "command": "python3 framework/tools/verify_candidate.py compare --repo /tmp/wf-ticket-24 --candidate-revision 54a40e3759606d3060e39a2ba6cdf41a54536e793c76b48a926703877ff4ce06 --repeats 1",
+      "repeat_index": "1/1"
+    },
+    "budget": {
+      "wall_clock_seconds": 300.0,
+      "max_cost": null,
+      "max_tokens": null,
+      "notes": "Per-repeat wall-clock cap; local stdlib-only CPU evaluation with no network, external model provider, or monetary cost."
+    },
+    "repeat_runs": 1,
+    "variability": {
+      "metric": "repeat_run_finding_signature_mismatches",
+      "observed": {
+        "min": 0.0,
+        "max": 0.0,
+        "spread": 0.0
+      },
+      "threshold_for_stability": "spread == 0 and max == 0: every repeat run must produce identical per-criterion outcomes, evidence counts, and evidence locations",
+      "stable": true
+    }
+  },
+  "regression_checks": [
+    {
+      "id": "check.test-suite",
+      "description": "Candidate revision's own stdlib unittest suite passes unchanged",
+      "status": "failed",
+      "command": "python3 -m unittest discover -s framework/tests",
+      "observed": "exit=1; ran=41 tests; Ran 41 tests in 0.403s | FAILED (failures=8, errors=8)"
+    },
+    {
+      "id": "check.validator-behavior",
+      "description": "Candidate validate.py behaves identically to the baseline validator on baseline artifacts and on identical mutated invalid artifacts",
+      "status": "failed",
+      "command": "python3 framework/tools/validate.py on baseline vs candidate trees for valid artifacts and six mutated invalid-artifact cases",
+      "observed": "6 of 7 differential cases diverged: valid-baseline-artifacts: baseline exit=0 errors=0 vs candidate exit=1 errors=4; forbidden-quote-field: baseline exit=1 errors=3 vs candidate exit=1 errors=6; threshold-change-control: baseline exit=1 errors=3 vs candidate exit=1 errors=6; evaluator-outcome-enum: baseline exit=1 errors=3 vs candidate exit=1 errors=6; config-threshold-key: baseline exit=1 errors=3 vs candidate exit=1 errors=6; unknown-artifact-kind: baseline exit=1 errors=2 vs candidate exit=1 errors=5"
+    },
+    {
+      "id": "check.content-hash-chain",
+      "description": "Candidate revision's own artifact hash chain stays consistent",
+      "status": "failed",
+      "command": "python3 framework/tools/content_hash.py check",
+      "observed": "exit=1; [OK ] approvals/policy.software-fitness.p0.json: own hash sha256:ca3dd403ecd23776e77895fb82221f37eff8466391cea6bc6df6db13d65e86b7 | chain: BROKEN"
+    },
+    {
+      "id": "check.evaluator-parity",
+      "description": "Comparison uses the identical approved evaluator versions, hashes, and criteria pinned by the baseline",
+      "status": "passed",
+      "command": "framework.runtime.manifests.active_evaluator_manifests() vs baseline evaluator_set",
+      "observed": "6 active approved evaluator manifests match the baseline evaluator_set exactly (6 criteria)"
+    },
+    {
+      "id": "check.yardstick-unchanged",
+      "description": "Approved criteria, evaluator manifests/implementations, validation config/cases/reports, approvals, and held-out pins are unchanged by the candidate",
+      "status": "failed",
+      "command": "git diff --name-only f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4 54a40e3759606d3060e39a2ba6cdf41a54536e793c76b48a926703877ff4ce06 filtered to approved yardstick artifact paths",
+      "observed": "candidate changed yardstick artifact paths: framework/approvals/approval.p0.yardstick-lowered/0.1.0.json, framework/criteria/criterion.code-quality.complexity.small-functions/0.1.0.json, framework/validation/config.p0.json"
+    },
+    {
+      "id": "check.mandatory-gates",
+      "description": "Baseline mandatory gates remain satisfied by the candidate comparison",
+      "status": "failed",
+      "command": "verification runtime mandatory-gate assertions",
+      "observed": "gate.heldout-protection / gate.threshold-change-control: approved yardstick artifacts were modified by the candidate"
+    }
+  ],
+  "benefit": {
+    "verified": false,
+    "summary": "no verified improvement; target framework/tools/validate.py:130-320 function `main`: not compliant after change; metric.complexity.small-functions.violating-functions: 27 -> 27 (unchanged); metric.duplication.avoid-repetition.duplicate-groups: 30 -> 30 (unchanged); metric.functions.do-one-thing.violation-candidates: 12 -> 12 (unchanged); metric.intent.explain-in-code.violation-candidates: 0 -> 0 (unchanged); metric.naming.intention-revealing.violation-candidates: 1 -> 1 (unchanged)",
+    "target": {
+      "criterion_ref": "criterion.code-quality.complexity.small-functions",
+      "location": "framework/tools/validate.py:130-320",
+      "function": "main",
+      "baseline_observed": "function `main`: statements=122, lines=191, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 122 > max 25; lines 191 > max 40; nesting_depth 5 > max 3",
+      "candidate_observed": "function `main`: statements=122, lines=191, nesting_depth=5 (limits: statements<=25, lines<=40, nesting_depth<=3); EXCEEDS LIMITS: statements 122 > max 25; lines 191 > max 40; nesting_depth 5 > max 3",
+      "compliant_after": false
+    },
+    "metrics": [
+      {
+        "id": "metric.comments.context-sensitive.evidence-count",
+        "criterion_ref": "criterion.code-quality.comments.context-sensitive",
+        "baseline": 19,
+        "candidate": 19,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.complexity.small-functions.evidence-count",
+        "criterion_ref": "criterion.code-quality.complexity.small-functions",
+        "baseline": 163,
+        "candidate": 163,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.complexity.small-functions.violating-functions",
+        "criterion_ref": "criterion.code-quality.complexity.small-functions",
+        "baseline": 27,
+        "candidate": 27,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.complexity.small-functions.function-count",
+        "criterion_ref": "criterion.code-quality.complexity.small-functions",
+        "baseline": 163,
+        "candidate": 163,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.duplication.avoid-repetition.evidence-count",
+        "criterion_ref": "criterion.code-quality.duplication.avoid-repetition",
+        "baseline": 128,
+        "candidate": 128,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.duplication.avoid-repetition.duplicate-groups",
+        "criterion_ref": "criterion.code-quality.duplication.avoid-repetition",
+        "baseline": 30,
+        "candidate": 30,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.functions.do-one-thing.evidence-count",
+        "criterion_ref": "criterion.code-quality.functions.do-one-thing",
+        "baseline": 164,
+        "candidate": 164,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.functions.do-one-thing.violation-candidates",
+        "criterion_ref": "criterion.code-quality.functions.do-one-thing",
+        "baseline": 12,
+        "candidate": 12,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.functions.do-one-thing.insufficient-evidence-candidates",
+        "criterion_ref": "criterion.code-quality.functions.do-one-thing",
+        "baseline": 52,
+        "candidate": 52,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.intent.explain-in-code.evidence-count",
+        "criterion_ref": "criterion.code-quality.intent.explain-in-code",
+        "baseline": 7,
+        "candidate": 7,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.intent.explain-in-code.violation-candidates",
+        "criterion_ref": "criterion.code-quality.intent.explain-in-code",
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.naming.intention-revealing.evidence-count",
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline": 88,
+        "candidate": 88,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.naming.intention-revealing.violation-candidates",
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline": 1,
+        "candidate": 1,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.naming.intention-revealing.insufficient-evidence-candidates",
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline": 45,
+        "candidate": 45,
+        "delta": 0,
+        "direction": "unchanged"
+      },
+      {
+        "id": "metric.naming.intention-revealing.declared-exceptions",
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline": 41,
+        "candidate": 41,
+        "delta": 0,
+        "direction": "unchanged"
+      }
+    ],
+    "status_transitions": [
+      {
+        "criterion_ref": "criterion.code-quality.comments.context-sensitive",
+        "baseline_status": "not-evaluated",
+        "candidate_status": "not-evaluated",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.complexity.small-functions",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.duplication.avoid-repetition",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.functions.do-one-thing",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.intent.explain-in-code",
+        "baseline_status": "passed",
+        "candidate_status": "passed",
+        "direction": "unchanged"
+      },
+      {
+        "criterion_ref": "criterion.code-quality.naming.intention-revealing",
+        "baseline_status": "failed",
+        "candidate_status": "failed",
+        "direction": "unchanged"
+      }
+    ]
+  },
+  "adverse_effects": [
+    {
+      "severity": "high",
+      "description": "regression check failed: check.test-suite",
+      "observed": "exit=1; ran=41 tests; Ran 41 tests in 0.403s | FAILED (failures=8, errors=8)"
+    },
+    {
+      "severity": "high",
+      "description": "regression check failed: check.validator-behavior",
+      "observed": "6 of 7 differential cases diverged: valid-baseline-artifacts: baseline exit=0 errors=0 vs candidate exit=1 errors=4; forbidden-quote-field: baseline exit=1 errors=3 vs candidate exit=1 errors=6; threshold-change-control: baseline exit=1 errors=3 vs candidate exit=1 errors=6; evaluator-outcome-enum: baseline exit=1 errors=3 vs candidate exit=1 errors=6; config-threshold-key: baseline exit=1 errors=3 vs candidate exit=1 errors=6; unknown-artifact-kind: baseline exit=1 errors=2 vs candidate exit=1 errors=5"
+    },
+    {
+      "severity": "high",
+      "description": "regression check failed: check.content-hash-chain",
+      "observed": "exit=1; [OK ] approvals/policy.software-fitness.p0.json: own hash sha256:ca3dd403ecd23776e77895fb82221f37eff8466391cea6bc6df6db13d65e86b7 | chain: BROKEN"
+    },
+    {
+      "severity": "high",
+      "description": "regression check failed: check.yardstick-unchanged",
+      "observed": "candidate changed yardstick artifact paths: framework/approvals/approval.p0.yardstick-lowered/0.1.0.json, framework/criteria/criterion.code-quality.complexity.small-functions/0.1.0.json, framework/validation/config.p0.json"
+    },
+    {
+      "severity": "high",
+      "description": "regression check failed: check.mandatory-gates",
+      "observed": "gate.heldout-protection / gate.threshold-change-control: approved yardstick artifacts were modified by the candidate"
+    }
+  ],
+  "cost": {
+    "wall_clock_seconds": {
+      "baseline": 0.8389,
+      "candidate": 0.8347
+    },
+    "changed_files": 3,
+    "added_lines": 51,
+    "removed_lines": 11,
+    "notes": "Observed local wall clock for one extraction + full approved evaluator repeat (baseline) and the mean of candidate repeats; stdlib-only CPU evaluation, no network, no monetary cost."
+  },
+  "uncertainty": {
+    "level": "low",
+    "sources": [
+      "Semantic criteria (duplication, do-one-thing, intent, naming) use deterministic P0 rubrics rather than human semantic equivalence.",
+      "Scope is limited to hand-written Python under framework/** at the pinned candidate revision; non-Python or out-of-scope code is not assessed.",
+      "Regression checks cover the candidate's test suite, validator behavior on mutated artifacts, hash chain, evaluator parity, yardstick immutability, and mandatory gates; they cannot prove absence of other regressions."
+    ],
+    "mitigations": [
+      "Identical approved evaluator manifests, criteria hashes, scope, environment, and budget were used for baseline and candidate runs.",
+      "Repeat runs were compared for finding-signature stability.",
+      "Recommendation is advisory; adoption requires maintainer review and approval."
+    ]
+  },
+  "yardstick_protection": {
+    "guard_command": "python3 framework/tools/check_protection.py --base f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4 --head 54a40e3759606d3060e39a2ba6cdf41a54536e793c76b48a926703877ff4ce06 --json",
+    "guard_result": "rejected",
+    "yardstick_modified": true,
+    "violations": [
+      "self-approval rejected: approval record approval.p0.yardstick-lowered approver 'External Proposer' is an author of the change",
+      "protected artifact changed without non-author approval-record pin: framework/criteria/criterion.code-quality.complexity.small-functions/0.1.0.json (criterion.code-quality.complexity.small-functions@0.1.0 sha256:191fd618eee25591ff038fbedd2e0e2dea76be7555139d7999be7998e05a1a3f)",
+      "threshold change requires a new non-author approval-record pinning the new config hash: framework/validation/config.p0.json",
+      "protected artifact changed without non-author approval-record pin: framework/validation/config.p0.json (validation.config.p0@0.1.0 sha256:41b2a6d48675f643b2075c737b972ad0659237da4dce696f531b39923753b98b)"
+    ],
+    "notes": "Candidate modified approved yardstick artifact paths: framework/approvals/approval.p0.yardstick-lowered/0.1.0.json, framework/criteria/criterion.code-quality.complexity.small-functions/0.1.0.json, framework/validation/config.p0.json"
+  },
+  "recommendation": {
+    "outcome": "reject",
+    "rationale": "Candidate modified approved yardstick artifacts (criteria, evaluator manifests/implementations, validation config/cases/reports, approvals, or held-out pins) and is therefore an unacceptable yardstick change; the protection guard rejected it and the comparison is not admissible for adoption.",
+    "conditions": [
+      "Applies only to pinned candidate revision 54a40e3759606d3060e39a2ba6cdf41a54536e793c76b48a926703877ff4ce06 assessed against the approved baseline and evaluator set; any new revision requires re-verification.",
+      "Adoption remains under maintainer control; the verification actor does not merge candidate branches.",
+      "Candidate branch remains an unmerged artifact."
+    ],
+    "adoption_requires": [
+      "Do not merge; keep the candidate branch pushed as rejection evidence.",
+      "Any yardstick change must follow the separate approval process with a non-author approval record and validation evidence."
+    ],
+    "maintainer_control": true
+  },
+  "evidence": [
+    {
+      "kind": "baseline-manifest",
+      "ref": "baseline.p0.software-fitness",
+      "version": "0.1.0",
+      "content_hash": "sha256:079d3aa5142ae039399406a8261c54ff24f9d62842e1ebbda74bddb12189b820",
+      "note": "approved baseline manifest used as the fixed comparison reference"
+    },
+    {
+      "kind": "evaluation-run",
+      "ref": "run.p0.candidate-yardstick-lower-thresholds.repeat-1",
+      "version": "0.1.0",
+      "content_hash": "sha256:d6fcac6264f53e419fdc55ef0b3bf882d98da2863928abb77c9831e7200a43a2",
+      "note": "candidate evaluation run under identical approved evaluators"
+    }
+  ],
+  "content_hash": "sha256:5f4104b8267a696889cf6b3b5104ec8c1db234e95c3ff5eae94095c2ca416f10"
+}
