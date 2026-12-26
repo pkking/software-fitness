@@ -1,0 +1,44 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.evolvability-improvement",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "verification.p1.evolvability-improvement"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "verification.p1.evolvability-improvement",
+      "version": "0.1.0",
+      "content_hash": "sha256:d6b401746532a44ef8992816f5df6247b4fa7529ac3566d02f21b2c8001bd4e3"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#38",
+    "commit": "67fba870e85a6b328cddab6381d24680e532720b5e0006bcbf088ba0327e2916",
+    "reviewed_at": "2026-12-26T21:00:00Z",
+    "notes": "Maintainer review of the P1 evolvability improvement demonstration: verification report framework/verifications/verification.p1.evolvability-improvement/0.1.0.json (sha256:d6b401746532a44ef8992816f5df6247b4fa7529ac3566d02f21b2c8001bd4e3) comparing baseline main 7996c9c19f32128d350c61aaaa5f271b9bf04b18017bbc40ac66e55b5ee6f432 with external-proposer candidate candidate/p1-evolvability-improvement at 88ad1327dd93b553e78c4c4bffcf1a4b188d734bba1a87b890c32961d715215e under the identical approved P1 evolvability evaluators v0.1.0. Evidence record: docs/dimensions/evolvability-improvement-evidence.json; documentation: docs/dimensions/evolvability-improvement.md; tests: framework/tests/test_evolvability_improvement.py. No approved criterion, evaluator manifest/implementation, threshold, held-out pin, baseline, validation, portability, assessment, or existing verification artifact was modified. Reviewed non-JSON changes on this branch: docs/dimensions/measure_evolvability_improvement.py, docs/dimensions/evolvability-improvement.md, framework/tests/test_evolvability_improvement.py. The candidate branch remains unmerged; adoption is a separate maintainer decision."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer approved the verification report and its non-author governance pin for the P1 evolvability improvement demonstration (#38). The report is advisory and does not merge the candidate branch.",
+    "conditions": [
+      "The candidate branch candidate/p1-evolvability-improvement remains unmerged; adoption requires a separate maintainer merge decision and refreshed baseline/assessment pins.",
+      "The declared consumer boundary boundary.evaluation-runtime-consumers is a project design declaration; the domain-boundary evaluator verifies isolation but does not judge whether the abstraction is justified (justification recorded in docs/dimensions/evolvability-improvement.md).",
+      "criterion.evolvability.change-propagation.coupling remains failed overall due to pre-existing evaluator-core violations (contract 19, evaluators/base 17, evaluators/common 18) unchanged by the candidate.",
+      "The rehearsed future change is a simulated change in disposable checkouts; affected-scope counts and executed checks are supplemental evidence to approved evaluator verdicts.",
+      "The behavior-preserving-change evaluator validates declared records only; the rehearsal checks were executed separately and passed on both sides.",
+      "Any future revision of the candidate or of the approved evolvability evaluators requires re-verification under unchanged thresholds and held-out pins."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:3fcb2ef88ad01a63c190ca934c5dc533b30ca7f3a95b4a3d9b2fe5a7ecb214d2"
+}
