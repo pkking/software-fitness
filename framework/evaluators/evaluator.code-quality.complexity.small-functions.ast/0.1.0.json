@@ -1,0 +1,85 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.code-quality.complexity.small-functions.ast",
+  "version": "0.1.0",
+  "status": "candidate",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.code-quality.complexity.small-functions",
+    "version": "0.1.0",
+    "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the P0 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records keyed by path::function; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One metric evidence item per in-scope function with path:line range, statements, lines, nesting_depth, approved limits, and exception status, plus parse-error evidence when applicable."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Statement, line, and nesting metrics are proxies for comprehensibility; a short function can still be hard to understand.",
+        "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "Statement count excludes nested def/class bodies; line count spans def start through end_lineno; nesting depth counts nested control-flow blocks (flat body = 0). These normalizations are project conventions.",
+        "Exception records must be supplied via --config; an exception not supplied is treated as absent."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed.",
+        "The approved criterion does not define all three thresholds.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.code-quality.complexity.small-functions.ast --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree, the approved criterion thresholds, and optional exception config; evidence is emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/evaluators/fixtures/evaluator.code-quality.complexity.small-functions.ast (demo fixtures only; independent labeled validation pending #21)",
+    "evidence_ref": "pending #21 validation harness (labeled case set, agreement and repeatability evidence)"
+  },
+  "lineage": {
+    "derived_from": [
+      "#20 (reference evaluator runtime and candidate evaluators)",
+      "#19 (approved P0 code-quality criteria v0.1.0)",
+      "#18 (evaluator-manifest contract)",
+      "#27 (reusable evaluator research)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial candidate evaluator for the P0 code-quality criteria set; not yet independently validated or approved.",
+    "change_summary": "First candidate implementation; validation pending #21."
+  },
+  "content_hash": "sha256:bf9587668415275eed07b7aef246fcd09eb4ae3d51f8193eacc03a289906df7a"
+}

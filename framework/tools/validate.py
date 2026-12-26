@@ -9,6 +9,9 @@ Checks:
     minimum/maximum, local $ref);
   - criterion-specific rules (citation shape, context-required consistency,
     no quote field anywhere);
+  - evaluator-manifest rules (path/id/version shape, criterion existence and
+    approved status, criterion content hash match, five unique outcomes,
+    mandatory limitations, context-required cannot_evaluate_when);
   - the canonical content-hash chain via content_hash.check().
 
 No third-party dependencies. Exit 0 on success, 1 on any error.
@@ -168,6 +171,67 @@ def main():
             for i, th in enumerate(doc.get("criterion", {}).get("heuristic", {}).get("thresholds", [])):
                 if th.get("change_control") != "approval-required":
                     errors.append(f"{rel}: threshold[{i}] change_control must be approval-required")
+        if kind == "evaluator-manifest":
+            try:
+                parts = path.relative_to(ROOT / "evaluators").parts
+            except ValueError:
+                parts = ()
+            if (
+                len(parts) != 2
+                or parts[0] != doc.get("id")
+                or parts[1] != f"{doc.get('version')}.json"
+            ):
+                errors.append(
+                    f"{rel}: evaluator manifest path must be evaluators/<id>/<version>.json matching id/version"
+                )
+            crit_ref = doc.get("criterion", {})
+            crit_path = (
+                ROOT
+                / "criteria"
+                / str(crit_ref.get("ref"))
+                / f"{crit_ref.get('version')}.json"
+            )
+            if not crit_path.is_file():
+                errors.append(
+                    f"{rel}: criterion artifact {crit_ref.get('ref')}@{crit_ref.get('version')} not found"
+                )
+            else:
+                crit_doc = json.loads(crit_path.read_text(encoding="utf-8"))
+                if (
+                    crit_doc.get("id") != crit_ref.get("ref")
+                    or crit_doc.get("version") != crit_ref.get("version")
+                ):
+                    errors.append(
+                        f"{rel}: criterion ref/version mismatch with {crit_path.relative_to(ROOT)}"
+                    )
+                if crit_doc.get("status") != "approved":
+                    errors.append(
+                        f"{rel}: referenced criterion status is {crit_doc.get('status')!r}, expected approved"
+                    )
+                if crit_doc.get("content_hash") != crit_ref.get("content_hash"):
+                    errors.append(
+                        f"{rel}: criterion content_hash does not match referenced artifact"
+                    )
+                if crit_doc.get("operationalization", {}).get("reliably_operationalizable") is False:
+                    lim = doc.get("outputs", {}).get("limitations", {})
+                    if not lim.get("cannot_evaluate_when"):
+                        errors.append(
+                            f"{rel}: context-required criterion evaluator must list cannot_evaluate_when"
+                        )
+            outcomes = doc.get("outputs", {}).get("outcome_enum", [])
+            expected_outcomes = [
+                "passed",
+                "failed",
+                "not-applicable",
+                "not-evaluated",
+                "unavailable",
+            ]
+            if sorted(outcomes) != sorted(expected_outcomes) or len(set(outcomes)) != 5:
+                errors.append(
+                    f"{rel}: outputs.outcome_enum must be the five unique outcomes"
+                )
+            if doc.get("outputs", {}).get("limitations", {}).get("must_report") is not True:
+                errors.append(f"{rel}: outputs.limitations.must_report must be true")
         print(f"[OK] schema {rel} ({kind})")
 
     print("\nHash chain check:")

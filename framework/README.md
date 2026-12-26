@@ -16,14 +16,24 @@ framework/
 │   ├── approval-record.schema.json
 │   └── protection-policy.schema.json
 ├── criteria/<id>/<version>.json     criteria with embedded principle provenance
-├── evaluators/<id>/<version>.json   evaluator manifests (introduced in #20)
+├── evaluators/<id>/<version>.json   candidate evaluator manifests (introduced in #20)
+│   ├── README.md                    candidate evaluator list, rubrics, contract, SARIF notes
+│   └── fixtures/<evaluator-id>/     compliant/violating/ambiguous demo fixtures
+├── runtime/                         Python 3 stdlib reference evaluator runtime
+│   ├── contract.py                  result contract + SARIF 2.1.0 export adapter
+│   ├── manifests.py                 manifest/criterion hash + version checks
+│   ├── target.py                    pinned target tree discovery/revision identity
+│   ├── runner.py                    evaluation/demo runner
+│   └── evaluators/                  evaluator contract base + candidate evaluators
+├── tests/                           stdlib unittest tests for runtime/evaluators
 ├── runs/<id>/<version>.json         evaluation runs and findings (introduced later)
 ├── baselines/<id>/<version>.json    baseline manifests (introduced later)
 ├── approvals/<id>/<version>.json    approval records (introduced later)
 │   └── policy.software-fitness.p0.json   protection-policy sketch
 └── tools/
     ├── content_hash.py        canonical-JSON SHA-256 stamp/check + hash chain
-    └── validate.py            stdlib structural + schema-subset validator
+    ├── validate.py            stdlib structural + schema-subset validator
+    └── fitness.py             reference evaluator runtime CLI (list/verify/run/demo)
 ```
 
 Each artifact is one file versioned by directory: `<id>` is the artifact's
@@ -71,3 +81,10 @@ check.
 - **Status:** the six P0 criteria in `criteria/` are `approved` (v0.1.0) under
   `approvals/approval.p0.criteria/0.1.0.json`, which pins their content hashes.
   Thresholds remain approval-required pending #21 calibration.
+- **Candidate evaluators:** the six evaluator manifests under `evaluators/`
+  are `status: candidate` (v0.1.0), one per approved criterion (deterministic
+  and evidence-based semantic kinds). They are not approved; independent
+  validation is pending #21. The evaluator-manifest schema `status` enum
+  includes `candidate` additively, matching the criterion schema. See
+  `evaluators/README.md` for rubrics, runtime contract, unsupported routing,
+  and demo/test commands.

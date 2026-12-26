@@ -36,6 +36,7 @@
     },
     "status": {
       "enum": [
+        "candidate",
         "draft",
         "proposed",
         "validated",

@@ -1,0 +1,85 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.code-quality.intent.explain-in-code.rubric",
+  "version": "0.1.0",
+  "status": "candidate",
+  "evaluator_kind": "semantic",
+  "criterion": {
+    "ref": "criterion.code-quality.intent.explain-in-code",
+    "version": "0.1.0",
+    "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; hand-written Python source files are in scope for the P0 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records keyed by path::function; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One evidence item per relevant comment with path:line, associated statement line, classification (rationale, redundant, violation candidate, ambiguous), and rationale."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Comment purpose classification uses a documented keyword/verb rubric; rationale vs what-comment judgments are approximations.",
+        "Dense inline logic is detected by operator/node-count heuristics; ambiguous cases route to insufficient-evidence rather than a verdict.",
+        "Python AST only in the P0 reference implementation; other source languages are reported unavailable/unsupported rather than evaluated.",
+        "No semantic model provider is called in P0; an external semantic model adapter may plug in behind the same contract in a future validated version (see framework/evaluators/README.md)."
+      ],
+      "cannot_evaluate_when": [
+        "An in-scope Python file cannot be parsed or tokenized.",
+        "A comment/code pair's purpose depends on unverified author intent or external constraints.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.code-quality.intent.explain-in-code.rubric --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "P0 reference implementation is a deterministic evidence-based rubric over Python tokenize/AST with no network or model provider; repeated runs on the same pinned tree and criterion produce identical results."
+  },
+  "validation": {
+    "case_set_ref": "framework/evaluators/fixtures/evaluator.code-quality.intent.explain-in-code.rubric (demo fixtures only; independent labeled validation pending #21)",
+    "evidence_ref": "pending #21 validation harness (labeled case set, agreement and repeatability evidence)"
+  },
+  "lineage": {
+    "derived_from": [
+      "#20 (reference evaluator runtime and candidate evaluators)",
+      "#19 (approved P0 code-quality criteria v0.1.0)",
+      "#18 (evaluator-manifest contract)",
+      "#27 (reusable evaluator research)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial candidate evaluator for the P0 code-quality criteria set; not yet independently validated or approved.",
+    "change_summary": "First candidate implementation; validation pending #21."
+  },
+  "content_hash": "sha256:4682d4fb324937177207a83450c2360337b6497870957aca15b54330583e45f1"
+}
