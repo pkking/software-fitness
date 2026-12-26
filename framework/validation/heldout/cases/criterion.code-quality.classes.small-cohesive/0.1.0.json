@@ -1,0 +1,72 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.code-quality.classes",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.code-quality.classes.small-cohesive",
+    "version": "0.1.0",
+    "content_hash": "sha256:6a503dc4b69e64bed6b839ad18e8640a1fd8cd308807fdf9300aa57e3489f929"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #29",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved P1 criterion artifact definitions (compliance, violation, insufficient evidence, non-applicability, thresholds, exceptions, and ambiguous_cases) and frozen before running the evaluators. Cases were authored fresh for the held-out split and are not copies of public #29 cases or fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the held-out split, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "classes.heldout.compliant.cohesive-service",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; thresholds methods<=12, lines<=200",
+      "rationale": "Class with five cohesive methods is within all approved limits.",
+      "files": {
+        "src/ledger.py": "class LedgerService:\n    def task_1(self, value):\n        return value + 1\n\n    def task_2(self, value):\n        return value + 2\n\n    def task_3(self, value):\n        return value + 3\n\n    def task_4(self, value):\n        return value + 4\n\n    def task_5(self, value):\n        return value + 5\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    },
+    {
+      "id": "classes.heldout.violating.method-explosion",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.max-methods-per-class = 12",
+      "rationale": "Class defines 15 methods, exceeding the approved maximum, with no exception.",
+      "files": {
+        "src/bloated.py": "class BloatedService:\n    def task_01(self, value):\n        return value * 1\n\n    def task_02(self, value):\n        return value * 2\n\n    def task_03(self, value):\n        return value * 3\n\n    def task_04(self, value):\n        return value * 4\n\n    def task_05(self, value):\n        return value * 5\n\n    def task_06(self, value):\n        return value * 6\n\n    def task_07(self, value):\n        return value * 7\n\n    def task_08(self, value):\n        return value * 8\n\n    def task_09(self, value):\n        return value * 9\n\n    def task_10(self, value):\n        return value * 10\n\n    def task_11(self, value):\n        return value * 11\n\n    def task_12(self, value):\n        return value * 12\n\n    def task_13(self, value):\n        return value * 13\n\n    def task_14(self, value):\n        return value * 14\n\n    def task_15(self, value):\n        return value * 15\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    },
+    {
+      "id": "classes.heldout.ambiguous.partial-parse",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (in-scope class set cannot be fully determined)",
+      "rationale": "One in-scope file parses and one cannot be parsed, so the in-scope class set is incomplete.",
+      "files": {
+        "src/ok.py": "class Tiny:\n    def value(self):\n        return 2\n",
+        "src/broken.py": "class Broken(:\n    pass\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    },
+    {
+      "id": "classes.heldout.out-of-scope.non-python",
+      "category": "out-of-scope",
+      "expected_outcome": "unavailable",
+      "expected_definition": "unavailable",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; manifest limitations (non-Python source unsupported)",
+      "rationale": "Only non-Python source is present; the P1 Python reference evaluator reports unavailable rather than a verdict.",
+      "files": {
+        "src/app.js": "export class App { run() { return 2; } }\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    }
+  ],
+  "content_hash": "sha256:c0f0d0a8ac79ac35e01b35a3e0c087e88eb5212651eae24928d0f58a62b2d1b3"
+}

@@ -1,0 +1,71 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.code-quality.boy-scout",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.code-quality.boy-scout.improvement",
+    "version": "0.1.0",
+    "content_hash": "sha256:db855e38b1552052e8ff052a78ee02c70925efdb83d0a154441fa988cff520dc"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #29",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved P1 criterion artifact definitions (compliance, violation, insufficient evidence, non-applicability, thresholds, exceptions, and ambiguous_cases) and frozen before running the evaluators. Cases were authored fresh for the held-out split and are not copies of public #29 cases or fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the held-out split, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "boy-scout.heldout.compliant.cleanup-rename",
+      "category": "compliant",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; operationalization.required_context",
+      "rationale": "A cleanup rename example would need a base revision and reviewer context; the evaluator must not auto-pass it.",
+      "files": {
+        "src/labels.py": "def label_for(key):\n    return key.strip().lower()\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    },
+    {
+      "id": "boy-scout.heldout.violating.unrelated-churn",
+      "category": "violating",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; operationalization.required_context",
+      "rationale": "Whether a change added unrelated churn requires the diff and review scope; the evaluator must not auto-fail it.",
+      "files": {
+        "src/churn.py": "def total_of(items):\n    return sum(item.amount for item in items)\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    },
+    {
+      "id": "boy-scout.heldout.ambiguous.no-base-revision",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.ambiguous_cases[0] (no base revision supplied)",
+      "rationale": "No base revision is supplied, so improvement relative to the prior state cannot be determined.",
+      "files": {
+        "src/plain.py": "def passthrough(value):\n    return value\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    },
+    {
+      "id": "boy-scout.heldout.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability (documentation-only target)",
+      "rationale": "Documentation-only target has no in-scope source files.",
+      "files": {
+        "docs/notes.md": "# Notes\n\nDocumentation only.\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    }
+  ],
+  "content_hash": "sha256:29d3fa39e386855d21ccdf2b87fa53b7fbb49e7a96f294df8e94b2ef38eaf545"
+}

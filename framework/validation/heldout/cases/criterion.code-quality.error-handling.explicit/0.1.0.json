@@ -1,0 +1,71 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.heldout.code-quality.error-handling",
+  "version": "0.1.0",
+  "split": "heldout",
+  "criterion": {
+    "ref": "criterion.code-quality.error-handling.explicit",
+    "version": "0.1.0",
+    "content_hash": "sha256:a88807a856367c648b10d2f7a93de620bb463af3224bf152b10c3ebb7ea4bdd9"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #29",
+      "role": "validation-labeler"
+    },
+    "process": "Held-out labels authored from the approved P1 criterion artifact definitions (compliance, violation, insufficient evidence, non-applicability, thresholds, exceptions, and ambiguous_cases) and frozen before running the evaluators. Cases were authored fresh for the held-out split and are not copies of public #29 cases or fixtures.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the held-out split, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "error-handling.heldout.compliant.optional-union",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; criterion.definitions.ambiguous_cases[3] (documented Optional/None return)",
+      "rationale": "Function annotated str | None returns None when no record matches; absence is part of the documented contract.",
+      "files": {
+        "src/records.py": "def lookup(records, key) -> str | None:\n    for record in records:\n        if record.name == key:\n            return record.value\n    return None\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    },
+    {
+      "id": "error-handling.heldout.violating.swallowed-continue",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation (silently swallowed exception handler)",
+      "rationale": "Handler catches ValueError and only continues, silently discarding the failure with no handling action.",
+      "files": {
+        "src/parse.py": "def parse_all(items):\n    results = []\n    for item in items:\n        try:\n            results.append(int(item))\n        except ValueError:\n            continue\n    return results\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    },
+    {
+      "id": "error-handling.heldout.ambiguous.unannotated-none",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence; criterion.definitions.ambiguous_cases[2] (unannotated None return)",
+      "rationale": "Unannotated None return may be a documented absence or an error sentinel; code alone cannot settle the contract.",
+      "files": {
+        "src/lookup.py": "def find_entry(entries, key):\n    for entry in entries:\n        if entry.key == key:\n            return entry\n    return None\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    },
+    {
+      "id": "error-handling.heldout.out-of-scope.generated",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.applicability.does_not_apply_to; criterion.definitions.non_applicability (generated-only target)",
+      "rationale": "Only a generated source file is present; generated code is out of scope and no in-scope code exists.",
+      "files": {
+        "generated/client.py": "def generated_client(payload):\n    return payload\n"
+      },
+      "origin": "authored fresh for heldout/p1-code-quality; not taken from public #29 cases or fixtures"
+    }
+  ],
+  "content_hash": "sha256:957445e1afa24f52f66ab0e125b9093791834736a813f6eab0def0e1fdd5100e"
+}
