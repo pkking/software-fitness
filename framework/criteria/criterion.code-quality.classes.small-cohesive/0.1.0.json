@@ -1,0 +1,180 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.code-quality.classes.small-cohesive",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Keep classes small and cohesive",
+  "direction": "cohesion-responsibility",
+  "source_ref": "Clean Code (1st ed.), Ch. 10 \"Classes\" / \"Classes Should Be Small!\", p. 136",
+  "source_claim": "A class should stay small enough and focused enough that its responsibilities can be named without counting multiple unrelated jobs.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number."
+  },
+  "principle": {
+    "id": "principle.code-quality.classes.small-cohesive",
+    "statement": "A class should stay small enough and focused enough that its responsibilities can be named without counting multiple unrelated jobs.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Clean Code: A Handbook of Agile Software Craftsmanship (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Robert C. Martin"
+        ],
+        "isbn": "978-0-13-235088-4",
+        "authority_ref": "#17 (maintainer-confirmed authorized source; P1 code-quality extension under #29)"
+      },
+      "edition": "1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009)",
+      "section": "Ch. 10 \"Classes\" / \"Classes Should Be Small!\"",
+      "page": 136,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 10 \"Classes\" / \"Cohesion\"",
+          "page": 140
+        },
+        {
+          "section": "Ch. 10 \"Classes\" / \"Organizing for Change\"",
+          "page": 147
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists."
+      }
+    },
+    "interpretation": "Class size is a proxy for how many responsibilities a class carries; a class with many methods or a large body tends to accumulate unrelated reasons to change, while cohesion means its methods and fields form one clear responsibility. A class can be legitimately large when an approved exception records why it cannot be split.",
+    "applicability": {
+      "in_scope": [
+        "hand-written application and library source code at the pinned revision"
+      ],
+      "out_of_scope": [
+        "generated or vendored code",
+        "test fixtures and snapshots",
+        "configuration and documentation files"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.data-transfer-container",
+        "condition": "A class is a plain data record or schema container with no behavior whose size is driven by an external data contract.",
+        "requires_record": true
+      },
+      {
+        "id": "exception.legacy-approved",
+        "condition": "A legacy class outside the current change scope is explicitly recorded as an approved exception with an owner and review date.",
+        "requires_record": true
+      },
+      {
+        "id": "exception.framework-required",
+        "condition": "A class's shape is fixed by a framework, protocol, or generated interface and cannot be split locally.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "Each in-scope class stays within the project's method-count and line limits, or carries an approved exception record; exceeding a limit is a candidate for splitting along responsibility boundaries.",
+    "heuristic": {
+      "description": "Project-chosen limits, not source-stated numbers: at most 12 methods and 200 source lines per class. Thresholds are inclusive upper bounds; changing them is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.max-methods-per-class",
+          "parameter": "max_methods_per_class",
+          "value": 12,
+          "unit": "methods",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-lines-per-class",
+          "parameter": "max_lines_per_class",
+          "value": 200,
+          "unit": "lines",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "classes and declarations defined in in-scope source files at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "generated or vendored code",
+        "documentation-only changes",
+        "repositories with no in-scope source files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.class-metrics",
+        "kind": "metric",
+        "description": "Per-class method count, source line range, and approved limits with file path and line range.",
+        "collection_hint": "Deterministic static analysis of the pinned tree; no network."
+      },
+      {
+        "id": "evidence.exception-record",
+        "kind": "context-record",
+        "description": "Approved exception record covering a class that exceeds a limit."
+      },
+      {
+        "id": "evidence.class-responsibility-summary",
+        "kind": "human-judgment",
+        "description": "A short semantic assessment of whether the class's methods form one cohesive responsibility."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every in-scope class is at or below all project limits, or is covered by an approved exception record.",
+      "violation": "At least one in-scope class exceeds a project limit and no approved exception applies, with evidence reporting the measured values and location.",
+      "insufficient_evidence": "The class body cannot be parsed or the in-scope class set cannot be determined; the evaluator reports not-evaluated or unavailable and does not claim a violation.",
+      "non_applicability": "The pinned revision contains no in-scope classes (for example documentation-only, configuration-only, or function-only changes).",
+      "ambiguous_cases": [
+        {
+          "case": "A class with exactly 12 methods and 200 lines.",
+          "outcome": "compliance",
+          "rationale": "At the limits is compliant; thresholds are inclusive upper bounds."
+        },
+        {
+          "case": "A 20-method legacy class covered by an approved exception record.",
+          "outcome": "compliance",
+          "rationale": "The approved exception applies and is referenced in evidence."
+        },
+        {
+          "case": "A class generated from an external schema.",
+          "outcome": "non-applicability",
+          "rationale": "Generated code is out of scope."
+        }
+      ]
+    },
+    "limitations": [
+      "Class size is a proxy for cohesion; a class within the limits can still mix unrelated responsibilities, and a large class can be a legitimate cohesive facade.",
+      "Python-only reference implementation; other source languages are reported unavailable rather than evaluated.",
+      "Method count counts direct function definitions in the class body; line count spans class start through end_lineno. These normalizations are project conventions.",
+      "Exception records must be supplied via --config; an exception not supplied is treated as absent."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Method count and class line span are computed directly from the pinned source tree and compared with approved thresholds; responsibility cohesion remains a review judgment."
+  },
+  "change_control": {
+    "thresholds": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#29 (P1 code-quality criteria and evaluators)",
+      "#11 (code-quality dimension requirement)",
+      "#17 (authorized source and citation convention)",
+      "#18 (artifact contracts)",
+      "#19 (P0 criteria set reused as the contract baseline)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 criterion extending code-quality coverage from function-level cohesion (P0 do-one-thing) to class-level size and cohesion, a representative direction from Clean Code Ch. 10 not covered by P0.",
+    "change_summary": "First P1 criterion v0.1.0 derived from Clean Code 1st ed. Ch. 10; thresholds are project-chosen and approval-required."
+  },
+  "content_hash": "sha256:6a503dc4b69e64bed6b839ad18e8640a1fd8cd308807fdf9300aa57e3489f929"
+}

@@ -1,0 +1,203 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.quality-assurance.risk-based-testing",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Map critical and high risks to executable tests instead of relying on coverage claims",
+  "direction": "risk-based-testing",
+  "source_ref": "Software Engineering at Google (1st ed.), Ch. 11 \"Testing Overview\" / \"Designing a Test Suite\", p. 214",
+  "source_claim": "Test suites should be designed around the behaviors and failure risks that matter most, with coverage percentages treated as a diagnostic signal rather than proof that important risks are controlled.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number or threshold."
+  },
+  "principle": {
+    "id": "principle.quality-assurance.risk-based-testing",
+    "statement": "Testing effort should follow risk: each critical or high-severity failure mode should be traced to a test that would fail if that behavior were broken, and a coverage number alone does not demonstrate that the risk is mitigated.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Software Engineering at Google: Lessons Learned from Programming Over Time (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Titus Winters",
+          "Tom Manshreck",
+          "Hyrum Wright"
+        ],
+        "isbn": "978-1-492-08279-8",
+        "authority_ref": "#15 (P1 authorized source) and #17 (citation and paraphrase-only licensing convention)"
+      },
+      "edition": "1st edition, O'Reilly Media, March 2020 (copyright 2020 Google, LLC)",
+      "section": "Ch. 11 \"Testing Overview\" / \"Designing a Test Suite\"",
+      "page": 214,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 11 \"Testing Overview\" / \"Test Scope\"",
+          "page": 219
+        },
+        {
+          "section": "Ch. 11 \"Testing Overview\" / \"A Note on Code Coverage\"",
+          "page": 222
+        },
+        {
+          "section": "Ch. 11 \"Testing Overview\" / \"The Pitfalls of a Large Test Suite\"",
+          "page": 224
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists. Contributors asserting source-grounded claims must hold an authorized copy of the named edition; the repository stores no copy and provides no access mechanism."
+      }
+    },
+    "interpretation": "Risk-based testing starts from critical behaviors and failure modes, ranks them by severity, and links each high-severity risk to executable tests that assert the behavior. Coverage is a useful diagnostic, but high coverage can coexist with untested critical paths, so a coverage claim without a linked test is not evidence of risk mitigation. Supporting bibliographic reference: How Google Tests Software (1st ed.), Ch. 3 \"The Test Engineer\" / \"Risk\", p. 97.",
+    "applicability": {
+      "in_scope": [
+        "projects with executable software and a structured risk map that declares critical behaviors, failure risks, and linked tests",
+        "structured quality-assurance evidence artifacts under qa/ in the pinned target tree"
+      ],
+      "out_of_scope": [
+        "documentation-only or configuration-only changes",
+        "generated, vendored, or third-party code",
+        "purely manual exploratory testing with no executable test artifacts (declared unsupported in P1)"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.manual-risk-mitigation",
+        "condition": "A critical/high risk is mitigated by a documented manual or exploratory procedure with a named owner and review date recorded in an approved exception record.",
+        "requires_record": true
+      },
+      {
+        "id": "exception.legacy-risk-map",
+        "condition": "A legacy system has an approved, time-bounded exception record acknowledging an incomplete risk map with an owner and review date.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "Every risk declared critical or high in qa/risk-map.json has at least one linked test that exists in the target test suite and contains an assertion; coverage-only claims do not satisfy the rule, and the risk map declares at least one risk entry.",
+    "heuristic": {
+      "description": "Project-chosen thresholds, not source-stated numbers: require at least one linked existing asserting test for each critical/high risk, zero unmapped critical/high risks, at least one declared risk entry, and treat critical/high as the required severity set. Changing these thresholds is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.min-tests-per-required-risk",
+          "parameter": "min_tests_per_required_risk",
+          "value": 1,
+          "unit": "linked asserting tests",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-unmapped-required-risks",
+          "parameter": "max_unmapped_required_risks",
+          "value": 0,
+          "unit": "risks",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.min-risks-declared",
+          "parameter": "min_risks_declared",
+          "value": 1,
+          "unit": "risk entries",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.required-risk-severities",
+          "parameter": "required_risk_severities",
+          "value": [
+            "critical",
+            "high"
+          ],
+          "unit": "severity levels",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "pinned target trees containing executable Python source/test files and a qa/risk-map.json artifact",
+        "risk entries with id, severity (critical/high/medium/low), behavior description, and linked test ids"
+      ],
+      "does_not_apply_to": [
+        "documentation-only, configuration-only, generated-only, or vendored-only targets",
+        "targets with no Python test artifacts (reference implementation supports Python test discovery only)"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.risk-map",
+        "kind": "context-record",
+        "description": "Structured qa/risk-map.json listing risk id, severity, behavior description, linked test ids, and any optional coverage claim.",
+        "collection_hint": "Read from the pinned target tree; no network."
+      },
+      {
+        "id": "evidence.test-index",
+        "kind": "source-structure",
+        "description": "Static index of Python test functions (path::name or path::Class::method) with source location and whether each contains an assertion.",
+        "collection_hint": "Deterministic AST scan of test_*.py and *_test.py files in the pinned tree."
+      },
+      {
+        "id": "evidence.coverage-claims",
+        "kind": "metric",
+        "description": "Optional coverage percentage or coverage claim recorded separately from test links; never accepted as a substitute for linked tests.",
+        "collection_hint": "Read from the risk map or evidence artifact when present."
+      }
+    ],
+    "definitions": {
+      "compliance": "The risk map is well-formed and declares at least one risk; every critical/high risk links at least one existing Python test function with an assertion; no linked test id is missing or assertion-free.",
+      "violation": "At least one critical/high risk has no existing linked asserting test, a linked test id cannot be resolved or lacks an assertion, or a critical/high risk relies only on a coverage or test-count claim instead of a linked test.",
+      "insufficient_evidence": "The risk map is missing, unparseable, malformed, declares zero risks, or omits required entry fields; or test files cannot be parsed so the full test set cannot be determined. The evaluator reports not-evaluated or unavailable and does not infer a verdict.",
+      "non_applicability": "The target contains no executable Python source or test artifacts and no risk map (for example documentation-only, generated-only, or vendored-only changes).",
+      "ambiguous_cases": [
+        {
+          "case": "A risk map declares only medium/low risks, each linked to an existing asserting test.",
+          "outcome": "compliance",
+          "rationale": "The rule requires all critical/high risks to be mapped; no critical/high risks are declared and at least one risk entry exists."
+        },
+        {
+          "case": "A critical risk records coverage_percent=100 but lists no linked test.",
+          "outcome": "violation",
+          "rationale": "A coverage claim without a linked asserting test does not demonstrate risk mitigation."
+        },
+        {
+          "case": "One test file parses cleanly and another has a syntax error.",
+          "outcome": "insufficient-evidence",
+          "rationale": "The full test set cannot be determined, so the evaluator routes to not-evaluated rather than risking a false verdict."
+        }
+      ]
+    },
+    "limitations": [
+      "The evaluator validates the declared risk map and linked test existence/assertions; it does not judge whether the risk list is complete or well prioritized.",
+      "A project-provided risk map can be stale, incomplete, or strategically under-declared; human review is still required.",
+      "Python test discovery only in the P1 reference implementation; non-Python test suites are reported unavailable/unsupported.",
+      "Tests are inspected statically (existence and assertion presence), not executed."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "When a project provides a structured risk map and Python test files, mapping required risks to existing asserting tests is deterministic and reproducible. Completeness of risk discovery remains a human-judgment limitation recorded explicitly."
+  },
+  "change_control": {
+    "thresholds": "approval-required",
+    "definitions": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#33 (derive and validate P1 quality-assurance principles and evaluators)",
+      "#15 (quality assurance requirement)",
+      "#17 (citation and paraphrase-only licensing convention)",
+      "#18 (artifact contracts and governance)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 quality-assurance criterion approved under #33.",
+    "change_summary": "First approved v0.1.0 criterion for the quality-assurance dimension."
+  },
+  "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+}

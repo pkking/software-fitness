@@ -67,11 +67,15 @@
         "bottleneck-identification",
         "resource-efficiency",
         "hardware-software-interaction",
+        "risk-based-testing",
+        "regression-prevention",
+        "feedback-effectiveness",
+        "error-handling",
         "usability-cognitive-load",
         "usability-discoverability-feedback",
         "usability-task-validation"
       ],
-      "description": "Mapping to the initial directions in tickets #2 (code quality), #10 (performance efficiency), #13 (evolvability), and #14 (usability)."
+      "description": "Mapping to the initial directions in tickets #2 (code quality), #10 (performance efficiency), #13 (evolvability), #14 (usability), #15 (quality assurance), and #29 (P1 code-quality error handling)."
     },
     "source_ref": {
       "type": "string",

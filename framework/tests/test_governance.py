@@ -76,12 +76,18 @@ class EvaluatorApprovalTests(unittest.TestCase):
         self.assertEqual(report["splits"]["public"]["case_count"], 52)
         self.assertEqual(report["splits"]["heldout"]["case_count"], 24)
 
+        p0_evaluator_ids = {
+            "evaluator.code-quality.comments.context-sensitive.unsupported",
+            "evaluator.code-quality.complexity.small-functions.ast",
+            "evaluator.code-quality.duplication.avoid-repetition.rubric",
+            "evaluator.code-quality.functions.do-one-thing.rubric",
+            "evaluator.code-quality.intent.explain-in-code.rubric",
+            "evaluator.code-quality.naming.intention-revealing.rubric",
+        }
         approved_manifests = []
         for path in sorted((FRAMEWORK / "evaluators").glob("*/*.json")):
             doc = load_json(path)
-            if doc.get("version") == "0.1.0" and doc.get(
-                "id", ""
-            ).startswith("evaluator.code-quality."):
+            if doc.get("version") == "0.1.0" and doc.get("id") in p0_evaluator_ids:
                 approved_manifests.append(doc)
         self.assertEqual(len(approved_manifests), 6)
         for manifest in approved_manifests:

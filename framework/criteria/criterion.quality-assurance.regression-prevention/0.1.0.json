@@ -1,0 +1,192 @@
+{
+  "kind": "criterion",
+  "schema_version": "1.0",
+  "id": "criterion.quality-assurance.regression-prevention",
+  "version": "0.1.0",
+  "status": "approved",
+  "title": "Prevent regressions with tests that demonstrate defect detection",
+  "direction": "regression-prevention",
+  "source_ref": "Software Engineering at Google (1st ed.), Ch. 11 \"Testing Overview\" / \"The Beyoncé Rule\", p. 221",
+  "source_claim": "If a behavior must not break, there must be a test that fails when it breaks; regression prevention depends on demonstrated detection of changed behavior rather than on test counts or unexercised assertions.",
+  "authority": {
+    "attribution": "project",
+    "level": "advisory",
+    "basis": "The embedded principle is source-grounded and attributed to the named source in principle.provenance; the derived rule, thresholds, exceptions, and definitions are this project's decisions and require project approval. The source is not cited as authority for any project-chosen number or threshold."
+  },
+  "principle": {
+    "id": "principle.quality-assurance.regression-prevention",
+    "statement": "Critical existing behaviors need regression tests that fail when the behavior is broken; a suite that never detects a seeded defect or negative case does not demonstrate regression protection.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Software Engineering at Google: Lessons Learned from Programming Over Time (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Titus Winters",
+          "Tom Manshreck",
+          "Hyrum Wright"
+        ],
+        "isbn": "978-1-492-08279-8",
+        "authority_ref": "#15 (P1 authorized source) and #17 (citation and paraphrase-only licensing convention)"
+      },
+      "edition": "1st edition, O'Reilly Media, March 2020 (copyright 2020 Google, LLC)",
+      "section": "Ch. 11 \"Testing Overview\" / \"The Beyoncé Rule\"",
+      "page": 221,
+      "page_verification": "verified",
+      "related_sections": [
+        {
+          "section": "Ch. 12 \"Unit Testing\" / \"Preventing Brittle Tests\"",
+          "page": 233
+        },
+        {
+          "section": "Ch. 12 \"Unit Testing\" / \"Test via Public APIs\"",
+          "page": 234
+        },
+        {
+          "section": "Ch. 12 \"Unit Testing\" / \"Test Behaviors, Not Methods\"",
+          "page": 241
+        }
+      ],
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase and derived project rule authored for this repository; no source body text, code listing, figure, table, or excerpt is quoted or redistributed. Chapter/section titles are used only as bibliographic identifiers. No quote field exists. Contributors asserting source-grounded claims must hold an authorized copy of the named edition; the repository stores no copy and provides no access mechanism."
+      }
+    },
+    "interpretation": "Regression prevention is a property of tests that actually catch changed behavior. The useful evidence is a concrete defect, mutation, or negative case that a linked asserting test fails on while passing on the unmodified baseline. Test counts and coverage percentages are not substitutes for this detection evidence. Supporting bibliographic reference: How Google Tests Software (1st ed.), Ch. 2 \"The Software Engineer in Test\" / \"Development and Test Workflow\", p. 17.",
+    "applicability": {
+      "in_scope": [
+        "projects with executable software and structured regression/mutation evidence under qa/",
+        "Python test files referenced by recorded regression evidence entries"
+      ],
+      "out_of_scope": [
+        "documentation-only or configuration-only changes",
+        "generated, vendored, or third-party code",
+        "production incident and defect-escape data (not collected in P1)"
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "exception.external-regression-suite",
+        "condition": "A critical behavior is guarded by an approved external regression suite recorded with an owner, review date, and reproducible invocation outside the target tree.",
+        "requires_record": true
+      },
+      {
+        "id": "exception.legacy-uncovered-behavior",
+        "condition": "A legacy behavior has an approved, time-bounded exception record acknowledging missing regression evidence with an owner and review date.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "derived_rule": "qa/regression-evidence.json records at least one mutation, regression, or negative-case entry; every entry links an existing Python test with an assertion and shows detected=true with baseline_outcome=passed and mutated_outcome=failed; no entry is undetected, and coverage-only or test-count claims are rejected as defect-detection evidence.",
+    "heuristic": {
+      "description": "Project-chosen thresholds, not source-stated numbers: require at least one recorded regression/mutation entry, at least one detected entry, and zero undetected entries. Changing these thresholds is approval-required.",
+      "thresholds": [
+        {
+          "id": "threshold.min-regression-entries",
+          "parameter": "min_regression_entries",
+          "value": 1,
+          "unit": "entries",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.min-detected-regressions",
+          "parameter": "min_detected_regressions",
+          "value": 1,
+          "unit": "entries",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        },
+        {
+          "id": "threshold.max-undetected-regressions",
+          "parameter": "max_undetected_regressions",
+          "value": 0,
+          "unit": "entries",
+          "owner": "maintainer",
+          "change_control": "approval-required"
+        }
+      ]
+    },
+    "applicability": {
+      "applies_to": [
+        "pinned target trees containing Python source/test files and a qa/regression-evidence.json artifact",
+        "evidence entries of kind mutation, regression, or negative-case with linked test ids and before/after outcomes"
+      ],
+      "does_not_apply_to": [
+        "documentation-only, configuration-only, generated-only, or vendored-only targets",
+        "targets with no Python test artifacts (reference implementation supports Python test discovery only)"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.regression-entries",
+        "kind": "test-result",
+        "description": "Structured entries with id, kind (mutation/regression/negative-case), target, description, linked test id, detected flag, baseline_outcome, and mutated_outcome.",
+        "collection_hint": "Read from qa/regression-evidence.json in the pinned target tree."
+      },
+      {
+        "id": "evidence.linked-test",
+        "kind": "source-structure",
+        "description": "Static test index showing the linked test exists at path::name or path::Class::method and contains an assertion.",
+        "collection_hint": "Deterministic AST scan of test_*.py and *_test.py files."
+      },
+      {
+        "id": "evidence.coverage-claims",
+        "kind": "metric",
+        "description": "Optional coverage percentage or test count recorded separately; rejected when offered instead of defect-detection entries.",
+        "collection_hint": "Read from the evidence artifact when present."
+      }
+    ],
+    "definitions": {
+      "compliance": "The evidence records at least one mutation/regression/negative-case entry, every entry links an existing asserting Python test and shows detected=true with baseline passed and mutated/defective failed, and there are zero undetected entries.",
+      "violation": "An entry has detected=false or outcomes that do not show pass->fail detection, a linked test is missing or lacks an assertion, or the artifact offers only a coverage/test-count claim (including a non-defect-detection kind) as effectiveness evidence.",
+      "insufficient_evidence": "The regression evidence artifact is missing, unparseable, malformed, or empty without a coverage-only claim; an entry is marked flaky or lacks a detection signal; or test files cannot be parsed. The evaluator reports not-evaluated or unavailable.",
+      "non_applicability": "The target contains no executable Python source or test artifacts and no evidence artifact (for example documentation-only or generated-only changes).",
+      "ambiguous_cases": [
+        {
+          "case": "A regression entry is marked flaky=true alongside otherwise valid fields.",
+          "outcome": "insufficient-evidence",
+          "rationale": "A flaky signal is unreliable and cannot be used to claim compliance or violation."
+        },
+        {
+          "case": "The evidence artifact records coverage_percent=95 with no entries.",
+          "outcome": "violation",
+          "rationale": "Coverage alone is rejected as test-effectiveness evidence."
+        },
+        {
+          "case": "A linked test exists as a class method path::Class::test_name with an assertion.",
+          "outcome": "compliance",
+          "rationale": "The static test index resolves class-method test ids and confirms an assertion is present."
+        }
+      ]
+    },
+    "limitations": [
+      "The evaluator verifies recorded defect-detection evidence and linked test existence/assertions; it does not itself apply mutations or execute target tests.",
+      "Project-provided evidence entries can be stale, fabricated, or unrepresentative; independent reproduction is required for high-assurance use.",
+      "Python test discovery only in the P1 reference implementation; non-Python test suites are reported unavailable/unsupported.",
+      "Brittleness and implementation-coupling of tests are not judged semantically; linked test presence and assertions are proxies."
+    ]
+  },
+  "operationalization": {
+    "hint": "deterministic",
+    "reliably_operationalizable": true,
+    "rationale": "Given structured mutation/regression evidence and Python test files, checking entry detection fields and linked asserting tests is deterministic and reproducible. Whether the seeded defects are representative remains a human-judgment limitation."
+  },
+  "change_control": {
+    "thresholds": "approval-required",
+    "definitions": "approval-required"
+  },
+  "lineage": {
+    "derived_from": [
+      "#33 (derive and validate P1 quality-assurance principles and evaluators)",
+      "#15 (quality assurance requirement)",
+      "#17 (citation and paraphrase-only licensing convention)",
+      "#18 (artifact contracts and governance)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 quality-assurance criterion approved under #33.",
+    "change_summary": "First approved v0.1.0 criterion for the quality-assurance dimension."
+  },
+  "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+}

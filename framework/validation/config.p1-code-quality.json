@@ -1,0 +1,121 @@
+{
+  "kind": "validation-config",
+  "schema_version": "1.0",
+  "id": "validation.config.p1-code-quality",
+  "version": "0.1.0",
+  "status": "approved",
+  "ticket": "#29",
+  "criteria": [
+    {
+      "ref": "criterion.code-quality.error-handling.explicit",
+      "version": "0.1.0",
+      "content_hash": "sha256:a88807a856367c648b10d2f7a93de620bb463af3224bf152b10c3ebb7ea4bdd9"
+    },
+    {
+      "ref": "criterion.code-quality.classes.small-cohesive",
+      "version": "0.1.0",
+      "content_hash": "sha256:6a503dc4b69e64bed6b839ad18e8640a1fd8cd308807fdf9300aa57e3489f929"
+    },
+    {
+      "ref": "criterion.code-quality.boy-scout.improvement",
+      "version": "0.1.0",
+      "content_hash": "sha256:db855e38b1552052e8ff052a78ee02c70925efdb83d0a154441fa988cff520dc"
+    }
+  ],
+  "evaluators": [
+    {
+      "ref": "evaluator.code-quality.error-handling.explicit.rubric",
+      "version": "0.1.0",
+      "content_hash": "sha256:781897cbb325eb6a8afc5dfc23e14aba243726534e55b0754377227e120733a5"
+    },
+    {
+      "ref": "evaluator.code-quality.classes.small-cohesive.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:d6177a403d584443b37ed38d31870960c3084bb9d15bd9345f123afdf33b9774"
+    },
+    {
+      "ref": "evaluator.code-quality.boy-scout.improvement.unsupported",
+      "version": "0.1.0",
+      "content_hash": "sha256:915030f395846b95da286179ae2cf9971a59cb05e4c707794599cbd18b426d00"
+    }
+  ],
+  "splits": {
+    "public": {
+      "path": "framework/validation/cases",
+      "case_count": 28,
+      "case_sets": [
+        {
+          "ref": "cases.public.code-quality.error-handling",
+          "version": "0.1.0",
+          "content_hash": "sha256:947ae88e33dd76bdedcad0fa7120de8bfab0a6f8e93aa72b7faef04cafee433b"
+        },
+        {
+          "ref": "cases.public.code-quality.classes",
+          "version": "0.1.0",
+          "content_hash": "sha256:526639e5b533a72cc1752d327a586c4c13a080b1e18edd5d1bd951c049b57a64"
+        },
+        {
+          "ref": "cases.public.code-quality.boy-scout",
+          "version": "0.1.0",
+          "content_hash": "sha256:33bdb3ed19ab06b4b7efdcbedc517dbd4503b4c52c6a9f5b2e5fba192f675a77"
+        }
+      ]
+    },
+    "heldout": {
+      "branch": "heldout/p1-code-quality",
+      "manifest_path": "framework/validation/heldout/manifest.p1.code-quality.json",
+      "manifest_filename": "manifest.p1.code-quality.json",
+      "manifest_id": "heldout.p1.code-quality",
+      "pinned_manifest_hash": "sha256:aef2c87bcaca1f843b3d7ec3176be5e29017997f3f305368c7fd6ac63815375e",
+      "case_count": 12,
+      "required": true,
+      "on_hash_mismatch": "unavailable"
+    }
+  },
+  "thresholds": {
+    "change_control": "approval-required",
+    "basis": "Project-chosen initial acceptance thresholds for the P1 code-quality extension, mirroring the P0 baseline thresholds. Clean Code is not cited as authority for any number; maintainer approval is required to change these thresholds.",
+    "public": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "heldout": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    },
+    "overall": {
+      "min_agreement": 1.0,
+      "max_false_negatives": 0,
+      "max_false_positives": 0,
+      "max_unexpected_unknown_outcomes": 0,
+      "max_ambiguous_forced_verdicts": 0,
+      "max_out_of_scope_forced_verdicts": 0,
+      "min_repeatability": 1.0
+    }
+  },
+  "protection": {
+    "heldout_storage": "Held-out case sets and manifest live on separate git branch heldout/p1-code-quality, never merged to main; only the manifest content hash is pinned in framework/validation/config.p1-code-quality.json on p1/code-quality.",
+    "on_missing_or_hash_mismatch": "unavailable",
+    "residual_limitation": "GitHub repository collaborators can read all branches; branch separation prevents mainline/optimization feedback but is not access control."
+  },
+  "limitations": [
+    "Public and held-out cases are finite hand-authored Python examples; they cannot cover every code pattern, language, or domain convention.",
+    "Labels were authored by the AFK agent from approved criterion definitions, but the agent had repository access including evaluator implementations; strict blind labeling is a residual limitation.",
+    "Held-out protection relies on branch separation plus hash pinning; GitHub collaborators can read all branches, so stronger isolation requires a separate repository or sealed archive outside scope.",
+    "P1 reference evaluators support Python only; non-Python out-of-scope examples expect unavailable rather than a pass/fail verdict.",
+    "Error-handling and class-cohesion criteria are approximated by deterministic P1 rubrics; agreement measures rubric-to-label behavior, not human semantic equivalence.",
+    "The Boy Scout Rule is declared context-required and not reliably operationalizable; its evaluator only locates candidate files and never emits passed or failed.",
+    "Thresholds are project-chosen initial proposals and require maintainer approval (change_control: approval-required)."
+  ],
+  "content_hash": "sha256:84df46a12c3ef953f53f009482d6e807da86771520f8fceb10afafad4dc5ea1f"
+}

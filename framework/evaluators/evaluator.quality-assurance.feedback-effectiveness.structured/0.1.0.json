@@ -1,0 +1,91 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.quality-assurance.feedback-effectiveness.structured",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.quality-assurance.feedback-effectiveness",
+    "version": "0.1.0",
+    "content_hash": "sha256:1e77077f1581141086efe39953d7ec9257f84cb9f910c06a712d17275a24d5e8"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target source tree; requires qa/feedback-evidence.json and Python test files in the P1 reference implementation."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Suite-run durations/outcomes, reliability repeat/mismatch/flaky records, effectiveness seeded/detected/linked-test records, and aggregate judgment; each item includes kind, location, observed, reproduce."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Feedback timing is environment-specific; recorded durations are evidence from the stated environment and may vary on other hardware or CI.",
+        "Checks recorded evidence and linked test existence/assertions; does not execute the target test suite or measure wall-clock time itself.",
+        "Project-provided feedback artifacts can be stale or selectively reported; independent re-measurement is required for high-assurance use.",
+        "Python test discovery only in the P1 reference implementation; non-Python suites and production telemetry are unavailable/unsupported.",
+        "Threshold values are project-chosen initial proposals, not source-stated numbers."
+      ],
+      "cannot_evaluate_when": [
+        "qa/feedback-evidence.json is missing, unparseable, malformed, or has no suite runs.",
+        "A run is marked incomplete/flaky or skipped tests exceed the threshold, or repeat runs are below the minimum.",
+        "An in-scope Python test file cannot be parsed.",
+        "The target contains only non-Python source languages."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.quality-assurance.feedback-effectiveness.structured --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree and approved criterion thresholds; evidence emitted in deterministic sorted order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.quality-assurance.feedback-effectiveness/0.1.0.json + heldout/p1-quality-assurance (12 cases)",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.quality-assurance/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#33 (derive and validate P1 quality-assurance principles and evaluators)",
+      "#15 (quality assurance requirement)",
+      "#17 (citation and paraphrase-only licensing convention)",
+      "#18 (evaluator-manifest contract)",
+      "#21 (validation harness and labeled/held-out split pattern)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 quality-assurance evaluator approved under #33 after public + held-out validation.",
+    "change_summary": "First approved v0.1.0 evaluator for the quality-assurance dimension."
+  },
+  "content_hash": "sha256:4edb3bfd6793684d42c11199989e105dc0a9ba90f0f63dc4b2f6b0f682d7ad21"
+}

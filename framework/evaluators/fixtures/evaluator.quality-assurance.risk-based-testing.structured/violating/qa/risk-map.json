@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "risks": [
+    {
+      "id": "risk.auth-bypass",
+      "severity": "critical",
+      "behavior": "Unauthorized users are denied access.",
+      "tests": [],
+      "coverage_percent": 100
+    }
+  ]
+}

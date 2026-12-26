@@ -9,6 +9,24 @@ published works. It does not redistribute those works.
   1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009),
   ISBN-13 978-0-13-235088-4.
 
+## Authorized P1 quality-assurance sources
+
+- **Software Engineering at Google: Lessons Learned from Programming Over Time**,
+  Titus Winters, Tom Manshreck, and Hyrum Wright (curated), 1st edition,
+  O'Reilly Media, March 2020, ISBN 978-1-492-08279-8 (copyright 2020 Google, LLC)
+  — primary source for the quality-assurance dimension (ticket #33).
+- **How Google Tests Software**, James A. Whittaker, Jason Arbon, and Jeff
+  Carollo, 1st edition, Addison-Wesley Professional (Pearson Education), March
+  2012, ISBN-13 978-0-321-80302-3 / ISBN-10 0-321-80302-7 (copyright 2012
+  Pearson Education) — supporting source for the quality-assurance dimension
+  (ticket #33).
+
+The same paraphrase-only boundary below applies to these sources: only public
+bibliographic facts, chapter/section titles as citation identifiers, and
+original paraphrases/derived criteria are carried; no body text, listings,
+figures, tables, or excerpts are redistributed. The project is not affiliated
+with or endorsed by the authors or publishers.
+
 ## Boundary
 
 - This repository carries only public bibliographic facts, chapter/section
@@ -41,9 +59,26 @@ published works. It does not redistribute those works.
 ## Optional supporting source
 
 - *Code Complete: A Practical Handbook of Software Construction*, Steve
-  McConnell, 2nd edition, Microsoft Press, 2004 — optional supporting source,
-  not required for P0 criteria. Bibliographic details must be verified before
-  any citation is added.
+  McConnell, 2nd edition, Microsoft Press, 2004-06-09, publisher 960 pp.
+  (library records xxxvii + 914 numbered pp.), ISBN-13 978-0-7356-1967-8
+  (ISBN-10 0-7356-1967-0, LCCN 2004049981). Optional supporting source, not
+  required for P0 criteria and not cited in any P1 code-quality v0.1.0
+  criterion. Bibliographic facts verified against Microsoft Press Store and
+  WorldCat records on 2026-12-26; section/page identifiers must be verified
+  before any citation is added.
+
+## P1 code-quality dimension (ticket #29)
+
+The P1 code-quality extension re-verifies and cites the authorized P0 source,
+*Clean Code: A Handbook of Agile Software Craftsmanship*, Robert C. Martin,
+1st edition, Prentice Hall (Pearson Education), 2008 (copyright 2009),
+ISBN-13 978-0-13-235088-4. Verified section/page identifiers used in P1
+criteria: Ch. 7 "Error Handling" / "Use Exceptions Rather Than Return Codes",
+p. 104 (related: "Don't Return Null", p. 110; "Don't Pass Null", p. 111);
+Ch. 10 "Classes" / "Classes Should Be Small!", p. 136 (related: "Cohesion",
+p. 140; "Organizing for Change", p. 147); Ch. 1 "Clean Code" / "The Boy Scout
+Rule", p. 14. The same paraphrase-only boundary applies: no body text, code
+listings, figures, tables, or excerpts of any length; no quote field.
 
 ## Authorized P1 evolvability sources (ticket #31)
 

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "id": "mutation.total-nonzero-empty",
+      "kind": "mutation",
+      "target": "src/calc.py",
+      "description": "Seeded defect makes empty total return 1.",
+      "test": "tests/test_calc.py::test_total_empty",
+      "detected": true,
+      "baseline_outcome": "passed",
+      "mutated_outcome": "failed"
+    }
+  ]
+}
