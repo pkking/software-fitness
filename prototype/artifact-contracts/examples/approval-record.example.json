@@ -1,0 +1,68 @@
+{
+  "prototype": true,
+  "kind": "approval-record",
+  "schema_version": "prototype/0.1",
+  "id": "approval.software-fitness.p0-initial",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository maintainer/owner (placeholder; to be expressed via CODEOWNERS or a maintainers list).",
+    "not_author_of": [
+      "criterion.code-quality.function-length"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "criterion.code-quality.function-length",
+      "version": "0.1.0",
+      "content_hash": "sha256:7162dea76cf55153e4390db75a0ba754f25c347eafdf1f40c452452e574a885c"
+    },
+    {
+      "ref": "evaluator.code-quality.function-length.static",
+      "version": "0.1.0",
+      "content_hash": "sha256:e15bff6b9f379a013aa0ea406bf4a1aeeb4ead1cf4e9cde81100ab3ba2759d9f"
+    },
+    {
+      "ref": "run.software-fitness.baseline-assessment.r1",
+      "version": "0.1.0",
+      "content_hash": "sha256:907f0d67ea3ffa9142238a038e4804423c340304ea55ea55dc724e03ec652991"
+    },
+    {
+      "ref": "baseline.software-fitness.p0",
+      "version": "0.1.0",
+      "content_hash": "sha256:de216bc436284825b27a8d05d7404b93a40a6f779c7162096ca66c66dce44971"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "pull-request",
+    "ref": "pkking/software-fitness#<PR-TBD>",
+    "commit": "0000000000000000000000000000000000000000",
+    "reviewed_at": "2026-12-26T00:00:00Z",
+    "notes": "PROTOTYPE placeholder: no PR was opened for this prototype; the approval record only demonstrates the shape."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Prototype review: contract shape accepted for discussion (illustrative).",
+    "conditions": [
+      "Threshold and provenance placeholders must be replaced before real use."
+    ]
+  },
+  "exceptions": [
+    {
+      "id": "exception.prototype-tools-scope",
+      "artifact": {
+        "ref": "criterion.code-quality.function-length",
+        "version": "0.1.0",
+        "content_hash": "sha256:7162dea76cf55153e4390db75a0ba754f25c347eafdf1f40c452452e574a885c"
+      },
+      "scope": "prototype/artifact-contracts/tools/ during the prototype phase only",
+      "justification": "Illustrative exception record showing how an approved deviation is scoped and traced.",
+      "approved_by": "pkking",
+      "expires": "2027-01-31"
+    }
+  ],
+  "content_hash": "sha256:bb5fefed36c3d5d9044c2bbfecc1d77a365400552baa577e5ae72c19973fcc86"
+}

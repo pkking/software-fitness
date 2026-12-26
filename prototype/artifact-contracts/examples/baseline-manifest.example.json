@@ -1,0 +1,71 @@
+{
+  "prototype": true,
+  "kind": "baseline-manifest",
+  "schema_version": "prototype/0.1",
+  "id": "baseline.software-fitness.p0",
+  "version": "0.1.0",
+  "status": "draft",
+  "subject": {
+    "repository": "pkking/software-fitness",
+    "revision": "c17f24a87b9368b7776e5c4d356a8c2ba5b38a592d549af2d456f304850cb4bb",
+    "revision_type": "git-commit"
+  },
+  "evaluator_set": [
+    {
+      "ref": "evaluator.code-quality.function-length.static",
+      "version": "0.1.0",
+      "content_hash": "sha256:e15bff6b9f379a013aa0ea406bf4a1aeeb4ead1cf4e9cde81100ab3ba2759d9f"
+    }
+  ],
+  "evaluation_conditions": {
+    "description": "Deterministic static check over the pinned tree; network disabled; approved thresholds read from the criterion.",
+    "environment": {
+      "os": "linux",
+      "runtime": "python3-stdlib",
+      "python": "3.11 (placeholder)"
+    },
+    "workload_or_cases": "Whole in-scope source tree at the pinned revision.",
+    "network": "disabled"
+  },
+  "budget": {
+    "wall_clock_seconds": 300,
+    "max_cost": null,
+    "max_tokens": null,
+    "notes": "No model spend in this baseline; semantic evaluators would declare their own budget."
+  },
+  "repeat_runs": {
+    "count": 3,
+    "run_ids": [
+      "run.software-fitness.baseline-assessment.r1",
+      "run.software-fitness.baseline-assessment.r2",
+      "run.software-fitness.baseline-assessment.r3"
+    ],
+    "aggregation": "median"
+  },
+  "variability": {
+    "metric": "max_statements_per_function",
+    "observed": {
+      "min": 31,
+      "max": 31,
+      "spread": 0
+    },
+    "threshold_for_stability": "spread <= 2 statements across repeat runs",
+    "stable": true
+  },
+  "mandatory_gates": [
+    {
+      "id": "gate.correctness-existing-tests",
+      "description": "All existing tests pass at the candidate revision; no local quality gain may compensate for a failing gate.",
+      "change_control": "approval-required"
+    }
+  ],
+  "lineage": {
+    "derived_from": [
+      "#23 (baseline assessment, not yet run)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial prototype baseline manifest for ticket #18.",
+    "change_summary": "Placeholder run ids and illustrative variability values."
+  },
+  "content_hash": "sha256:de216bc436284825b27a8d05d7404b93a40a6f779c7162096ca66c66dce44971"
+}

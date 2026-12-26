@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pkking/software-fitness/contracts/prototype/criterion.schema.json",
+  "title": "PROTOTYPE criterion (principle + observable criterion)",
+  "description": "PROTOTYPE draft for ticket #18. A principle (with source provenance, interpretation, applicability, authority, exceptions) operationalized as an observable criterion with compliance/violation/insufficient-evidence/non-applicability definitions. Original paraphrase only; never reproduce copyrighted text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["prototype", "kind", "schema_version", "id", "version", "status", "title", "principle", "criterion", "content_hash"],
+  "properties": {
+    "prototype": { "const": true, "description": "PROTOTYPE marker; drop before adoption." },
+    "kind": { "const": "criterion" },
+    "schema_version": { "type": "string", "pattern": "^prototype/[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^criterion\\.[a-z0-9-]+(\\.[a-z0-9-]+)+$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "status": { "enum": ["draft", "proposed", "approved", "superseded", "retired"] },
+    "title": { "type": "string", "minLength": 3 },
+    "principle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "distinction", "provenance", "interpretation", "applicability", "authority", "exceptions"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^principle\\.[a-z0-9-]+(\\.[a-z0-9-]+)+$" },
+        "statement": { "type": "string", "description": "Our own paraphrase of the source principle. Never verbatim copyrighted text." },
+        "distinction": {
+          "enum": ["source-grounded", "derived-rule", "proposed-heuristic"],
+          "description": "R1: keep source-grounded principles distinct from derived project rules and heuristics."
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_type", "source", "edition", "section", "licensing"],
+          "properties": {
+            "source_type": { "enum": ["established-work", "standard", "project-policy", "maintainer-feedback"] },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["work", "authority_ref"],
+              "properties": {
+                "work": { "type": "string", "description": "Work title (bibliographic reference only, no content reproduced)." },
+                "authors": { "type": "array", "items": { "type": "string" } },
+                "authority_ref": { "type": "string", "description": "Ticket/issue that authorized use of this source, e.g. #17." }
+              }
+            },
+            "edition": { "type": "string", "description": "Edition/version of the source, or an explicit placeholder until confirmed." },
+            "section": { "type": "string", "description": "Section/chapter/heading location, not a quote." },
+            "licensing": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["redistribution", "notes"],
+              "properties": {
+                "redistribution": { "enum": ["paraphrase-only", "public-domain", "permitted-with-attribution", "not-redistributable"] },
+                "notes": { "type": "string" }
+              }
+            }
+          }
+        },
+        "interpretation": { "type": "string", "description": "Our reading of the principle in our own words." },
+        "applicability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["in_scope", "out_of_scope"],
+          "properties": {
+            "in_scope": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "out_of_scope": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["level", "basis"],
+          "properties": {
+            "level": { "enum": ["advisory", "binding", "mandatory-constraint"] },
+            "basis": { "type": "string", "description": "Why this principle has this authority for the project." }
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "condition", "requires_record"],
+            "properties": {
+              "id": { "type": "string" },
+              "condition": { "type": "string" },
+              "requires_record": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "applicability", "observable_evidence", "definitions", "thresholds", "limitations"],
+      "properties": {
+        "statement": { "type": "string", "description": "Observable, checkable criterion derived from the principle." },
+        "applicability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["applies_to", "does_not_apply_to"],
+          "properties": {
+            "applies_to": { "type": "array", "items": { "type": "string" } },
+            "does_not_apply_to": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "observable_evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "description"],
+            "properties": {
+              "id": { "type": "string" },
+              "kind": { "enum": ["source-structure", "test-result", "metric", "human-judgment"] },
+              "description": { "type": "string" },
+              "collection_hint": { "type": "string" }
+            }
+          }
+        },
+        "definitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["compliance", "violation", "insufficient_evidence", "non_applicability"],
+          "properties": {
+            "compliance": { "type": "string" },
+            "violation": { "type": "string" },
+            "insufficient_evidence": { "type": "string", "description": "When the evaluator must report not-evaluated/unavailable rather than inventing confidence." },
+            "non_applicability": { "type": "string", "description": "When the criterion does not apply (not-applicable)." }
+          }
+        },
+        "thresholds": {
+          "type": "array",
+          "description": "Tunable parameters. Changing these is a governance act, not a code edit.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "parameter", "value", "owner", "change_control"],
+            "properties": {
+              "id": { "type": "string" },
+              "parameter": { "type": "string" },
+              "value": {},
+              "unit": { "type": "string" },
+              "owner": { "type": "string" },
+              "change_control": { "enum": ["approval-required", "advisory"] }
+            }
+          }
+        },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "derived_from": { "type": "array", "items": { "type": "string" } },
+        "supersedes": { "type": ["string", "null"] },
+        "revision_reason": { "type": "string" },
+        "change_summary": { "type": "string" }
+      }
+    },
+    "content_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

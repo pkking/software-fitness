@@ -1,0 +1,201 @@
+{
+  "prototype": true,
+  "kind": "evaluation-run",
+  "schema_version": "prototype/0.1",
+  "id": "run.software-fitness.baseline-assessment.r1",
+  "version": "0.1.0",
+  "status": "partial",
+  "subject": {
+    "repository": "pkking/software-fitness",
+    "revision": "c17f24a87b9368b7776e5c4d356a8c2ba5b38a592d549af2d456f304850cb4bb",
+    "revision_type": "git-commit",
+    "dirty": false
+  },
+  "evaluation_conditions": {
+    "environment": {
+      "os": "linux",
+      "runtime": "python3-stdlib",
+      "network": "disabled",
+      "note": "PROTOTYPE example; observed values below are illustrative, not a real measurement."
+    },
+    "budget": {
+      "wall_clock_seconds": 300,
+      "max_cost": null,
+      "max_tokens": null,
+      "notes": "Deterministic check only; no model spend."
+    }
+  },
+  "findings": [
+    {
+      "id": "finding.function-length.001",
+      "criterion": {
+        "ref": "criterion.code-quality.function-length",
+        "version": "0.1.0",
+        "content_hash": "sha256:7162dea76cf55153e4390db75a0ba754f25c347eafdf1f40c452452e574a885c"
+      },
+      "evaluator": {
+        "ref": "evaluator.code-quality.function-length.static",
+        "version": "0.1.0",
+        "content_hash": "sha256:e15bff6b9f379a013aa0ea406bf4a1aeeb4ead1cf4e9cde81100ab3ba2759d9f"
+      },
+      "status": "failed",
+      "scope": {
+        "description": "In-scope hand-written source at the pinned revision.",
+        "paths": [
+          "prototype/artifact-contracts/tools/content_hash.py"
+        ],
+        "excluded": [
+          "generated code",
+          "vendored code"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "source-location",
+          "location": "prototype/artifact-contracts/tools/content_hash.py:76-118 (illustrative placeholder line range)",
+          "observed": "One function reports 31 statements, above the threshold of 25. (ILLUSTRATIVE placeholder data, not a real measurement.)",
+          "reproduce": "python3 evaluators/function_length.py --revision <pinned-sha> (placeholder command)"
+        }
+      ],
+      "impact": {
+        "dimension": "code-quality",
+        "severity": "medium",
+        "rationale": "A long function with mixed responsibilities increases the cost of safe modification."
+      },
+      "uncertainty": {
+        "level": "low",
+        "sources": [
+          "Statement count is deterministic; the interpretation of readability is a proxy."
+        ],
+        "mitigations": [
+          "Human review of the flagged function before any change is proposed."
+        ]
+      },
+      "exception_applied": null
+    },
+    {
+      "id": "finding.function-length.002",
+      "criterion": {
+        "ref": "criterion.code-quality.function-length",
+        "version": "0.1.0",
+        "content_hash": "sha256:7162dea76cf55153e4390db75a0ba754f25c347eafdf1f40c452452e574a885c"
+      },
+      "evaluator": {
+        "ref": "evaluator.code-quality.function-length.static",
+        "version": "0.1.0",
+        "content_hash": "sha256:e15bff6b9f379a013aa0ea406bf4a1aeeb4ead1cf4e9cde81100ab3ba2759d9f"
+      },
+      "status": "passed",
+      "scope": {
+        "description": "Remaining in-scope hand-written source at the pinned revision.",
+        "paths": [
+          "prototype/artifact-contracts/tools/content_hash.py (all other functions)"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "metric",
+          "location": "aggregate over the in-scope set",
+          "observed": "All other functions are at or below 25 statements (max 18). (ILLUSTRATIVE placeholder data.)"
+        }
+      ],
+      "impact": {
+        "dimension": "code-quality",
+        "severity": "low",
+        "rationale": "No action needed for these functions."
+      },
+      "uncertainty": {
+        "level": "low",
+        "sources": [
+          "Deterministic count."
+        ]
+      },
+      "exception_applied": null
+    },
+    {
+      "id": "finding.function-length.003",
+      "criterion": {
+        "ref": "criterion.code-quality.function-length",
+        "version": "0.1.0",
+        "content_hash": "sha256:7162dea76cf55153e4390db75a0ba754f25c347eafdf1f40c452452e574a885c"
+      },
+      "evaluator": {
+        "ref": "evaluator.code-quality.function-length.static",
+        "version": "0.1.0",
+        "content_hash": "sha256:e15bff6b9f379a013aa0ea406bf4a1aeeb4ead1cf4e9cde81100ab3ba2759d9f"
+      },
+      "status": "not-evaluated",
+      "scope": {
+        "description": "In-scope source in languages the prototype evaluator cannot parse.",
+        "paths": [
+          "docs/ (non-code)",
+          "<other-language sources, if any>"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "judgment",
+          "location": "evaluator capability check",
+          "observed": "No parseable in-scope functions were found for this evaluator; reported as not-evaluated rather than passed, per the insufficient_evidence definition."
+        }
+      ],
+      "impact": {
+        "dimension": "code-quality",
+        "severity": "low",
+        "rationale": "No conclusion can be drawn; the gap is recorded rather than hidden."
+      },
+      "uncertainty": {
+        "level": "high",
+        "sources": [
+          "Evaluator language coverage is limited."
+        ],
+        "mitigations": [
+          "Add a language parser in a later evaluator version, or evaluate with a semantic evaluator."
+        ]
+      },
+      "exception_applied": null
+    },
+    {
+      "id": "finding.function-length.004",
+      "criterion": {
+        "ref": "criterion.code-quality.function-length",
+        "version": "0.1.0",
+        "content_hash": "sha256:7162dea76cf55153e4390db75a0ba754f25c347eafdf1f40c452452e574a885c"
+      },
+      "evaluator": {
+        "ref": "evaluator.code-quality.function-length.static",
+        "version": "0.1.0",
+        "content_hash": "sha256:e15bff6b9f379a013aa0ea406bf4a1aeeb4ead1cf4e9cde81100ab3ba2759d9f"
+      },
+      "status": "not-applicable",
+      "scope": {
+        "description": "Documentation and configuration files at the pinned revision.",
+        "paths": [
+          "docs/",
+          "README.md",
+          "LICENSE"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "judgment",
+          "location": "scope classification",
+          "observed": "These paths define no functions and fall under the criterion's out-of-scope list."
+        }
+      ],
+      "impact": {
+        "dimension": "code-quality",
+        "severity": "low",
+        "rationale": "Criterion does not apply to these paths."
+      },
+      "uncertainty": {
+        "level": "low",
+        "sources": [
+          "Scope classification is explicit in the criterion."
+        ]
+      },
+      "exception_applied": null
+    }
+  ],
+  "content_hash": "sha256:907f0d67ea3ffa9142238a038e4804423c340304ea55ea55dc724e03ec652991"
+}

@@ -1,0 +1,82 @@
+{
+  "prototype": true,
+  "kind": "evaluator-manifest",
+  "schema_version": "prototype/0.1",
+  "id": "evaluator.code-quality.function-length.static",
+  "version": "0.1.0",
+  "status": "draft",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.code-quality.function-length",
+    "version": "0.1.0",
+    "content_hash": "sha256:7162dea76cf55153e4390db75a0ba754f25c347eafdf1f40c452452e574a885c"
+  },
+  "inputs": [
+    {
+      "name": "repository_snapshot",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned commit sha; working tree must be clean."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Thresholds are read from the approved criterion, never from the candidate change."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "One evidence item per violating function: path:line range, observed statement count, and the command that reproduces it."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "Statement count is a proxy for comprehensibility.",
+        "Python only in this prototype; other languages report not-evaluated."
+      ],
+      "cannot_evaluate_when": [
+        "Source files cannot be parsed.",
+        "The in-scope file set cannot be determined."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "evaluators/function_length.py (placeholder path; not implemented in this prototype)",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree and the approved threshold."
+  },
+  "validation": {
+    "case_set_ref": "#21 (held-out labeled case set, not yet built)",
+    "false_positives": 1,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "PLACEHOLDER illustrative numbers; real validation evidence pending #21."
+  },
+  "lineage": {
+    "derived_from": [
+      "#20 (reference evaluator runtime, in progress)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial prototype evaluator manifest for ticket #18.",
+    "change_summary": "First draft; entrypoint and validation numbers are placeholders."
+  },
+  "content_hash": "sha256:e15bff6b9f379a013aa0ea406bf4a1aeeb4ead1cf4e9cde81100ab3ba2759d9f"
+}

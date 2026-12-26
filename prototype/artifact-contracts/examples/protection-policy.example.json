@@ -1,0 +1,34 @@
+{
+  "_comment": "PROTOTYPE sketch only — no schema yet. Proposed protection policy: which paths the proposing actor may not modify, where held-out cases live, and who may approve.",
+  "prototype": true,
+  "kind": "protection-policy",
+  "schema_version": "prototype/0.1",
+  "id": "policy.software-fitness.p0",
+  "protected_paths": [
+    { "glob": "criteria/**", "reason": "criteria, thresholds, and definitions" },
+    { "glob": "evaluators/**", "reason": "evaluator manifests and implementations" },
+    { "glob": "baseline/**", "reason": "approved baseline manifests" },
+    { "glob": "heldout/**", "reason": "held-out labeled cases" },
+    { "glob": "gates/**", "reason": "mandatory gates" }
+  ],
+  "proposing_actor": {
+    "candidate_scope": ["src/**", "tests/**", "docs/**"],
+    "may_modify_protected_paths": false,
+    "may_read_heldout": false
+  },
+  "heldout": {
+    "location": "separate git ref or sealed archive (open question)",
+    "pinned_by": "approval-record",
+    "on_hash_mismatch": "report unavailable, never passed"
+  },
+  "guard": {
+    "enforcement": "CI required status check on pull requests",
+    "reject_when": [
+      "diff touches a protected path and approver == PR author",
+      "diff lowers a threshold or removes a mandatory gate without a new approval-record",
+      "diff changes an evaluator version without validation evidence"
+    ],
+    "requires": ["maintainer approval", "approval-record pinning the new content hashes"]
+  },
+  "self_approval": "rejected"
+}

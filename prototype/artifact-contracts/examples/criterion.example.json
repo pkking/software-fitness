@@ -1,0 +1,104 @@
+{
+  "prototype": true,
+  "kind": "criterion",
+  "schema_version": "prototype/0.1",
+  "id": "criterion.code-quality.function-length",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "Keep functions small enough to hold in mind",
+  "principle": {
+    "id": "principle.code-quality.small-functions",
+    "statement": "A function should be short enough that a reader can grasp its whole behaviour in one pass, without tracking unrelated detail.",
+    "distinction": "source-grounded",
+    "provenance": {
+      "source_type": "established-work",
+      "source": {
+        "work": "Clean Code (bibliographic reference only; no text reproduced)",
+        "authors": [
+          "Robert C. Martin"
+        ],
+        "authority_ref": "#17 (pending confirmation of edition and licensing boundary)"
+      },
+      "edition": "<PLACEHOLDER: edition to be confirmed by #17>",
+      "section": "<PLACEHOLDER: chapter/heading location to be confirmed by #17>",
+      "licensing": {
+        "redistribution": "paraphrase-only",
+        "notes": "Original paraphrase authored for this prototype; no source text is quoted or redistributed."
+      }
+    },
+    "interpretation": "Long functions hide multiple responsibilities and force a reader to hold many branches in working memory; keeping functions small is a proxy for local comprehensibility, not a goal in itself.",
+    "applicability": {
+      "in_scope": [
+        "hand-written application and library code",
+        "evaluated at the pinned revision"
+      ],
+      "out_of_scope": [
+        "generated or vendored code",
+        "test fixtures",
+        "configuration and documentation files"
+      ]
+    },
+    "authority": {
+      "level": "advisory",
+      "basis": "Established engineering guidance, adopted as a project-review heuristic; not a mandatory correctness constraint."
+    },
+    "exceptions": [
+      {
+        "id": "exception.generated-or-table-driven",
+        "condition": "A function is mechanically generated, or is a flat dispatch/table with no branching logic.",
+        "requires_record": true
+      }
+    ]
+  },
+  "criterion": {
+    "statement": "Every in-scope function has at most 25 statements, or carries an approved exception record.",
+    "applicability": {
+      "applies_to": [
+        "functions defined in in-scope source files at the pinned revision"
+      ],
+      "does_not_apply_to": [
+        "generated/vendored code",
+        "documentation-only changes",
+        "repositories with no in-scope source files"
+      ]
+    },
+    "observable_evidence": [
+      {
+        "id": "evidence.statement-count",
+        "kind": "source-structure",
+        "description": "Statement count per function extracted from the pinned revision, with file path and line range.",
+        "collection_hint": "Deterministic static check over the pinned tree; no network."
+      }
+    ],
+    "definitions": {
+      "compliance": "Every in-scope function is at or below the statement threshold, or a recorded exception covers it.",
+      "violation": "At least one in-scope function exceeds the threshold and no approved exception applies.",
+      "insufficient_evidence": "The source cannot be parsed, or the in-scope set cannot be determined; the evaluator must report not-evaluated or unavailable and must not claim a violation.",
+      "non_applicability": "The pinned revision contains no in-scope functions (for example a documentation-only change)."
+    },
+    "thresholds": [
+      {
+        "id": "threshold.max-statements",
+        "parameter": "max_statements_per_function",
+        "value": 25,
+        "unit": "statements",
+        "owner": "maintainer",
+        "change_control": "approval-required"
+      }
+    ],
+    "limitations": [
+      "Statement count is a proxy for comprehensibility; it does not detect tangled control flow or poor naming.",
+      "A function can be short and still hard to understand; passing this criterion is not proof of readability."
+    ]
+  },
+  "lineage": {
+    "derived_from": [
+      "#19 (criteria set, in progress)",
+      "#17 (source edition confirmation, in progress)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial prototype criterion for ticket #18.",
+    "change_summary": "First draft; threshold and provenance placeholders."
+  },
+  "content_hash": "sha256:7162dea76cf55153e4390db75a0ba754f25c347eafdf1f40c452452e574a885c"
+}
