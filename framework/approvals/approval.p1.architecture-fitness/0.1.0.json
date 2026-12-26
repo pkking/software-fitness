@@ -1,0 +1,105 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p1.architecture-fitness",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "criterion.architecture-fitness.quality.scenario-evidence",
+      "criterion.architecture-fitness.dependencies.boundary-direction",
+      "criterion.architecture-fitness.tradeoffs.decision-evidence",
+      "evaluator.architecture-fitness.quality.scenario-evidence.record",
+      "evaluator.architecture-fitness.dependencies.boundary-direction.ast",
+      "evaluator.architecture-fitness.tradeoffs.decision-evidence.record",
+      "cases.public.architecture-scenarios",
+      "cases.public.architecture-boundaries",
+      "cases.public.architecture-tradeoffs",
+      "validation.config.p1.architecture-fitness",
+      "report.p1.architecture-fitness"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "criterion.architecture-fitness.quality.scenario-evidence",
+      "version": "0.1.0",
+      "content_hash": "sha256:b50184ab74da8bea41681060b7323e2383f8931ab1e412481d538cd979895a94"
+    },
+    {
+      "ref": "criterion.architecture-fitness.dependencies.boundary-direction",
+      "version": "0.1.0",
+      "content_hash": "sha256:6d36569bf0757016a4e0dae38ef188fb04b2a6d9e95842c90613f552ae94239f"
+    },
+    {
+      "ref": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+      "version": "0.1.0",
+      "content_hash": "sha256:709c24d235e66ed5dfdd26bd4e15b5b85c20f0afdc81692e14b6b07ee561f16a"
+    },
+    {
+      "ref": "evaluator.architecture-fitness.quality.scenario-evidence.record",
+      "version": "0.1.0",
+      "content_hash": "sha256:ce862e1d9bcb49b349aebb142a2db6d39de6096d289a83eed26f0b9a2a4ca349"
+    },
+    {
+      "ref": "evaluator.architecture-fitness.dependencies.boundary-direction.ast",
+      "version": "0.1.0",
+      "content_hash": "sha256:d0e2f0351bd731f10e1f1600b99e13f39dffe1f11e5f98126589580abeeb4938"
+    },
+    {
+      "ref": "evaluator.architecture-fitness.tradeoffs.decision-evidence.record",
+      "version": "0.1.0",
+      "content_hash": "sha256:3e73fb6483f181673f72c9a6e0982b6cb7d3bbe19cfc0e1ea8f7d569c5486eb6"
+    },
+    {
+      "ref": "cases.public.architecture-scenarios",
+      "version": "0.1.0",
+      "content_hash": "sha256:df95ca11adca71d414a97dc8f5af1eb28d145722b85a8042e899c2b7de4e68c1"
+    },
+    {
+      "ref": "cases.public.architecture-boundaries",
+      "version": "0.1.0",
+      "content_hash": "sha256:336a432869326477f3de064d716a44797a95af4baf3e2803a4fdb2fd20a2384b"
+    },
+    {
+      "ref": "cases.public.architecture-tradeoffs",
+      "version": "0.1.0",
+      "content_hash": "sha256:86846a1b50320d2d7a04c2b5b57b89e1037ff194746a37e8453d9c7881df413b"
+    },
+    {
+      "ref": "validation.config.p1.architecture-fitness",
+      "version": "0.1.0",
+      "content_hash": "sha256:34f70755fc3e8f410d7d06447b4cd7e22bafa94cb203302cc8e02bf7f363f7c6"
+    },
+    {
+      "ref": "report.p1.architecture-fitness",
+      "version": "0.1.0",
+      "content_hash": "sha256:7054fa32735417bd1158d00882f5a5e8a39d4cdf4ef2393d06d8a9defa3ed570"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#30",
+    "commit": "2e95ccd653dc3c593445f371a5a6e48bbbd60d107e4a3533ff8fe4c2d5d3cf88",
+    "reviewed_at": "2026-12-26T18:00:00Z",
+    "notes": "Validation evidence: framework/validation/reports/report.p1.architecture-fitness/0.1.0.json (public 30 + held-out 12 = 42 cases, agreement 1.0, FP 0, FN 0, repeatability 1.0, all_required_passed true; held-out manifest heldout.p1.architecture-fitness pinned at sha256:06b1d24516bf79bd42f54c253f348735aa1826032c23e313489b4ea7674d5f4a on branch heldout/p1-architecture-fitness, never merged). Validation config: framework/validation/config.p1.architecture-fitness.json. Reviewed protected non-artifact changes: framework/criteria/README.md, framework/evaluators/README.md, framework/validation/README.md, framework/runtime/evaluators/__init__.py, framework/runtime/evaluators/architecture_fitness.py, framework/tools/validate.py, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/ambiguous/architecture/boundaries.json, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/ambiguous/src/domain/model.py, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/ambiguous/src/infrastructure/repo.py, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/compliant/architecture/boundaries.json, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/compliant/src/application/service.py, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/compliant/src/domain/model.py, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/compliant/src/infrastructure/repo.py, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/violating/architecture/boundaries.json, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/violating/src/domain/model.py, framework/evaluators/fixtures/evaluator.architecture-fitness.dependencies.boundary-direction.ast/violating/src/infrastructure/repo.py, framework/evaluators/fixtures/evaluator.architecture-fitness.quality.scenario-evidence.record/ambiguous/architecture/scenarios.json, framework/evaluators/fixtures/evaluator.architecture-fitness.quality.scenario-evidence.record/ambiguous/example.py, framework/evaluators/fixtures/evaluator.architecture-fitness.quality.scenario-evidence.record/compliant/architecture/scenarios.json, framework/evaluators/fixtures/evaluator.architecture-fitness.quality.scenario-evidence.record/compliant/example.py, framework/evaluators/fixtures/evaluator.architecture-fitness.quality.scenario-evidence.record/violating/architecture/scenarios.json, framework/evaluators/fixtures/evaluator.architecture-fitness.quality.scenario-evidence.record/violating/example.py, framework/evaluators/fixtures/evaluator.architecture-fitness.tradeoffs.decision-evidence.record/ambiguous/architecture/decisions.json, framework/evaluators/fixtures/evaluator.architecture-fitness.tradeoffs.decision-evidence.record/ambiguous/example.py, framework/evaluators/fixtures/evaluator.architecture-fitness.tradeoffs.decision-evidence.record/compliant/architecture/decisions.json, framework/evaluators/fixtures/evaluator.architecture-fitness.tradeoffs.decision-evidence.record/compliant/example.py, framework/evaluators/fixtures/evaluator.architecture-fitness.tradeoffs.decision-evidence.record/violating/architecture/decisions.json, framework/evaluators/fixtures/evaluator.architecture-fitness.tradeoffs.decision-evidence.record/violating/example.py. Schema/tests/docs changes outside protected paths: framework/schemas/criterion.schema.json, framework/tests/test_architecture_fitness.py, docs/dimensions/architecture-fitness.md, docs/ATTRIBUTION.md, framework/README.md."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the P1 architecture-fitness criteria, evaluator manifests, public/held-out validation evidence, and documentation for #30. Criteria and evaluators pin the #17 paraphrase-only licensing boundary for Software Architecture in Practice 4th ed. (ISBN 978-0-13-688609-9) and Designing Data-Intensive Applications 2nd ed. (ISBN 978-1-0981-1906-5); edition and chapter/section identifiers are verified and page numbers are declared unverified.",
+    "conditions": [
+      "Acceptance thresholds remain project-chosen and change_control=approval-required; any threshold change needs a new non-author approval record pinning the new config hash.",
+      "Held-out architecture-fitness cases remain on branch heldout/p1-architecture-fitness (never merged) with manifest hash pinned in validation.config.p1.architecture-fitness@0.1.0; missing or mismatched held-out data yields unavailable, never a pass.",
+      "No verbatim source text may be added to any criterion record; no quote field exists.",
+      "Stakeholder scenario elicitation, runtime quality-attribute achievement, expert trade-off judgment, and distributed consistency/scalability/fault-tolerance guarantees remain declared unsupported for automated verdict.",
+      "Boundary analysis is limited to direct static Python imports; dynamic imports and non-Python targets route to not-evaluated or unavailable.",
+      "Projects without architecture/scenarios.json, architecture/boundaries.json, or architecture/decisions.json are reported not-applicable (a coverage gap, not proof of architectural quality).",
+      "Any future evaluator revision requires a new version, preserved criterion lineage, independent validation evidence on unchanged held-out cases and thresholds, and a non-author approval record with previous_version lineage."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:7416e2b03ccc903e4cbbfdc8aa0a90e8b55c3be1646c1fa26ad64c0776809484"
+}

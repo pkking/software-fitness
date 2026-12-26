@@ -285,3 +285,30 @@ documented in `docs/dimensions/performance.md`):
 Missing records yield `not-applicable`; malformed records, missing claim types,
 qualitative-only bottleneck evidence, unknown correctness outcomes, or
 excessive variability yield `not-evaluated`, never a forced verdict.
+
+
+# P1 architecture-fitness evaluators (ticket #30)
+
+Three v0.1.0 architecture-fitness evaluators are approved under
+`framework/approvals/approval.p1.architecture-fitness/0.1.0.json` after
+independent public + held-out validation
+(`framework/validation/reports/report.p1.architecture-fitness/0.1.0.json`).
+All three are deterministic and read language-neutral JSON records from the
+pinned target tree (contract documented in
+`docs/dimensions/architecture-fitness.md`):
+
+- `evaluator.architecture-fitness.quality.scenario-evidence.record` — checks
+  declared quality-attribute scenarios for all six scenario parts, quantified
+  response measures, and declared-attribute coverage in
+  `architecture/scenarios.json`.
+- `evaluator.architecture-fitness.dependencies.boundary-direction.ast` — checks
+  direct static Python imports against declared layers and allowed dependency
+  directions in `architecture/boundaries.json`.
+- `evaluator.architecture-fitness.tradeoffs.decision-evidence.record` — checks
+  accepted architecture decisions for alternatives, quality-attribute
+  trade-offs, rationale, and consequences in `architecture/decisions.json`.
+
+Missing records yield `not-applicable`; malformed/empty/stale records and
+dynamic imports yield `not-evaluated` (or `unavailable` for non-Python boundary
+targets), never a forced verdict. Approved exception records are supplied via
+`evaluator_config`.

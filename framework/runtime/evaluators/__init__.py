@@ -1,5 +1,10 @@
 """Reference evaluator registry (P0 code-quality + P1 quality-assurance implementations)."""
 
+from .architecture_fitness import (
+    DependencyBoundaryEvaluator,
+    ScenarioEvidenceEvaluator,
+    TradeoffDecisionEvaluator,
+)
 from .boy_scout import BoyScoutImprovementEvaluator
 from .classes_cohesion import ClassesSmallCohesiveEvaluator
 from .context_sensitive import CommentsContextSensitiveEvaluator
@@ -36,6 +41,9 @@ _EVALUATORS = [
     DuplicationAvoidRepetitionEvaluator(),
     IntentExplainInCodeEvaluator(),
     CommentsContextSensitiveEvaluator(),
+    ScenarioEvidenceEvaluator(),
+    DependencyBoundaryEvaluator(),
+    TradeoffDecisionEvaluator(),
     ErrorHandlingExplicitEvaluator(),
     ClassesSmallCohesiveEvaluator(),
     BoyScoutImprovementEvaluator(),

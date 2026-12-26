@@ -1,0 +1,152 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.architecture-tradeoffs",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+    "version": "0.1.0",
+    "content_hash": "sha256:709c24d235e66ed5dfdd26bd4e15b5b85c20f0afdc81692e14b6b07ee561f16a"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #30",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the evaluators in this session. Case records were authored fresh for #30 and are not copies of evaluator fixtures or copyrighted source material.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the cases, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "tradeoffs.compliant.accepted-decision",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; criterion.derived_rule",
+      "rationale": "Accepted decision records all required fields, two alternatives, and two quality attributes with explicit trade-offs.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.001-deployment-topology\",\n      \"title\": \"Start with a single-node deployment\",\n      \"status\": \"accepted\",\n      \"context\": \"Small initial workload with limited operations staff.\",\n      \"decision\": \"Deploy one application node with a local database.\",\n      \"alternatives\": [\n        {\n          \"option\": \"single-node deployment\",\n          \"notes\": \"simpler operations\"\n        },\n        {\n          \"option\": \"multi-node cluster\",\n          \"notes\": \"higher scale ceiling\"\n        }\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"simpler deployment, no horizontal scale\"\n        },\n        {\n          \"attribute\": \"availability\",\n          \"trade_off\": \"single failure domain, requires backup restore\"\n        }\n      ],\n      \"rationale\": \"Operational simplicity outweighs scale and availability at the current stage.\",\n      \"consequences\": \"Revisit topology when load or recovery targets exceed single-node capacity.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.compliant.boundary-minimums",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold.min-alternatives-considered = 2; threshold.min-quality-attributes-traded-off = 2",
+      "rationale": "Accepted decision uses exactly two string alternatives and two quality-attribute trade-offs, meeting inclusive minimums.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.002-boundary\",\n      \"title\": \"Start with a single-node deployment\",\n      \"status\": \"accepted\",\n      \"context\": \"Small initial workload with limited operations staff.\",\n      \"decision\": \"Deploy one application node with a local database.\",\n      \"alternatives\": [\n        \"single-node deployment\",\n        \"multi-node cluster\"\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"simpler deployment, no horizontal scale\"\n        },\n        {\n          \"attribute\": \"availability\",\n          \"trade_off\": \"single failure domain, requires backup restore\"\n        }\n      ],\n      \"rationale\": \"Operational simplicity outweighs scale and availability at the current stage.\",\n      \"consequences\": \"Revisit topology when load or recovery targets exceed single-node capacity.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.compliant.approved-exception",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.decision-evidence-approved",
+      "rationale": "Accepted decision omits consequences but an approved exception record covers it.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.003-exception\",\n      \"title\": \"Start with a single-node deployment\",\n      \"status\": \"accepted\",\n      \"context\": \"Small initial workload with limited operations staff.\",\n      \"decision\": \"Deploy one application node with a local database.\",\n      \"alternatives\": [\n        {\n          \"option\": \"single-node deployment\",\n          \"notes\": \"simpler operations\"\n        },\n        {\n          \"option\": \"multi-node cluster\",\n          \"notes\": \"higher scale ceiling\"\n        }\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"simpler deployment, no horizontal scale\"\n        },\n        {\n          \"attribute\": \"availability\",\n          \"trade_off\": \"single failure domain, requires backup restore\"\n        }\n      ],\n      \"rationale\": \"Operational simplicity outweighs scale and availability at the current stage.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures",
+      "evaluator_config": {
+        "exceptions": [
+          {
+            "id": "exception.decision-evidence-approved",
+            "decision": "adr.003-exception",
+            "justification": "Consequences are tracked in a linked migration plan outside this record."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tradeoffs.violating.single-alternative",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.min-alternatives-considered = 2",
+      "rationale": "Accepted decision lists only one alternative with no approved exception.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.004-one-alternative\",\n      \"title\": \"Start with a single-node deployment\",\n      \"status\": \"accepted\",\n      \"context\": \"Small initial workload with limited operations staff.\",\n      \"decision\": \"Deploy one application node with a local database.\",\n      \"alternatives\": [\n        {\n          \"option\": \"single-node deployment\",\n          \"notes\": \"simpler operations\"\n        }\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"simpler deployment, no horizontal scale\"\n        },\n        {\n          \"attribute\": \"availability\",\n          \"trade_off\": \"single failure domain, requires backup restore\"\n        }\n      ],\n      \"rationale\": \"Operational simplicity outweighs scale and availability at the current stage.\",\n      \"consequences\": \"Revisit topology when load or recovery targets exceed single-node capacity.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.violating.single-quality-attribute",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.min-quality-attributes-traded-off = 2",
+      "rationale": "Accepted decision records only one quality attribute trade-off with no approved exception.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.005-one-attribute\",\n      \"title\": \"Start with a single-node deployment\",\n      \"status\": \"accepted\",\n      \"context\": \"Small initial workload with limited operations staff.\",\n      \"decision\": \"Deploy one application node with a local database.\",\n      \"alternatives\": [\n        {\n          \"option\": \"single-node deployment\",\n          \"notes\": \"simpler operations\"\n        },\n        {\n          \"option\": \"multi-node cluster\",\n          \"notes\": \"higher scale ceiling\"\n        }\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"simpler deployment, no horizontal scale\"\n        }\n      ],\n      \"rationale\": \"Operational simplicity outweighs scale and availability at the current stage.\",\n      \"consequences\": \"Revisit topology when load or recovery targets exceed single-node capacity.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.violating.missing-rationale",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; criterion.derived_rule (required fields)",
+      "rationale": "Accepted decision omits required rationale field with no approved exception.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.006-no-rationale\",\n      \"title\": \"Start with a single-node deployment\",\n      \"status\": \"accepted\",\n      \"context\": \"Small initial workload with limited operations staff.\",\n      \"decision\": \"Deploy one application node with a local database.\",\n      \"alternatives\": [\n        {\n          \"option\": \"single-node deployment\",\n          \"notes\": \"simpler operations\"\n        },\n        {\n          \"option\": \"multi-node cluster\",\n          \"notes\": \"higher scale ceiling\"\n        }\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"simpler deployment, no horizontal scale\"\n        },\n        {\n          \"attribute\": \"availability\",\n          \"trade_off\": \"single failure domain, requires backup restore\"\n        }\n      ],\n      \"consequences\": \"Revisit topology when load or recovery targets exceed single-node capacity.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.ambiguous.proposed-only",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (only proposed/draft decisions)",
+      "rationale": "Only a proposed decision is present and incomplete; proposed decisions are not binding and no verdict is forced.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.007-proposed\",\n      \"title\": \"Start with a single-node deployment\",\n      \"status\": \"proposed\",\n      \"context\": \"Small initial workload with limited operations staff.\",\n      \"decision\": \"Deploy one application node with a local database.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.ambiguous.malformed-json",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (malformed decision record)",
+      "rationale": "Decision record is invalid JSON; evaluator reports not-evaluated rather than inventing a verdict.",
+      "files": {
+        "architecture/decisions.json": "{\"decisions\": [\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.out-of-scope.superseded-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; criterion.applicability.does_not_apply_to",
+      "rationale": "Decision record contains only a superseded decision, which is inactive and out of scope.",
+      "files": {
+        "architecture/decisions.json": "{\n  \"decisions\": [\n    {\n      \"id\": \"adr.008-superseded\",\n      \"title\": \"Start with a single-node deployment\",\n      \"status\": \"superseded\",\n      \"context\": \"Small initial workload with limited operations staff.\",\n      \"decision\": \"Deploy one application node with a local database.\",\n      \"alternatives\": [\n        {\n          \"option\": \"single-node deployment\",\n          \"notes\": \"simpler operations\"\n        },\n        {\n          \"option\": \"multi-node cluster\",\n          \"notes\": \"higher scale ceiling\"\n        }\n      ],\n      \"quality_attributes\": [\n        {\n          \"attribute\": \"operability\",\n          \"trade_off\": \"simpler deployment, no horizontal scale\"\n        },\n        {\n          \"attribute\": \"availability\",\n          \"trade_off\": \"single failure domain, requires backup restore\"\n        }\n      ],\n      \"rationale\": \"Operational simplicity outweighs scale and availability at the current stage.\",\n      \"consequences\": \"Revisit topology when load or recovery targets exceed single-node capacity.\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "tradeoffs.out-of-scope.no-record",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; criterion.applicability.does_not_apply_to",
+      "rationale": "Source exists but no architecture/decisions.json record; criterion applies only where decisions are declared.",
+      "files": {
+        "src/app.py": "def main():\n    return 1\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    }
+  ],
+  "content_hash": "sha256:86846a1b50320d2d7a04c2b5b57b89e1037ff194746a37e8453d9c7881df413b"
+}

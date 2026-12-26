@@ -1,0 +1,14 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario.availability.node-loss",
+      "quality_attribute": "availability",
+      "source": "hosting node",
+      "stimulus": "node becomes unavailable",
+      "artifact": "order service",
+      "response": "traffic fails over to a healthy replica",
+      "response_measure": "service recovers within 2 seconds"
+    }
+  ],
+  "content_hash": "sha256:798ef09cf064170b42e5a05857af6d98e241dd5b1c5a9b68dc89a6c2c621373d"
+}

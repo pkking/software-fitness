@@ -1,0 +1,87 @@
+{
+  "kind": "evaluator-manifest",
+  "schema_version": "1.0",
+  "id": "evaluator.architecture-fitness.tradeoffs.decision-evidence.record",
+  "version": "0.1.0",
+  "status": "approved",
+  "evaluator_kind": "deterministic",
+  "criterion": {
+    "ref": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+    "version": "0.1.0",
+    "content_hash": "sha256:709c24d235e66ed5dfdd26bd4e15b5b85c20f0afdc81692e14b6b07ee561f16a"
+  },
+  "inputs": [
+    {
+      "name": "target_tree",
+      "type": "git-revision",
+      "required": true,
+      "constraints": "Pinned git commit or deterministic tree hash of the target tree; reads the project-convention architecture record from that tree; language-neutral JSON, no network."
+    },
+    {
+      "name": "evaluator_config",
+      "type": "config",
+      "required": false,
+      "constraints": "Optional JSON config carrying approved exception records; thresholds are always read from the approved criterion, never from config or candidate changes."
+    }
+  ],
+  "outputs": {
+    "outcome_enum": [
+      "passed",
+      "failed",
+      "not-applicable",
+      "not-evaluated",
+      "unavailable"
+    ],
+    "evidence": {
+      "required_fields": [
+        "kind",
+        "location",
+        "observed",
+        "reproduce"
+      ],
+      "description": "Record-level and per-item evidence with concrete observed values and reproduction command."
+    },
+    "limitations": {
+      "must_report": true,
+      "known_limitations": [
+        "The evaluator checks whether trade-off evidence is recorded, not whether the trade-off analysis is correct or the chosen decision is optimal.",
+        "Proposed or draft decisions are reported not-evaluated until accepted; superseded, rejected, and deprecated decisions are out of scope.",
+        "Missing architecture/decisions.json yields not-applicable; malformed or empty decision records yield not-evaluated, never a forced pass/fail.",
+        "Exception records must be supplied via evaluator_config; an exception not supplied is treated as absent."
+      ],
+      "cannot_evaluate_when": [
+        "No architecture/decisions.json record exists at the pinned revision (reported not-applicable).",
+        "The record is malformed JSON, lacks a decisions list, declares an empty list, or contains only proposed/draft decisions (reported not-evaluated).",
+        "The approved criterion does not define the required alternative or quality-attribute thresholds."
+      ]
+    }
+  },
+  "implementation": {
+    "runtime": "python3-stdlib",
+    "entrypoint": "framework/tools/fitness.py run --evaluator evaluator.architecture-fitness.tradeoffs.decision-evidence.record --target <path> --revision <rev>",
+    "external_dependencies": []
+  },
+  "determinism": {
+    "reproducible": true,
+    "nondeterminism_sources": [],
+    "repeatability_note": "Pure function of the pinned tree's architecture/decisions.json, the approved criterion thresholds, and optional exception config; evidence is emitted in deterministic order."
+  },
+  "validation": {
+    "case_set_ref": "framework/validation/cases/criterion.architecture-fitness.tradeoffs.decision-evidence/0.1.0.json + heldout/p1-architecture-fitness",
+    "false_positives": 0,
+    "false_negatives": 0,
+    "repeatability": 1.0,
+    "evidence_ref": "framework/validation/reports/report.p1.architecture-fitness/0.1.0.json"
+  },
+  "lineage": {
+    "derived_from": [
+      "#30 (P1 architecture fitness criteria and evaluators)",
+      "#12 (architecture fitness requirement)",
+      "#18 (evaluator-manifest contract)"
+    ],
+    "supersedes": null,
+    "revision_reason": "Initial P1 architecture-fitness trade-off decision evaluator submitted for independent public + held-out validation and maintainer approval under #30.",
+    "change_summary": "v0.1.0; criterion lineage pinned to approved trade-off decision-evidence criterion v0.1.0."
+  },
+  "content_hash": "sha256:3e73fb6483f181673f72c9a6e0982b6cb7d3bbe19cfc0e1ea8f7d569c5486eb6"
+}

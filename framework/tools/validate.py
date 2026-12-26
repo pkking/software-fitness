@@ -175,6 +175,8 @@ CITATION_PATTERNS = (
     r'^Computer Systems: A Programmer\'s Perspective \(3rd ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", p\. \d+$',
     r'^Don\'t Make Me Think, Revisited \(3rd ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", (?:p\. \d+|page unverified)$',
     r'^The Design of Everyday Things \(Revised and Expanded ed\.\), Ch\. \d+ "[^"]+" / "[^"]+", (?:p\. \d+|page unverified)$',
+    r'^Software Architecture in Practice \(4th ed\.\), Ch\. \d+ "[^"]+" / "[^"]+"(?:, p\. \d+)?$',
+    r'^Designing Data-Intensive Applications \(2nd ed\.\), Ch\. \d+ "[^"]+" / "[^"]+"(?:, p\. \d+)?$',
 )
 
 

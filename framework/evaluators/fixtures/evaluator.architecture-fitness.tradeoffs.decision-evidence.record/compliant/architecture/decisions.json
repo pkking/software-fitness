@@ -1,0 +1,34 @@
+{
+  "decisions": [
+    {
+      "id": "adr.001-deployment-topology",
+      "title": "Start with a single-node deployment",
+      "status": "accepted",
+      "context": "Small initial workload with limited operations staff.",
+      "decision": "Deploy one application node with a local database.",
+      "alternatives": [
+        {
+          "option": "single-node deployment",
+          "notes": "simpler operations"
+        },
+        {
+          "option": "multi-node cluster",
+          "notes": "higher scale ceiling"
+        }
+      ],
+      "quality_attributes": [
+        {
+          "attribute": "operability",
+          "trade_off": "simpler deployment, no horizontal scale"
+        },
+        {
+          "attribute": "availability",
+          "trade_off": "single failure domain, requires backup restore"
+        }
+      ],
+      "rationale": "Operational simplicity outweighs scale and availability at the current stage.",
+      "consequences": "Revisit topology when load or recovery targets exceed single-node capacity."
+    }
+  ],
+  "content_hash": "sha256:a4d488e139ffa46353003733e812d2038a88980cf14cbb67aac06796daf56b4d"
+}

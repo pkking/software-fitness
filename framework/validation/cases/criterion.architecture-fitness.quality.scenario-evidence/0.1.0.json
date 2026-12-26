@@ -1,0 +1,153 @@
+{
+  "kind": "validation-case-set",
+  "schema_version": "1.0",
+  "id": "cases.public.architecture-scenarios",
+  "version": "0.1.0",
+  "split": "public",
+  "criterion": {
+    "ref": "criterion.architecture-fitness.quality.scenario-evidence",
+    "version": "0.1.0",
+    "content_hash": "sha256:b50184ab74da8bea41681060b7323e2383f8931ab1e412481d538cd979895a94"
+  },
+  "labeling": {
+    "labeler": {
+      "identity": "pi-agent AFK session on ticket #30",
+      "role": "validation-labeler"
+    },
+    "process": "Labels authored from the approved criterion artifact (definitions, thresholds, exceptions, and ambiguous_cases) and frozen before running the evaluators in this session. Case records were authored fresh for #30 and are not copies of evaluator fixtures or copyrighted source material.",
+    "independence": "Labels were not derived from evaluator outputs. Residual limitation: this AFK labeler had repository access including evaluator implementations while building the cases, so strict blind labeling was not possible; criterion clauses are recorded per case so labels can be independently reviewed."
+  },
+  "cases": [
+    {
+      "id": "scenarios.compliant.two-quality-attributes",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.applicability.in_scope",
+      "rationale": "Two declared quality attributes each have a complete scenario with all six parts and a quantified response measure.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"declared_quality_attributes\": [\n    \"availability\",\n    \"modifiability\"\n  ],\n  \"scenarios\": [\n    {\n      \"id\": \"scenario.availability.node-loss\",\n      \"quality_attribute\": \"availability\",\n      \"source\": \"hosting node\",\n      \"stimulus\": \"node becomes unavailable\",\n      \"artifact\": \"order service\",\n      \"environment\": \"normal production operation\",\n      \"response\": \"traffic fails over to a healthy replica\",\n      \"response_measure\": \"service recovers within 2 seconds\"\n    },\n    {\n      \"id\": \"scenario.modifiability.add-payment-method\",\n      \"quality_attribute\": \"modifiability\",\n      \"source\": \"maintainer\",\n      \"stimulus\": \"add a payment provider\",\n      \"artifact\": \"payment module\",\n      \"environment\": \"development and deployment\",\n      \"response\": \"new provider can be added behind the existing interface\",\n      \"response_measure\": \"change completed within 5 working days\"\n    }\n  ]\n}\n",
+        "src/app.py": "def main():\n    return 1\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "scenarios.compliant.boundary-minimums",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; threshold.min-scenarios-per-quality-attribute = 1",
+      "rationale": "Exactly one declared quality attribute with one scenario and a numeric response measure meets the inclusive minimum.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"declared_quality_attributes\": [\n    \"availability\"\n  ],\n  \"scenarios\": [\n    {\n      \"id\": \"scenario.availability.quick-recovery\",\n      \"quality_attribute\": \"availability\",\n      \"source\": \"hosting node\",\n      \"stimulus\": \"node becomes unavailable\",\n      \"artifact\": \"order service\",\n      \"environment\": \"normal production operation\",\n      \"response\": \"traffic fails over to a healthy replica\",\n      \"response_measure\": \"recovery within 100 ms\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "scenarios.compliant.approved-exception",
+      "category": "compliant",
+      "expected_outcome": "passed",
+      "expected_definition": "compliance",
+      "criterion_clause": "criterion.definitions.compliance; principle.exceptions exception.scenario-part-approved",
+      "rationale": "Scenario omits environment but an approved exception record supplied in evaluator_config covers it.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"scenarios\": [\n    {\n      \"id\": \"scenario.availability.deferred-environment\",\n      \"quality_attribute\": \"availability\",\n      \"source\": \"hosting node\",\n      \"stimulus\": \"node becomes unavailable\",\n      \"artifact\": \"order service\",\n      \"response\": \"traffic fails over to a healthy replica\",\n      \"response_measure\": \"service recovers within 2 seconds\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures",
+      "evaluator_config": {
+        "exceptions": [
+          {
+            "id": "exception.scenario-part-approved",
+            "scenario": "scenario.availability.deferred-environment",
+            "justification": "Environment detail is recorded in a separate operational runbook for this project."
+          }
+        ]
+      }
+    },
+    {
+      "id": "scenarios.violating.missing-environment",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; criterion.derived_rule (all six scenario parts required)",
+      "rationale": "Scenario omits the required environment part with no approved exception.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"scenarios\": [\n    {\n      \"id\": \"scenario.availability.no-environment\",\n      \"quality_attribute\": \"availability\",\n      \"source\": \"hosting node\",\n      \"stimulus\": \"node becomes unavailable\",\n      \"artifact\": \"order service\",\n      \"response\": \"traffic fails over to a healthy replica\",\n      \"response_measure\": \"service recovers within 2 seconds\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "scenarios.violating.unquantified-response-measure",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.require-quantified-response-measure = true",
+      "rationale": "Response measure is qualitative ('fast') with no numeric target or unit.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"scenarios\": [\n    {\n      \"id\": \"scenario.performance.fast-response\",\n      \"quality_attribute\": \"performance\",\n      \"source\": \"hosting node\",\n      \"stimulus\": \"node becomes unavailable\",\n      \"artifact\": \"order service\",\n      \"environment\": \"normal production operation\",\n      \"response\": \"traffic fails over to a healthy replica\",\n      \"response_measure\": \"fast\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "scenarios.violating.declared-attribute-uncovered",
+      "category": "violating",
+      "expected_outcome": "failed",
+      "expected_definition": "violation",
+      "criterion_clause": "criterion.definitions.violation; threshold.min-scenarios-per-quality-attribute = 1",
+      "rationale": "Declared quality attribute 'security' has no scenario while availability has one.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"declared_quality_attributes\": [\n    \"availability\",\n    \"security\"\n  ],\n  \"scenarios\": [\n    {\n      \"id\": \"scenario.availability.only\",\n      \"quality_attribute\": \"availability\",\n      \"source\": \"hosting node\",\n      \"stimulus\": \"node becomes unavailable\",\n      \"artifact\": \"order service\",\n      \"environment\": \"normal production operation\",\n      \"response\": \"traffic fails over to a healthy replica\",\n      \"response_measure\": \"service recovers within 2 seconds\"\n    }\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "scenarios.ambiguous.empty-scenario-list",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (empty scenario list)",
+      "rationale": "Scenario record exists but declares no scenarios; no compliance or violation can be judged.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"scenarios\": []\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "scenarios.ambiguous.missing-scenarios-key",
+      "category": "ambiguous",
+      "expected_outcome": "not-evaluated",
+      "expected_definition": "insufficient_evidence",
+      "criterion_clause": "criterion.definitions.insufficient_evidence (record lacks scenarios list)",
+      "rationale": "Record declares only quality attribute names and has no scenarios list; evaluator must not force a verdict.",
+      "files": {
+        "architecture/scenarios.json": "{\n  \"declared_quality_attributes\": [\n    \"availability\"\n  ]\n}\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "scenarios.out-of-scope.no-record",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; criterion.applicability.does_not_apply_to",
+      "rationale": "Repository has source code but no architecture/scenarios.json record; criterion applies only where scenarios are declared.",
+      "files": {
+        "src/app.py": "def main():\n    return 1\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    },
+    {
+      "id": "scenarios.out-of-scope.docs-only",
+      "category": "out-of-scope",
+      "expected_outcome": "not-applicable",
+      "expected_definition": "non_applicability",
+      "criterion_clause": "criterion.definitions.non_applicability; criterion.applicability.does_not_apply_to",
+      "rationale": "Documentation-only target has no architecture scenario record.",
+      "files": {
+        "README.md": "# Documentation only\n"
+      },
+      "origin": "authored fresh for #30; not taken from evaluator fixtures"
+    }
+  ],
+  "content_hash": "sha256:df95ca11adca71d414a97dc8f5af1eb28d145722b85a8042e899c2b7de4e68c1"
+}
