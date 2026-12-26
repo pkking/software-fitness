@@ -80,7 +80,15 @@ def _statement_sequences(tree):
     return sequences
 
 
-def _add_long_windows(groups, rel_path, sequences, min_block):
+def _shape(stmt, cache):
+    shape = cache.get(stmt)
+    if shape is None:
+        shape = normalized_stmt_shape(stmt)
+        cache[stmt] = shape
+    return shape
+
+
+def _add_long_windows(groups, rel_path, sequences, min_block, shape_cache):
     for scope_name, body in sequences:
         for start in range(len(body)):
             window = []
@@ -94,7 +102,7 @@ def _add_long_windows(groups, rel_path, sequences, min_block):
                 continue
             if all(_is_trivial(stmt) for stmt in window):
                 continue
-            key = "\n".join(normalized_stmt_shape(stmt) for stmt in window)
+            key = "\n".join(_shape(stmt, shape_cache) for stmt in window)
             entry = {
                 "rel_path": rel_path,
                 "scope": scope_name,
@@ -106,14 +114,14 @@ def _add_long_windows(groups, rel_path, sequences, min_block):
             groups.setdefault(key, []).append(entry)
 
 
-def _add_short_windows(groups, rel_path, sequences):
+def _add_short_windows(groups, rel_path, sequences, shape_cache):
     window_size = 2
     for scope_name, body in sequences:
         for start in range(0, len(body) - window_size + 1):
             window = body[start : start + window_size]
             if all(_is_trivial(stmt) for stmt in window):
                 continue
-            shape_parts = [normalized_stmt_shape(stmt) for stmt in window]
+            shape_parts = [_shape(stmt, shape_cache) for stmt in window]
             key = "\n".join(shape_parts)
             entry = {
                 "rel_path": rel_path,
@@ -169,6 +177,7 @@ class DuplicationAvoidRepetitionEvaluator(Evaluator):
         files_parsed = 0
         long_groups = {}
         short_groups = {}
+        shape_cache = {}
 
         for rel_path, path in target.python_files:
             tree, error = parse_python(path)
@@ -186,8 +195,8 @@ class DuplicationAvoidRepetitionEvaluator(Evaluator):
             files_parsed += 1
             sequences = _statement_sequences(tree)
             checked_sequences += len(sequences)
-            _add_long_windows(long_groups, rel_path, sequences, min_block)
-            _add_short_windows(short_groups, rel_path, sequences)
+            _add_long_windows(long_groups, rel_path, sequences, min_block, shape_cache)
+            _add_short_windows(short_groups, rel_path, sequences, shape_cache)
 
         long_candidate_ranges = {}
         for key, occurrences in long_groups.items():
