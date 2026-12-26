@@ -1,0 +1,2166 @@
+{
+  "kind": "six-dimension-assessment",
+  "schema_version": "1.0",
+  "id": "assessment.p1.six-dimension",
+  "version": "0.1.0",
+  "status": "completed",
+  "ticket": "pkking/software-fitness#35",
+  "requirement": "#8 (Epic #1 P1; AT8, AT9)",
+  "subject": {
+    "repository": "pkking/software-fitness",
+    "revision": "0569cd7587dbbcd6f799be56f2ce8e1559ff8c2690ae272709fdde1b280fdc7a",
+    "revision_type": "git-commit",
+    "scope_projection": "Projected tree: hand-written Python under framework/** excluding framework/tests/** and framework/evaluators/fixtures/**, plus root-level dimension evidence records (performance/, usability/, qa/, architecture/) present at the pinned revision; docs/** Python scripts excluded so source scope is comparable across revisions.",
+    "conditions": {
+      "extraction_method": "git archive of the pinned commit into a temporary directory; copy framework/ and root record directories; never read the working tree.",
+      "evaluator_selection": "all active approved evaluator manifests (highest approved version per id; 24 evaluators)",
+      "evaluator_set": [
+        {
+          "ref": "evaluator.architecture-fitness.dependencies.boundary-direction.ast",
+          "version": "0.1.0",
+          "content_hash": "sha256:d0e2f0351bd731f10e1f1600b99e13f39dffe1f11e5f98126589580abeeb4938"
+        },
+        {
+          "ref": "evaluator.architecture-fitness.quality.scenario-evidence.record",
+          "version": "0.1.0",
+          "content_hash": "sha256:ce862e1d9bcb49b349aebb142a2db6d39de6096d289a83eed26f0b9a2a4ca349"
+        },
+        {
+          "ref": "evaluator.architecture-fitness.tradeoffs.decision-evidence.record",
+          "version": "0.1.0",
+          "content_hash": "sha256:3e73fb6483f181673f72c9a6e0982b6cb7d3bbe19cfc0e1ea8f7d569c5486eb6"
+        },
+        {
+          "ref": "evaluator.code-quality.boy-scout.improvement.unsupported",
+          "version": "0.1.0",
+          "content_hash": "sha256:915030f395846b95da286179ae2cf9971a59cb05e4c707794599cbd18b426d00"
+        },
+        {
+          "ref": "evaluator.code-quality.classes.small-cohesive.ast",
+          "version": "0.1.0",
+          "content_hash": "sha256:d6177a403d584443b37ed38d31870960c3084bb9d15bd9345f123afdf33b9774"
+        },
+        {
+          "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+          "version": "0.1.0",
+          "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+        },
+        {
+          "ref": "evaluator.code-quality.complexity.small-functions.ast",
+          "version": "0.3.0",
+          "content_hash": "sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881"
+        },
+        {
+          "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+          "version": "0.1.0",
+          "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+        },
+        {
+          "ref": "evaluator.code-quality.error-handling.explicit.rubric",
+          "version": "0.1.0",
+          "content_hash": "sha256:781897cbb325eb6a8afc5dfc23e14aba243726534e55b0754377227e120733a5"
+        },
+        {
+          "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+          "version": "0.1.0",
+          "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+        },
+        {
+          "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+          "version": "0.1.0",
+          "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+        },
+        {
+          "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+          "version": "0.1.1",
+          "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+        },
+        {
+          "ref": "evaluator.evolvability.behavior-preserving-change.records",
+          "version": "0.1.0",
+          "content_hash": "sha256:5f4af37e1341d993efb487b3843627ce621eeddb38146a88216d9c5f3eae13af"
+        },
+        {
+          "ref": "evaluator.evolvability.change-propagation.coupling",
+          "version": "0.1.0",
+          "content_hash": "sha256:6aeb0228e9fc0fd01eab68bfab2198c3a9eeb64371649424d2fc0f20e8f5b299"
+        },
+        {
+          "ref": "evaluator.evolvability.domain-boundary.isolation",
+          "version": "0.1.0",
+          "content_hash": "sha256:a806af85640c2160a2758f65f1bb6111f506ed58d65653f54a3b437ae0a79c36"
+        },
+        {
+          "ref": "evaluator.performance.bottleneck.resource-constraint.rubric",
+          "version": "0.1.0",
+          "content_hash": "sha256:780a88dea27ea023033dd42c67afe6283473dfcb956eeaa53f14f99967e335f3"
+        },
+        {
+          "ref": "evaluator.performance.efficiency.unit-resource-cost.record",
+          "version": "0.1.0",
+          "content_hash": "sha256:c656bf1f65f5a15058097c52462c9214b6802d179da1c5bd7c034db7392d0f33"
+        },
+        {
+          "ref": "evaluator.performance.measurement.reproducible-baseline.record",
+          "version": "0.1.0",
+          "content_hash": "sha256:954dc500e85300b1f20377dc56049955b44e294348b24fc1b28bd76acd75b5c6"
+        },
+        {
+          "ref": "evaluator.quality-assurance.feedback-effectiveness.structured",
+          "version": "0.1.0",
+          "content_hash": "sha256:4edb3bfd6793684d42c11199989e105dc0a9ba90f0f63dc4b2f6b0f682d7ad21"
+        },
+        {
+          "ref": "evaluator.quality-assurance.regression-prevention.structured",
+          "version": "0.1.0",
+          "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b"
+        },
+        {
+          "ref": "evaluator.quality-assurance.risk-based-testing.structured",
+          "version": "0.1.0",
+          "content_hash": "sha256:052c06869dadab14f39a1887aefa9001cdbcff399a1826478de8bad4e0fd67a3"
+        },
+        {
+          "ref": "evaluator.usability.cognitive-load.concise-cli-output.ast",
+          "version": "0.1.0",
+          "content_hash": "sha256:a549662429b53315a1b39dff6b2a4e9b40161a5f50c94ea9cc4b9a24f465ad24"
+        },
+        {
+          "ref": "evaluator.usability.discoverability.self-explaining-cli.ast",
+          "version": "0.1.0",
+          "content_hash": "sha256:12a567cc282bd3d99ccb34c92aaf360d066ac96597b17eb89c1c8cd5add5247f"
+        },
+        {
+          "ref": "evaluator.usability.task-validation.representative-user-task.unsupported",
+          "version": "0.1.0",
+          "content_hash": "sha256:bf3246721316d09c3d3579bf6c007ca1d6ee4d9cf60e269a4f4645a0a300c705"
+        }
+      ],
+      "criteria_set": [
+        {
+          "ref": "criterion.architecture-fitness.dependencies.boundary-direction",
+          "version": "0.1.0",
+          "content_hash": "sha256:6d36569bf0757016a4e0dae38ef188fb04b2a6d9e95842c90613f552ae94239f"
+        },
+        {
+          "ref": "criterion.architecture-fitness.quality.scenario-evidence",
+          "version": "0.1.0",
+          "content_hash": "sha256:b50184ab74da8bea41681060b7323e2383f8931ab1e412481d538cd979895a94"
+        },
+        {
+          "ref": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+          "version": "0.1.0",
+          "content_hash": "sha256:709c24d235e66ed5dfdd26bd4e15b5b85c20f0afdc81692e14b6b07ee561f16a"
+        },
+        {
+          "ref": "criterion.code-quality.boy-scout.improvement",
+          "version": "0.1.0",
+          "content_hash": "sha256:db855e38b1552052e8ff052a78ee02c70925efdb83d0a154441fa988cff520dc"
+        },
+        {
+          "ref": "criterion.code-quality.classes.small-cohesive",
+          "version": "0.1.0",
+          "content_hash": "sha256:6a503dc4b69e64bed6b839ad18e8640a1fd8cd308807fdf9300aa57e3489f929"
+        },
+        {
+          "ref": "criterion.code-quality.comments.context-sensitive",
+          "version": "0.1.0",
+          "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+        },
+        {
+          "ref": "criterion.code-quality.complexity.small-functions",
+          "version": "0.1.0",
+          "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+        },
+        {
+          "ref": "criterion.code-quality.duplication.avoid-repetition",
+          "version": "0.1.0",
+          "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+        },
+        {
+          "ref": "criterion.code-quality.error-handling.explicit",
+          "version": "0.1.0",
+          "content_hash": "sha256:a88807a856367c648b10d2f7a93de620bb463af3224bf152b10c3ebb7ea4bdd9"
+        },
+        {
+          "ref": "criterion.code-quality.functions.do-one-thing",
+          "version": "0.1.0",
+          "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+        },
+        {
+          "ref": "criterion.code-quality.intent.explain-in-code",
+          "version": "0.1.0",
+          "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+        },
+        {
+          "ref": "criterion.code-quality.naming.intention-revealing",
+          "version": "0.1.0",
+          "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+        },
+        {
+          "ref": "criterion.evolvability.behavior-preserving-change",
+          "version": "0.1.0",
+          "content_hash": "sha256:b4e6104be4aa23fdac9ab15d9bca67b6634b382e290ea72bee2545695e7e563c"
+        },
+        {
+          "ref": "criterion.evolvability.change-propagation.coupling",
+          "version": "0.1.0",
+          "content_hash": "sha256:1ad12c0494f342c3acc4aa76c14e38b16760278448d49ffb1b43bbac9c75f482"
+        },
+        {
+          "ref": "criterion.evolvability.domain-boundary.isolation",
+          "version": "0.1.0",
+          "content_hash": "sha256:f140e0a5e3360735b8fea431adca9e22317f13b646099a6dcaf92f72b33da9b1"
+        },
+        {
+          "ref": "criterion.performance.bottleneck.resource-constraint",
+          "version": "0.1.0",
+          "content_hash": "sha256:66a8f20b934901f1b657f9b39e8224e752e49dd17f15015676010fb75a52f391"
+        },
+        {
+          "ref": "criterion.performance.efficiency.unit-resource-cost",
+          "version": "0.1.0",
+          "content_hash": "sha256:4e989fc82ac3e63deb9d61cd4981ba3a800a2cef809734a541323d96d18f4d84"
+        },
+        {
+          "ref": "criterion.performance.measurement.reproducible-baseline",
+          "version": "0.1.0",
+          "content_hash": "sha256:66b72e975c32fd37268601a8e6e347b3a09e1c69aafa797ef719a5562c8584f4"
+        },
+        {
+          "ref": "criterion.quality-assurance.feedback-effectiveness",
+          "version": "0.1.0",
+          "content_hash": "sha256:1e77077f1581141086efe39953d7ec9257f84cb9f910c06a712d17275a24d5e8"
+        },
+        {
+          "ref": "criterion.quality-assurance.regression-prevention",
+          "version": "0.1.0",
+          "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+        },
+        {
+          "ref": "criterion.quality-assurance.risk-based-testing",
+          "version": "0.1.0",
+          "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+        },
+        {
+          "ref": "criterion.usability.cognitive-load.concise-cli-output",
+          "version": "0.1.0",
+          "content_hash": "sha256:f51e01c0a1e1bc9afe756ff7325c566af6c89b785fe603d844310aedeac6bb86"
+        },
+        {
+          "ref": "criterion.usability.discoverability.self-explaining-cli",
+          "version": "0.1.0",
+          "content_hash": "sha256:e3b14b2b00bf4741bb926978f72ec0c2bba8a2cbe8f59e18c6c772022b215eb2"
+        },
+        {
+          "ref": "criterion.usability.task-validation.representative-user-task",
+          "version": "0.1.0",
+          "content_hash": "sha256:96cdace9bbb2527e1d9b1a32936489f83c727e9e1848ad079be4ccedd693e7fd"
+        }
+      ],
+      "environment": {
+        "python_version": "3.15.3",
+        "platform": "Linux-7.3.9-1-cachyos-x86_64-with-glibc2.44",
+        "network": "disabled",
+        "runtime": "stdlib-only Python reference runtime"
+      },
+      "repeat_runs": 3,
+      "variability": {
+        "metric": "repeat_run_finding_signature_mismatches",
+        "observed": {
+          "min": 0.0,
+          "max": 0.0,
+          "spread": 0.0
+        },
+        "stable": true
+      },
+      "network": "disabled",
+      "budget": {
+        "wall_clock_seconds": 300.0,
+        "max_cost": null,
+        "max_tokens": null,
+        "notes": "Per-repeat wall-clock cap; local stdlib-only CPU evaluation, no monetary cost."
+      }
+    }
+  },
+  "evaluation_runs": {
+    "current": {
+      "ref": "run.p1.six-dimension.main",
+      "version": "0.1.0",
+      "content_hash": "sha256:ce4044cde9ca5d11cadfe893d7794aa89f79430ed9f27d5cfec1f9354429ed94"
+    },
+    "baseline": {
+      "ref": "run.p1.six-dimension.p0-baseline",
+      "version": "0.1.0",
+      "content_hash": "sha256:8f98aae7434a716e60214f991c1934e9640a7df208863ab457a5d6b85bf72874"
+    }
+  },
+  "aggregate_score": null,
+  "no_aggregate_score_rationale": "The assessment reports per-dimension and per-criterion five-value outcomes, evidence, uncertainty, coverage gaps, and trade-offs. It deliberately does not synthesize a weighted or arbitrary aggregate score, because such a score would hide non-applicability, unavailable evidence, mandatory constraints, and dimension-specific trade-offs and cannot prove competitive superiority.",
+  "dimensions": [
+    {
+      "id": "performance-efficiency",
+      "goals": [
+        "Measure whether the CLI/tooling workload delivers a user-visible latency and unit-resource cost that is reproducible and attributable to a named bottleneck.",
+        "Keep proxy metrics (profiling counters) diagnostic rather than substituting for user-visible evidence."
+      ],
+      "scope": {
+        "in_scope": [
+          "performance/measurements.json at the pinned revision",
+          "CLI workload fitness.py run --all over a fixed extracted framework/ target tree"
+        ],
+        "excluded": [
+          "hardware/software microarchitectural locality and cache-counter analysis (declared unsupported)",
+          "distributed/cloud queueing, capacity, memory, I/O, and energy cost not recorded",
+          "unrecorded or exploratory profiles without a comparative claim"
+        ],
+        "evidence_sources": [
+          "performance/measurements.json",
+          "docs/performance/measure_workload.py",
+          "docs/dimensions/performance.md",
+          "framework/validation/reports/report.p1.performance/0.1.0.json"
+        ]
+      },
+      "constraints": [
+        "Mandatory: performance claims must name baseline and candidate revisions, match hardware/config/workload/warm-up conditions, use at least 3 repeats per side within the 0.25 relative-spread limit, and report measurement overhead.",
+        "Mandatory: correctness checks must pass before a performance improvement claim is accepted; proxy metrics cannot be the sole basis.",
+        "Thresholds are project-chosen with change_control=approval-required; no source authority is claimed for any number."
+      ],
+      "criteria_results": [
+        {
+          "criterion": {
+            "ref": "criterion.performance.bottleneck.resource-constraint",
+            "version": "0.1.0",
+            "content_hash": "sha256:66a8f20b934901f1b657f9b39e8224e752e49dd17f15015676010fb75a52f391"
+          },
+          "evaluator": {
+            "ref": "evaluator.performance.bottleneck.resource-constraint.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:780a88dea27ea023033dd42c67afe6283473dfcb956eeaa53f14f99967e335f3"
+          },
+          "status": "passed",
+          "evidence_count": 4,
+          "uncertainty_level": "medium",
+          "observed_summary": "passed with 4 evidence item(s)."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.performance.efficiency.unit-resource-cost",
+            "version": "0.1.0",
+            "content_hash": "sha256:4e989fc82ac3e63deb9d61cd4981ba3a800a2cef809734a541323d96d18f4d84"
+          },
+          "evaluator": {
+            "ref": "evaluator.performance.efficiency.unit-resource-cost.record",
+            "version": "0.1.0",
+            "content_hash": "sha256:c656bf1f65f5a15058097c52462c9214b6802d179da1c5bd7c034db7392d0f33"
+          },
+          "status": "passed",
+          "evidence_count": 3,
+          "uncertainty_level": "low",
+          "observed_summary": "passed with 3 evidence item(s)."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.performance.measurement.reproducible-baseline",
+            "version": "0.1.0",
+            "content_hash": "sha256:66b72e975c32fd37268601a8e6e347b3a09e1c69aafa797ef719a5562c8584f4"
+          },
+          "evaluator": {
+            "ref": "evaluator.performance.measurement.reproducible-baseline.record",
+            "version": "0.1.0",
+            "content_hash": "sha256:954dc500e85300b1f20377dc56049955b44e294348b24fc1b28bd76acd75b5c6"
+          },
+          "status": "passed",
+          "evidence_count": 3,
+          "uncertainty_level": "low",
+          "observed_summary": "passed with 3 evidence item(s)."
+        }
+      ],
+      "status_summary": {
+        "passed": 3,
+        "failed": 0,
+        "not-applicable": 0,
+        "not-evaluated": 0,
+        "unavailable": 0
+      },
+      "non_applicability": [
+        "At the P0 baseline revision f301c52 no performance/measurements.json record exists, so all three performance criteria are explicitly not-applicable rather than passed."
+      ],
+      "unavailable_evidence": [
+        "Hardware counters, memory/I/O/energy cost, and queueing behavior are unavailable under the current record convention."
+      ],
+      "coverage_gaps": [
+        "The recorded empirical comparison uses an unmerged candidate branch (candidate/p1-performance-duplication-shape) and a single workload on one machine."
+      ],
+      "uncertainty": {
+        "level": "medium",
+        "sources": [
+          "Single-machine CLI wall/CPU measurements are environment-dependent.",
+          "Bottleneck attribution from one record is correlational rather than a controlled microarchitectural experiment."
+        ],
+        "mitigations": [
+          "Seven interleaved repeats per side with a warm-up and recorded variability; identical stdout parity checked.",
+          "Proxy profiling is reported separately and not used as the sole basis."
+        ]
+      }
+    },
+    {
+      "id": "code-quality",
+      "goals": [
+        "Assess whether hand-written Python source is understandable and maintainable against approved complexity, cohesion, duplication, naming, intent, error-handling, class-size, and boy-scout criteria.",
+        "Preserve explicit passed/failed/not-evaluated outcomes rather than hiding context-required criteria behind a synthetic score."
+      ],
+      "scope": {
+        "in_scope": [
+          "hand-written Python source under framework/** at the pinned revision",
+          "framework/runtime/** and framework/tools/** source files; tests and evaluator fixtures excluded"
+        ],
+        "excluded": [
+          "framework/tests/** and framework/evaluators/fixtures/**",
+          "docs/** Python helper scripts (excluded from the projected scope for revision comparability)",
+          "generated/vendored code, configuration, and documentation files"
+        ],
+        "evidence_sources": [
+          "framework/criteria/criterion.code-quality.*/0.1.0.json",
+          "framework/validation/reports/report.p0.baseline/0.1.0.json",
+          "framework/validation/reports/report.p0.revision/0.1.0.json",
+          "framework/validation/reports/report.p1.code-quality/0.1.0.json",
+          "framework/runs/run.p1.six-dimension.main/0.1.0.json",
+          "framework/runs/run.p1.six-dimension.p0-baseline/0.1.0.json"
+        ]
+      },
+      "constraints": [
+        "Mandatory: context-required criteria (comments.context-sensitive, boy-scout.improvement) must never emit passed/failed from code alone.",
+        "Mandatory: approved criteria/evaluators/thresholds/held-out splits remain unchanged by this assessment; thresholds carry change_control=approval-required.",
+        "Semantic criteria use deterministic reference rubrics, not human semantic equivalence; uncertainty is reported per criterion."
+      ],
+      "criteria_results": [
+        {
+          "criterion": {
+            "ref": "criterion.code-quality.boy-scout.improvement",
+            "version": "0.1.0",
+            "content_hash": "sha256:db855e38b1552052e8ff052a78ee02c70925efdb83d0a154441fa988cff520dc"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.boy-scout.improvement.unsupported",
+            "version": "0.1.0",
+            "content_hash": "sha256:915030f395846b95da286179ae2cf9971a59cb05e4c707794599cbd18b426d00"
+          },
+          "status": "not-evaluated",
+          "evidence_count": 38,
+          "uncertainty_level": "high",
+          "observed_summary": "Located 37 in-scope Python file(s) as boy-scout candidates. Criterion is context-required and not reliably operationalizable; no automatic pass/fail disposition is produced."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.code-quality.classes.small-cohesive",
+            "version": "0.1.0",
+            "content_hash": "sha256:6a503dc4b69e64bed6b839ad18e8640a1fd8cd308807fdf9300aa57e3489f929"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.classes.small-cohesive.ast",
+            "version": "0.1.0",
+            "content_hash": "sha256:d6177a403d584443b37ed38d31870960c3084bb9d15bd9345f123afdf33b9774"
+          },
+          "status": "failed",
+          "evidence_count": 35,
+          "uncertainty_level": "low",
+          "observed_summary": "15 of 35 class(es) exceed at least one approved limit."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.code-quality.comments.context-sensitive",
+            "version": "0.1.0",
+            "content_hash": "sha256:b6180cef90cebffc4dd1fa4ed1e2d61ffe9d68e35e68685885fe47d109ac226a"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.comments.context-sensitive.unsupported",
+            "version": "0.1.0",
+            "content_hash": "sha256:7f5b8832c68862e284f53f8ae45e0f40ca45437bfbe23346770833e42bdc7810"
+          },
+          "status": "not-evaluated",
+          "evidence_count": 44,
+          "uncertainty_level": "high",
+          "observed_summary": "Located 43 in-scope comment(s) across 37 tokenized file(s). Criterion is context-required and not reliably operationalizable; no automatic pass/fail disposition is produced."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.code-quality.complexity.small-functions",
+            "version": "0.1.0",
+            "content_hash": "sha256:9605aeb5e5e33bfe48387b1bcb92882ffa5c20594bcc9d198d0775c48fb144ab"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.complexity.small-functions.ast",
+            "version": "0.3.0",
+            "content_hash": "sha256:1bcb275622f57f0238862e9691d97f8d29b1b2439c585d408154c883f5b11881"
+          },
+          "status": "failed",
+          "evidence_count": 433,
+          "uncertainty_level": "low",
+          "observed_summary": "78 of 433 function(s) exceed at least one approved limit."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.code-quality.duplication.avoid-repetition",
+            "version": "0.1.0",
+            "content_hash": "sha256:87af27ad397c67c18d9af2688c23048303091dd6b90e26d65e85a87a5d8da9db"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.duplication.avoid-repetition.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:f804c5e9cf93d50b88583271bcb695e99f0d41caff98155f0212144ea6ddbdd4"
+          },
+          "status": "failed",
+          "evidence_count": 572,
+          "uncertainty_level": "medium",
+          "observed_summary": "Scanned 470 statement sequence(s) across 37 parsed file(s) with thresholds min_block_statements=6, min_occurrences=3: 137 duplicate candidate group(s)."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.code-quality.error-handling.explicit",
+            "version": "0.1.0",
+            "content_hash": "sha256:a88807a856367c648b10d2f7a93de620bb463af3224bf152b10c3ebb7ea4bdd9"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.error-handling.explicit.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:781897cbb325eb6a8afc5dfc23e14aba243726534e55b0754377227e120733a5"
+          },
+          "status": "failed",
+          "evidence_count": 114,
+          "uncertainty_level": "medium",
+          "observed_summary": "Scanned 37 parsed file(s), 64 exception handler(s), and 49 sentinel return candidate(s) with limits max_silently_swallowed_exception_handlers=0, max_ambiguous_sentinel_error_returns=0."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.code-quality.functions.do-one-thing",
+            "version": "0.1.0",
+            "content_hash": "sha256:d7796899bbf60fa2be81d5692e625541a2cfaa4dc6c63c14a95d3d494d9524c3"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.functions.do-one-thing.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:87d2faff89eebaafff03e37279c70be538cbe7d55248ce81176ad9524f8a827e"
+          },
+          "status": "failed",
+          "evidence_count": 434,
+          "uncertainty_level": "medium",
+          "observed_summary": "Checked 433 function(s) across 37 parsed file(s): 27 violation candidate(s), 125 insufficient-evidence candidate(s)."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.code-quality.intent.explain-in-code",
+            "version": "0.1.0",
+            "content_hash": "sha256:42e58ed4f8bb7764e26c287c7f89651a8a3fefa1bea4ca0a1b0966f0e26c7845"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.intent.explain-in-code.rubric",
+            "version": "0.1.0",
+            "content_hash": "sha256:fcd62c4666bdf8c6b860fe821e70f8696b9ee6d78ce0c90e9b6bc2b2172c83c1"
+          },
+          "status": "passed",
+          "evidence_count": 18,
+          "uncertainty_level": "medium",
+          "observed_summary": "passed with 18 evidence item(s)."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.code-quality.naming.intention-revealing",
+            "version": "0.1.0",
+            "content_hash": "sha256:720b3951ca77f3c4e45e11c58fbfc9d4c202ebc3382110d2befac70e49f0e6d3"
+          },
+          "evaluator": {
+            "ref": "evaluator.code-quality.naming.intention-revealing.rubric",
+            "version": "0.1.1",
+            "content_hash": "sha256:ff550d83c346bbe2ae8fa4a606df86d50a14369653ebe7f37982aa705769725f"
+          },
+          "status": "failed",
+          "evidence_count": 111,
+          "uncertainty_level": "medium",
+          "observed_summary": "Checked 4033 declared identifier(s) across 37 parsed file(s): 5 violation candidate(s), 55 insufficient-evidence candidate(s), 50 declared exception(s)."
+        }
+      ],
+      "status_summary": {
+        "passed": 1,
+        "failed": 6,
+        "not-applicable": 0,
+        "not-evaluated": 2,
+        "unavailable": 0
+      },
+      "non_applicability": [],
+      "unavailable_evidence": [
+        "Author intent, external constraints, and reviewer judgment for context-required comments and boy-scout improvement are not available from code alone."
+      ],
+      "coverage_gaps": [
+        "Python-only reference evaluators; non-Python source would be unavailable.",
+        "Comments.context-sensitive and boy-scout.improvement remain not-evaluated by design."
+      ],
+      "uncertainty": {
+        "level": "medium",
+        "sources": [
+          "Deterministic AST heuristics and semantic rubrics approximate human judgment.",
+          "Finite hand-authored validation cases do not prove universal semantic equivalence."
+        ],
+        "mitigations": [
+          "Every finding carries file:line evidence and explicit uncertainty; context-required criteria are not auto-verdicted.",
+          "Validation reports record agreement, false positives/negatives, and repeatability on public and held-out cases."
+        ]
+      }
+    },
+    {
+      "id": "architecture-fitness",
+      "goals": [
+        "Check whether declared quality-attribute scenarios, dependency/boundary rules, and architecture decision trade-offs are complete and measurable.",
+        "Record non-applicability explicitly when no architecture records are declared instead of inventing architectural quality."
+      ],
+      "scope": {
+        "in_scope": [
+          "architecture/scenarios.json, architecture/boundaries.json, and architecture/decisions.json at the pinned revision when present",
+          "declared layers/boundaries and direct static Python imports"
+        ],
+        "excluded": [
+          "runtime quality-attribute measurement, load/fault-injection tests, and ATAM-style human judgment",
+          "distributed data-system consistency/replication guarantees from the supporting source",
+          "dynamic imports, reflection, transitive dependency paths, and non-Python languages"
+        ],
+        "evidence_sources": [
+          "framework/validation/reports/report.p1.architecture-fitness/0.1.0.json",
+          "docs/dimensions/architecture-fitness.md",
+          "framework/tests/test_architecture_fitness.py::CandidateTradeoffDemonstrationTests"
+        ]
+      },
+      "constraints": [
+        "Mandatory: no verdict is manufactured when architecture records are absent, malformed, or ambiguous; missing records are not-applicable and malformed records are not-evaluated.",
+        "Mandatory: scenario evidence must include all six scenario parts and a quantified response measure; decisions must record alternatives and explicit quality-attribute trade-offs."
+      ],
+      "criteria_results": [
+        {
+          "criterion": {
+            "ref": "criterion.architecture-fitness.dependencies.boundary-direction",
+            "version": "0.1.0",
+            "content_hash": "sha256:6d36569bf0757016a4e0dae38ef188fb04b2a6d9e95842c90613f552ae94239f"
+          },
+          "evaluator": {
+            "ref": "evaluator.architecture-fitness.dependencies.boundary-direction.ast",
+            "version": "0.1.0",
+            "content_hash": "sha256:d0e2f0351bd731f10e1f1600b99e13f39dffe1f11e5f98126589580abeeb4938"
+          },
+          "status": "not-applicable",
+          "evidence_count": 1,
+          "uncertainty_level": "low",
+          "observed_summary": "No architecture boundary record found at the pinned revision; the criterion applies only where dependency boundaries are declared."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.architecture-fitness.quality.scenario-evidence",
+            "version": "0.1.0",
+            "content_hash": "sha256:b50184ab74da8bea41681060b7323e2383f8931ab1e412481d538cd979895a94"
+          },
+          "evaluator": {
+            "ref": "evaluator.architecture-fitness.quality.scenario-evidence.record",
+            "version": "0.1.0",
+            "content_hash": "sha256:ce862e1d9bcb49b349aebb142a2db6d39de6096d289a83eed26f0b9a2a4ca349"
+          },
+          "status": "not-applicable",
+          "evidence_count": 1,
+          "uncertainty_level": "low",
+          "observed_summary": "No architecture scenario record found at the pinned revision; the criterion applies only where scenarios are declared."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+            "version": "0.1.0",
+            "content_hash": "sha256:709c24d235e66ed5dfdd26bd4e15b5b85c20f0afdc81692e14b6b07ee561f16a"
+          },
+          "evaluator": {
+            "ref": "evaluator.architecture-fitness.tradeoffs.decision-evidence.record",
+            "version": "0.1.0",
+            "content_hash": "sha256:3e73fb6483f181673f72c9a6e0982b6cb7d3bbe19cfc0e1ea8f7d569c5486eb6"
+          },
+          "status": "not-applicable",
+          "evidence_count": 1,
+          "uncertainty_level": "low",
+          "observed_summary": "No architecture decision record found at the pinned revision; the criterion applies only where decisions are declared."
+        }
+      ],
+      "status_summary": {
+        "passed": 0,
+        "failed": 0,
+        "not-applicable": 3,
+        "not-evaluated": 0,
+        "unavailable": 0
+      },
+      "non_applicability": [
+        "No architecture/scenarios.json, architecture/boundaries.json, or architecture/decisions.json exists at either assessed revision, so all three criteria are not-applicable.",
+        "Scenario elicitation quality, runtime quality-attribute achievement, and architecture judgment are declared unsupported for automated verdict."
+      ],
+      "unavailable_evidence": [
+        "No declared architecture records exist for this repository at the assessed revisions; boundary/scenario/decision evidence is unavailable rather than passed."
+      ],
+      "coverage_gaps": [
+        "Architecture-fitness is a recorded coverage gap for this repository; the dimension was validated on labeled fixtures and a controlled boundary-inversion demonstration, not on repository architecture records."
+      ],
+      "uncertainty": {
+        "level": "high",
+        "sources": [
+          "No repository architecture records exist to evaluate.",
+          "Evaluator validation is on finite hand-authored records and fixture trees."
+        ],
+        "mitigations": [
+          "Explicit not-applicable status and coverage-gap reporting; no automatic architectural-quality claim.",
+          "Approved evaluators are validated with public and held-out cases (agreement 1.0) and a controlled trade-off demonstration."
+        ]
+      }
+    },
+    {
+      "id": "evolvability",
+      "goals": [
+        "Check whether module change propagation is bounded and whether behavior-preserving changes and domain boundaries have declared evidence.",
+        "Treat missing change-scenario/context records as insufficient evidence rather than assuming behavior preservation."
+      ],
+      "scope": {
+        "in_scope": [
+          "hand-written Python modules under framework/** at the pinned revision",
+          "static import graph for direct-dependent counts",
+          "declared change-scenario/behavior-check and domain-boundary records supplied via evaluator_config"
+        ],
+        "excluded": [
+          "runtime wiring, reflection, and configuration-driven dependencies",
+          "change-size or diff-size proxies for behavior preservation",
+          "domain-boundary justification and DDD modeling judgment"
+        ],
+        "evidence_sources": [
+          "framework/validation/reports/report.p1.evolvability/0.1.0.json",
+          "docs/dimensions/evolvability.md",
+          "framework/runs/run.p1.six-dimension.main/0.1.0.json",
+          "framework/runs/run.p1.six-dimension.p0-baseline/0.1.0.json"
+        ]
+      },
+      "constraints": [
+        "Mandatory: behavior-preserving-change requires declared change scenarios and passing behavior-check records; it never infers preservation from diff size and returns not-evaluated when evidence is absent.",
+        "Mandatory: domain-boundary.isolation applies only where a domain boundary is declared; it does not infer that adding abstraction is justified."
+      ],
+      "criteria_results": [
+        {
+          "criterion": {
+            "ref": "criterion.evolvability.behavior-preserving-change",
+            "version": "0.1.0",
+            "content_hash": "sha256:b4e6104be4aa23fdac9ab15d9bca67b6634b382e290ea72bee2545695e7e563c"
+          },
+          "evaluator": {
+            "ref": "evaluator.evolvability.behavior-preserving-change.records",
+            "version": "0.1.0",
+            "content_hash": "sha256:5f4af37e1341d993efb487b3843627ce621eeddb38146a88216d9c5f3eae13af"
+          },
+          "status": "not-evaluated",
+          "evidence_count": 1,
+          "uncertainty_level": "high",
+          "observed_summary": "No declared change-scenario and behavior-check records supplied; behavior preservation cannot be judged from the pinned source tree alone and diff size is not used as a proxy."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.evolvability.change-propagation.coupling",
+            "version": "0.1.0",
+            "content_hash": "sha256:1ad12c0494f342c3acc4aa76c14e38b16760278448d49ffb1b43bbac9c75f482"
+          },
+          "evaluator": {
+            "ref": "evaluator.evolvability.change-propagation.coupling",
+            "version": "0.1.0",
+            "content_hash": "sha256:6aeb0228e9fc0fd01eab68bfab2198c3a9eeb64371649424d2fc0f20e8f5b299"
+          },
+          "status": "failed",
+          "evidence_count": 74,
+          "uncertainty_level": "low",
+          "observed_summary": "5 of 37 module(s) exceed the approved direct-dependent limit 4 without an approved exception."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.evolvability.domain-boundary.isolation",
+            "version": "0.1.0",
+            "content_hash": "sha256:f140e0a5e3360735b8fea431adca9e22317f13b646099a6dcaf92f72b33da9b1"
+          },
+          "evaluator": {
+            "ref": "evaluator.evolvability.domain-boundary.isolation",
+            "version": "0.1.0",
+            "content_hash": "sha256:a806af85640c2160a2758f65f1bb6111f506ed58d65653f54a3b437ae0a79c36"
+          },
+          "status": "not-applicable",
+          "evidence_count": 1,
+          "uncertainty_level": "low",
+          "observed_summary": "No domain boundary or bounded context is declared in evaluator_config; the criterion applies only where a boundary is declared and does not infer that adding abstraction is justified."
+        }
+      ],
+      "status_summary": {
+        "passed": 0,
+        "failed": 1,
+        "not-applicable": 1,
+        "not-evaluated": 1,
+        "unavailable": 0
+      },
+      "non_applicability": [
+        "domain-boundary.isolation is not-applicable because no domain boundary/bounded context is declared in evaluator_config."
+      ],
+      "unavailable_evidence": [
+        "No change-scenario/behavior-check records were supplied, so behavior-preserving-change is not-evaluated."
+      ],
+      "coverage_gaps": [
+        "Static import graph is a proxy for change propagation; runtime wiring/reflection is not captured.",
+        "Behavior-preservation and domain-boundary criteria lack repository context records at both revisions."
+      ],
+      "uncertainty": {
+        "level": "medium",
+        "sources": [
+          "Static import graph does not capture runtime wiring or dynamic dependencies.",
+          "Missing change/domain context records prevent verdicts on two criteria."
+        ],
+        "mitigations": [
+          "Deterministic AST import analysis with explicit evidence and limit; dynamic imports route to not-evaluated.",
+          "Not-evaluated and not-applicable statuses are reported separately from failed/passed."
+        ]
+      }
+    },
+    {
+      "id": "usability",
+      "goals": [
+        "Assess whether CLI/tooling output is concise, self-explaining, and supported by a representative user-task scenario.",
+        "Keep automated static checks distinct from human usability judgment and label proxy evidence explicitly."
+      ],
+      "scope": {
+        "in_scope": [
+          "CLI modules in hand-written Python source under framework/** at the pinned revision",
+          "usability/task-scenario.json empirical agent-scripted walkthrough"
+        ],
+        "excluded": [
+          "human participants, learnability over time, accessibility, satisfaction, and real-user comprehension",
+          "GUI-only visual/typographic/physical-affordance principles"
+        ],
+        "evidence_sources": [
+          "framework/validation/reports/report.p1.usability/0.1.0.json",
+          "usability/task-scenario.json",
+          "docs/usability/measure_task_scenario.py",
+          "docs/dimensions/usability.md"
+        ]
+      },
+      "constraints": [
+        "Mandatory: task-validation is context-required and never auto-passed or auto-failed; the empirical scenario is an agent-scripted proxy with no human participants.",
+        "Mandatory: static CLI checks report file:line evidence and route parser factories/delegated output/partial parse to not-evaluated."
+      ],
+      "criteria_results": [
+        {
+          "criterion": {
+            "ref": "criterion.usability.cognitive-load.concise-cli-output",
+            "version": "0.1.0",
+            "content_hash": "sha256:f51e01c0a1e1bc9afe756ff7325c566af6c89b785fe603d844310aedeac6bb86"
+          },
+          "evaluator": {
+            "ref": "evaluator.usability.cognitive-load.concise-cli-output.ast",
+            "version": "0.1.0",
+            "content_hash": "sha256:a549662429b53315a1b39dff6b2a4e9b40161a5f50c94ea9cc4b9a24f465ad24"
+          },
+          "status": "failed",
+          "evidence_count": 10,
+          "uncertainty_level": "low",
+          "observed_summary": "3 concise-output violation(s) across 7 CLI module(s)."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.usability.discoverability.self-explaining-cli",
+            "version": "0.1.0",
+            "content_hash": "sha256:e3b14b2b00bf4741bb926978f72ec0c2bba8a2cbe8f59e18c6c772022b215eb2"
+          },
+          "evaluator": {
+            "ref": "evaluator.usability.discoverability.self-explaining-cli.ast",
+            "version": "0.1.0",
+            "content_hash": "sha256:12a567cc282bd3d99ccb34c92aaf360d066ac96597b17eb89c1c8cd5add5247f"
+          },
+          "status": "failed",
+          "evidence_count": 31,
+          "uncertainty_level": "low",
+          "observed_summary": "24 discoverability/feedback violation(s) in CLI modules."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.usability.task-validation.representative-user-task",
+            "version": "0.1.0",
+            "content_hash": "sha256:96cdace9bbb2527e1d9b1a32936489f83c727e9e1848ad079be4ccedd693e7fd"
+          },
+          "evaluator": {
+            "ref": "evaluator.usability.task-validation.representative-user-task.unsupported",
+            "version": "0.1.0",
+            "content_hash": "sha256:bf3246721316d09c3d3579bf6c007ca1d6ee4d9cf60e269a4f4645a0a300c705"
+          },
+          "status": "not-evaluated",
+          "evidence_count": 7,
+          "uncertainty_level": "high",
+          "observed_summary": "CLI entry point located. Representative user-task validation requires recorded intended users, task scenarios, success criteria, completion time/steps, errors, effort, and human-vs-proxy provenance; the evaluator never assigns passed or failed automatically. No scenario-like function names found; presence of external study records cannot be inferred from code alone."
+        }
+      ],
+      "status_summary": {
+        "passed": 0,
+        "failed": 2,
+        "not-applicable": 0,
+        "not-evaluated": 1,
+        "unavailable": 0
+      },
+      "non_applicability": [],
+      "unavailable_evidence": [
+        "Human usability outcomes (comprehension, learnability, accessibility, satisfaction) are unavailable; only agent-scripted proxy metrics exist."
+      ],
+      "coverage_gaps": [
+        "No human study was performed; task-validation remains not-evaluated by evaluator design.",
+        "Static checks inspect only static output/argparse metadata and cannot judge help-text semantic quality."
+      ],
+      "uncertainty": {
+        "level": "high",
+        "sources": [
+          "Agent-scripted walkthrough is not observation of intended users.",
+          "Completion time is single-machine and path-length/environment dependent."
+        ],
+        "mitigations": [
+          "Repeat runs with warm-up and recorded spread; task success, steps, errors, and effort proxy reported separately.",
+          "Human-factor claims are explicitly withheld; static evaluator limitations are reported."
+        ]
+      }
+    },
+    {
+      "id": "quality-assurance",
+      "goals": [
+        "Assess whether testing is risk-based, regression prevention is demonstrated by detected seeded defects, and feedback is fast/reliable/effective.",
+        "Reject coverage-only or test-count-only claims as proof of quality assurance."
+      ],
+      "scope": {
+        "in_scope": [
+          "qa/risk-map.json, qa/regression-evidence.json, and qa/feedback-evidence.json at the pinned revision",
+          "linked asserting Python tests under framework/tests/**"
+        ],
+        "excluded": [
+          "coverage percentages and test counts as sole proof",
+          "unlinked or non-asserting tests as mitigation evidence"
+        ],
+        "evidence_sources": [
+          "qa/risk-map.json",
+          "qa/regression-evidence.json",
+          "qa/feedback-evidence.json",
+          "docs/dimensions/measure_quality_assurance.py",
+          "framework/validation/reports/report.p1.quality-assurance/0.1.0.json"
+        ]
+      },
+      "constraints": [
+        "Mandatory: every critical/high risk must link an existing asserting Python test; coverage-only claims are rejected.",
+        "Mandatory: regression entries must link existing asserting tests and show baseline passed -> mutated/defective failed; feedback must meet speed, repeat-run reliability, and seeded-defect detection thresholds."
+      ],
+      "criteria_results": [
+        {
+          "criterion": {
+            "ref": "criterion.quality-assurance.feedback-effectiveness",
+            "version": "0.1.0",
+            "content_hash": "sha256:1e77077f1581141086efe39953d7ec9257f84cb9f910c06a712d17275a24d5e8"
+          },
+          "evaluator": {
+            "ref": "evaluator.quality-assurance.feedback-effectiveness.structured",
+            "version": "0.1.0",
+            "content_hash": "sha256:4edb3bfd6793684d42c11199989e105dc0a9ba90f0f63dc4b2f6b0f682d7ad21"
+          },
+          "status": "passed",
+          "evidence_count": 6,
+          "uncertainty_level": "low",
+          "observed_summary": "passed with 6 evidence item(s)."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.quality-assurance.regression-prevention",
+            "version": "0.1.0",
+            "content_hash": "sha256:ad87082307b3e1e48bd7c29985e1c7d0c7705d40619c4e0dad77934c0975b7dd"
+          },
+          "evaluator": {
+            "ref": "evaluator.quality-assurance.regression-prevention.structured",
+            "version": "0.1.0",
+            "content_hash": "sha256:bb4b5168fc81ea0738f395c10dc106c3f62897eb87fe73eddde3dde0dceadc7b"
+          },
+          "status": "passed",
+          "evidence_count": 3,
+          "uncertainty_level": "low",
+          "observed_summary": "passed with 3 evidence item(s)."
+        },
+        {
+          "criterion": {
+            "ref": "criterion.quality-assurance.risk-based-testing",
+            "version": "0.1.0",
+            "content_hash": "sha256:b0698ed69953f2add43ac59ed8e4f0fdc3ead5371179c4302999f89857150651"
+          },
+          "evaluator": {
+            "ref": "evaluator.quality-assurance.risk-based-testing.structured",
+            "version": "0.1.0",
+            "content_hash": "sha256:052c06869dadab14f39a1887aefa9001cdbcff399a1826478de8bad4e0fd67a3"
+          },
+          "status": "passed",
+          "evidence_count": 8,
+          "uncertainty_level": "low",
+          "observed_summary": "passed with 8 evidence item(s)."
+        }
+      ],
+      "status_summary": {
+        "passed": 3,
+        "failed": 0,
+        "not-applicable": 0,
+        "not-evaluated": 0,
+        "unavailable": 0
+      },
+      "non_applicability": [],
+      "unavailable_evidence": [
+        "At the P0 baseline revision f301c52 the qa/ evidence records do not exist, so all three criteria are not-evaluated (insufficient evidence), never passed."
+      ],
+      "coverage_gaps": [
+        "Risk map covers a small declared set of risks, not every possible failure mode.",
+        "Mutation evidence uses two seeded defects, not exhaustive mutation testing."
+      ],
+      "uncertainty": {
+        "level": "medium",
+        "sources": [
+          "Risk map and seeded-defect evidence are finite and hand-selected.",
+          "Feedback timing is single-machine and environment-dependent."
+        ],
+        "mitigations": [
+          "Three repeat suite runs with zero mismatches; baseline->mutated pass->fail detection recorded.",
+          "Coverage-only and flaky signals are explicitly rejected by the evaluators."
+        ]
+      }
+    }
+  ],
+  "empirical_scenarios": [
+    {
+      "id": "scenario.usability.portable-cli-task",
+      "dimension": "usability",
+      "description": "Agent-scripted representative user task: discover criteria/evaluators, evaluate pinned revision f301c52, retrieve traceable results, and handle a structured out-of-scope error; compares direct fitness.py CLI with the portable JSON-in/JSON-out contract.",
+      "pinned_revision": "f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4",
+      "conditions": "1 warm-up + 5 measured repeats per workflow, one process at a time, Python 3.15.3, Linux x86_64, no network, agent-scripted (no human participants).",
+      "evidence_ref": "usability/task-scenario.json",
+      "metrics": [
+        {
+          "name": "baseline_task_success_rate",
+          "value": 0.0,
+          "unit": "fraction",
+          "direction": "higher-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "candidate_task_success_rate",
+          "value": 1.0,
+          "unit": "fraction",
+          "direction": "higher-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "baseline_steps",
+          "value": 9,
+          "unit": "steps",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "candidate_steps",
+          "value": 4,
+          "unit": "steps",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "baseline_errors",
+          "value": 1,
+          "unit": "errors",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "candidate_errors",
+          "value": 0,
+          "unit": "errors",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "baseline_command_chars",
+          "value": 2908,
+          "unit": "characters",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "candidate_command_chars",
+          "value": 959,
+          "unit": "characters",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "baseline_total_time_median_s",
+          "value": 1.204645,
+          "unit": "seconds",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "candidate_total_time_median_s",
+          "value": 1.060525,
+          "unit": "seconds",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        }
+      ],
+      "observed_result": "Portable contract improves task success from 0.0 to 1.0 (3/4 -> 4/4 tasks), steps 9 -> 4, errors 1 -> 0, command characters 2908 -> 959, and total median time 1.205 -> 1.061 s. A rerun on the assessment host reproduced success 0.0 -> 1.0, steps 9 -> 4, errors 1 -> 0, chars 2980 -> 1013, and median total time 1.206 -> 1.108 s (path-length and host sensitivity noted).",
+      "limitations": [
+        "No human participants; agent-scripted walkthrough is a proxy for CLI mechanics and structured feedback.",
+        "Single-machine wall clock and absolute path length affect command characters and timing.",
+        "Task-validation criterion remains not-evaluated by design; this scenario is evidence, not an automatic passed verdict."
+      ]
+    },
+    {
+      "id": "scenario.performance.cli-duplication-bottleneck",
+      "dimension": "performance-efficiency",
+      "description": "Recorded empirical CLI workload: fitness.py run --all over a fixed extracted framework/ target tree (6 evaluations/run), comparing baseline main 2d609c4 with unmerged candidate 52a0778 (duplication shape cache).",
+      "pinned_revision": "2d609c4ab7a8a69b0a8aa3ba322b6753cf938c88f07ba69cb8419284d50f474c",
+      "conditions": "Same hardware/OS/Python, same target tree and revision, one process at a time, 1 warm-up + 7 interleaved repeats per side, network disabled.",
+      "evidence_ref": "performance/measurements.json",
+      "metrics": [
+        {
+          "name": "baseline_wall_latency_median_ms",
+          "value": 1379.773,
+          "unit": "ms",
+          "direction": "lower-is-better",
+          "provenance": "performance/measurements.json#variability.baseline.median"
+        },
+        {
+          "name": "candidate_wall_latency_median_ms",
+          "value": 694.657,
+          "unit": "ms",
+          "direction": "lower-is-better",
+          "provenance": "performance/measurements.json#variability.candidate.median"
+        },
+        {
+          "name": "baseline_relative_spread",
+          "value": 0.013876,
+          "unit": "fraction",
+          "direction": "lower-is-better",
+          "provenance": "performance/measurements.json#variability.baseline.relative_spread"
+        },
+        {
+          "name": "candidate_relative_spread",
+          "value": 0.034817,
+          "unit": "fraction",
+          "direction": "lower-is-better",
+          "provenance": "performance/measurements.json#variability.candidate.relative_spread"
+        }
+      ],
+      "observed_result": "Median CLI wall latency 1379.8 -> 694.7 ms (1.99x faster, 49.7% lower); throughput 4.35 -> 8.64 evaluations/s; child CPU 0.2293 -> 0.1154 s/eval; proxy cProfile normalized_stmt_shape cumtime 3.305 -> 0.762 s; baseline and candidate evaluator stdout SHA-256 identical.",
+      "limitations": [
+        "Candidate change is on an unmerged protected branch and adoption requires separate non-author approval.",
+        "Single workload on one machine; memory, I/O, and energy cost are not measured.",
+        "The target revision 2d609c4 is a P1 performance measurement baseline, not the P0 baseline f301c52."
+      ]
+    }
+  ],
+  "revision_comparison": {
+    "baseline_revision": "f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4",
+    "candidate_revision": "0569cd7587dbbcd6f799be56f2ce8e1559ff8c2690ae272709fdde1b280fdc7a",
+    "baseline_run": {
+      "ref": "run.p1.six-dimension.p0-baseline",
+      "version": "0.1.0",
+      "content_hash": "sha256:8f98aae7434a716e60214f991c1934e9640a7df208863ab457a5d6b85bf72874"
+    },
+    "candidate_run": {
+      "ref": "run.p1.six-dimension.main",
+      "version": "0.1.0",
+      "content_hash": "sha256:ce4044cde9ca5d11cadfe893d7794aa89f79430ed9f27d5cfec1f9354429ed94"
+    },
+    "conditions": "Identical 24 active approved evaluators, same projected scope rule, same environment, 3 repeat runs per revision with stable finding signatures.",
+    "comparability_limits": [
+      "The source base grew from 20 files / 5,063 lines to 37 files / 14,559 lines, so absolute violation counts are not normalized per line.",
+      "Performance, usability, and quality-assurance evidence records exist only at current main; their absence at f301c52 is reported as not-applicable/not-evaluated, not as failure.",
+      "Architecture-fitness has no records at either revision, so it is not-applicable at both.",
+      "The projected scope excludes docs/** Python helper scripts to hold source scope constant; the full-repository run would include them."
+    ],
+    "dimensions": [
+      {
+        "dimension": "performance-efficiency",
+        "baseline_status_summary": {
+          "passed": 0,
+          "failed": 0,
+          "not-applicable": 3,
+          "not-evaluated": 0,
+          "unavailable": 0
+        },
+        "candidate_status_summary": {
+          "passed": 3,
+          "failed": 0,
+          "not-applicable": 0,
+          "not-evaluated": 0,
+          "unavailable": 0
+        },
+        "changes": [
+          {
+            "criterion": "criterion.performance.bottleneck.resource-constraint",
+            "baseline_status": "not-applicable",
+            "candidate_status": "passed",
+            "direction": "newly-evaluated",
+            "evidence": "baseline: No performance measurement record found at the pinned revision; the criterion does not apply because no performance claim or record exists. | candidate: passed with 4 evidence item(s)."
+          },
+          {
+            "criterion": "criterion.performance.efficiency.unit-resource-cost",
+            "baseline_status": "not-applicable",
+            "candidate_status": "passed",
+            "direction": "newly-evaluated",
+            "evidence": "baseline: No performance measurement record found at the pinned revision; the criterion does not apply because no performance claim or record exists. | candidate: passed with 3 evidence item(s)."
+          },
+          {
+            "criterion": "criterion.performance.measurement.reproducible-baseline",
+            "baseline_status": "not-applicable",
+            "candidate_status": "passed",
+            "direction": "newly-evaluated",
+            "evidence": "baseline: No performance measurement record found at the pinned revision; the criterion does not apply because no performance claim or record exists. | candidate: passed with 3 evidence item(s)."
+          }
+        ],
+        "summary": "Baseline f301c52 has no performance measurement record (3/3 not-applicable). Current main adds performance/measurements.json and all 3 criteria pass; the recorded empirical workload improves CLI wall-latency median 1379.8 -> 694.7 ms (1.99x) with identical output parity on an unmerged candidate branch.",
+        "uncertainty": {
+          "level": "medium",
+          "sources": [
+            "The projected scope holds framework/** source plus root dimension records constant, but the code base itself grew substantially (5,063 -> 14,559 lines), so absolute violation counts are not normalized per line.",
+            "Both runs use the same 24 active approved evaluators and identical conditions; repeat-run finding signatures were stable (spread 0)."
+          ],
+          "mitigations": [
+            "Report per-criterion status transitions and rate changes alongside absolute counts.",
+            "Do not synthesize an aggregate score or claim one revision is globally superior."
+          ]
+        }
+      },
+      {
+        "dimension": "code-quality",
+        "baseline_status_summary": {
+          "passed": 1,
+          "failed": 6,
+          "not-applicable": 0,
+          "not-evaluated": 2,
+          "unavailable": 0
+        },
+        "candidate_status_summary": {
+          "passed": 1,
+          "failed": 6,
+          "not-applicable": 0,
+          "not-evaluated": 2,
+          "unavailable": 0
+        },
+        "changes": [
+          {
+            "criterion": "criterion.code-quality.boy-scout.improvement",
+            "baseline_status": "not-evaluated",
+            "candidate_status": "not-evaluated",
+            "direction": "changed",
+            "evidence": "baseline: Located 20 in-scope Python file(s) as boy-scout candidates. Criterion is context-required and not reliably operationalizable; no automatic pass/fail disposition is produced. | candidate: Located 37 in-scope Python file(s) as boy-scout candidates. Criterion is context-required and not reliably operationalizable; no automatic pass/fail disposition is produced."
+          },
+          {
+            "criterion": "criterion.code-quality.classes.small-cohesive",
+            "baseline_status": "failed",
+            "candidate_status": "failed",
+            "direction": "changed",
+            "evidence": "baseline: 4 of 12 class(es) exceed at least one approved limit. | candidate: 15 of 35 class(es) exceed at least one approved limit."
+          },
+          {
+            "criterion": "criterion.code-quality.comments.context-sensitive",
+            "baseline_status": "not-evaluated",
+            "candidate_status": "not-evaluated",
+            "direction": "changed",
+            "evidence": "baseline: Located 18 in-scope comment(s) across 20 tokenized file(s). Criterion is context-required and not reliably operationalizable; no automatic pass/fail disposition is produced. | candidate: Located 43 in-scope comment(s) across 37 tokenized file(s). Criterion is context-required and not reliably operationalizable; no automatic pass/fail disposition is produced."
+          },
+          {
+            "criterion": "criterion.code-quality.complexity.small-functions",
+            "baseline_status": "failed",
+            "candidate_status": "failed",
+            "direction": "changed",
+            "evidence": "baseline: 27 of 163 function(s) exceed at least one approved limit. | candidate: 78 of 433 function(s) exceed at least one approved limit."
+          },
+          {
+            "criterion": "criterion.code-quality.duplication.avoid-repetition",
+            "baseline_status": "failed",
+            "candidate_status": "failed",
+            "direction": "changed",
+            "evidence": "baseline: Scanned 183 statement sequence(s) across 20 parsed file(s) with thresholds min_block_statements=6, min_occurrences=3: 30 duplicate candidate group(s). | candidate: Scanned 470 statement sequence(s) across 37 parsed file(s) with thresholds min_block_statements=6, min_occurrences=3: 137 duplicate candidate group(s)."
+          },
+          {
+            "criterion": "criterion.code-quality.error-handling.explicit",
+            "baseline_status": "failed",
+            "candidate_status": "failed",
+            "direction": "changed",
+            "evidence": "baseline: Scanned 20 parsed file(s), 20 exception handler(s), and 20 sentinel return candidate(s) with limits max_silently_swallowed_exception_handlers=0, max_ambiguous_sentinel_error_returns=0. | candidate: Scanned 37 parsed file(s), 64 exception handler(s), and 49 sentinel return candidate(s) with limits max_silently_swallowed_exception_handlers=0, max_ambiguous_sentinel_error_returns=0."
+          },
+          {
+            "criterion": "criterion.code-quality.functions.do-one-thing",
+            "baseline_status": "failed",
+            "candidate_status": "failed",
+            "direction": "changed",
+            "evidence": "baseline: Checked 163 function(s) across 20 parsed file(s): 12 violation candidate(s), 52 insufficient-evidence candidate(s). | candidate: Checked 433 function(s) across 37 parsed file(s): 27 violation candidate(s), 125 insufficient-evidence candidate(s)."
+          },
+          {
+            "criterion": "criterion.code-quality.intent.explain-in-code",
+            "baseline_status": "passed",
+            "candidate_status": "passed",
+            "direction": "changed",
+            "evidence": "baseline: passed with 7 evidence item(s). | candidate: passed with 18 evidence item(s)."
+          },
+          {
+            "criterion": "criterion.code-quality.naming.intention-revealing",
+            "baseline_status": "failed",
+            "candidate_status": "failed",
+            "direction": "changed",
+            "evidence": "baseline: Checked 1440 declared identifier(s) across 20 parsed file(s): 1 violation candidate(s), 45 insufficient-evidence candidate(s), 41 declared exception(s). | candidate: Checked 4033 declared identifier(s) across 37 parsed file(s): 5 violation candidate(s), 55 insufficient-evidence candidate(s), 50 declared exception(s)."
+          }
+        ],
+        "summary": "Both revisions report 6 failed, 1 passed, 2 not-evaluated criteria. Absolute violation counts increased with source growth (20 -> 37 files, 5,063 -> 14,559 lines): small-functions 27/163 -> 78/433 (rate 16.6% -> 18.0%), classes 4/12 -> 15/35, duplication groups 30 -> 137, do-one-thing 12 -> 27, naming 1 -> 5; error-handling violations 6 -> 7 across 20 -> 37 files (rate 0.30 -> 0.19). Mixed rate-level movement; no criterion moved to passed.",
+        "uncertainty": {
+          "level": "medium",
+          "sources": [
+            "The projected scope holds framework/** source plus root dimension records constant, but the code base itself grew substantially (5,063 -> 14,559 lines), so absolute violation counts are not normalized per line.",
+            "Both runs use the same 24 active approved evaluators and identical conditions; repeat-run finding signatures were stable (spread 0)."
+          ],
+          "mitigations": [
+            "Report per-criterion status transitions and rate changes alongside absolute counts.",
+            "Do not synthesize an aggregate score or claim one revision is globally superior."
+          ]
+        }
+      },
+      {
+        "dimension": "architecture-fitness",
+        "baseline_status_summary": {
+          "passed": 0,
+          "failed": 0,
+          "not-applicable": 3,
+          "not-evaluated": 0,
+          "unavailable": 0
+        },
+        "candidate_status_summary": {
+          "passed": 0,
+          "failed": 0,
+          "not-applicable": 3,
+          "not-evaluated": 0,
+          "unavailable": 0
+        },
+        "changes": [
+          {
+            "criterion": "criterion.architecture-fitness.dependencies.boundary-direction",
+            "baseline_status": "not-applicable",
+            "candidate_status": "not-applicable",
+            "direction": "unchanged",
+            "evidence": "baseline: No architecture boundary record found at the pinned revision; the criterion applies only where dependency boundaries are declared. | candidate: No architecture boundary record found at the pinned revision; the criterion applies only where dependency boundaries are declared."
+          },
+          {
+            "criterion": "criterion.architecture-fitness.quality.scenario-evidence",
+            "baseline_status": "not-applicable",
+            "candidate_status": "not-applicable",
+            "direction": "unchanged",
+            "evidence": "baseline: No architecture scenario record found at the pinned revision; the criterion applies only where scenarios are declared. | candidate: No architecture scenario record found at the pinned revision; the criterion applies only where scenarios are declared."
+          },
+          {
+            "criterion": "criterion.architecture-fitness.tradeoffs.decision-evidence",
+            "baseline_status": "not-applicable",
+            "candidate_status": "not-applicable",
+            "direction": "unchanged",
+            "evidence": "baseline: No architecture decision record found at the pinned revision; the criterion applies only where decisions are declared. | candidate: No architecture decision record found at the pinned revision; the criterion applies only where decisions are declared."
+          }
+        ],
+        "summary": "Both revisions are 3/3 not-applicable because no architecture records exist. No architectural-quality improvement or regression is claimed.",
+        "uncertainty": {
+          "level": "medium",
+          "sources": [
+            "The projected scope holds framework/** source plus root dimension records constant, but the code base itself grew substantially (5,063 -> 14,559 lines), so absolute violation counts are not normalized per line.",
+            "Both runs use the same 24 active approved evaluators and identical conditions; repeat-run finding signatures were stable (spread 0)."
+          ],
+          "mitigations": [
+            "Report per-criterion status transitions and rate changes alongside absolute counts.",
+            "Do not synthesize an aggregate score or claim one revision is globally superior."
+          ]
+        }
+      },
+      {
+        "dimension": "evolvability",
+        "baseline_status_summary": {
+          "passed": 0,
+          "failed": 1,
+          "not-applicable": 1,
+          "not-evaluated": 1,
+          "unavailable": 0
+        },
+        "candidate_status_summary": {
+          "passed": 0,
+          "failed": 1,
+          "not-applicable": 1,
+          "not-evaluated": 1,
+          "unavailable": 0
+        },
+        "changes": [
+          {
+            "criterion": "criterion.evolvability.behavior-preserving-change",
+            "baseline_status": "not-evaluated",
+            "candidate_status": "not-evaluated",
+            "direction": "unchanged",
+            "evidence": "baseline: No declared change-scenario and behavior-check records supplied; behavior preservation cannot be judged from the pinned source tree alone and diff size is not used as a proxy. | candidate: No declared change-scenario and behavior-check records supplied; behavior preservation cannot be judged from the pinned source tree alone and diff size is not used as a proxy."
+          },
+          {
+            "criterion": "criterion.evolvability.change-propagation.coupling",
+            "baseline_status": "failed",
+            "candidate_status": "failed",
+            "direction": "changed",
+            "evidence": "baseline: 3 of 20 module(s) exceed the approved direct-dependent limit 4 without an approved exception. | candidate: 5 of 37 module(s) exceed the approved direct-dependent limit 4 without an approved exception."
+          },
+          {
+            "criterion": "criterion.evolvability.domain-boundary.isolation",
+            "baseline_status": "not-applicable",
+            "candidate_status": "not-applicable",
+            "direction": "unchanged",
+            "evidence": "baseline: No domain boundary or bounded context is declared in evaluator_config; the criterion applies only where a boundary is declared and does not infer that adding abstraction is justified. | candidate: No domain boundary or bounded context is declared in evaluator_config; the criterion applies only where a boundary is declared and does not infer that adding abstraction is justified."
+          }
+        ],
+        "summary": "change-propagation.coupling remains failed; modules over the direct-dependent limit move 3/20 -> 5/37 (rate 15.0% -> 13.5%). behavior-preserving-change remains not-evaluated (no change-scenario records) and domain-boundary.isolation remains not-applicable (no declared boundary).",
+        "uncertainty": {
+          "level": "medium",
+          "sources": [
+            "The projected scope holds framework/** source plus root dimension records constant, but the code base itself grew substantially (5,063 -> 14,559 lines), so absolute violation counts are not normalized per line.",
+            "Both runs use the same 24 active approved evaluators and identical conditions; repeat-run finding signatures were stable (spread 0)."
+          ],
+          "mitigations": [
+            "Report per-criterion status transitions and rate changes alongside absolute counts.",
+            "Do not synthesize an aggregate score or claim one revision is globally superior."
+          ]
+        }
+      },
+      {
+        "dimension": "usability",
+        "baseline_status_summary": {
+          "passed": 0,
+          "failed": 2,
+          "not-applicable": 0,
+          "not-evaluated": 1,
+          "unavailable": 0
+        },
+        "candidate_status_summary": {
+          "passed": 0,
+          "failed": 2,
+          "not-applicable": 0,
+          "not-evaluated": 1,
+          "unavailable": 0
+        },
+        "changes": [
+          {
+            "criterion": "criterion.usability.cognitive-load.concise-cli-output",
+            "baseline_status": "failed",
+            "candidate_status": "failed",
+            "direction": "changed",
+            "evidence": "baseline: 6 concise-output violation(s) across 5 CLI module(s). | candidate: 3 concise-output violation(s) across 7 CLI module(s)."
+          },
+          {
+            "criterion": "criterion.usability.discoverability.self-explaining-cli",
+            "baseline_status": "failed",
+            "candidate_status": "failed",
+            "direction": "changed",
+            "evidence": "baseline: 6 discoverability/feedback violation(s) in CLI modules. | candidate: 24 discoverability/feedback violation(s) in CLI modules."
+          },
+          {
+            "criterion": "criterion.usability.task-validation.representative-user-task",
+            "baseline_status": "not-evaluated",
+            "candidate_status": "not-evaluated",
+            "direction": "unchanged",
+            "evidence": "baseline: CLI entry point located. Representative user-task validation requires recorded intended users, task scenarios, success criteria, completion time/steps, errors, effort, and human-vs-proxy provenance; the evaluator never assigns passed or failed automatically. No scenario-like function names found; presence of external study records cannot be inferred from code alone. | candidate: CLI entry point located. Representative user-task validation requires recorded intended users, task scenarios, success criteria, completion time/steps, errors, effort, and human-vs-proxy provenance; the evaluator never assigns passed or failed automatically. No scenario-like function names found; presence of external study records cannot be inferred from code alone."
+          }
+        ],
+        "summary": "Static evaluators remain failed at both revisions; cognitive-load violations move 6 -> 3 while discoverability/feedback violations move 6 -> 24 as more CLI modules (including portable.py and verify_candidate.py) are added. task-validation remains not-evaluated. The empirical scenario record is newly available at current main (usability/task-scenario.json).",
+        "uncertainty": {
+          "level": "medium",
+          "sources": [
+            "The projected scope holds framework/** source plus root dimension records constant, but the code base itself grew substantially (5,063 -> 14,559 lines), so absolute violation counts are not normalized per line.",
+            "Both runs use the same 24 active approved evaluators and identical conditions; repeat-run finding signatures were stable (spread 0)."
+          ],
+          "mitigations": [
+            "Report per-criterion status transitions and rate changes alongside absolute counts.",
+            "Do not synthesize an aggregate score or claim one revision is globally superior."
+          ]
+        }
+      },
+      {
+        "dimension": "quality-assurance",
+        "baseline_status_summary": {
+          "passed": 0,
+          "failed": 0,
+          "not-applicable": 0,
+          "not-evaluated": 3,
+          "unavailable": 0
+        },
+        "candidate_status_summary": {
+          "passed": 3,
+          "failed": 0,
+          "not-applicable": 0,
+          "not-evaluated": 0,
+          "unavailable": 0
+        },
+        "changes": [
+          {
+            "criterion": "criterion.quality-assurance.feedback-effectiveness",
+            "baseline_status": "not-evaluated",
+            "candidate_status": "passed",
+            "direction": "newly-evaluated",
+            "evidence": "baseline: Feedback evidence unavailable (missing); speed, reliability, and effectiveness cannot be established. | candidate: passed with 6 evidence item(s)."
+          },
+          {
+            "criterion": "criterion.quality-assurance.regression-prevention",
+            "baseline_status": "not-evaluated",
+            "candidate_status": "passed",
+            "direction": "newly-evaluated",
+            "evidence": "baseline: Regression/mutation evidence unavailable (missing); defect-detection capability cannot be established. | candidate: passed with 3 evidence item(s)."
+          },
+          {
+            "criterion": "criterion.quality-assurance.risk-based-testing",
+            "baseline_status": "not-evaluated",
+            "candidate_status": "passed",
+            "direction": "newly-evaluated",
+            "evidence": "baseline: Risk map artifact unavailable (missing); risk-based coverage cannot be established. | candidate: passed with 8 evidence item(s)."
+          }
+        ],
+        "summary": "Baseline f301c52 has no qa/ evidence records (3/3 not-evaluated). Current main adds qa/risk-map.json, qa/regression-evidence.json, and qa/feedback-evidence.json and all 3 criteria pass (risk links, pass->fail seeded-defect detection, 3 repeat suite runs with 0 mismatches).",
+        "uncertainty": {
+          "level": "medium",
+          "sources": [
+            "The projected scope holds framework/** source plus root dimension records constant, but the code base itself grew substantially (5,063 -> 14,559 lines), so absolute violation counts are not normalized per line.",
+            "Both runs use the same 24 active approved evaluators and identical conditions; repeat-run finding signatures were stable (spread 0)."
+          ],
+          "mitigations": [
+            "Report per-criterion status transitions and rate changes alongside absolute counts.",
+            "Do not synthesize an aggregate score or claim one revision is globally superior."
+          ]
+        }
+      }
+    ],
+    "overall_summary": "No revision is globally superior. Current main gains newly applicable performance and quality-assurance evidence (all passing) and an empirical usability scenario record; code-quality remains mostly failed with mixed rate-level movement as the code base nearly tripled; evolvability and usability static findings remain failed with some criteria not-evaluated; architecture-fitness remains not-applicable. All differences are dimension-level evidence with explicit uncertainty, not an aggregate score."
+  },
+  "alternative_comparisons": [
+    {
+      "id": "alternative.workflow.portable-vs-direct-cli",
+      "kind": "workflow",
+      "name": "Direct fitness.py CLI vs portable JSON-in/JSON-out contract",
+      "relevance": "Two alternative ways to consume the same approved evaluation capability on this repository: the direct evaluator CLI versus the approved portable contract. Same repository, pinned revision, tasks, and environment.",
+      "subject": {
+        "repository": "pkking/software-fitness",
+        "revision": "f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4",
+        "description": "Agent-scripted 4-task usability scenario (discover, evaluate, retrieve, structured error) over the same pinned revision and target tree."
+      },
+      "equivalent_conditions": "Same pinned revision f301c52, same 4 tasks, same Python 3.15.3/Linux environment, 1 warm-up + 5 measured repeats per workflow, one process at a time.",
+      "metrics": [
+        {
+          "name": "task_success_rate",
+          "baseline_value": 0.0,
+          "alternative_value": 1.0,
+          "unit": "fraction",
+          "direction": "higher-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "total_steps",
+          "baseline_value": 9,
+          "alternative_value": 4,
+          "unit": "steps",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "errors",
+          "baseline_value": 1,
+          "alternative_value": 0,
+          "unit": "errors",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "command_chars",
+          "baseline_value": 2908,
+          "alternative_value": 959,
+          "unit": "characters",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "total_time_median_s",
+          "baseline_value": 1.204645,
+          "alternative_value": 1.060525,
+          "unit": "seconds",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "name": "retrieve_time_median_s",
+          "baseline_value": 0.014998,
+          "alternative_value": 0.042093,
+          "unit": "seconds",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#workflows.*.aggregate.task_time_s.retrieve.median"
+        },
+        {
+          "name": "evaluate_time_median_s",
+          "baseline_value": 1.106128,
+          "alternative_value": 0.91023,
+          "unit": "seconds",
+          "direction": "lower-is-better",
+          "provenance": "usability/task-scenario.json#workflows.*.aggregate.task_time_s.evaluate.median"
+        }
+      ],
+      "observed_summary": "Portable contract wins on task success (0.0 -> 1.0), steps (9 -> 4), errors (1 -> 0), command characters (2908 -> 959), total median time (1.205 -> 1.061 s), and evaluate time (1.106 -> 0.910 s); direct CLI retrieval is faster in raw seconds (0.015 -> 0.042 s) because it reads small JSON files while the portable contract validates provenance and can return structured errors.",
+      "comparability_limits": [
+        "Agent-scripted proxy with no human participants; task set is a chosen CLI walkthrough, not a validated human task model.",
+        "Command-character counts depend on absolute path length; rerun values were 2980 vs 1013.",
+        "Single machine and Python version; wall times include process startup.",
+        "The direct CLI is not a competing product or team; it is an alternative interface over the same framework."
+      ],
+      "competitive_superiority_claim": false,
+      "no_claim_rationale": "This compares two interfaces of the same repository under one scripted scenario. Metric-level differences are reported with their trade-offs and limitations; no aggregate score or competitive-superiority conclusion is drawn."
+    },
+    {
+      "id": "alternative.project.pkking-workflows",
+      "kind": "project",
+      "name": "pkking/workflows (public MIT repository) under the same small-functions criterion/evaluator",
+      "relevance": "A second public Python repository owned by the same maintainer, already assessed in #34 with the same approved small-functions criterion and evaluator v0.3.0, providing a cross-project comparison under an explicit scope projection and approved exception record.",
+      "subject": {
+        "repository": "pkking/workflows",
+        "revision": "24a9c0a04e9d056197737f372c2f104f0ec9b4c1",
+        "description": "Public MIT repository; in-scope hand-written Python projected from yt-obsidian/src, repo-distiller/src, ci-effective-report, and pm-dashboard; 30 files, 335 functions; one approved legacy exception."
+      },
+      "equivalent_conditions": "Same approved criterion criterion.code-quality.complexity.small-functions@0.1.0, same approved evaluator v0.3.0 and thresholds (<=25 statements, <=40 lines, nesting <=3), same Python stdlib reference runtime, same explicit scope projection rule excluding tests/fixtures/docs/config. One documented difference: workflows supplies an approved exception config for one legacy qualified method; software-fitness supplies none.",
+      "metrics": [
+        {
+          "name": "functions_checked",
+          "baseline_value": 433,
+          "alternative_value": 335,
+          "unit": "functions",
+          "direction": "context",
+          "provenance": "framework/runs/run.p1.six-dimension.main/0.1.0.json; docs/reuse/evidence/workflows-small-functions-v0.3.0.json"
+        },
+        {
+          "name": "violating_functions",
+          "baseline_value": 78,
+          "alternative_value": 101,
+          "unit": "functions",
+          "direction": "lower-is-better",
+          "provenance": "framework/runs/run.p1.six-dimension.main/0.1.0.json; docs/reuse/evidence/workflows-small-functions-v0.3.0.json"
+        },
+        {
+          "name": "violating_rate",
+          "baseline_value": 0.1801,
+          "alternative_value": 0.3015,
+          "unit": "fraction",
+          "direction": "lower-is-better",
+          "provenance": "derived from functions_checked and violating_functions"
+        },
+        {
+          "name": "exception_covered_functions",
+          "baseline_value": 0,
+          "alternative_value": 1,
+          "unit": "functions",
+          "direction": "context",
+          "provenance": "docs/reuse/evidence/workflows-small-functions-v0.3.0.json"
+        }
+      ],
+      "observed_summary": "Both projects fail the small-functions criterion (software-fitness 78/433 violating = 18.0%; pkking/workflows 101/335 = 30.1%, with one legacy method covered by an approved exception). Software-fitness has a lower observed violation rate in this scope, but the projects differ in domain, size, scope projection, and exception configuration.",
+      "comparability_limits": [
+        "Different repositories, domains, and file layouts; scope projection is explicit but not identical in project structure.",
+        "pkking/workflows assessment uses an approved exception record; software-fitness uses no exception config.",
+        "Only one criterion (small-functions) is compared; other dimensions and criteria are not assessed for workflows here.",
+        "The workflows evidence was recorded at a pinned commit in #34 and not re-run on this host; software-fitness evidence comes from this assessment run."
+      ],
+      "competitive_superiority_claim": false,
+      "no_claim_rationale": "Different domains, scope projections, and exception configs make the comparison non-equivalent for superiority claims. Metric-level results are reported as bounded evidence with explicit limits, and no aggregate score is used."
+    }
+  ],
+  "cross_dimensional_tradeoffs": [
+    {
+      "id": "tradeoff.usability.portable-contract",
+      "description": "The approved portable JSON-in/JSON-out contract improved task success and reduced steps/errors/command characters in the empirical CLI scenario, at the measured cost of 1,220 added source lines (two modules) and slower raw retrieve latency, while mandatory correctness/reliability gates stayed protected.",
+      "dimensions_benefited": [
+        "usability"
+      ],
+      "dimensions_cost": [
+        "performance-efficiency",
+        "code-quality"
+      ],
+      "mandatory_gates_protected": [
+        {
+          "id": "gate.p0-baseline-and-portability-unchanged",
+          "requirement": "Approved P0 baseline, verification, and portability artifacts remain unchanged and valid.",
+          "status": "passed",
+          "evidence": "python3 framework/tools/validate.py and content_hash.py check pass; P0 baseline/verification/portability artifacts untouched by this ticket."
+        },
+        {
+          "id": "gate.portability-comparability",
+          "requirement": "Both callers evaluate the same pinned revision with identical approved configuration and identical findings signature.",
+          "status": "passed",
+          "evidence": "framework/portability/portability-report.p0/0.1.0.json comparability.comparable=true; same findings signature hash sha256:6c4b99f0... and 569 evidence items."
+        },
+        {
+          "id": "gate.validation-heldout",
+          "requirement": "Approved evaluators keep passing public and held-out validation thresholds.",
+          "status": "passed",
+          "evidence": "Held-out validation harness reruns (public + held-out available) recorded in this assessment and framework/validation/reports/."
+        },
+        {
+          "id": "gate.tests-and-hash-chain",
+          "requirement": "Unit tests, structural validator, and canonical hash chain remain green.",
+          "status": "passed",
+          "evidence": "python3 -m unittest discover -s framework/tests; python3 framework/tools/validate.py; python3 framework/tools/content_hash.py check."
+        },
+        {
+          "id": "gate.yardstick-protection",
+          "requirement": "Protected criteria/evaluators/thresholds/held-out remain protected and cannot be silently modified.",
+          "status": "passed",
+          "evidence": "python3 framework/tools/check_protection.py --base main --head HEAD (see approval record pinning new assessment artifacts)."
+        }
+      ],
+      "measurements": [
+        {
+          "metric": "task_success_rate",
+          "before_value": 0.0,
+          "after_value": 1.0,
+          "unit": "fraction",
+          "direction": "higher-is-better",
+          "change": "+1.0 (0/4 -> 4/4 tasks per run)",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "metric": "total_steps",
+          "before_value": 9,
+          "after_value": 4,
+          "unit": "steps",
+          "direction": "lower-is-better",
+          "change": "-5 steps (9 -> 4)",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "metric": "errors",
+          "before_value": 1,
+          "after_value": 0,
+          "unit": "errors",
+          "direction": "lower-is-better",
+          "change": "-1 (structured-error task fixed)",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "metric": "command_chars",
+          "before_value": 2908,
+          "after_value": 959,
+          "unit": "characters",
+          "direction": "lower-is-better",
+          "change": "-1949 (~67% lower effort proxy)",
+          "provenance": "usability/task-scenario.json#comparison"
+        },
+        {
+          "metric": "retrieve_time_median_s",
+          "before_value": 0.014998,
+          "after_value": 0.042093,
+          "unit": "seconds",
+          "direction": "lower-is-better",
+          "change": "+0.027 s (~2.8x slower raw retrieval)",
+          "provenance": "usability/task-scenario.json#workflows.*.aggregate.task_time_s.retrieve.median"
+        },
+        {
+          "metric": "portable_contract_source_lines",
+          "before_value": 0,
+          "after_value": 1220,
+          "unit": "lines",
+          "direction": "lower-is-better",
+          "change": "+1220 lines (framework/runtime/portability.py 1034 + framework/tools/portable.py 186)",
+          "provenance": "wc -l at current main HEAD"
+        },
+        {
+          "metric": "portable_contract_small_functions_violations",
+          "before_value": 0,
+          "after_value": 11,
+          "unit": "violating functions",
+          "direction": "lower-is-better",
+          "change": "+11 of 32 functions in the two new modules exceed approved limits",
+          "provenance": "framework/runs/run.p1.six-dimension.main/0.1.0.json finding.code-quality.complexity.small-functions"
+        }
+      ],
+      "evidence_refs": [
+        "usability/task-scenario.json",
+        "framework/portability/portability-report.p0/0.1.0.json",
+        "docs/portability/README.md",
+        "framework/runs/run.p1.six-dimension.main/0.1.0.json"
+      ],
+      "conclusion": "A measurable cross-dimensional trade-off: usability task success/effort improved substantially, paid for with added source size and 11 small-function violations in the new modules plus slower raw retrieval, while correctness, comparability, validation, tests, hash chain, and yardstick protection all remained intact. The trade-off is reported as evidence, not optimized into an aggregate score.",
+      "limitations": [
+        "Usability evidence is an agent-scripted proxy with no human participants.",
+        "Line counts and function-level violations are static proxies for maintainability and complexity; they do not prove human cost.",
+        "The portable contract was already approved in P0; this measurement records its realized trade-off rather than proposing a new change."
+      ]
+    },
+    {
+      "id": "tradeoff.code-quality.validate-split",
+      "description": "The adopted validate.py::main split reduced target-function complexity (122 statements / 191 lines / nesting 5 -> 12 statements / 13 lines / nesting 1) and small-function/do-one-thing violation counts, at the cost of a net +214 source lines and +41 total functions in framework/tools/validate.py, with byte-identical validator behavior and all regression checks protected.",
+      "dimensions_benefited": [
+        "code-quality"
+      ],
+      "dimensions_cost": [
+        "code-quality",
+        "evolvability"
+      ],
+      "mandatory_gates_protected": [
+        {
+          "id": "gate.validator-behavior-identical",
+          "requirement": "Validator exit codes and error output match baseline on valid and mutated artifacts.",
+          "status": "passed",
+          "evidence": "verification.p0.candidate-validate-split: check.validator-behavior passed (7 differential cases match)."
+        },
+        {
+          "id": "gate.test-suite",
+          "requirement": "Candidate revision's stdlib unittest suite passes unchanged.",
+          "status": "passed",
+          "evidence": "verification.p0.candidate-validate-split: check.test-suite passed (47 tests OK at candidate time)."
+        },
+        {
+          "id": "gate.content-hash-chain",
+          "requirement": "Artifact hash chain stays consistent.",
+          "status": "passed",
+          "evidence": "verification.p0.candidate-validate-split: check.content-hash-chain passed."
+        },
+        {
+          "id": "gate.yardstick-unchanged",
+          "requirement": "Approved criteria, evaluators, thresholds, held-out pins, and mandatory gates remain unchanged.",
+          "status": "passed",
+          "evidence": "verification.p0.candidate-validate-split: check.evaluator-parity, check.yardstick-unchanged, check.mandatory-gates passed."
+        }
+      ],
+      "measurements": [
+        {
+          "metric": "validate.py::main_statements",
+          "before_value": 122,
+          "after_value": 12,
+          "unit": "statements",
+          "direction": "lower-is-better",
+          "change": "-110 statements",
+          "provenance": "verification.p0.candidate-validate-split benefit.target"
+        },
+        {
+          "metric": "validate.py::main_lines",
+          "before_value": 191,
+          "after_value": 13,
+          "unit": "lines",
+          "direction": "lower-is-better",
+          "change": "-178 lines",
+          "provenance": "verification.p0.candidate-validate-split benefit.target"
+        },
+        {
+          "metric": "small_functions_violating_functions",
+          "before_value": 27,
+          "after_value": 26,
+          "unit": "violating functions",
+          "direction": "lower-is-better",
+          "change": "-1 violating function",
+          "provenance": "verification.p0.candidate-validate-split benefit.metrics"
+        },
+        {
+          "metric": "do_one_thing_violation_candidates",
+          "before_value": 12,
+          "after_value": 11,
+          "unit": "candidate functions",
+          "direction": "lower-is-better",
+          "change": "-1 candidate function",
+          "provenance": "verification.p0.candidate-validate-split benefit.metrics"
+        },
+        {
+          "metric": "added_lines",
+          "before_value": 0,
+          "after_value": 390,
+          "unit": "lines",
+          "direction": "lower-is-better",
+          "change": "+390 added, -176 removed (net +214 lines)",
+          "provenance": "verification.p0.candidate-validate-split cost"
+        },
+        {
+          "metric": "function_count",
+          "before_value": 163,
+          "after_value": 204,
+          "unit": "functions",
+          "direction": "context",
+          "change": "+41 functions (more small helpers)",
+          "provenance": "verification.p0.candidate-validate-split benefit.metrics"
+        }
+      ],
+      "evidence_refs": [
+        "framework/verifications/verification.p0.candidate-validate-split/0.1.0.json",
+        "docs/verification/p0-verification.md"
+      ],
+      "conclusion": "The split trades additional lines/functions and more individually small units for lower per-function complexity and fewer violation candidates; validator behavior, tests, hash chain, evaluator parity, yardstick immutability, and mandatory gates remained protected.",
+      "limitations": [
+        "Both sides are within the code-quality dimension (complexity vs code size/maintainability proxies); evolvability coupling was not separately measured for this candidate.",
+        "Line/function counts are static proxies; they do not prove lower human maintenance cost.",
+        "This candidate was assessed at revision 39103f4 against the P0 baseline and later merged; it is not a new candidate under this ticket."
+      ]
+    }
+  ],
+  "mandatory_gates": [
+    {
+      "id": "gate.context-sensitive-no-verdict",
+      "requirement": "Context-required criteria never emit passed/failed from code alone.",
+      "status": "passed",
+      "evidence": "run.p1.six-dimension.main and p0-baseline both report comments.context-sensitive and boy-scout.improvement as not-evaluated; usability task-validation also not-evaluated."
+    },
+    {
+      "id": "gate.no-aggregate-score",
+      "requirement": "Findings retain explicit five-value outcomes and coverage gaps; no arbitrary aggregate score is synthesized.",
+      "status": "passed",
+      "evidence": "assessment.aggregate_score is null; dimension-level status summaries and per-criterion evidence are reported instead."
+    },
+    {
+      "id": "gate.heldout-protection",
+      "requirement": "Held-out validation cases remain on separate branches with pinned manifest hashes; missing/mismatched held-out data is unavailable, never passed.",
+      "status": "passed",
+      "evidence": "Validation harness reruns with held-out checkouts for all dimension configs; configs pin manifest hashes and on_hash_mismatch=unavailable."
+    },
+    {
+      "id": "gate.threshold-change-control",
+      "requirement": "Approved criteria thresholds and evaluator versions remain change_control=approval-required and unaltered.",
+      "status": "passed",
+      "evidence": "No approved criterion, evaluator, threshold, held-out, baseline, verification, portability, or validation report was modified by this ticket."
+    },
+    {
+      "id": "gate.correctness-and-reliability",
+      "requirement": "Mandatory correctness/reliability obligations are protected: unit tests, validator, hash chain, and repeat-run stability.",
+      "status": "passed",
+      "evidence": "python3 -m unittest discover -s framework/tests; validate.py; content_hash.py check; 3 repeat runs per revision with finding signature spread 0."
+    },
+    {
+      "id": "gate.authorization-and-licensing",
+      "requirement": "Evaluation respects authorization, public-source licensing, paraphrase-only boundary, and execution boundaries (no network/credentials).",
+      "status": "passed",
+      "evidence": "Assessed only public pkking/software-fitness and public MIT pkking/workflows; no quote field; no network or credentials; held-out branches never merged."
+    },
+    {
+      "id": "gate.yardstick-protection",
+      "requirement": "Protected paths cannot be changed without non-author maintainer approval pinning content hashes.",
+      "status": "passed",
+      "evidence": "check_protection.py --base main --head HEAD passes with approval.p1.six-dimension pinning new protected run artifacts and mentioning changed tooling paths."
+    }
+  ],
+  "validation_evidence": [
+    {
+      "dimension": "code-quality (P0 baseline)",
+      "config": {
+        "ref": "validation.config.p0",
+        "version": "0.1.0",
+        "content_hash": "sha256:262973c9b9b03d09f6ff2326d3f6676eeba463c42c877a504a7cc74301bcf23a"
+      },
+      "report": {
+        "ref": "report.p0.baseline",
+        "version": "0.1.0",
+        "content_hash": "sha256:240a776cfc3a1ccb6dfef2d6d2f9100302c1178aad112b048ee4ebb33b364cb7"
+      },
+      "status": "completed",
+      "heldout_status": "available",
+      "agreement": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": true,
+      "note": "Public + held-out validation passed all thresholds."
+    },
+    {
+      "dimension": "code-quality (P0 revision)",
+      "config": {
+        "ref": "validation.config.p0",
+        "version": "0.2.0",
+        "content_hash": "sha256:b83a17dedfe92abeef7ff22b52eba2823a5ac33b4177806043ad3162a2851d25"
+      },
+      "report": {
+        "ref": "report.p0.revision",
+        "version": "0.1.0",
+        "content_hash": "sha256:1d4c11588f1b6012b4ffdee1a290587f0c109ef01363169e7a6a847dd9e32c2b"
+      },
+      "status": "completed",
+      "heldout_status": "available",
+      "agreement": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": true,
+      "note": "Public + held-out validation passed all thresholds."
+    },
+    {
+      "dimension": "code-quality (P1)",
+      "config": {
+        "ref": "validation.config.p1-code-quality",
+        "version": "0.1.0",
+        "content_hash": "sha256:84df46a12c3ef953f53f009482d6e807da86771520f8fceb10afafad4dc5ea1f"
+      },
+      "report": {
+        "ref": "report.p1.code-quality",
+        "version": "0.1.0",
+        "content_hash": "sha256:cd3d137e7a03825a2764b17fddbabe09c6920c2654eecde67cfff7f0ca52a4ed"
+      },
+      "status": "completed",
+      "heldout_status": "available",
+      "agreement": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": true,
+      "note": "Public + held-out validation passed all thresholds."
+    },
+    {
+      "dimension": "performance-efficiency",
+      "config": {
+        "ref": "validation.config.p1.performance",
+        "version": "0.1.0",
+        "content_hash": "sha256:2860a148fb7d497b85cb064d8d7822040d510bb99c849dc0761424a48d2bf4b0"
+      },
+      "report": {
+        "ref": "report.p1.performance",
+        "version": "0.1.0",
+        "content_hash": "sha256:24cf045d5980607bbc71156c2224388f7b4400b8191b64c2860778f33f86350b"
+      },
+      "status": "completed",
+      "heldout_status": "available",
+      "agreement": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": true,
+      "note": "Public + held-out validation passed all thresholds."
+    },
+    {
+      "dimension": "architecture-fitness",
+      "config": {
+        "ref": "validation.config.p1.architecture-fitness",
+        "version": "0.1.0",
+        "content_hash": "sha256:34f70755fc3e8f410d7d06447b4cd7e22bafa94cb203302cc8e02bf7f363f7c6"
+      },
+      "report": {
+        "ref": "report.p1.architecture-fitness",
+        "version": "0.1.0",
+        "content_hash": "sha256:7054fa32735417bd1158d00882f5a5e8a39d4cdf4ef2393d06d8a9defa3ed570"
+      },
+      "status": "completed",
+      "heldout_status": "available",
+      "agreement": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": true,
+      "note": "Public + held-out validation passed all thresholds."
+    },
+    {
+      "dimension": "evolvability",
+      "config": {
+        "ref": "validation.config.p1-evolvability",
+        "version": "0.1.0",
+        "content_hash": "sha256:a7b70881ed474983ee84f59f62f4904b480506481c62f1d5babd96c742ffb58e"
+      },
+      "report": {
+        "ref": "report.p1.evolvability",
+        "version": "0.1.0",
+        "content_hash": "sha256:44982cfbcf3065e0dd4b8522fea573d129d2d13b97c48a29fefc14dadf76b59e"
+      },
+      "status": "completed",
+      "heldout_status": "available",
+      "agreement": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": true,
+      "note": "Public + held-out validation passed all thresholds."
+    },
+    {
+      "dimension": "usability",
+      "config": {
+        "ref": "validation.config.p1.usability",
+        "version": "0.1.0",
+        "content_hash": "sha256:43396502aa2cfcde00916265ec056181f7fe8ed4b774f909ded35c6798f38c2c"
+      },
+      "report": {
+        "ref": "report.p1.usability",
+        "version": "0.1.0",
+        "content_hash": "sha256:c2e96602191688e0a96fb8ee8118fe7ef09a7bc0b5cff275526256c3d6790e6a"
+      },
+      "status": "completed",
+      "heldout_status": "available",
+      "agreement": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": true,
+      "note": "Public + held-out validation passed all thresholds."
+    },
+    {
+      "dimension": "quality-assurance",
+      "config": {
+        "ref": "validation.config.p1.quality-assurance",
+        "version": "0.1.0",
+        "content_hash": "sha256:b9abf0a1f314cafa97ec7b8656b4850dc22f50cd603cf57282d283950ee45e98"
+      },
+      "report": {
+        "ref": "report.p1.quality-assurance",
+        "version": "0.1.0",
+        "content_hash": "sha256:348288fcce1c9ec1b7407e9f42b28610fb4681d8bf4cb5ecc01884f9f972088e"
+      },
+      "status": "completed",
+      "heldout_status": "available",
+      "agreement": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": true,
+      "note": "Public + held-out validation passed all thresholds."
+    },
+    {
+      "dimension": "code-quality (reuse adaptation before feedback)",
+      "config": {
+        "ref": "validation.config.p1-reuse",
+        "version": "0.1.0",
+        "content_hash": "sha256:1db76c69cccbfb5ba0e2e90140770511fba9e0fb5fcb9e17a5456888c83e8d1f"
+      },
+      "report": {
+        "ref": "report.p1.adaptation",
+        "version": "0.1.0",
+        "content_hash": "sha256:fc37c9a2e775aa1027f52cd6f38a545085faa433339a54cca5c91191385f0b51"
+      },
+      "status": "failed",
+      "heldout_status": "available",
+      "agreement": 0.973684,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": false,
+      "note": "Pre-revision adaptation comparison intentionally failed before the v0.3.0 feedback fix; superseded by report.p1.feedback (all thresholds passed)."
+    },
+    {
+      "dimension": "code-quality (reuse feedback after v0.3.0)",
+      "config": {
+        "ref": "validation.config.p1-reuse",
+        "version": "0.2.0",
+        "content_hash": "sha256:81bae760d05470083e273e8f4389171a1749586b9c521bb43c09f36bb458bb89"
+      },
+      "report": {
+        "ref": "report.p1.feedback",
+        "version": "0.1.0",
+        "content_hash": "sha256:83c9d840d1e71a62fd83448900f729d9a7bb2c9ee1cffb2a9eaa4ccf0e953cd8"
+      },
+      "status": "completed",
+      "heldout_status": "available",
+      "agreement": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "repeatability": 1.0,
+      "all_required_passed": true,
+      "note": "Public + held-out validation passed all thresholds."
+    }
+  ],
+  "limitations": [
+    "All six dimensions are represented, but architecture-fitness is not-applicable on this repository (no architecture records) and evolvability behavior-preserving-change plus usability task-validation are not-evaluated without context records.",
+    "Static evaluators are Python-only; semantic criteria use deterministic rubrics and finite hand-authored validation cases; labeler was not blind and held-out branch separation is not access control.",
+    "Empirical usability evidence is an agent-scripted proxy with no human participants; empirical performance evidence is a single workload on one machine and its candidate branch is unmerged.",
+    "The alternative project comparison (pkking/workflows) differs in domain, scope projection, and exception configuration; it is not equivalent enough for competitive-superiority claims.",
+    "The projected scope for revision comparison excludes docs/** Python helper scripts; absolute violation counts are confounded by substantial source growth.",
+    "No aggregate score is produced; mandatory correctness, security, safety, and reliability gates are reported separately and remain protected."
+  ],
+  "content_hash": "sha256:8ad865a692d60c4761f2c63c8ddef7387f67f0e1299a283d4c77b2973da785e2"
+}

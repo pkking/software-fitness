@@ -29,6 +29,7 @@ ARTIFACT_DIRS = [
     "approvals",
     "validation",
     "portability",
+    "assessments",
 ]
 
 KIND_ORDER = [
@@ -42,6 +43,7 @@ KIND_ORDER = [
     "verification-report",
     "portability-report",
     "adaptation-record",
+    "six-dimension-assessment",
     "approval-record",
     "protection-policy",
     "heldout-manifest",

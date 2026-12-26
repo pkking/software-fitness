@@ -39,6 +39,7 @@ framework/
 ├── baselines/<id>/<version>.json    baseline manifests (#23 baseline)
 ├── verifications/<id>/<version>.json  candidate verification reports (#24)
 ├── portability/<id>/<version>.json  portable consumption comparison report (#25)
+├── assessments/<id>/<version>.json  six-dimension assessment reports (#35)
 ├── approvals/<id>/<version>.json    approval records
 │   └── policy.software-fitness.p0.json   protection-policy sketch
 └── tools/
@@ -162,6 +163,16 @@ same canonical hash chain (`content_hash.py`).
   `validation/config.p1.architecture-fitness.json` with held-out cases on
   branch `heldout/p1-architecture-fitness` (never merged; manifest hash
   pinned); report `validation/reports/report.p1.architecture-fitness/0.1.0.json`.
+- **Six-dimension assessment (#35):** `assessment.p1.six-dimension@0.1.0`
+  (schema `six-dimension-assessment.schema.json`) integrates all 24 active
+  approved evaluators over a projected scope for the P0 baseline revision
+  `f301c52…` and current main, with evaluation runs
+  `run.p1.six-dimension.p0-baseline` and `run.p1.six-dimension.main`,
+  empirical usability/performance scenarios, revision and alternative
+  comparisons with comparability limits, measured cross-dimensional trade-offs,
+  explicit non-applicability/unavailable evidence, and no aggregate score.
+  Report: `docs/assessments/p1-six-dimension.md`; approval:
+  `approvals/approval.p1.six-dimension/0.1.0.json`.
 - **Validation (#21):** public labeled cases live under `validation/cases/`
   (52 cases); held-out cases live only on branch `heldout/p0-v1` (24 cases) and
   are verified against the manifest hash pinned in `validation/config.p0.json`
