@@ -1,0 +1,61 @@
+{
+  "kind": "approval-record",
+  "schema_version": "1.0",
+  "id": "approval.p0.baseline",
+  "status": "approved",
+  "approver": {
+    "identity": "pkking",
+    "role": "maintainer",
+    "authority_basis": "Repository owner and maintainer of pkking/software-fitness",
+    "not_author_of": [
+      "run.p0.software-fitness.repeat-1",
+      "run.p0.software-fitness.repeat-2",
+      "run.p0.software-fitness.repeat-3",
+      "baseline.p0.software-fitness"
+    ]
+  },
+  "approved_artifacts": [
+    {
+      "ref": "run.p0.software-fitness.repeat-1",
+      "version": "0.1.0",
+      "content_hash": "sha256:0a7fd1f421ec477ddd91649deda48952625d1c721092e991f3eba9ae9273275d"
+    },
+    {
+      "ref": "run.p0.software-fitness.repeat-2",
+      "version": "0.1.0",
+      "content_hash": "sha256:0c4c44e478cdf3bbbfae9e6494ba0a99d5ff1f2d6e23a093f6a722bf0706f2a4"
+    },
+    {
+      "ref": "run.p0.software-fitness.repeat-3",
+      "version": "0.1.0",
+      "content_hash": "sha256:ec433fc1c880a123cf5c2f412888ad6e2d208f4e18008937d6af673b17778d9b"
+    },
+    {
+      "ref": "baseline.p0.software-fitness",
+      "version": "0.1.0",
+      "content_hash": "sha256:079d3aa5142ae039399406a8261c54ff24f9d62842e1ebbda74bddb12189b820"
+    }
+  ],
+  "review": {
+    "platform": "github",
+    "type": "commit-review",
+    "ref": "pkking/software-fitness#23",
+    "commit": "74b044b82792234ba730eaf9fa655f005a605d5df476052b130a0253ad336f1b",
+    "reviewed_at": "2026-12-26T16:27:25Z",
+    "notes": "Reproducible P0 baseline evidence: baseline.p0.software-fitness@0.1.0 assesses pkking/software-fitness at pinned revision f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4 using the active approved evaluator set (naming v0.1.1; other five v0.1.0). Three repeat runs produced identical findings (variability spread 0, stable true): passed 1, failed 4, not-evaluated 1; coverage gaps (context-sensitive criterion not evaluated; Python-only P0 evaluators; deterministic semantic rubrics) are exposed without an aggregate score. Confirmed improvement opportunity for #24: docs/baselines/p0-opportunities.md (primary target framework/tools/validate.py:130-320 main). Reviewed non-JSON protected changes: framework/tools/fitness.py. Non-protected additions: framework/runtime/baseline.py, framework/runtime/target.py, framework/tests/test_baseline.py, docs/baselines/p0-assessment.md, docs/baselines/p0-opportunities.md, framework/README.md."
+  },
+  "previous_version": null,
+  "decision": {
+    "outcome": "approved",
+    "rationale": "Maintainer reviewed the reproducible P0 baseline assessment of pkking/software-fitness at pinned revision f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4 and approved the three repeat evaluation-run artifacts and the baseline manifest. Findings carry criterion/evaluator references, concrete file:line evidence, scope, impact, uncertainty, and explicit statuses; repeat-run variability is stable and coverage gaps are exposed; at least one confirmed actionable improvement opportunity is recorded for #24.",
+    "conditions": [
+      "Baseline applies only to pinned revision f301c527fcc214e8f9ce25bb219cdba5ae067435cb65d0d96f16cc0b6e299fc4 and the pinned active approved evaluator set; any new revision requires a new baseline assessment.",
+      "criterion.code-quality.comments.context-sensitive remains context-required and must never be reported as passed or failed without human context.",
+      "Repeat-run variability must remain stable (spread 0) for baseline comparisons; any non-zero variability must be reported, never hidden.",
+      "Candidate changes for #24 must be assessed against this baseline and must not alter approved criteria, evaluator manifests/implementations, thresholds, or held-out cases without a separate non-author approval record.",
+      "Thresholds remain project-chosen and change_control=approval-required; no source authority is claimed for any number."
+    ]
+  },
+  "exceptions": [],
+  "content_hash": "sha256:8461d6146c15d43a9507afde176b7b964d0dc47811e45048077b6939b2d6bbc5"
+}
