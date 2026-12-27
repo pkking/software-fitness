@@ -24,6 +24,38 @@ Six quality dimensions are modelled: **performance efficiency**, **code quality*
 
 ---
 
+## Scan a repository (local or GitHub)
+
+`scripts/scan.py` is the one-command entry point. Its input is a code repository:
+
+```bash
+# Default: scan the current directory with all approved evaluators (24 across six dimensions)
+python3 scripts/scan.py
+
+# Scan any local repository path
+python3 scripts/scan.py /path/to/repo
+
+# Scan a GitHub repository (owner/repo or URL); default branch, or pin a branch/tag/commit with --ref
+python3 scripts/scan.py pkking/workflows
+python3 scripts/scan.py https://github.com/pkking/workflows --ref main
+python3 scripts/scan.py https://github.com/pkking/workflows --ref 24a9c0a04e9d056197737f372c2f104f0ec9b4c1
+
+# Useful options
+python3 scripts/scan.py . --dimension code-quality        # restrict to one dimension
+python3 scripts/scan.py . --evaluator evaluator.code-quality.complexity.small-functions.ast
+python3 scripts/scan.py . --scope framework               # restrict to a sub-path
+python3 scripts/scan.py . --config exceptions.json        # approved exception records
+python3 scripts/scan.py . --format json --output report.json   # machine-readable output
+python3 scripts/scan.py . --format sarif                  # SARIF 2.1.0 envelope
+python3 scripts/scan.py . --fail-on failed                # CI mode: exit 2 when any finding fails
+```
+
+- **Default target:** the current directory (`.`) when no target is given.
+- **Local directories** are scanned as the working tree with the git HEAD commit recorded (dirty working tree flagged) or a deterministic tree-hash when not a git repository.
+- **GitHub repositories** accept `owner/repo`, `github.com/owner/repo`, `https://github.com/owner/repo[.git][/tree/<ref>]`, or `git@github.com:owner/repo.git`. Public repositories are fetched with the Python standard library (GitHub API + codeload tarball) into a temporary directory; private repositories need a token via `--token` or `GITHUB_TOKEN`/`GH_TOKEN` (optional, also raises rate limits).
+- **Output:** text report by default (per-dimension status counts, non-passed findings with evidence/limitations, passed list), JSON (`software-fitness-scan/1.0`), or SARIF. Explicit five-value statuses; **no aggregate score**.
+- **Exit codes:** `0` scan completed, `1` input/fetch/execution error, `2` scan completed and a finding matched `--fail-on`.
+
 ## Quick start
 
 Requires **Python 3** (standard library only; no third-party packages).
@@ -128,7 +160,7 @@ Key invariants:
 │   ├── agents/                   # tracker conventions + execution DAG
 │   └── ATTRIBUTION.md            # source attribution & licensing boundary
 ├── performance/ usability/ qa/   # empirical measurement evidence
-├── scripts/                      # MCP server + agent hook helper
+├── scripts/                      # repo scan CLI, MCP server, agent hook helper
 ├── .github/                      # Copilot instructions/prompts/agents/skills/hooks + CI workflows
 ├── .claude/ .codex/ .agents/     # Claude Code and Codex primitives
 ├── .mcp.json .vscode/mcp.json    # MCP server configuration
@@ -159,6 +191,7 @@ This repository ships repository-scoped primitives for GitHub Copilot, Claude Co
 - `fitness_list_evaluators` — list evaluator manifests with status, kind, criterion refs
 - `fitness_validate` — run schema/hash-chain validation and return the result
 - `fitness_run_evaluator` — run one approved evaluator on a target tree
+- `fitness_scan` — scan a local repository directory (default: current directory) or GitHub repository (`owner/repo` or URL)
 - `fitness_discover` / `fitness_evaluate` — portable contract discovery and pinned-revision evaluation
 
 Try it directly:

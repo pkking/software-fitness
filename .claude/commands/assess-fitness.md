@@ -4,6 +4,8 @@ description: Assess a repository at a pinned revision with approved criteria and
 
 Assess the target repository using the Software Fitness portable contract. Read `AGENTS.md` and `.claude/skills/software-fitness/SKILL.md` first.
 
+0. Quick scan (local path, default current directory, or GitHub repo):
+   `python3 scripts/scan.py <target> --format json --output /tmp/scan.json`
 1. Discover applicable criteria and approved evaluators:
    `python3 framework/tools/portable.py discover --baseline-id baseline.p0.software-fitness --baseline-version 0.1.0 --output /tmp/discover.json`
 2. Evaluate the pinned revision (never a dirty working tree):

@@ -15,6 +15,18 @@ Use this skill when you need to assess a repository's technical fitness, inspect
 - Never include verbatim copyrighted text; only original paraphrases and bibliographic/chapter identifiers, no `quote` field.
 - Held-out cases live on `heldout/*` branches, never merged; missing/tampered data → `unavailable`, never a pass.
 
+## Quick scan (local directory, default current directory, or GitHub repo)
+
+```bash
+python3 scripts/scan.py                       # scan current directory
+python3 scripts/scan.py /path/to/repo         # local repository
+python3 scripts/scan.py owner/repo            # GitHub repository (default branch)
+python3 scripts/scan.py https://github.com/owner/repo --ref <branch|tag|sha>
+python3 scripts/scan.py . --dimension code-quality --format json --output report.json
+```
+
+Text report by default; `--format json` (`software-fitness-scan/1.0`) or `--format sarif`; `--fail-on failed` exits 2 when any finding fails. No aggregate score.
+
 ## Workflow
 
 1. **Discover** applicable criteria and approved evaluators:

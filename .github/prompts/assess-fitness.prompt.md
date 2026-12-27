@@ -7,6 +7,8 @@ Assess the target repository using the Software Fitness portable contract. Follo
 
 Steps:
 
+0. Quick scan (local path, default current directory, or GitHub repo):
+   `python3 scripts/scan.py <target> --format json --output /tmp/scan.json`
 1. Read `AGENTS.md` and the approved baseline/validation configuration you will use (default `baseline.p0.software-fitness@0.1.0`).
 2. Discover applicable criteria and approved evaluators:
    `python3 framework/tools/portable.py discover --baseline-id baseline.p0.software-fitness --baseline-version 0.1.0 --output /tmp/discover.json`

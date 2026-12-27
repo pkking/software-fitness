@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -46,6 +47,7 @@ class McpServerTests(unittest.TestCase):
                 "fitness_list_evaluators",
                 "fitness_validate",
                 "fitness_run_evaluator",
+                "fitness_scan",
                 "fitness_discover",
                 "fitness_evaluate",
             },
@@ -103,6 +105,34 @@ class McpServerTests(unittest.TestCase):
             ]
         )
         self.assertTrue(responses[0]["result"]["isError"])
+
+    def test_scan_tool(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "bad.py").write_text(
+                "def fragile(p):\n    try:\n        return open(p).read()\n"
+                "    except Exception:\n        return ''\n",
+                encoding="utf-8",
+            )
+            responses = _rpc(
+                [
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 1,
+                        "method": "tools/call",
+                        "params": {
+                            "name": "fitness_scan",
+                            "arguments": {
+                                "target": tmp,
+                                "evaluator_id": "evaluator.code-quality.error-handling.explicit.rubric",
+                            },
+                        },
+                    }
+                ]
+            )
+        payload = json.loads(responses[0]["result"]["content"][0]["text"])
+        self.assertEqual(payload["contract"], "software-fitness-scan/1.0")
+        self.assertEqual(payload["target"]["source"], "local")
+        self.assertEqual(payload["summary"]["status_counts"]["failed"], 1)
 
     def test_unknown_tool_returns_error(self):
         responses = _rpc(

@@ -81,6 +81,32 @@ TOOLS = [
         },
     },
     {
+        "name": "fitness_scan",
+        "description": "Scan a local repository directory (default: current directory) or GitHub repository (owner/repo or URL) with approved criteria/evaluators.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target": {"type": "string"},
+                "ref": {"type": "string"},
+                "scope": {"type": "string"},
+                "config": {"type": "string"},
+                "evaluator_id": {"type": "string"},
+                "dimension": {
+                    "type": "string",
+                    "enum": [
+                        "code-quality",
+                        "performance",
+                        "architecture-fitness",
+                        "evolvability",
+                        "usability",
+                        "quality-assurance",
+                    ],
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
         "name": "fitness_discover",
         "description": "Discover applicable criteria and approved evaluators for a baseline configuration.",
         "inputSchema": {
@@ -275,11 +301,34 @@ def _evaluate(arguments):
         return json.loads(proc.stdout)
 
 
+def _scan(arguments):
+    target = arguments.get("target") or "."
+    if target == ".":
+        target = str(REPO_ROOT)
+    elif Path(target).exists() or (REPO_ROOT / target).exists():
+        target = _existing_path(target, "target")
+    else:
+        target = _clean(target, "target")
+    args = ["scripts/scan.py", target, "--format", "json"]
+    for key, flag in (("ref", "--ref"), ("evaluator_id", "--evaluator"), ("dimension", "--dimension")):
+        if arguments.get(key):
+            args += [flag, _clean(arguments.get(key), key)]
+    if arguments.get("scope"):
+        args += ["--scope", _clean(arguments.get("scope"), "scope")]
+    if arguments.get("config"):
+        args += ["--config", _existing_path(_clean(arguments.get("config"), "config"), "config")]
+    proc = _run(args, timeout=300)
+    if proc.returncode != 0:
+        raise RuntimeError((proc.stdout + proc.stderr).strip() or "scan failed")
+    return json.loads(proc.stdout)
+
+
 HANDLERS = {
     "fitness_list_criteria": _criteria,
     "fitness_list_evaluators": _evaluators,
     "fitness_validate": _validate,
     "fitness_run_evaluator": _run_evaluator,
+    "fitness_scan": _scan,
     "fitness_discover": _discover,
     "fitness_evaluate": _evaluate,
 }

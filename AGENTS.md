@@ -57,10 +57,23 @@ python3 framework/tools/validate_evaluators.py \
 | `framework/tools/` | CLI entry points: `fitness.py`, `portable.py`, `validate.py`, `content_hash.py`, `validate_evaluators.py`, `verify_candidate.py`, `check_protection.py` |
 | `framework/tests/` | Stdlib `unittest` suite |
 | `docs/` | Acceptance packs, dimension reports, governance, tracker conventions, attribution |
-| `scripts/` | MCP server (`fitness_mcp_server.py`) and agent hook helper (`agent_post_edit_check.py`) |
+| `scripts/` | Scan CLI (`scan.py`), MCP server (`fitness_mcp_server.py`), agent hook helper (`agent_post_edit_check.py`) |
 | `.github/`, `.claude/`, `.codex/`, `.agents/`, `.vscode/`, `.mcp.json` | Agent-native primitives for Copilot, Claude Code, and Codex |
 
 ## Common tasks
+
+### Scan a repository (local directory, default current directory, or GitHub repo)
+
+```bash
+python3 scripts/scan.py                       # current directory, all 24 approved evaluators
+python3 scripts/scan.py /path/to/repo         # local repository path
+python3 scripts/scan.py owner/repo            # GitHub repository (default branch)
+python3 scripts/scan.py https://github.com/owner/repo --ref <branch|tag|sha>
+python3 scripts/scan.py . --dimension code-quality --format json --output report.json
+python3 scripts/scan.py . --fail-on failed    # exit 2 when any finding fails
+```
+
+`scripts/scan.py` prints a text report by default (JSON `software-fitness-scan/1.0` or SARIF with `--format`), records the pinned revision/scope, and reports explicit five-value statuses with evidence/limitations and **no aggregate score**. GitHub fetching uses the public GitHub API + codeload tarball via stdlib; set `GITHUB_TOKEN`/`GH_TOKEN` or `--token` for private repos or higher rate limits.
 
 ### Assess a repository at a pinned revision
 
@@ -121,5 +134,6 @@ python3 framework/tools/fitness.py run --evaluator <evaluator-id> --target <dir>
 - Reusable skill: `.github/skills/software-fitness/SKILL.md`, `.claude/skills/software-fitness/SKILL.md`, `.agents/skills/software-fitness/SKILL.md`
 - Prompts: `.github/prompts/assess-fitness.prompt.md`, `.github/prompts/verify-improvement.prompt.md`, `.claude/commands/assess-fitness.md`
 - Custom agent: `.github/agents/fitness-maintainer.agent.md`, `.claude/agents/fitness-maintainer.md`, `.codex/agents/fitness-maintainer.toml`
-- MCP server: `scripts/fitness_mcp_server.py` configured in `.vscode/mcp.json`, `.mcp.json`, `.codex/config.toml`
+- Scan CLI: `scripts/scan.py` (local path, default current directory, or GitHub repo)
+- MCP server: `scripts/fitness_mcp_server.py` configured in `.vscode/mcp.json`, `.mcp.json`, `.codex/config.toml` (tools include `fitness_scan`)
 - Hooks: `.github/hooks/fitness-guard.json`, `.claude/settings.json`, `.codex/hooks.json` → `scripts/agent_post_edit_check.py`
